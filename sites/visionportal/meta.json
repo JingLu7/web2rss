@@ -1,0 +1,21 @@
+{
+  "id": "visionportal",
+  "url": "https://www.0755vc.com/",
+  "interest": "机器视觉技术门户:视觉检测、3D视觉、缺陷检测、读码的行业动态、产品发布与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:52.939Z",
+  "updatedAt": "2026-12-16T16:10:04.226Z",
+  "title": "盈泰德科技",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "缺陷检测"
+  },
+  "sessionId": "session-67e86813-7cfc-4602-8cb1-e8e99dcd3187",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T00:30:47.913Z",
+    "agentResult": "ok: 抓取 www.0755vc.com/dongtai 前2页,产出18条机器视觉行业动态/技术教程条目,rss.xml 已生成且XML合法"
+  }
+}

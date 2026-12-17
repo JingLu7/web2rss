@@ -1,0 +1,21 @@
+{
+  "id": "gasgoo",
+  "url": "https://www.gasgoo.com/",
+  "interest": "汽车制造产业链:新能源汽车、智能驾驶、车载视觉/机器视觉的行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:33.608Z",
+  "updatedAt": "2026-12-16T16:10:09.350Z",
+  "title": "盖世汽车",
+  "category": {
+    "l1": "汽车与新能源",
+    "l2": "汽车制造"
+  },
+  "sessionId": "session-73bedff0-a8cf-4f13-988e-94182e8311e1",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-15T03:58:43.408Z",
+    "agentResult": "ok: entries=30 withContent=8(前 8 条全覆盖,XML 良构)"
+  }
+}

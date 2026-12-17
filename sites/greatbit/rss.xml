@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>greatbit - web2rss</title>
+    <link>http://www.great-bit.com/</link>
+    <description>光源与光学:机器视觉光源产品与行业技术动态</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 17:45:12 GMT</lastBuildDate>
+    <item>
+      <title>为什么机器视觉光源会越来越普及</title>
+      <link>http://www.great-bit.com/news_view.aspx?id=190</link>
+      <guid isPermaLink="true">http://www.great-bit.com/news_view.aspx?id=190</guid>
+      <pubDate>Tue, 05 Nov 2019 00:00:00 +0800</pubDate>
+      <description>随着工业自动化的发展，国家大力支持科技创新转型，东莞也从世界工厂转型为自主创新高新产业，随着中国工厂结构调整，优胜略汰，大部分产业也经历了由低端向高端调整。</description>
+      <content:encoded><![CDATA[为什么机器视觉光源会越来越普及
+
+为什么 机器视觉光源 会越来越普及
+随着工业自动化的发展，国家大力支持科技创新转型，中国也从世界工厂转型为自主创新高新产业，随着中国工厂结构调整，优胜略汰，大部分产业也经历了由低端向高端调整。
+驱动机器视觉光源行业发展的因素：
+1.用户在于提升产品质量、保持产品一致性的需求2.用户对于提高生产效率、减少浪费、降低成本的要求为什么要采用机器视觉光源：
+1.节省时间
+2.降低生产成本
+3.优化物流过程
+4.缩短机器停工期
+5.提高生产率和产品质量
+6.减轻测试及检测人员劳动强度
+7.减少不合格产品的数量
+8.提高机器利用率]]></content:encoded>
+      <source>冠比特 GREAT-BIT·新闻动态</source>
+    </item>
+    <item>
+      <title>什么是视觉光源</title>
+      <link>http://www.great-bit.com/news_view.aspx?id=189</link>
+      <guid isPermaLink="true">http://www.great-bit.com/news_view.aspx?id=189</guid>
+      <pubDate>Mon, 14 Oct 2019 00:00:00 +0800</pubDate>
+      <description>机器视觉这个既生疏又了解的名词，常常出现在咱们的视界中，那么国内的机器是什么，机器视觉又是怎么作业的？</description>
+      <content:encoded><![CDATA[什么是视觉光源
+
+机器视觉这个既生疏又了解的名词，常常出现在咱们的视界中，那么国内的机器是什么，机器视觉又是怎么作业的？
+目前世面上跟咱们普通大众有联系的要数人脸辨认了，在高铁站里，过安检的设备就是一套机器视觉体系。而机器视觉的首要使用在于自动化的出产线上的检测，经过机器来替代人眼对出产流程的而操控和查验，比方PCB的出产过程检测，芯片的引脚检测等，在出产过程中使用机器视觉设备能精确有效地除掉不良品。在轿车驾驶的过程中，根据路况中的各种情况进行剖析，可判别跟车距离的远近，可疑行为的判别，紧急情况的处理灯。总归，机器视觉的使用领域十分广泛。
+一、机器视觉体系构成
+嗯，先说说机器视觉的构成。
+传统的机器视觉包括有光学照明体系、光学镜头、光学相机(CCD或CMOS)以及收集设备、工业电脑和操控组织。
+这是一个巨大的整合体系，需求涉及有光学体系，图画收集和传输体系、工业电脑PC、图画处理软件、电气操控硬件和结构。
+二、案例剖析各模块的作业职责
+光学体系率先作业，负责照亮被检测的物体、同时光学镜头对被测物体进行成像，所收集到的图画经过专业的工业相机以及配套的收集卡，将图画实时传输至PC，PC端的软件体系对传输过来的图画进行图画的检测和剖析，出现不良状况的检测物给出不良品提示，同时下达命令给下位机，操控对应的机械臂及时进行除掉作业。
+1.饮料瓶检测体系
+上图所述为饮料瓶的检测，传送带实时传送出产完结的饮料瓶进入光学体系中，光学体系经过专业的镜头和照明得到对应的图画，图画经过收集卡和计算机连接，计算机中的软件对传输过来的图画进行剖析，剖析完结后对次品及时完结除掉。而正品则顺畅进入下一道工序的出产和检测。
+2. 手机摄像头检测
+把手机摄像头放置在专用夹具里，经过工业相机对摄像头的反面进行检测，检测摄像头的安装是否存在偏疼的现象，倾向的差错是否超过允许的范围。
+3.常用单筒显微镜
+在每一家硬件产品的公司的质检实验室基本上都有一套上图的检测装置。
+没错，简略的单筒显微镜又叫做接连变倍显微镜，以低价的价格和良好的性能活泼在质检实验室，能够精确地扩大许多肉眼看不见的产品细节。
+假如你们公司还没有这一套体系，哈哈，那就赶忙买一套吧。能够联系公众号文未文，也能够找我帮你选哈型。
+三、说点其他
+拿机器视觉这一套来详细阐明的话，估计十篇文章都说不完。每一个模块都足够说好几篇文章的了。比方软件的规划，怎么检测到图画的概括，图画中的文字的辨认，文字的缺失和下次的检测等等。
+操控模块的规划，从PC端良品和不良品信号的发送以及进行精确地接纳开端，到机械臂的规划，运动行程的承认，依照信号的不同进行不同运动轨迹的判别等等。
+光学体系的规划，根据被检测项目的特殊性，材料的特征选择何种照明光源，在适宜的空间约束大小内到达理想的照明作用，选择适宜的光学镜头，得到适宜的扩大倍率，调配适宜的光学相机，适宜的帧率，适宜的像素个数...
+四、说不完的机器视觉
+讲了这么多，我们基本上对机器视觉有了一个大致的了解，假如还不行明白，也没联系，后续再慢慢地解说各个环节的详细使用。
+由于机器视觉是一个十分复杂和巨大的体系，并且通用性不行强，不一样的产品的检测方法是不同的，甚至同一个产品不同参数的检测都是不一样的。正是这种需求的千差万别，机器视觉检测领域也很难有一款固定的产品能够完成万能地检测。
+五、结语
+所以说，机器视觉需求定制，并且定制的本钱不菲，需求各种专业人员共同协调才干得到一套优秀的机器视觉解决计划。但机器视觉的存在的意义十分严重。本文首先粗略地介绍机器视觉的作业原理，后续有机会再详细描述各个功能的详细完成计划。假如还有同学在犹疑是否入行，我的主张是决断入行，机器视觉需求大量的人才涌入到这个行业，并且肯定价值不菲。
+别的，人脸辨认和虹膜辨认都属于机器视觉的使用之一。下次咱无妨说说人脸辨认是怎样的一个机器视觉体系。]]></content:encoded>
+      <source>冠比特 GREAT-BIT·新闻动态</source>
+    </item>
+    <item>
+      <title>环形光源之图像处理技术！</title>
+      <link>http://www.great-bit.com/news_view.aspx?id=193</link>
+      <guid isPermaLink="true">http://www.great-bit.com/news_view.aspx?id=193</guid>
+      <pubDate>Fri, 10 Jan 2020 00:00:00 +0800</pubDate>
+      <description>数字图像处理，图像理解和模式识别是当今计算机视觉研究的热门话题。图像处理和模式识别在现代信息技术中起着非常重要的作用。同时，该领域仍存在很多研究困难。机器视觉技术主要针对工业应用，但是作为视觉系统，图像处理，图像理解和模式识别的基本理论和技术是相同的。</description>
+      <content:encoded><![CDATA[环形光源之图像处理技术！
+
+环形光源 之图像处理技术！
+数字图像处理，图像理解和模式识别是当今计算机视觉研究的热门话题。 图像处理和模式识别在现代信息技术中起着非常重要的作用。 同时，该领域仍存在很多研究困难。 机器视觉技术主要针对工业应用，但是作为视觉系统，图像处理，图像理解和模式识别的基本理论和技术是相同的。
+图像增强，图像平滑，图像数据编码和传输，边缘锐化，图像分割等将在不同的研究目标和应用中采用不同的方法，并且新的研究不断涌现。 结果。 图像的模式识别过程实际上可以视为标记过程，即使用识别算法来识别场景中划分的对象并将特定标记分配给这些对象。 对于 机器视觉系统 来说，这是必须的。 任务完成。 广义上的所谓模式和模式识别，是指如果可以区分时间和空间上相同或相似的事物，则可以将它们称为模式。
+从狭义上讲，模式是通过观察特定的个体事物而获得的具有时空分布的信息。 模式所属的类别或同一类中的整个模式称为模式类（或简称为类）。 并且，“模式识别”是指基于某些测量或观察将要识别的模式划分为它们各自的模式类别。]]></content:encoded>
+      <source>冠比特 GREAT-BIT·新闻动态</source>
+    </item>
+    <item>
+      <title>机器视觉系统的辅件包括什么？</title>
+      <link>http://www.great-bit.com/news_view.aspx?id=192</link>
+      <guid isPermaLink="true">http://www.great-bit.com/news_view.aspx?id=192</guid>
+      <pubDate>Sat, 07 Dec 2019 00:00:00 +0800</pubDate>
+      <description>总体上，一个成功的机器视觉方案需要重点解决图像采集（包括光源、光学成像、数字图像获取与传输）、图像处理分析几个环节的关键技术。</description>
+      <content:encoded><![CDATA[机器视觉系统的辅件包括什么？
+
+机器视觉系统 的辅件包括什么？
+图像处理系统：光学文字、识别系统、自动化/机器人技术、红外图像系统。
+机器视觉集成：字符处理和识别系统、自动化/机器人技术、红外图像系统、烟草、印钞、电子组装、质量检测、自动识别（OCR/OCV）、测量、智能视觉、表面检测、印刷、包装、复杂工业对象视觉在线、汽车制造、车牌、生物特征识别、医学检测、光学检查等系统。
+机器视觉技术是综合现代计算机、光学、电子技术的高科技系统。机器视觉技术通过计算机对系统摄取的图像进行处理，分析其中的信息，并做出相应的判断，进而发出对设备的控制指令。机器视觉系统的具体应用需求千差万别，视觉系统本身也可能有多种不同的形式，但都包括以下过程:
+图像采集利用光源照射被观察的物体或环境，通过光学成像系统采集图像，通过相机和图像采集卡将光学图像转换为数字图像，这是机器视觉系统的前端和信息来源。
+图像处理和分析计算机通过图像处理软件对图像进行处理，分析获取其中的有用信息。如PCB板的图像中是否存在线路断路、纺织品的图像中是否存在疵点、文档图像中存在哪些文字等。这是整个机器视觉系统的核心。
+机器视觉方案判断和控制图像处理获得的信息然后用于对对象（被测物体、环境）的判断，并形成对应的控制指令，发送给相应的机构。如摄取的零件图像中，计算零件的尺寸是否与标准一致，不一致则发出报警，做出标记或进行剔除。
+在整个过程中，被测对象的信息反映为图像信息，进而经过分析，从中得到特征描述信息，然后根据获得的特征进行判断和动作。典型的机器视觉系统一般包括: 光源、光学成像系统、相机、图像采集卡、图像处理硬件平台、图像和视觉信息处理软件、通信模块。
+总体上，一个成功的机器视觉方案需要重点解决图像采集（包括光源、光学成像、数字图像获取与传输）、图像处理分析几个环节的关键技术。
+机器视觉系统是一个光机电计算机高度综合的系统，其性能并不仅仅由某一个环节决定。每一个环节都很完美，也未必意味着最终性能的满意。系统分析和设计是机器视觉系统开发的难点和基础，也是许多开发商所不擅长的，急需加强。]]></content:encoded>
+      <source>冠比特 GREAT-BIT·新闻动态</source>
+    </item>
+    <item>
+      <title>平行同轴光源（CX2-PG系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=172</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=172</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>平面同轴光源（PCX2系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=171</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=171</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>底部发光背光源（F系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=170</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=170</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>侧部背光源（FC系列）/平行背光源（FP系列）</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=169</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=169</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>开孔底部背光源（CF系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=168</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=168</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>碗光源（RX系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=167</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=167</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>低角度环形光源（R系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=178</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=178</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>高角度环形光源（R系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=177</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=177</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>条形光源（L系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=176</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=176</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>四面条形组合光源（L4系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=175</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=175</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>同轴光源（C系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=174</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=174</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>45°同轴光源（CA系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=173</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=173</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>高亮环形无影光源（RS-GL系列）</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=166</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=166</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>环形无影光源（RS系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=165</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=165</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>圆形无影光源（YS系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=164</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=164</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>方形无影光源（FS系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=163</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=163</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>偏光光源（R-PG系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=162</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=162</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>点光源（P系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=161</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=161</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>三色同轴光源（CX2-RGB系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=160</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=160</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>紫外光源(UV系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=159</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=159</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>红外光源(IR系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=158</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=158</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>高亮条形光源(L-GL系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=157</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=157</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>A0I光源(A0I系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=156</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=156</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>触发恒压控制器（APT24V系列）</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=155</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=155</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>点光配套模拟控制器（5APT-3W/10W系列）</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=154</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=154</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>数字增亮控制器（APH2系列)</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=153</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=153</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+    <item>
+      <title>数字恒压控制器（APS系列）</title>
+      <link>http://www.great-bit.com/products_view.aspx?id=152</link>
+      <guid isPermaLink="true">http://www.great-bit.com/products_view.aspx?id=152</guid>
+      <pubDate>Wed, 16 Dec 2026 17:45:12 GMT</pubDate>
+            <source>冠比特 GREAT-BIT·光源产品</source>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-optmv",
+  "interest": "机器视觉硬件:奥普特光源/相机产品发布、行业动态与视觉检测案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:03:40.422Z",
+  "done": true,
+  "sites": {
+    "optmv": {
+      "done": true,
+      "items": [
+        {
+          "title": "一机两用 从容部署 | OPT NA1视觉校针检测仪",
+          "link": "https://www.optmv.com/content/details215_1313052.html",
+          "label": "UNKNOWN",
+          "reason": "标题明确产品相关但摘要为空"
+        },
+        {
+          "title": "小身形 大作为 | IDT1智能读码器 从产线到终端全面适配",
+          "link": "https://www.optmv.com/content/details215_3016359.html",
+          "label": "UNKNOWN",
+          "reason": "标题读码器相关但摘要为空"
+        },
+        {
+          "title": "闪耀亮相AMTS 2026 | OPT以“视觉+AI+具身”守护汽车匠心智造",
+          "link": "https://www.optmv.com/content/details215_3016360.html",
+          "label": "PASS",
+          "reason": "OPT视觉AI参展动态"
+        },
+        {
+          "title": "OPT&SIS-TA战略合作 | 以视觉驱动 响应全球智造",
+          "link": "https://www.optmv.com/content/details215_3016364.html",
+          "label": "PASS",
+          "reason": "OPT机器视觉战略合作"
+        },
+        {
+          "title": "双倍带宽 灵活部署 | OPT万兆网双光纤线阵相机",
+          "link": "https://www.optmv.com/content/details215_3016366.html",
+          "label": "UNKNOWN",
+          "reason": "标题相机产品明确但摘要为空"
+        }
+      ]
+    }
+  }
+}

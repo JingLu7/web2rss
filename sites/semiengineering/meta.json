@@ -1,0 +1,21 @@
+{
+  "id": "semiengineering",
+  "url": "https://semiengineering.com/",
+  "interest": "半导体制造:先进封装/测试/AOI与良率工程深度趋势、观点与技术动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T14:12:37.590Z",
+  "updatedAt": "2026-12-16T16:55:16.030Z",
+  "title": "半导体工程",
+  "category": {
+    "l1": "半导体",
+    "l2": "制造与封测"
+  },
+  "sessionId": "session-3df04cb1-7282-4c90-96bf-a34064a1cb22",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-15T04:47:23.854Z",
+    "agentResult": "ok: entries=12 withContent=8(前 8 条全覆盖,API 直取全文,无需 HTML 兜底)"
+  }
+}

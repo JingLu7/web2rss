@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-keyence",
+  "interest": "工业视觉:机器视觉、视觉检测、工业相机/镜头/光源、3D视觉、读码OCR、缺陷检测的相机与成像产品信息与行业动态",
+  "exclude": "企业招聘、广告软文、产品商城比价、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:58:36.550Z",
+  "done": true,
+  "sites": {
+    "keyence": {
+      "done": true,
+      "items": [
+        {
+          "title": "配备AI 图像识别传感器 IV4 系列",
+          "link": "https://www.keyence.com.cn/products/vision/vision-sensor/iv4/",
+          "label": "PASS",
+          "reason": "AI视觉传感器产品"
+        },
+        {
+          "title": "激光共聚焦单元 BZ-XLC1",
+          "link": "https://www.keyence.com.cn/products/microscope/fluorescence-microscope/bz-x1000/pr/203783001.jsp",
+          "label": "PASS",
+          "reason": "工业成像显微产品"
+        },
+        {
+          "title": "搭载 AI × 视觉存储器视觉系统 VS-G 系列",
+          "link": "https://www.keyence.com.cn/products/vision/vision-sys/vs-g/pr/200185001.jsp",
+          "label": "PASS",
+          "reason": "AI视觉检测系统产品"
+        },
+        {
+          "title": "形状测量激光显微系统 VK-X4000 系列",
+          "link": "https://www.keyence.com.cn/products/microscope/laser-microscope/vk-x4000/pr/201238001.jsp",
+          "label": "PASS",
+          "reason": "工业测量成像产品"
+        },
+        {
+          "title": "OCR手持终端 BT-A2000/A1000 系列",
+          "link": "https://www.keyence.com.cn/products/mobile-computers/handheld-computers/bt-a2000_a1000/",
+          "label": "PASS",
+          "reason": "读码OCR产品信息"
+        }
+      ]
+    }
+  }
+}

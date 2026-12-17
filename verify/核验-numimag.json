@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-numimag",
+  "interest": "视觉大模型/缺陷检测:AI视觉检测平台落地案例与行业趋势",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:03:40.421Z",
+  "done": true,
+  "sites": {
+    "numimag": {
+      "done": true,
+      "items": [
+        {
+          "title": "计算机视觉非监督软件",
+          "link": "https://m.numimag.com/sys-nd/3149.html",
+          "label": "PASS",
+          "reason": "非监督视觉缺陷检测落地"
+        },
+        {
+          "title": "深圳虚数视觉DLIA系统",
+          "link": "https://m.numimag.com/sys-nd/3148.html",
+          "label": "PASS",
+          "reason": "深度学习缺陷检测系统"
+        },
+        {
+          "title": "智能工业视觉监测",
+          "link": "https://m.numimag.com/sys-nd/3147.html",
+          "label": "PASS",
+          "reason": "AI视觉质量监测趋势"
+        },
+        {
+          "title": "非监督视觉智能化缺陷识别",
+          "link": "https://m.numimag.com/sys-nd/3146.html",
+          "label": "PASS",
+          "reason": "非监督缺陷识别技术"
+        },
+        {
+          "title": "机器视觉AI实时缺陷检测平台",
+          "link": "https://m.numimag.com/sys-nd/3145.html",
+          "label": "PASS",
+          "reason": "AI实时缺陷检测平台"
+        }
+      ]
+    }
+  }
+}

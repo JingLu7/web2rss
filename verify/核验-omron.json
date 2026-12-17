@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-omron",
+  "interest": "工业自动化:欧姆龙机器视觉/传感器/控制器产品发布、行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:03:40.422Z",
+  "done": true,
+  "sites": {
+    "omron": {
+      "done": true,
+      "items": [
+        {
+          "title": "欧姆龙工业自动化亮相2026进博会：以现场数字化赋能智造升级",
+          "link": "https://www.omron.com.cn/newscenter/newscenter-more.aspx?id=1815",
+          "label": "PASS",
+          "reason": "欧姆龙自动化参展行业动态"
+        },
+        {
+          "title": "欧姆龙集团聚焦IT-OT融合，为沪制造业服务业协同发展建言献策",
+          "link": "https://www.omron.com.cn/newscenter/newscenter-more.aspx?id=1810",
+          "label": "BLOCK",
+          "reason": "宏观咨询会议建言，非产品或自动化技术"
+        },
+        {
+          "title": "欧姆龙亮相2026工博会：以“现场数字化”回应制造业升级命题",
+          "link": "https://www.omron.com.cn/newscenter/newscenter-more.aspx?id=1811",
+          "label": "PASS",
+          "reason": "工博会新品矩阵与行业动态"
+        },
+        {
+          "title": "欧姆龙再赴理创舞台：携手本土创新力量，共解制造现场课题",
+          "link": "https://www.omron.com.cn/newscenter/newscenter-more.aspx?id=1809",
+          "label": "PASS",
+          "reason": "生产管理系统开放案例"
+        },
+        {
+          "title": "欧姆龙再度亮相华南工博会，以数智解决方案助力高端智造升级",
+          "link": "https://www.omron.com.cn/newscenter/newscenter-more.aspx?id=1808",
+          "label": "PASS",
+          "reason": "工博会自动化方案展示"
+        }
+      ]
+    }
+  }
+}

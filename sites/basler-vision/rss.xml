@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>basler-vision - web2rss</title>
+    <link>https://www.baslerweb.cn/zh-cn/</link>
+    <description>工业视觉:机器视觉、视觉检测、相机/镜头/光源/工业相机、机器视觉大模型、视觉算法等行业资讯</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:00:14 GMT</lastBuildDate>
+    <item>
+      <title>镜头与光源控制</title>
+      <link>https://www.baslerweb.cn/zh-cn/news/lens-lighting-control/</link>
+      <guid isPermaLink="true">https://www.baslerweb.cn/zh-cn/news/lens-lighting-control/</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0800</pubDate>
+      <description>不妨了解这款视觉系统，它让您能够使用同一套SDK，即可通过相机控制镜头和光源，降低硬件和软件要求，并简化集成过程。</description>
+      <content:encoded><![CDATA[简单的镜头和光源控制 | Basler Vision Technology (Beijing) Co., Ltd.新闻发布Basler推出通过相机控制镜头和光源的便捷功能
+日期2026年11月3日
+Basler的模块化视觉系统可通过相机直接控制镜头和/或光源，仅需单一SDK即可实现。该系统对硬件和软件的要求低，简化了各组件的集成与同步。
+Basler AG是一家生产高品质机器视觉硬件和软件的国际制造商，现推出一款视觉系统，其中的相机、镜头和/或光源均通过一根Basler同步线缆连接。使用一条相机I/O线路和一个SDK即可控制这些组件。镜头和光源无需外部控制器、额外线缆或单独的SDK，从而打造出易于集成、同步和操作的视觉系统。得益于模块化设计，用户可以针对其特定应用精准配置理想的视觉系统。
+通过ace 2相机实现镜头和光源控制的视觉系统。
+例如，镜头与光源的统筹控制可让物流应用受益。
+视觉系统模块化工具包
+用户只需选择一款新款Basler同步线缆，即可决定控制镜头、光源，或同时控制两者。此外，用户还需选择一台ace 2或boost R面阵相机、一款Computar电动镜头或Optotune液态镜头、任意一款Basler LED光源产品，以及一条与相机接口兼容的数据线。控制可通过pylon软件等符合GenICam标准的SDK实现。
+减少硬件和软件，加速集成与同步
+在Basler的新方案中，相机不仅负责图像采集，还负责控制镜头和光源。该方案抛弃了为组件分别配备独立硬件和软件系统的做法，而是进一步构建了统一控制的理念。Basler同步线缆是一款智能供电/I/O线缆，可连接相机、镜头和光源，实现三者间的相互通信。所有控制命令均可通过GenICam功能发出，仅需一个SDK便可集中配置自动对焦或闪光灯等参数，让视觉系统更易于集成，并能实现精确同步。
+我们基于GenICam的方法可在统一的软件架构内控制镜头和光源设备，不受限于特定的供应商。因此，用户既能轻松实现系统集成，又能在选择组件时享有高度的灵活性。
+Sebastian Köll
+技术架构师
+此外，控制命令可通过相机I/O线进行双向传输。仍有一条GPIO线和一个光耦输入端口可供其他电子元件使用，为视觉系统的设计提供了灵活性。
+针对物体距离变化和照明要求的视觉方案
+在物流包裹处理等场景中，可控视觉系统可有效提升对不同尺寸包裹的检测率。自动对焦可实时补偿物体距离变化，配合精准的闪光照明，确保标签检测的准确性。在检测电子装配件时，可控视觉系统有助于实现全面的缺陷检测。自动对焦功能可采集不同高度的组件，而同步闪光光源则能定格运动瞬间并使缺陷显现出来。
+通过将相机、镜头和光源视为一个统一的集成系统，我们大幅降低了集成和同步的难度，使得视觉工程师能够专注于真正重要的事情：解决实际的应用问题。
+Christian Schafmeister及Torben Deike
+Basler全球产品类别经理
+了解详情: www.baslerweb.com/lens-lighting-control
+下载
+下载新闻稿 *.docx | < 1 MB
+下载图片 Vision System（4c，印刷版）*.jpg | 2 MB
+下载图片 Vision System（rgb，在线版）*.jpg | 1 MB
+下载图片物流应用（4c，印刷版）*.jpg | 2 MB
+下载图片物流应用（rgb，在线版）*.jpg | 1 MB
+新闻咨询联系人
+在此处查找您的新闻联系人。
+查看新闻联系人
+更多信息
+镜头与光源控制
+该视觉系统通过相机在单一SDK内实现镜头和/或光源控制，具有硬件需求少、集成简便、模块化程度高等特点。
+您需要获得什么支持？
+我们很乐意提供产品选择建议，并助您为应用找到合适的解决方案。
+联系我们]]></content:encoded>
+      <source>Basler 机器视觉(中国)·新闻发布</source>
+    </item>
+    <item>
+      <title>支持RDMA的10GigE视觉系统</title>
+      <link>https://www.baslerweb.cn/zh-cn/news/10gige/</link>
+      <guid isPermaLink="true">https://www.baslerweb.cn/zh-cn/news/10gige/</guid>
+      <pubDate>Tue, 29 Sep 2026 00:00:00 +0800</pubDate>
+      <description>借助10GigE相机和组件，您可以构建高性能、紧凑且可扩展的视觉系统，有效降低CPU负载和发热量，同时减少集成工作量并节省系统成本。</description>
+      <content:encoded><![CDATA[支持RDMA的10GigE视觉系统 | Basler Vision Technology (Beijing) Co., Ltd. 新闻发布Basler推出紧凑型10GigE相机
+日期2026年9月29日
+Basler将新一代支持RDMA和PoE功能的10GigE相机与所有必要组件进行集成。客户可一站式获得高性能、紧凑且可扩展的视觉系统，降低系统复杂度、集成难度和系统成本。
+Basler提供了一款专为数据密集型应用设计的高性能、紧凑且可扩展的10GigE视觉系统，具有数据传输稳定、CPU负载低且功耗低等特点。兼容匹配的组件可降低系统复杂性、集成难度和运营成本。该系统将紧凑且支持RDMA的ace 2 10GigE相机、10GigE网络接口卡(RNIC)、支持GigE Vision 3.0的pylon软件以及兼容配件集成于一体。
+该视觉系统能够以完整的10 Gbps数据速率，将工业相机数据可靠地传输到主机PC。它具备高可用带宽、更低的CPU负载以及长期可扩展性，可受益于多相机系统以及质量检测、机器人控制、物流、晶圆检测和半导体制造等领域的应用。RDMA流式传输协议还确保了图像采集与处理之间实现低延迟。
+支持RDMA的10GigE视觉系统，集成难度低
+配备优化组件的10GigE视觉系统
+配备RJ45接口的ace 2 10GigE相机采用紧凑的29 mm × 29 mm设计，支持PoE（以太网供电）。小巧的外形便于集成，并可实现节省空间的系统配置。采用现代Sony Pregius S芯片，覆盖可见光和紫外光谱，可提供最高2440万像素分辨率和最高232 fps的帧速率。功耗低于7 W，有效减少发热，从而降低总体拥有成本。
+Basler 10GigE RDMA网络接口卡专为Basler相机量身定制，能在保持低CPU负载的同时确保高数据传输速率。配备RJ45的接口卡支持PoE，可通过单根线缆同时传输数据并供电。将配备SFP+接口的高性价比型号与收发器模块（SFP+转RJ45）配合使用，特别适合需要低延迟的专业网络环境。还有适用于各种芯片尺寸的兼容定焦镜头、远心镜头、多种光源方案以及各种线缆等丰富的附加组件，使该系统更加完善。
+Basler 10GigE机器视觉系统集成了兼容匹配的组件和软件，为数据密集型应用提供了高性能且易于集成的视觉方案。该系统为多相机系统和可满足未来需求的应用提供了可扩展的基础，同时具备较低的总体拥有成本。
+Patrick Markiefka
+产品经理
+了解详情：www.baslerweb.com/10GigE
+下载
+下载新闻稿 *.docx | < 1 MB
+下载图像 (4c，印刷) *.jpg | 1 MB
+下载图像（rgb，在线） *.webp | <1 MB
+Your press contact
+在此处查找您的新闻联系人。
+查看新闻联系人
+更多信息
+支持RDMA的10GigE视觉系统
+该完整系统将具备RDMA功能并支持PoE的10GigE相机与所有必要的组件和软件相结合，从而打造出可一站式获取的高性能、紧凑且可扩展的视觉方案。
+您需要获得什么支持？
+我们很乐意提供产品选择建议，并助您为应用找到合适的解决方案。
+联系我们]]></content:encoded>
+      <source>Basler 机器视觉(中国)·新闻发布</source>
+    </item>
+    <item>
+      <title>Basler参展VISION 2026</title>
+      <link>https://www.baslerweb.cn/zh-cn/news/vision-2026/</link>
+      <guid isPermaLink="true">https://www.baslerweb.cn/zh-cn/news/vision-2026/</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 +0800</pubDate>
+      <description>在德国斯图加特举办的国际机器视觉展上，Basler公司正通过实际应用案例展示其丰富产品线中新推出的产品。</description>
+      <content:encoded><![CDATA[Basler亮相德国斯图加特VISION 2026视觉展 | Basler Vision Technology (Beijing) Co., Ltd. 新闻发布Basler亮相VISION 2026：助您应对各类挑战的全方位机器视觉方案提供商
+日期2026年8月31日
+在德国斯图加特举办的国际机器视觉展上，Basler公司正通过实际应用案例展示其丰富产品线中新推出的产品。
+在VISION 2026视觉展（10月6日至8日，8号展厅，8D50展位）上，机器视觉综合方案提供商Basler以“为视觉系统加速：提供视觉系统的一切所需”为口号，展示了协调统一的产品线，涵盖相机、组件、软件和服务。这些产品专为满足机器视觉行业的多样化需求而开发。
+从组件到完整视觉方案
+Basler已从一家相机和组件制造商发展成为一家以视觉方案为导向的合作伙伴。公司在展台上具体展示了相机、镜头、光源、软件和服务如何作为一套集成的系统协同工作，而非作为孤立的产品。
+选择全面、性能卓越且性价比高的视觉产品线
+应对关键挑战的方法
+Basler展会团队将在斯图加特展示针对客户常见需求的实际应用案例：
+视觉组件的可组合性：Basler通过多种现场演示展示其视觉方案的灵活性，其中包括：
+基于AI的光学字符识别(OCR)和条码识别，支持对移动物体进行尺寸测量
+镜头和光源的集中控制，包括自动对焦比较
+采用通过IP67认证的组件构建视觉系统，适用于严苛环境。
+移动性：紧凑型2D和3D视觉技术，在尺寸、重量和功耗之间实现优化平衡，同时具备出色的性价比，适合自主移动机器人(AMR)。
+系统性能：利用ace 2 10GigE相机和racer 2 S三线线阵彩色相机，对移动物料进行高质量检测，展示其高速和高吞吐量性能。
+聚焦创新
+Basler将推出多项技术首创和创新成果：
+镜头与光源控制：通过单条相机I/O线缆，并在单一SDK内实现对镜头和/或光源的控制。
+Basler ace 2 10GigE：一款尺寸仅为29 × 29毫米的10GigE相机，支持PoE和RDMA。
+视觉模拟：在实际部署硬件之前，先对相机、镜头和光源配置进行虚拟测试，并生成合成的AI训练数据。
+智能体式开发：一种AI辅助视觉工程的概念，将视觉模拟智能体与pylon编码智能体相结合。
+Basler欧洲、中东和非洲(EMEA)地区市场部负责人Peter Behringer期待客户和商业伙伴亲临展位。他表示：“在VISION 2026展会上，我们不仅展示产品，更将演示Basler如何作为一家全方位视觉方案提供商开展业务，并通过创新推动行业发展。凭借镜头和光源控制以及视觉模拟等技术，我们正在塑造机器视觉的未来。归根结底，只有将相机、镜头、光源、软件和服务作为集成系统进行有机结合，才能将原本孤立的各个组件构建成一套真正的视觉方案。”
+下载
+下载新闻发布 *.docx | <1 MB
+下载图片（4c，印刷）*.jpg | < 1 MB
+下载图片（rgb，在线）*.jpg | < 1 MB
+新闻咨询联系人
+在此处查找您的新闻联系人。
+查看新闻联系人
+更多信息
+Basler Stereo mini
+Stereo mini是一款工业级立体深度相机，兼具紧凑、轻便与坚固耐用的特点。它适用于对成本敏感的应用场景，例如移动机器人(AMR/AGV)及物流领域的嵌入式系统。
+机器人
+视觉引导机器人能够提供更高性能和更多样化的应用。机器视觉有助于扩大应用领域。
+仓库自动化和物流
+从货物登记到交付：利用成像技术实现内部物流自动化，创造具有成本效益的高效流程。
+您需要获得什么支持？
+我们很乐意提供产品选择建议，并助您为应用找到合适的解决方案。
+联系我们]]></content:encoded>
+      <source>Basler 机器视觉(中国)·新闻发布</source>
+    </item>
+    <item>
+      <title>适用于机器人和物流领域的3D Stereo双目立体相机系统</title>
+      <link>https://www.baslerweb.cn/zh-cn/news/stereo-mini/</link>
+      <guid isPermaLink="true">https://www.baslerweb.cn/zh-cn/news/stereo-mini/</guid>
+      <pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>
+      <description>Basler 3D Stereo mini相机能够为移动机器人、仓库无人机和自动化系统提供紧凑、可靠的3D深度采集和物体识别功能，适合经济型落地场景。</description>
+      <content:encoded><![CDATA[适用于机器人和物流领域的3D Stereo双目立体相机系统 | Basler Vision Technology (Beijing) Co., Ltd. 新闻发布Basler推出适用于机器人和物流领域的紧凑型3D Stereo双目立体相机系统
+日期2026年7月28日
+Basler 3D Stereo mini相机适用于移动机器人、仓库无人机和自动化解决方案等价格敏感型应用场景。这款紧凑型3D相机系统能够实现可靠的深度检测和精确的物体识别。
+作为机器视觉组件和视觉方案的领先供应商，Basler AG正通过推出Stereo mini进一步扩展其3D产品线——这是一款专为机器人和物流应用而开发的相机，具备紧凑、轻便且经济高效的特点。
+3D Stereo mini相机
+轻松集成，支持广泛
+该相机最适合用于短至中距离的测量，基线距离为50毫米和95毫米。根据型号不同，可选配USB 3.0、GigE或可满足未来需求的GMSL接口。
+经过出厂校准的双目立体几何参数能够确保深度采集可靠，并减少设置难度。通过Basler pylon SDK集成，即可快速、轻松地将该相机集成到现有的机器视觉系统中。
+作为一站式供应商，Basler不仅提供相机，还提供配套的光源设备、线缆、图像采集卡，以及通过pylon SDK实现的控制功能。对于特定需求，该系统可通过额外软件解决方案进行灵活扩展。相关解决方案可按需提供。
+这让客户能够一站式获得完整的端到端机器视觉系统。依托我们的机器视觉专家提供的技术支持以及产品长生命周期，确保规划和运作的可靠性。
+Stereo mini 3D相机的应用
+Stereo mini尤其适用于自主移动机器人(AMR)、自动导引车(AGV)和仓库无人机等无人驾驶运输系统，以及紧凑型自动化应用。典型应用场景包括导航、障碍物检测与避障、拾取与放置，以及托盘和载荷装置的测量或库存管理。借助可靠的深度采集功能，即使在室内或室外复杂场景和光照条件多变的情况下，它都能提升物体检测效果。
+借助Stereo mini，机器人和物流应用中的3D视觉技术变得更加触手可及。客户能够以经济实惠的入门级价格获得一款紧凑型3D相机，并可通过pylon将其集成到现有的机器视觉环境中。
+下载
+下载新闻发布* *.docx | <1 MB
+下载图片（4c，打印*.jpg | <3 MB
+下载图片（rgb，在线）*.webp| <3 MB
+新闻咨询联系人
+在此处查找您的新闻联系人。
+查看新闻联系人
+更多信息
+Basler Stereo mini
+Stereo mini是一款工业级立体深度相机，兼具紧凑、轻便与坚固耐用的特点。它适用于对成本敏感的应用场景，例如移动机器人(AMR/AGV)及物流领域的嵌入式系统。
+利用Stereo mini相机实现仓库物流AMR的障碍物检测
+为了确保自主移动机器人(AMR)能够在动态且恶劣的仓库环境中安全行驶，系统必须要可靠地尽早检测到障碍物。这款结构紧凑、坚固耐用的Stereo mini相机可精确地提供实时深度数据。
+仓库物流中的AMR和AGV
+体积小巧、性能可靠、易于集成：了解适用于仓库物流中自主移动机器人(AMR)和自动导引车(AGV)的相机。
+仓储自动化与内部物流中的尺寸测量
+要想选择合适的3D视觉方案，首先要考虑工作距离。根据相机与物体之间的距离来使用不同的3D技术和相机系统，才能对商品、集装箱或货物进行精确、高效的测量。
+您需要获得什么支持？
+我们很乐意提供产品选择建议，并助您为应用找到合适的解决方案。
+联系我们]]></content:encoded>
+      <source>Basler 机器视觉(中国)·新闻发布</source>
+    </item>
+    <item>
+      <title>完整的光纤传输型CoaXPress TDI视觉系统</title>
+      <link>https://www.baslerweb.cn/zh-cn/news/tdi/</link>
+      <guid isPermaLink="true">https://www.baslerweb.cn/zh-cn/news/tdi/</guid>
+      <pubDate>Tue, 14 Apr 2026 00:00:00 +0800</pubDate>
+      <description>该系统由一台TDI线阵相机、数据转发图像采集卡、软件、冷却方案、QSFP28以及其他组件构成。数据缩减技术有效降低了复杂性，确保整体视觉方案更具成本效益。</description>
+      <content:encoded><![CDATA[新闻发布Basler推出完整的光纤传输型CoaXPress TDI视觉系统
+日期2026年4月14日
+该视觉系统由一台TDI线阵相机、数据转发图像采集卡、软件以及其他组件构成。数据缩减技术有效降低了系统复杂性，确保整套视觉方案更具成本效益。
+高品质机器视觉硬件和软件的国际制造商Basler AG推出了带宽达双100 Gbps的光纤传输型CoaXPress (CoaXPress-over-Fiber) TDI视觉系统。该系统无缝集成TDI线阵相机、可编程数据转发图像采集卡、软件、收发器模块、线缆和冷却方案等兼容组件，性能表现出色。Basler的专家团队可支持客户集成镜头和光源等适配组件，并提供开发和咨询服务。
+该系统的一大特点是，它借助VisualApplets软件在图像采集卡上预处理图像，可显著减少数据量，节省20% - 50%的硬件组件（例如GPU、CPU和图像采集卡）以及开发时间，并实现CPU负载低的稳定系统架构，让整个系统可灵活适应不同客户的要求，尤其适用于晶圆和半导体检测、电池芯、平板显示器和印刷电路板(PCB)检测。
+完整的光纤传输型CoaXPress TDI系统
+TDI视觉系统的组件
+racer 2 XL TDI线阵相机搭载了最新的GPixel GLT5016BSI CMOS线阵芯片，它具有256级TDI，可在16k分辨率下实现高达500 kHz的行频。相机可选用被动式散热片或主动式压缩空气冷却器进行冷却。光纤连接确保了电磁兼容性，且线缆长度几乎不受限制。为方便将相机连接至图像采集卡，可提供各种长度的QSFP28数据线及配套的QSFP28收发器模块。
+该相机兼容可编程的imaFlex 2 Dual 100图像采集卡。配备两个QSFP28连接器，可用于连接最多两台racer 2 XL TDI线阵相机，或一台相机加一个光纤数据转发接口，以便连接到另一个imaFlex 2图像采集卡，每个接口的全带宽均为100 Gbps。
+助力项目快速实施
+Basler高性能产品系统主管Jochen Dreeßen强调说：“我们凭借自身丰富的经验，与客户携手在短时间内完成TDI视觉系统的开发与部署工作。所有组件与图像预处理之间的良好兼容性，共同构成了性能强大、协调统一、稳定耐用且面向未来需求的完整系统，从而显著降低客户的总体拥有成本(TCO)。”
+了解详情：www.baslerweb.com/tdi
+下载
+下载新闻发布 *.docx | <1 MB
+下载图片（4c，印刷版）*.jpg | < 7 MB
+下载图片（rgb，在线版）*.jpg | < 3 MB
+新闻咨询联系人
+在此处查找您的新闻联系人。
+查看新闻联系人
+更多信息
+TDI光纤传输型CoaXPress视觉系统
+经济高效的完整光纤传输型CoaXPress TDI视觉系统。高效的数据缩减技术可降低整体视觉方案的复杂性。我们提供咨询以及联合系统开发服务。
+您需要获得什么支持？
+我们很乐意提供产品选择建议，并助您为应用找到合适的解决方案。
+联系我们]]></content:encoded>
+      <source>Basler 机器视觉(中国)·新闻发布</source>
+    </item>
+    <item>
+      <title>Basler AG与Orbbec奥比中光：用于工业领域的新款3D视觉相机</title>
+      <link>https://www.baslerweb.cn/zh-cn/news/basler-orbbec-partnership/</link>
+      <guid isPermaLink="true">https://www.baslerweb.cn/zh-cn/news/basler-orbbec-partnership/</guid>
+      <pubDate>Wed, 25 Mar 2026 00:00:00 +0800</pubDate>
+      <description>Basler AG与Orbbec奥比中光建立了技术合作伙伴关系，并将在德国斯图加特LogiMAT 2026上展示适用于物流和工厂自动化的Basler Stereo mini 3D相机。</description>
+      <content:encoded><![CDATA[Basler AG与Orbbec奥比中光：建立工业3D视觉技术合作伙伴关系 | Basler Vision Technology (Beijing) Co., Ltd. 新闻发布Basler AG与Orbbec奥比中光就物流和工厂自动化领域的工业3D视觉技术开展技术合作
+日期2026年3月25日
+合作的第一个成果是Basler Stereo mini 3D相机，该相机将在德国斯图加特LogiMAT 2026展会上展出。
+机器视觉组件和视觉方案的领先供应商Basler AG与3D视觉技术和机器人专家Orbbec奥比中光宣布双方合作并达成了首个战略成果——Basler Stereo mini双目立体相机，并将在德国斯图加特LogiMAT 2026（国际物流博览会）上展出。这款新相机扩展了Basler现有的3D产品线，可实现涉及自主移动机器人(AMR/AGV)等多种应用。
+Basler AG和Orbbec奥比中光融合了双方的专业技术，旨在通过Basler pylon为原始设备制造商(OEM)和系统集成商提供具有高成本效益的视觉方案、长期稳定供货以及一致的软件集成体验。Basler可提供成熟的工业生态系统，包括相机、视觉软件和兼容配件在内的一站式综合视觉方案组合，并由覆盖全球的销售网络提供支持。
+双方合作的成果之一是顺利开发了Stereo mini双目立体相机，它能够与Basler pylon SDK深度集成，让工业用户和系统集成商可以将该相机直接集成到现有的视觉工作流程中。两家公司计划在未来进一步扩大合作，开发更多的工业3D视觉方案。
+与Orbbec奥比中光的合作强化了Basler的3D产品线
+“依托与Orbbec奥比中光建立的技术合作伙伴关系，我们将特别加强我们的3D产品线。借助Basler Stereo mini双目立体相机，我们将持续扩大自主移动机器人导航、障碍物探测和环境制图领域的视觉方案。Basler Stereo Mini还非常适合性价比高、体积小的通用3D应用。”
+René von Fintel
+Basler AG业务管理执行董事
+“凭借丰富的工业专业知识和广泛的全球业务，Basler成为了在高要求的自动化市场中扩展3D视觉技术的出色合作伙伴。通过将Orbbec奥比中光的深度传感技术与Basler的工业软件平台和集成能力有机结合，双方能够联手减少立体3D视觉方案的集成难度，并实现长期安全性。”
+Mike McSweeney
+Orbbec奥比中光销售副总裁
+Basler AG和Orbbec奥比中光公司代表握手：xxx（左）和xxx（右）
+下载
+下载新闻发布 *.docx | <1 MB
+下载图片（4c，印刷版）*.jpg | <3 MB
+下载图片（rgb，在线版）*.webp <3 MB版
+新闻咨询联系人
+在此处查找您的新闻联系人。
+查看新闻联系人
+更多信息
+Basler Stereo 双目立体相机
+Basler 3D 立体双目相机精准适配机器人、物流场景下的自主导航与抓取分拣作业。产品具备低延迟特性，可极速输出三维数据，同时保障点云数据的高精度表现。
+您需要获得什么支持？
+我们很乐意提供产品选择建议，并助您为应用找到合适的解决方案。
+联系我们]]></content:encoded>
+      <source>Basler 机器视觉(中国)·新闻发布</source>
+    </item>
+    <item>
+      <title>适用于嵌入式应用的完整GMSL视觉系统</title>
+      <link>https://www.baslerweb.cn/zh-cn/gmsl-vision-complete-system/</link>
+      <guid isPermaLink="true">https://www.baslerweb.cn/zh-cn/gmsl-vision-complete-system/</guid>
+      <pubDate>Tue, 24 Mar 2026 00:00:00 +0800</pubDate>
+      <description>适用于NVIDIA® Jetson Orin™的GMSL视觉系统具有可完美匹配的硬件和软件组件，调试快速简便。</description>
+      <content:encoded><![CDATA[适用于嵌入式应用的完整GMSL视觉系统 | Basler Vision Technology (Beijing) Co., Ltd. 新闻发布Basler推出适用于嵌入式应用的完整GMSL视觉系统
+日期2026年3月24日
+Basler推出适用于基于NVIDIA®（英伟达）Jetson Orin™嵌入式应用的完整GMSL视觉系统。得益于经过优化且完美匹配的硬件和软件组件，让调试工作变得快速简便。
+高品质机器视觉产品的国际制造商Basler AG推出了带有千兆位多媒体串行链路(GMSL™)接口的视觉系统。整套视觉方案由完美匹配的硬件和软件组件组成，具有多种版本，可灵活配置各种视觉系统。借助GenICam兼容性，ace 2 GMSL工业相机可最大限度地减少视觉系统的集成和维护难度。精选合作伙伴可提供适用于工业PC (IPC)的相机驱动适配包，通过即插即用方式将相机集成到目标应用中。如果客户需要完整GMSL系统的配置和集成支持，Basler的视觉专家十分乐意提供专业的技术建议。
+Basler为基于NVIDIA® Jetson Orin™和Thor™的嵌入式应用提供完整的GMSL视觉系统
+GMSL视觉系统的组件
+ace 2 GMSL相机的芯片分辨率最高可达2440万像素，最大帧速率为170 fps。借助板载处理确保GenICam兼容性，因此可通过嵌入式接口轻松操作相机。
+配备FAKRA接头的耐用同轴线缆可确保在相机和工业PC之间进行稳定的图像数据传输。同时，它还能为相机供电，轻松实现单线缆连接。
+相机和工业PC之间的主机系统配置由“相机驱动适配包”附加软件负责处理，这对GMSL至关重要。该软件是针对不同工业PC而设计的，可在多个搭载NVIDIA®（英伟达）Jetson Orin处理器的工业PC合作伙伴处下载。通过相机驱动适配包，可以通过主机系统轻松调试视觉系统。
+此外，Basler还提供镜头、各种尺寸和颜色的光源类型，以及用于轻松控制光源的光源控制器。
+对于评估开发阶段的应用，Basler提供的接圈工具包可将多达四台ace 2 GMSL相机连接到NVIDIA Jetson Orin Nano™ Super Developer Kit。
+Basler产品经理Melanie Gräsel博士强调：“我们的产品线具有多样化和模块化的特点。早在相机开发阶段，我们就对所有视觉组件的互通性进行了测试，致力于为客户提供灵活的视觉系统配置，同时也保证客户始终能获得完整、高效的视觉方案。”
+GMSL视觉系统的应用领域
+基于GMSL的视觉系统适用于高要求的嵌入式应用，包括带有多台相机和人工智能连接的复杂任务。GMSL相机能以低延迟和高带宽传输图像数据，可完美匹配搭载NVIDIA Jetson Orin系统的应用。通过GMSL实现多台相机的精确同步，可为仿真机器人、自动驾驶车辆和物流系统等工业应用提供可靠的360°环境感知。
+Basler应用工程经理Kimberly Matsinger强调：“带有GMSL接口的视觉系统为众多应用提供了优势，但客户一般认为它设置难度高。而我们的GMSL视觉系统配置简单，使用我们预构建的工业PC专用相机驱动适配包即可轻松集成。我们随时为客户提供针对具体要求的个性化建议，助力客户充分发挥视觉方案的全部潜力。”
+其他相关信息：www.baslerweb.com/gmsl
+下载
+下载新闻发布 *.docx | <1 MB
+下载图片（4c，印刷版）*.jpg | <3 MB
+下载图片（rgb，在线版）*.webp <3 MB版
+新闻咨询联系人
+在此处查找您的新闻联系人。
+查看新闻联系人
+更多信息
+GMSL相机和组件
+该视觉系统配备GMSL™嵌入式接口，使用方便，适用于任何基于NVIDIA®（英伟达）Jetson Orin™和Thor™的应用。
+您需要获得什么支持？
+我们很乐意提供产品选择建议，并助您为应用找到合适的解决方案。
+联系我们]]></content:encoded>
+      <source>Basler 机器视觉(中国)·新闻发布</source>
+    </item>
+    <item>
+      <title>Basler AG at LogiMAT 2026</title>
+      <link>https://www.baslerweb.cn/zh-cn/news/logimat-2026/</link>
+      <guid isPermaLink="true">https://www.baslerweb.cn/zh-cn/news/logimat-2026/</guid>
+      <pubDate>Thu, 05 Feb 2026 00:00:00 +0800</pubDate>
+      <description>At the trade show in Stuttgart, Basler presents image processing solutions for diverse logistical tasks in practical applications.</description>
+      <content:encoded><![CDATA[Basler AG at LogiMAT 2026 | Basler Vision Technology (Beijing) Co., Ltd. 新闻发布Basler AG at LogiMAT 2026
+Tailor-Made Machine Vision Solutions for Logistics
+日期Februar 02, 2026
+At the trade show, this provider of computer vision solutions will present its products in practical applications for a wide range of logistics tasks.
+From March 24 to 26, 2026, Basler AG will present its comprehensive portfolio of compatible vision hardware and software to industry professionals at LogiMAT in Stuttgart. Machine vision enables high productivity and precision in order processing in logistics. It automates the inspection of incoming goods and reduces repetitive manual tasks. As a leading international supplier and experienced expert in machine vision, Basler will be demonstrating to visitors at booth ES36 (east entrance, between halls 1 and 2) how powerful machine vision solutions can efficiently, flexibly, and economically master the challenges of modern logistics processes through practical live demonstrations.
+Premiere: New Basler 3D camera for logistics
+A special highlight is the first presentation of the new Basler Stereo mini 3D camera. This cost-efficient stereo camera is lightweight and compact, ideal for object recognition and navigation tasks in logistics. It will be presented in an application at the trade fair booth.
+Live presentations and demonstrations: Experience machine vision in logistics
+Additional demonstrations will show practical use cases that highlight the added value of machine vision for warehouse automation and intralogistics:
+High-speed code detection: Efficient reading of a wide variety of codes (barcodes, QR codes, and OCR) using FPGA-based data pre-processing on the frame grabber for maximum speed and accuracy when tracking goods.
+Pick-and-place of consumer goods: The robot vision solution automatically calculates gripping points for pick-and-place tasks, increasing the precision of complex handling processes. Plug-and-play modules support typical applications, including object recognition, navigation, and CAD matching.
+In her presentation on Thursday, March 26, at 3:30 p.m. in Forum North in Hall 7, Basler's Product Market Manager Kathrin Martens will show how machine vision addresses the growing challenges of the industry and why Basler customers are investing in the future with technology upgrades.
+Image processing for every logistics task
+Lars Brinkmann, the DACH Head of Sales at Basler, and his team look forward to engaging in stimulating discussions at the trade fair booth. "We develop solutions for our customers that are tailored to the requirements of the logistics industry — from incoming goods inspection to delivery. We cordially invite all interested parties to visit our booth and experience the performance of our solutions firsthand."
+Basler presents customized machine vision solutions for logistics at LogiMAT 2026.
+下载
+Download press release *.docx | <1 MB
+Download image (4c, Print) *.jpg | 7 MB
+Download image (rgb, Online) *.jpg | 3 MB
+新闻咨询联系人
+在此处查找您的新闻联系人。
+查看新闻联系人
+您需要获得什么支持？
+我们很乐意提供产品选择建议，并助您为应用找到合适的解决方案。
+联系我们]]></content:encoded>
+      <source>Basler 机器视觉(中国)·新闻发布</source>
+    </item>
+    <item>
+      <title>Basler AG管理委员会人事变动</title>
+      <link>https://www.baslerweb.cn/zh-cn/news/management-board-changes/</link>
+      <guid isPermaLink="true">https://www.baslerweb.cn/zh-cn/news/management-board-changes/</guid>
+      <pubDate>Thu, 30 Oct 2025 00:00:00 +0800</pubDate>
+      <description>长期担任首席执行官(CEO)的Dietmar Ley博士将于今年年底卸任。现任首席运营官/首席技术官Hardy Mehl将出任首席执行官，并外部聘请Kai Jens Ströder博士担任首席技术官(CTO)。</description>      <source>Basler 机器视觉(中国)·新闻发布</source>
+    </item>
+  </channel>
+</rss>

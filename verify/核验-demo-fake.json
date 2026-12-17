@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-demo-fake",
+  "interest": "测试宿主链路:观察 example.com,页面只有一个标题和链接,尽量产出条目,产不出就如实报 fail",
+  "exclude": "",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:52:53.056Z",
+  "done": true,
+  "sites": {
+    "demo-fake": {
+      "done": true,
+      "items": [
+        {
+          "title": "Example Domain",
+          "link": "https://example.com/",
+          "label": "PASS",
+          "reason": "站点观察对象本身"
+        },
+        {
+          "title": "[zh] Example Domain",
+          "link": "https://example.com/#para-zh",
+          "label": "PASS",
+          "reason": "页面正文内容条目"
+        },
+        {
+          "title": "[en] Example Domain",
+          "link": "https://example.com/#para-en",
+          "label": "PASS",
+          "reason": "页面正文内容条目"
+        },
+        {
+          "title": "[ar] Example Domain",
+          "link": "https://example.com/#para-ar",
+          "label": "PASS",
+          "reason": "页面正文内容条目"
+        },
+        {
+          "title": "[fr] Example Domain",
+          "link": "https://example.com/#para-fr",
+          "label": "PASS",
+          "reason": "页面正文内容条目"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-juejin",
+  "interest": "开发者社区:机器视觉、视觉算法、CV模型部署的技术教程与实践",
+  "exclude": "广告软文、商城、招聘、灌水、与视觉无关热点",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:58:36.549Z",
+  "done": true,
+  "sites": {
+    "juejin": {
+      "done": true,
+      "items": [
+        {
+          "title": "工业视觉AI算法的五大工程约束",
+          "link": "https://juejin.cn/post/7715471466233774089",
+          "label": "PASS",
+          "reason": "视觉检测算法落地实践"
+        },
+        {
+          "title": "边缘 AI 开发实战 01｜YOLOX 目标检测、多目标追踪与过线计数",
+          "link": "https://juejin.cn/post/7714893392325738523",
+          "label": "PASS",
+          "reason": "目标检测算法实战教程"
+        },
+        {
+          "title": "构建实时视频流AI安全监控：多目标检测与告警落地实践",
+          "link": "https://juejin.cn/post/7714720425896738852",
+          "label": "PASS",
+          "reason": "视频目标检测落地实践"
+        },
+        {
+          "title": "构建高精度AI数字形态分析系统：从图像分割到特征量化落地实践",
+          "link": "https://juejin.cn/post/7714861520051945513",
+          "label": "PASS",
+          "reason": "图像分割量化实践"
+        },
+        {
+          "title": "YOLO 项目上线检查表：数据、训练、部署 20 项",
+          "link": "https://juejin.cn/post/7714567094885564431",
+          "label": "PASS",
+          "reason": "CV模型部署检查清单"
+        }
+      ]
+    }
+  }
+}

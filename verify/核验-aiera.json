@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-aiera",
+  "interest": "人工智能与机器视觉大模型:视觉大模型、模型/算法的行业动态、产品发布与观点趋势",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:44:23.174Z",
+  "done": true,
+  "sites": {
+    "aiera": {
+      "done": true,
+      "items": [
+        {
+          "title": "谷歌CEO亲晒抗癌AI！48小时，培养皿里的癌细胞没了",
+          "link": "https://aiera.com.cn/asi-post.html?id=126746",
+          "label": "PASS",
+          "reason": "AI生物模型行业动态"
+        },
+        {
+          "title": "8大巨头紧急预警！OpenAI急封密码学研究，币圈一夜蒸发2000亿",
+          "link": "https://aiera.com.cn/asi-post.html?id=126735",
+          "label": "BLOCK",
+          "reason": "主体为加密币行情，非AI模型"
+        },
+        {
+          "title": "Anthropic甩出重磅报告！用了Claude半年，有人觉得自己变傻了？",
+          "link": "https://aiera.com.cn/asi-post.html?id=126712",
+          "label": "PASS",
+          "reason": "大模型使用影响报告"
+        },
+        {
+          "title": "Claude开始克隆大脑了！三夜造出「数字鼠」，黑客帝国既视感",
+          "link": "https://aiera.com.cn/asi-post.html?id=126694",
+          "label": "PASS",
+          "reason": "模型自主实验动态"
+        },
+        {
+          "title": "鸿蒙破1亿台后，华为登上全球顶级盛会！这一次，中国开始制定规则",
+          "link": "https://aiera.com.cn/asi-post.html?id=126672",
+          "label": "BLOCK",
+          "reason": "讲手机与鸿蒙，与AI模型无关"
+        }
+      ]
+    }
+  }
+}

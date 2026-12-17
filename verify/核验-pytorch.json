@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-pytorch",
+  "interest": "深度学习框架与视觉模型算法:PyTorch视觉/CV模型动态、教程与研究进展",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:05:40.092Z",
+  "done": true,
+  "sites": {
+    "pytorch": {
+      "done": true,
+      "items": [
+        {
+          "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
+          "link": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/",
+          "label": "PASS",
+          "reason": "PyTorch开源项目季度进展"
+        },
+        {
+          "title": "TorchCodec 1.0: The Media Layer of PyTorch",
+          "link": "https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/",
+          "label": "PASS",
+          "reason": "视频帧张量解码库发布"
+        },
+        {
+          "title": "TorchTLX",
+          "link": "https://pytorch.org/blog/torchtlx/",
+          "label": "PASS",
+          "reason": "框架内核优化动态"
+        },
+        {
+          "title": "TLX.ops: Bridging Kernel Research and Real-World Performance",
+          "link": "https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/",
+          "label": "PASS",
+          "reason": "框架内核性能优化"
+        },
+        {
+          "title": "ExecuTorch-TensorRT: PyTorch Robot Policies at NVIDIA TensorRT Speed",
+          "link": "https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/",
+          "label": "PASS",
+          "reason": "模型部署加速教程"
+        }
+      ]
+    }
+  }
+}

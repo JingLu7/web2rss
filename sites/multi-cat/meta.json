@@ -1,0 +1,13 @@
+{
+  "id": "multi-cat",
+  "url": "https://example.com/",
+  "interest": "测试",
+  "exclude": "",
+  "status": "failed",
+  "createdAt": "2026-12-14T21:24:56.979Z",
+  "updatedAt": "2026-12-14T21:24:56.986Z",
+  "category": {
+    "l1": "人工智能",
+    "l2": "大模型"
+  }
+}

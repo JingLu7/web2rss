@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-dahuatech",
+  "interest": "相机与成像/头部厂商:大华智慧视觉产品发布与行业解决方案",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:50:53.131Z",
+  "done": true,
+  "sites": {
+    "dahuatech": {
+      "done": true,
+      "items": [
+        {
+          "title": "大华股份×大船天津：当大模型驶进“巨轮车间”，以两种尺度守护作业安全",
+          "link": "https://www.dahuatech.com/cn/news/info/1276.html",
+          "label": "PASS",
+          "reason": "大华智慧视觉行业方案"
+        },
+        {
+          "title": "大模型×具身智能，大华双子星开启全域智能巡检",
+          "link": "https://www.dahuatech.com/cn/news/info/1275.html",
+          "label": "PASS",
+          "reason": "大华智能巡检方案"
+        },
+        {
+          "title": "2026云桥大会 | 以工业AI释放制造生产力 助力产业提质升级",
+          "link": "https://www.dahuatech.com/cn/news/info/1274.html",
+          "label": "PASS",
+          "reason": "大华工业AI大会动态"
+        },
+        {
+          "title": "全球共聚 专业共进 | 2026年大华股份全球金牌安装商大会圆满落幕",
+          "link": "https://www.dahuatech.com/cn/news/info/1272.html",
+          "label": "BLOCK",
+          "reason": "渠道安装商大会，非产品方案"
+        },
+        {
+          "title": "大华股份×货郎先生 | 千店一面，大模型解锁连锁零售新效能",
+          "link": "https://www.dahuatech.com/cn/news/info/1273.html",
+          "label": "PASS",
+          "reason": "大华智慧视觉零售方案"
+        }
+      ]
+    }
+  }
+}

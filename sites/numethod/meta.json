@@ -1,0 +1,21 @@
+{
+  "id": "numethod",
+  "url": "https://www.numethod.com.cn/",
+  "interest": "机器视觉光源:利帅光源/视觉照明产品发布、行业动态(替补·光源方向)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:03:52.227Z",
+  "updatedAt": "2026-12-16T16:10:06.897Z",
+  "title": "利帅光源",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "光源与光学"
+  },
+  "sessionId": "session-6888dec6-2780-4983-ba61-7b14536349cd",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T07:36:11.424Z",
+    "agentResult": "ok: 12 条机器视觉光源行业动态条目,静态 HTML 分支 B 抓取,rss.xml 已生成且 XML 合法"
+  }
+}

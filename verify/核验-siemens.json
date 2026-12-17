@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-siemens",
+  "interest": "工业自动化:西门子机器视觉、机器视觉传感器、智能制造行业动态、产品发布与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:07:19.733Z",
+  "done": true,
+  "sites": {
+    "siemens": {
+      "done": true,
+      "items": [
+        {
+          "title": "Siemens’ Eigen Engineering Agent reaches next milestone with strong growth and expansion into new industries",
+          "link": "https://press.siemens.com/global/en/pressrelease/siemens-eigen-engineering-agent-reaches-next-milestone-strong-growth-and-expansion-new",
+          "label": "PASS",
+          "reason": "西门子工业AI产品动态"
+        },
+        {
+          "title": "Siemens brings agentic AI to process industry engineering",
+          "link": "https://press.siemens.com/global/en/pressrelease/siemens-brings-agentic-ai-process-industry-engineering",
+          "label": "PASS",
+          "reason": "西门子工业自动化AI发布"
+        },
+        {
+          "title": "Siemens advances its automation portfolio toward AI-powered, autonomous production",
+          "link": "https://press.siemens.com/global/en/pressrelease/siemens-advances-its-automation-portfolio-toward-ai-powered-autonomous-production",
+          "label": "PASS",
+          "reason": "自动化产线智能制造动态"
+        },
+        {
+          "title": "Continuous access to new software: Siemens ends project upgrades in TIA Portal within the V21 line",
+          "link": "https://press.siemens.com/global/en/pressrelease/continuous-access-to-new-software-siemens-ends-project-upgrades-in-tia-portal-within-the-v21-line",
+          "label": "PASS",
+          "reason": "TIA Portal工业软件发布"
+        },
+        {
+          "title": "Software-Defined Automation: Siemens announces major milestone for Simatic AX engineering",
+          "link": "https://press.siemens.com/global/en/pressrelease/software-defined-automation-siemens-announces-major-milestone-for-simatic-ax-engineering",
+          "label": "PASS",
+          "reason": "西门子自动化工程产品动态"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ppxmv",
+  "url": "https://ppxmv.com/",
+  "interest": "光源与光学:机器视觉光源产品与工业视觉行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:28.871Z",
+  "updatedAt": "2026-12-16T16:15:04.135Z",
+  "title": "磐鑫自动化",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "光源与光学"
+  },
+  "sessionId": "session-59ad0a00-64b8-43b0-93b1-ebce5ff0494f",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T12:42:48.232Z",
+    "agentResult": "ok: 静态HTML抓取ppxmv新闻中心(公司新闻+行业知识)产出7条机器视觉光源相关条目,rss.xml已生成且XML校验通过"
+  }
+}

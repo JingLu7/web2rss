@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-teledynevision",
+  "interest": "工业相机与成像:Teledyne机器视觉相机/成像产品发布、行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:09:37.451Z",
+  "done": true,
+  "sites": {
+    "teledynevision": {
+      "done": true,
+      "items": [
+        {
+          "title": "Teledyne to Showcase Advanced Imaging Technologies at ITE 2026 in Japan",
+          "link": "https://www.teledynevisionsolutions.com/company/news/dalsa/teledyne-to-showcase-advanced-imaging-technologies-at-ite-2026-in-japan/",
+          "label": "PASS",
+          "reason": "机器视觉成像技术展会动态"
+        },
+        {
+          "title": "Teledyne Photometrics Introduces the Retiga XL60, a 60-Megapixel Camera for Large-Field-of-View Life Science Imaging",
+          "link": "https://www.teledynevisionsolutions.com/company/news/photometrics/teledyne-photometrics-introduces-the-retiga-xl60/",
+          "label": "PASS",
+          "reason": "科学成像相机新品发布"
+        },
+        {
+          "title": "Teledyne Vision Solutions to Showcase Semiconductor Inspection Technologies at SEMICON Europa 2026",
+          "link": "https://www.teledynevisionsolutions.com/company/news/dalsa/teledyne-vision-solutions-to-showcase-semiconductor-inspection-technologies-at-semicon-europa-2026/",
+          "label": "PASS",
+          "reason": "半导体检测成像技术展会"
+        },
+        {
+          "title": "Teledyne Launches Linea ML 32K Camera for Ultra-High-Resolution Imaging",
+          "link": "https://www.teledynevisionsolutions.com/company/news/dalsa/teledyne-launches-linea-ml-32k-camera-for-ultra-high-resolution-imaging/",
+          "label": "PASS",
+          "reason": "机器视觉相机新品发布"
+        },
+        {
+          "title": "Teledyne Vision Solutions to Showcase Advanced Imaging Technologies for Packaging Inspection at PACK EXPO International 2026",
+          "link": "https://www.teledynevisionsolutions.com/company/news/dalsa/teledyne-vision-solutions-to-showcase-advanced-imaging-technologies-for-packaging-inspection-at-pack-expo-international-2026/",
+          "label": "PASS",
+          "reason": "包装检测成像行业动态"
+        }
+      ]
+    }
+  }
+}

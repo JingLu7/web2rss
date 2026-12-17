@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-hikrobotics_test",
+  "interest": "",
+  "exclude": "",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:56:59.079Z",
+  "done": true,
+  "sites": {
+    "hikrobotics_test": {
+      "done": true,
+      "items": [
+        {
+          "title": "全阵容登陆德国VISION 2026！海康机器人以视觉创新连接全球智造",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=91",
+          "label": "UNKNOWN",
+          "reason": "站点interest为空无法判定"
+        },
+        {
+          "title": "“眼脚手”全栈出征，海康机器人亮相2026东京国际物流综合展",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=94",
+          "label": "UNKNOWN",
+          "reason": "站点interest为空无法判定"
+        },
+        {
+          "title": "具身智造，自有节拍丨海康机器人全链路回应汽车行业双重命题",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=85",
+          "label": "UNKNOWN",
+          "reason": "站点interest为空无法判定"
+        },
+        {
+          "title": "海康机器人智行视界2026 | 深圳首站告捷，今年有何不同?",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=79",
+          "label": "UNKNOWN",
+          "reason": "站点interest为空无法判定"
+        },
+        {
+          "title": "全力以赴，智启新程：海康机器人第四届“启智杯”机器智能大赛收官大捷",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=80",
+          "label": "UNKNOWN",
+          "reason": "站点interest为空无法判定"
+        }
+      ]
+    }
+  }
+}

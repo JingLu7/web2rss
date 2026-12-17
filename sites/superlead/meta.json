@@ -1,0 +1,21 @@
+{
+  "id": "superlead",
+  "url": "http://www.superlead.com/",
+  "interest": "读码OCR:影像设备与扫码读码产品、行业应用动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:31.910Z",
+  "updatedAt": "2026-12-16T16:25:05.264Z",
+  "title": "斯普锐",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "读码OCR"
+  },
+  "sessionId": "session-9cb000ac-41ed-46b5-aea1-367bbb354aaa",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T13:45:44.918Z",
+    "agentResult": "ok: 静态HTML抓取「公司新闻」4页,按读码/扫码/产品/行业应用过滤后产出 24 条,rss.xml 合法"
+  }
+}

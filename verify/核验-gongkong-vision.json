@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-gongkong-vision",
+  "interest": "工业视觉:机器视觉、视觉检测、相机/镜头/光源/工业相机、机器视觉大模型、视觉算法等行业资讯",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:55:13.881Z",
+  "done": true,
+  "sites": {
+    "gongkong-vision": {
+      "done": true,
+      "items": [
+        {
+          "title": "三维扫描高精度推荐：基恩士 VL系列三维扫描仪的实力呈现",
+          "link": "https://www.gongkong.com/news/202612/455441.html",
+          "label": "PASS",
+          "reason": "三维扫描视觉测量资讯"
+        },
+        {
+          "title": "从\"看得清\"到\"控得稳\"：VCP5000可编程视觉控制器重磅发布",
+          "link": "https://www.gongkong.com/news/202612/455437.html",
+          "label": "PASS",
+          "reason": "视觉控制器产品发布"
+        },
+        {
+          "title": "三维扫描高精度推荐：基恩士 VL系列蓝光三维 扫描仪的实力呈现",
+          "link": "https://www.gongkong.com/news/202612/455295.html",
+          "label": "PASS",
+          "reason": "三维扫描视觉测量资讯"
+        },
+        {
+          "title": "基恩士三维扫描仪VL系列能替代三坐标吗？3C冲压拉伸件测量对比",
+          "link": "https://www.gongkong.com/news/202612/455294.html",
+          "label": "PASS",
+          "reason": "视觉测量应用对比"
+        },
+        {
+          "title": "3C冲压件怎么测？基恩士三维扫描仪VL-800非接触三维扫描方案",
+          "link": "https://www.gongkong.com/news/202612/455293.html",
+          "label": "PASS",
+          "reason": "视觉检测方案案例"
+        }
+      ]
+    }
+  }
+}

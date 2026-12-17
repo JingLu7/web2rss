@@ -1,0 +1,21 @@
+{
+  "id": "geekplus",
+  "url": "https://www.geekplus.com/",
+  "interest": "物流仓储自动化:极智嘉仓储机器人视觉、物流AMR/视觉导航产品发布与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:42:32.396Z",
+  "updatedAt": "2026-12-16T16:10:04.443Z",
+  "title": "极智嘉",
+  "category": {
+    "l1": "物流仓储",
+    "l2": "仓储自动化"
+  },
+  "sessionId": "session-be9fff33-59b2-464c-b547-8a9dbf26e129",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T00:58:40.991Z",
+    "agentResult": "ok: 基于官方RSS源产出8条极智嘉物流仓储自动化新闻(产品发布/落地案例),XML合法"
+  }
+}

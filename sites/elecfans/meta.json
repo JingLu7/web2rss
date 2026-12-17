@@ -1,0 +1,21 @@
+{
+  "id": "elecfans",
+  "url": "https://www.elecfans.com/",
+  "interest": "电子产业媒体:工业相机、机器视觉传感器、视觉检测的行业动态、产品发布与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:43.792Z",
+  "updatedAt": "2026-12-16T16:00:37.563Z",
+  "title": "电子发烧友",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "相机与成像"
+  },
+  "sessionId": "session-fb3ab894-fef9-4fa4-a56e-9f5820475fe3",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T22:04:02.519Z",
+    "agentResult": "ok: 产出 8 条机器视觉相关条目,rss.xml 生成且 XML 合法"
+  }
+}

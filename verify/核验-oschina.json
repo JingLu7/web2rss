@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-oschina",
+  "interest": "开源社区:机器视觉开源项目、视觉大模型、部署与工程的技术教程与开源动态",
+  "exclude": "广告软文、商城、招聘、灌水、与视觉无关的热点",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:05:40.091Z",
+  "done": true,
+  "sites": {
+    "oschina": {
+      "done": true,
+      "items": [
+        {
+          "title": "数十套视觉平台，一条\"迷你产线\" ，这所武汉高职的机器视觉实训室交付了",
+          "link": "https://my.oschina.net/u/9766123/blog/19791298",
+          "label": "PASS",
+          "reason": "机器视觉实训与视觉平台，相关"
+        },
+        {
+          "title": "Python调用图像识别接口，图片转base64提交",
+          "link": "https://my.oschina.net/u/9765593/blog/19772343",
+          "label": "PASS",
+          "reason": "图像识别接口调用教程"
+        },
+        {
+          "title": "机器视觉调试，我踩过的5个坑",
+          "link": "https://my.oschina.net/u/7224195/blog/19767867",
+          "label": "PASS",
+          "reason": "机器视觉调试技术经验"
+        },
+        {
+          "title": "腾渊科技的机器视觉踩坑实录：换了5种光源后，检测率终于从75%提到98%",
+          "link": "https://my.oschina.net/u/9759836/blog/19743434",
+          "label": "PASS",
+          "reason": "视觉检测光源实战案例"
+        },
+        {
+          "title": "报表截图一键变 Excel：用 GPT-IMAGE 图像识别与 Claude 数据处理的高效流",
+          "link": "https://my.oschina.net/u/3189655/blog/19739430",
+          "label": "BLOCK",
+          "reason": "AI平台推广软文，涉广告"
+        }
+      ]
+    }
+  }
+}

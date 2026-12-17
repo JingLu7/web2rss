@@ -1,0 +1,21 @@
+{
+  "id": "cnblogs",
+  "url": "https://www.cnblogs.com/",
+  "interest": "开发者博客:机器视觉、OpenCV、视觉算法、缺陷检测的教程实践与技术文章",
+  "exclude": "广告软文、商城、招聘、灌水、与视觉无关内容",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:51:00.845Z",
+  "updatedAt": "2026-12-16T16:10:05.497Z",
+  "title": "博客园",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "开发者博客"
+  },
+  "sessionId": "session-6084c03e-f87e-4161-9e08-5774c8e76493",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T04:19:38.449Z",
+    "agentResult": "ok: 分支A直读博客园 AggSitePostList JSON API,4个视觉相关网站分类过滤后产出11条机器视觉/图像处理类技术文章,rss.xml已生成且XML合法"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-sf-express",
+  "interest": "物流科技:顺丰智能仓储、机器视觉分拣、物流自动化行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:07:19.733Z",
+  "done": true,
+  "sites": {
+    "sf-express": {
+      "done": true,
+      "items": [
+        {
+          "title": "顺丰数智供应链×丰图科技推出“家顺通”，入户100米风险提前判",
+          "link": "https://www.sf-express.com/chn/sc/news/421",
+          "label": "PASS",
+          "reason": "数据驱动物流末端决策服务"
+        },
+        {
+          "title": "亮相CCLE教育后勤展｜顺丰深耕校园后勤服务，携手高校 共建校园智慧物流新生态",
+          "link": "https://www.sf-express.com/chn/sc/news/418",
+          "label": "PASS",
+          "reason": "智慧物流解决方案行业动态"
+        },
+        {
+          "title": "lululemon武汉物流中心启用，顺丰自动化设备+RFID全流程驱动鞋服供应链数智升级",
+          "link": "https://www.sf-express.com/chn/sc/news/416",
+          "label": "PASS",
+          "reason": "物流自动化仓储落地案例"
+        },
+        {
+          "title": "顺丰与阿里巴巴达成战略合作",
+          "link": "https://www.sf-express.com/chn/sc/news/417",
+          "label": "PASS",
+          "reason": "物流与AI协同合作动态"
+        },
+        {
+          "title": "顺丰发布SRC标准体系，以精准感知筑牢供应链数智化底座",
+          "link": "https://www.sf-express.com/chn/sc/news/412",
+          "label": "PASS",
+          "reason": "RFID标准体系物流数智化"
+        }
+      ]
+    }
+  }
+}

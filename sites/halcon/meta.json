@@ -1,0 +1,21 @@
+{
+  "id": "halcon",
+  "url": "https://www.51halcon.com/",
+  "interest": "工业视觉:机器视觉、视觉检测、相机/镜头/光源/工业相机、机器视觉大模型、视觉算法等行业资讯",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-04T12:40:57.819Z",
+  "updatedAt": "2026-12-16T16:00:09.372Z",
+  "title": "51Halcon",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "视觉算法"
+  },
+  "sessionId": "session-b1e66ab6-18f3-4f96-958a-a99120adfc41",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-04T13:13:22.505Z",
+    "agentResult": "ok: 分支B(Discuz静态HTML)抓取 2D/3D视觉+AI大模型+硬件资料 3 版块×2 页共 6 请求,产出 21 条工业视觉资讯,rss.xml 生成且 XML 合法"
+  }
+}

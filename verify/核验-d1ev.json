@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-d1ev",
+  "interest": "新能源汽车:智能驾驶视觉感知、车载相机、视觉检测的行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:50:53.130Z",
+  "done": true,
+  "sites": {
+    "d1ev": {
+      "done": true,
+      "items": [
+        {
+          "title": "特斯拉辅助驾驶入华分批推送 博主实测：像外国老司机来中国开车",
+          "link": "https://www.d1ev.com/newsflash/318529",
+          "label": "PASS",
+          "reason": "智能驾驶系统行业动态"
+        },
+        {
+          "title": "昊铂埃安BU副总裁杨龙宣布埃安应战特斯拉辅助驾驶实测",
+          "link": "https://www.d1ev.com/newsflash/318525",
+          "label": "PASS",
+          "reason": "智驾对比行业动态"
+        },
+        {
+          "title": "特斯拉FSD国内首测表现超预期 博主却说不建议急着买",
+          "link": "https://www.d1ev.com/newsflash/318504",
+          "label": "PASS",
+          "reason": "FSD实测行业动态"
+        },
+        {
+          "title": "特斯拉FSD V14推送实测：车控丝滑博弈强 但违章走错道仍不少",
+          "link": "https://www.d1ev.com/newsflash/318492",
+          "label": "PASS",
+          "reason": "智驾实测行业动态"
+        },
+        {
+          "title": "马斯克预言成真！特斯拉FSD入华更名辅助驾驶",
+          "link": "https://www.d1ev.com/newsflash/318485",
+          "label": "PASS",
+          "reason": "辅助驾驶落地行业动态"
+        }
+      ]
+    }
+  }
+}

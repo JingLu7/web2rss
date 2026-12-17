@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-qbitai",
+  "interest": "人工智能媒体中视觉方向内容:视觉大模型、模型/算法、研究与基准的行业动态、观点趋势与产品发布",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:05:40.092Z",
+  "done": true,
+  "sites": {
+    "qbitai": {
+      "done": true,
+      "items": [
+        {
+          "title": "DeepSeek爆改成循环Transformer！4张GPU就能循环8轮",
+          "link": "https://www.qbitai.com/2026/12/515552.html",
+          "label": "BLOCK",
+          "reason": "模型架构通用话题，非视觉"
+        },
+        {
+          "title": "Claude预训练loss曲线公开！烧掉的算力远低预期",
+          "link": "https://www.qbitai.com/2026/12/515539.html",
+          "label": "BLOCK",
+          "reason": "训练算力话题，非视觉"
+        },
+        {
+          "title": "上世纪国产Agent论文火了！满篇当今AI热词，武汉理工出品",
+          "link": "https://www.qbitai.com/2026/12/515519.html",
+          "label": "BLOCK",
+          "reason": "Agent历史论文，非视觉"
+        },
+        {
+          "title": "刚刚，OpenAI宣称证伪四维光滑庞加莱猜想！",
+          "link": "https://www.qbitai.com/2026/12/515507.html",
+          "label": "BLOCK",
+          "reason": "数学猜想，与视觉无关"
+        },
+        {
+          "title": "刚刚，奥数金牌正式进入15B模型时代！国产开源，手机就能跑",
+          "link": "https://www.qbitai.com/2026/12/515458.html",
+          "label": "BLOCK",
+          "reason": "奥数模型话题，非视觉"
+        }
+      ]
+    }
+  }
+}

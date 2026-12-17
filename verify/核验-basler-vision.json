@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-basler-vision",
+  "interest": "工业视觉:机器视觉、视觉检测、相机/镜头/光源/工业相机、机器视觉大模型、视觉算法等行业资讯",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:48:06.614Z",
+  "done": true,
+  "sites": {
+    "basler-vision": {
+      "done": true,
+      "items": [
+        {
+          "title": "镜头与光源控制",
+          "link": "https://www.baslerweb.cn/zh-cn/news/lens-lighting-control/",
+          "label": "PASS",
+          "reason": "相机控制镜头光源系统"
+        },
+        {
+          "title": "支持RDMA的10GigE视觉系统",
+          "link": "https://www.baslerweb.cn/zh-cn/news/10gige/",
+          "label": "PASS",
+          "reason": "工业相机视觉系统资讯"
+        },
+        {
+          "title": "Basler参展VISION 2026",
+          "link": "https://www.baslerweb.cn/zh-cn/news/vision-2026/",
+          "label": "PASS",
+          "reason": "机器视觉展会产品动态"
+        },
+        {
+          "title": "适用于机器人和物流领域的3D Stereo双目立体相机系统",
+          "link": "https://www.baslerweb.cn/zh-cn/news/stereo-mini/",
+          "label": "PASS",
+          "reason": "工业3D相机产品动态"
+        },
+        {
+          "title": "完整的光纤传输型CoaXPress TDI视觉系统",
+          "link": "https://www.baslerweb.cn/zh-cn/news/tdi/",
+          "label": "PASS",
+          "reason": "TDI线阵相机系统资讯"
+        }
+      ]
+    }
+  }
+}

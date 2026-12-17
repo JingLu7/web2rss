@@ -1,0 +1,21 @@
+{
+  "id": "catl",
+  "url": "https://www.catl.com/",
+  "interest": "新能源动力电池与储能:宁德时代产品发布、行业动态与制造/质检(含视觉检测)案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:34.627Z",
+  "updatedAt": "2026-12-16T17:45:13.476Z",
+  "title": "宁德时代",
+  "category": {
+    "l1": "汽车与新能源",
+    "l2": "新能源"
+  },
+  "sessionId": "session-1210556b-a61e-4cd6-8e01-635a0b232788",
+  "lastRun": {
+    "ok": false,
+    "exitCode": 1,
+    "finishedAt": "2026-12-08T00:17:12.021Z",
+    "error": "dsh headless exited 1"
+  }
+}

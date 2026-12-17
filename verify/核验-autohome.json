@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-autohome",
+  "interest": "汽车产业:智能驾驶、车载视觉感知、汽车制造质检的行业动态与落地案例",
+  "exclude": "汽车评测导购、广告软文、商城、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:48:06.613Z",
+  "done": true,
+  "sites": {
+    "autohome": {
+      "done": true,
+      "items": [
+        {
+          "title": "不止无人物流车，张大伟：上汽大通拥有无人物流全局运力调度能力",
+          "link": "https://www.autohome.com.cn/news/202611/1318764.html",
+          "label": "PASS",
+          "reason": "无人物流与智能驾驶行业动态"
+        },
+        {
+          "title": "补上智能化短板，你还会买合资车吗？",
+          "link": "https://www.autohome.com.cn/news/202611/1318742.html",
+          "label": "PASS",
+          "reason": "合资品牌智驾智舱动态"
+        },
+        {
+          "title": "提前解锁华为星驰智驾！深蓝汽车姜海荣：反对无意义的冗余设计",
+          "link": "https://www.autohome.com.cn/news/202611/1318754.html",
+          "label": "PASS",
+          "reason": "智驾方案发布动态"
+        },
+        {
+          "title": "启境GX7预埋L3八大冗余，启境罗建华：安全与智驾体验双提升",
+          "link": "https://www.autohome.com.cn/news/202611/1318750.html",
+          "label": "PASS",
+          "reason": "L3智驾技术动态"
+        },
+        {
+          "title": "算力高不等于体验好，轻舟智航于骞：要让10万元车标配高阶智驾",
+          "link": "https://www.autohome.com.cn/news/202611/1318717.html",
+          "label": "PASS",
+          "reason": "高阶智驾落地观点"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "miit",
+  "url": "https://www.miit.gov.cn/",
+  "interest": "工信部:智能制造、机器视觉、工业传感器等产业政策、标准与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水文件、人事任免",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:42:35.459Z",
+  "updatedAt": "2026-12-16T16:10:13.449Z",
+  "title": "工信部",
+  "category": {
+    "l1": "行业媒体与政策",
+    "l2": "政策与标准"
+  },
+  "sessionId": "session-e6a3d4f1-e701-42f5-8899-ec21ebb56d02",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T01:54:49.907Z",
+    "agentResult": "ok: 选定 build/unit JSON API 分支,抓取最新政策/政策解读/工信动态3栏目各2页,产出40条相关政策标准动态,rss.xml XML合法"
+  }
+}

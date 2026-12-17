@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-byd",
+  "interest": "新能源汽车制造:比亚迪视觉检测、工业视觉、智能制造行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:48:06.614Z",
+  "done": true,
+  "sites": {
+    "byd": {
+      "done": true,
+      "items": [
+        {
+          "title": "比亚迪第1700万辆新能源汽车下线，海豹08重塑大型旗舰家轿价值标杆",
+          "link": "https://www.byd.com/cn/detail630",
+          "label": "PASS",
+          "reason": "新能源制造里程碑动态"
+        },
+        {
+          "title": "比亚迪率先承诺为城市领航安全兜底 发布中国首款4nm智驾芯片",
+          "link": "https://www.byd.com/cn/detail626",
+          "label": "BLOCK",
+          "reason": "智驾芯片发布，与制造质检无关"
+        },
+        {
+          "title": "比亚迪第1600万辆新能源汽车下线 再铸就产业里程碑 全球首台第二代腾势D9正式下线",
+          "link": "https://www.byd.com/cn/detail622",
+          "label": "PASS",
+          "reason": "新能源制造里程碑动态"
+        },
+        {
+          "title": "电动化上半场完美收官：比亚迪发布第二代刀片电池及闪充技术",
+          "link": "https://www.byd.com/cn/detail617",
+          "label": "BLOCK",
+          "reason": "电池闪充发布，与制造质检无关"
+        },
+        {
+          "title": "历史性时刻！比亚迪第1500万辆新能源车下线，腾势N8L第15000台成里程碑车型",
+          "link": "https://www.byd.com/cn/detail612",
+          "label": "PASS",
+          "reason": "新能源制造里程碑动态"
+        }
+      ]
+    }
+  }
+}

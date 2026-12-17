@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-lusterinc",
+  "interest": "工业视觉:3D视觉、定位与测量、光源与光学的行业动态、落地案例与产品发布",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:01:02.461Z",
+  "done": true,
+  "sites": {
+    "lusterinc": {
+      "done": true,
+      "items": [
+        {
+          "title": "从检测到智造｜凌云光以AI+视觉助力新型显示全链路质量升级",
+          "link": "https://www.lusterinc.com/%e4%bb%8e%e6%a3%80%e6%b5%8b%e5%88%b0%e6%99%ba%e9%80%a0%ef%bd%9c%e5%87%8c%e4%ba%91%e5%85%89%e4%bb%a5ai%e8%a7%86%e8%a7%89%e5%8a%a9%e5%8a%9b%e6%96%b0%e5%9e%8b%e6%98%be%e7%a4%ba%e5%85%a8%e9%93%be/",
+          "label": "PASS",
+          "reason": "工业视觉检测落地案例"
+        },
+        {
+          "title": "数智焕新 质造精品丨以AI与数据驱动出版印制质量升级",
+          "link": "https://www.lusterinc.com/%e6%95%b0%e6%99%ba%e7%84%95%e6%96%b0-%e8%b4%a8%e9%80%a0%e7%b2%be%e5%93%81%e4%b8%a8%e4%bb%a5ai%e4%b8%8e%e6%95%b0%e6%8d%ae%e9%a9%b1%e5%8a%a8%e5%87%ba%e7%89%88%e5%8d%b0%e5%88%b6%e8%b4%a8%e9%87%8f/",
+          "label": "PASS",
+          "reason": "机器视觉质检应用案例"
+        },
+        {
+          "title": "从AI质检到具身智造｜推动锂电品质管控迈向全流程闭环",
+          "link": "https://www.lusterinc.com/%e4%bb%8eai%e8%b4%a8%e6%a3%80%e5%88%b0%e5%85%b7%e8%ba%ab%e6%99%ba%e9%80%a0%ef%bd%9c%e6%8e%a8%e5%8a%a8%e9%94%a8%e7%94%b5%e5%93%81%e8%b4%a8%e7%ae%a1%e6%8e%a7%e8%bf%88%e5%90%91%e5%85%a8%e6%b5%81%e7%a8%8b/",
+          "label": "PASS",
+          "reason": "AI视觉感知制造案例"
+        },
+        {
+          "title": "从AI质检到智能工厂｜凌云光助力药包全流程数智升级",
+          "link": "https://www.lusterinc.com/%e4%bb%8eai%e8%b4%a8%e6%a3%80%e5%88%b0%e6%99%ba%e8%83%bd%e5%b7%a5%e5%8e%82%ef%bd%9c%e5%87%8c%e4%ba%91%e5%85%89%e5%8a%a9%e5%8a%9b%e8%8d%af%e5%8c%85%e5%85%a8%e6%b5%81%e7%a8%8b%e6%95%b0%e6%99%ba%e5%8d%87/",
+          "label": "PASS",
+          "reason": "视觉检测系统行业应用"
+        },
+        {
+          "title": "智检有「方」| 真六面全检，守护方形电池制造品质",
+          "link": "https://www.lusterinc.com/%e6%99%ba%e6%a3%80%e6%9c%89%e3%80%8c%e6%96%b9%e3%80%8d-%e7%9c%9f%e5%85%ad%e9%9d%a2%e5%85%a8%e6%a3%80%ef%bc%8c%e�entか%e6%96%b9%e5%bd%a2%e7%94%b5%e6%b1%a0%e5%88%b6%e9%80%a0%e5%93%81%e8%b4%a8/",
+          "label": "PASS",
+          "reason": "2.5D光学成像检测装备"
+        }
+      ]
+    }
+  }
+}

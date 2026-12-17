@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-solarbe",
+  "interest": "光伏新能源产业:光伏电站/组件质量检测(视觉检测AOI)、新能源行业动态与政策趋势",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:07:19.733Z",
+  "done": true,
+  "sites": {
+    "solarbe": {
+      "done": true,
+      "items": [
+        {
+          "title": "北京：到2030年培育打造风光发电、新型储能2个千亿级产业集群",
+          "link": "https://news.solarbe.com/202612/04/50040704.html",
+          "label": "PASS",
+          "reason": "新能源产业政策趋势"
+        },
+        {
+          "title": "总统见证！秘鲁首个大型风光互补新能源综合体正式启用",
+          "link": "https://news.solarbe.com/202612/04/50040675.html",
+          "label": "PASS",
+          "reason": "光伏电站项目动态"
+        },
+        {
+          "title": "2027年电力中长期交易新规：煤电年度签约下限放宽至60%，严禁强制固定价",
+          "link": "https://news.solarbe.com/202612/04/50040671.html",
+          "label": "PASS",
+          "reason": "新能源消纳电力政策"
+        },
+        {
+          "title": "12月全国新能源机制电价差价结算费用一览",
+          "link": "https://news.solarbe.com/202612/04/50040662.html",
+          "label": "PASS",
+          "reason": "新能源电价政策数据"
+        },
+        {
+          "title": "国家电投集团江阴璜土利港渔光互补光伏发电项目全容量并网发电",
+          "link": "https://news.solarbe.com/202612/04/50040722.html",
+          "label": "PASS",
+          "reason": "光伏电站并网项目动态"
+        }
+      ]
+    }
+  }
+}

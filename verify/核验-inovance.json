@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-inovance",
+  "interest": "工业自动化:汇川技术伺服/视觉/机器人控制产品发布、行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:56:59.080Z",
+  "done": true,
+  "sites": {
+    "inovance": {
+      "done": true,
+      "items": [
+        {
+          "title": "汇川技术亮相工博会 让智能扎根制造现场",
+          "link": "https://mp.weixin.qq.com/s/DejhwmvWzHmWaimfRj8l_g",
+          "label": "PASS",
+          "reason": "汇川工博会参展动态"
+        },
+        {
+          "title": "Make Intelligence R.E.A.L｜汇川技术工博会4大亮点高能剧透",
+          "link": "https://mp.weixin.qq.com/s/M3zunr1dbF2EW9jx4ntxtA?poc_token=HCJIsmqjoG13k23XLhOIPtOLuYmoFSzECcaHHUCJ",
+          "label": "UNKNOWN",
+          "reason": "摘要过短信息不足"
+        },
+        {
+          "title": "@2026 AMTS，汇川技术以全栈实力作答，以标准推动新生态",
+          "link": "https://mp.weixin.qq.com/s/jcQGx0yDNgyZqYSZSNYB3g",
+          "label": "PASS",
+          "reason": "汇川汽车制造展参展动态"
+        },
+        {
+          "title": "共建产业标准新生态 | 汇川斩获ICA五项行业大奖，携全栈数自平台登陆AMTS 2026",
+          "link": "https://mp.weixin.qq.com/s/30Xc8cE4dYZvI--_OwJ8iA",
+          "label": "PASS",
+          "reason": "汇川工控行业获奖动态"
+        },
+        {
+          "title": "工业母机的下一站，不是简单拼机，而是深度融合",
+          "link": "https://mp.weixin.qq.com/s/xM4EdrIzzA0-R-BEA6VHAQ",
+          "label": "PASS",
+          "reason": "汇川机电融合战略观点"
+        }
+      ]
+    }
+  }
+}

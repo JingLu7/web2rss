@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-eetrend",
+  "interest": "电子技术媒体:机器视觉、工业相机、视觉传感器、边缘视觉的行业动态、产品发布与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:52:53.056Z",
+  "done": true,
+  "sites": {
+    "eetrend": {
+      "done": true,
+      "items": [
+        {
+          "title": "AI走进农田，FPGA/SoC边缘计算平台如何让病虫害识别更进一步？",
+          "link": "https://www.eetrend.com/content/2026-12/f64a20c1-0260-4b7b-afe3-5e5b9437690d-100606198.html",
+          "label": "PASS",
+          "reason": "AI视觉边缘计算教程"
+        },
+        {
+          "title": "五路摄像头，只用一颗Zynq SoC：FPGA如何撑起多路视觉系统？",
+          "link": "https://www.eetrend.com/content/2026-11/40ea2abf-9f39-4838-bf3c-877850be5fcf-100605974.html",
+          "label": "PASS",
+          "reason": "多路工业视觉系统教程"
+        },
+        {
+          "title": "OpenGMSL™：从专有优势到生态系统创新",
+          "link": "https://www.eetrend.com/content/2026-10/16043ed6-710c-4a47-bf3c-98e6647c78da-100605054.html",
+          "label": "UNKNOWN",
+          "reason": "涉车载影像链路但偏泛"
+        },
+        {
+          "title": "解析 GMSL 技术及其在车载摄像系统中的应用",
+          "link": "https://www.eetrend.com/content/2026-10/90e3cd1a-6dcb-45e2-87f7-f81c359e540e-100605052.html",
+          "label": "PASS",
+          "reason": "车载摄像系统技术解析"
+        },
+        {
+          "title": "深度拆解：实现优异HDR的三种核心方法",
+          "link": "https://www.eetrend.com/content/2026-10/a002ab72-3875-4c47-9c1c-1ea7c8efb792-100604747.html",
+          "label": "PASS",
+          "reason": "视觉成像传感器教程"
+        }
+      ]
+    }
+  }
+}

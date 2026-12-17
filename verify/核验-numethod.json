@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-numethod",
+  "interest": "机器视觉光源:利帅光源/视觉照明产品发布、行业动态(替补·光源方向)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:03:40.421Z",
+  "done": true,
+  "sites": {
+    "numethod": {
+      "done": true,
+      "items": [
+        {
+          "title": "自动校正光源行业市场",
+          "link": "https://www.numethod.com.cn/news/zidongjiaozhenanhang.html",
+          "label": "PASS",
+          "reason": "机器视觉光源行业市场分析"
+        },
+        {
+          "title": "方形低角度光源行业市场分析",
+          "link": "https://www.numethod.com.cn/news/fangxingshichangfenxi.html",
+          "label": "PASS",
+          "reason": "光源行业竞争分析，方向相关"
+        },
+        {
+          "title": "自动校正光源行业现状分析",
+          "link": "https://www.numethod.com.cn/news/zidongjiaozhenyexi.html",
+          "label": "PASS",
+          "reason": "光源行业现状分析"
+        },
+        {
+          "title": "自动校正光源行业发展趋势",
+          "link": "https://www.numethod.com.cn/news/zidonangyefazhanqushi.html",
+          "label": "PASS",
+          "reason": "光源行业趋势动态"
+        },
+        {
+          "title": "定制光源行业市场规模",
+          "link": "https://www.numethod.com.cn/news/dinganhangyehanmo.html",
+          "label": "PASS",
+          "reason": "定制光源市场规模分析"
+        }
+      ]
+    }
+  }
+}

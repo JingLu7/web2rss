@@ -1,0 +1,21 @@
+{
+  "id": "keyence",
+  "url": "https://www.keyence.com.cn/",
+  "interest": "工业视觉:机器视觉、视觉检测、工业相机/镜头/光源、3D视觉、读码OCR、缺陷检测的相机与成像产品信息与行业动态",
+  "exclude": "企业招聘、广告软文、产品商城比价、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:42:44.335Z",
+  "updatedAt": "2026-12-16T16:00:10.182Z",
+  "title": "基恩士",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "相机与成像"
+  },
+  "sessionId": "session-82d2701a-e572-4f1c-a127-62106e078c2e",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T04:31:24.395Z",
+    "agentResult": "ok: 静态HTML解析分支,产出7条工业视觉/成像/显微/读码OCR/3D视觉相关新品条目,rss.xml生成且XML合法"
+  }
+}

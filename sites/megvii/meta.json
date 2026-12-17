@@ -1,0 +1,21 @@
+{
+  "id": "megvii",
+  "url": "https://www.megvii.com/",
+  "interest": "AI公司:旷视机器视觉、视觉大模型、零售/安防视觉产品发布与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:47.854Z",
+  "updatedAt": "2026-12-16T16:00:09.142Z",
+  "title": "旷视",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "AI开发者"
+  },
+  "sessionId": "session-a6a3e70c-70a6-46e3-aab1-71ca92f37400",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T22:58:17.176Z",
+    "agentResult": "ok: megvii official site news JSON API fetch (branch A), generated 25 entries from the news trends/industry observations/reports/media viewpoints columns, rss.xml validation passed"
+  }
+}

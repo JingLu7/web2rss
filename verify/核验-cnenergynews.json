@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-cnenergynews",
+  "interest": "能源行业媒体:新能源、光伏、储能行业动态与政策趋势(与智能制造/视觉检测相关部分)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:50:53.130Z",
+  "done": true,
+  "sites": {
+    "cnenergynews": {
+      "done": true,
+      "items": [
+        {
+          "title": "从“世界屋脊”奔赴“创新高地”",
+          "link": "https://www.cnenergynews.cn/article/4UICD2cEtsY",
+          "label": "BLOCK",
+          "reason": "电网人才培养新闻，与新能源检测无关"
+        },
+        {
+          "title": "从“一粒籽”到“一滴油”，电力护航\"黄金果\"结出致富果",
+          "link": "https://www.cnenergynews.cn/article/4UIC8SGhFQN",
+          "label": "BLOCK",
+          "reason": "供电服务助农，与光伏储能无关"
+        },
+        {
+          "title": "甘肃兰州新区关山路110千伏变电站工程获评电力建设绿色建造二星工程",
+          "link": "https://www.cnenergynews.cn/article/4UIC7flHCqr",
+          "label": "BLOCK",
+          "reason": "变电站工程评优，非新能源检测"
+        },
+        {
+          "title": "国网兰州供电公司：电力先行赋能物流枢纽 阳光报装护航智慧供应链",
+          "link": "https://www.cnenergynews.cn/article/4UIC7D7v3pg",
+          "label": "BLOCK",
+          "reason": "业扩报装服务，与智能制造无关"
+        },
+        {
+          "title": "国网北京电力深化技术监督项目制管理助力提升输变电工程质量",
+          "link": "https://www.cnenergynews.cn/article/4UIC5YrM1y7",
+          "label": "BLOCK",
+          "reason": "工程质量管理，非新能源视觉检测"
+        }
+      ]
+    }
+  }
+}

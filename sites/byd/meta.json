@@ -1,0 +1,21 @@
+{
+  "id": "byd",
+  "url": "https://www.byd.com/",
+  "interest": "新能源汽车制造:比亚迪视觉检测、工业视觉、智能制造行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:03:50.188Z",
+  "updatedAt": "2026-12-16T16:10:09.842Z",
+  "title": "比亚迪",
+  "category": {
+    "l1": "汽车与新能源",
+    "l2": "新能源"
+  },
+  "sessionId": "session-388cbdb6-cc26-405d-a9e5-c1579b6e05c1",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T07:15:21.300Z",
+    "agentResult": "ok: 分支A直连 cms-api.byd.com/es/search,产出12条与\"制造/智能制造/智驾技术\"相关的比亚迪公司新闻条目,rss.xml 已生成且 XML 合法"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-github",
+  "interest": "开源代码平台:机器视觉、CV算法、视觉检测开源项目动态与教程(trending)",
+  "exclude": "广告软文、商城、招聘、灌水、非视觉热点",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:55:13.881Z",
+  "done": true,
+  "sites": {
+    "github": {
+      "done": true,
+      "items": [
+        {
+          "title": "ultralytics/ultralytics",
+          "link": "https://github.com/ultralytics/ultralytics",
+          "label": "PASS",
+          "reason": "目标检测CV开源项目"
+        },
+        {
+          "title": "GunduLabs/gaze",
+          "link": "https://github.com/GunduLabs/gaze",
+          "label": "PASS",
+          "reason": "人脸识别视觉认证项目"
+        },
+        {
+          "title": "blakeblackshear/frigate",
+          "link": "https://github.com/blakeblackshear/frigate",
+          "label": "PASS",
+          "reason": "摄像头实时目标检测"
+        },
+        {
+          "title": "mudler/LocalAI",
+          "link": "https://github.com/mudler/LocalAI",
+          "label": "PASS",
+          "reason": "含视觉模型推理引擎"
+        },
+        {
+          "title": "voxel51/fiftyone",
+          "link": "https://github.com/voxel51/fiftyone",
+          "label": "PASS",
+          "reason": "视觉数据集与模型工具"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "qbitai",
+  "url": "https://www.qbitai.com/",
+  "interest": "人工智能媒体中视觉方向内容:视觉大模型、模型/算法、研究与基准的行业动态、观点趋势与产品发布",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:22.870Z",
+  "updatedAt": "2026-12-16T16:00:33.919Z",
+  "title": "量子位",
+  "category": {
+    "l1": "行业媒体与政策",
+    "l2": "行业媒体"
+  },
+  "sessionId": "session-5974c668-c97c-41e4-9afb-7ac51a52a4e4",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-10T16:20:33.788Z",
+    "agentResult": "ok (entries=20, withContent=8)"
+  }
+}

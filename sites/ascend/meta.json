@@ -1,0 +1,21 @@
+{
+  "id": "ascend",
+  "url": "https://ascend.huawei.com/",
+  "interest": "华为昇腾社区:边缘AI/视觉AI芯片部署、智能视觉行业案例与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T09:42:04.552Z",
+  "updatedAt": "2026-12-16T17:45:05.689Z",
+  "title": "昇腾社区",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "AI开发者"
+  },
+  "sessionId": "session-2f2761a9-fe01-49c7-8b67-c8cc856a1f35",
+  "lastRun": {
+    "ok": false,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T03:19:05.795Z",
+    "error": "timeout after 120min"
+  }
+}

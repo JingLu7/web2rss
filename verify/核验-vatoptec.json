@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-vatoptec",
+  "interest": "半导体AOI:晶圆/中后道光学检测(AOI)设备与行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:09:37.451Z",
+  "done": true,
+  "sites": {
+    "vatoptec": {
+      "done": true,
+      "items": [
+        {
+          "title": "2026 湾芯展圆满收官，华拓半导体以光学检测技术共筑湾区芯生态",
+          "link": "https://www.vatoptec.com/sys-nd/143.html",
+          "label": "PASS",
+          "reason": "半导体AOI检测方案展会动态"
+        },
+        {
+          "title": "展会邀约 | 湾芯展启幕，华拓半导体在深圳会展中心（福田）等候您莅临交流",
+          "link": "https://www.vatoptec.com/sys-nd/142.html",
+          "label": "BLOCK",
+          "reason": "纯展会邀约软文"
+        },
+        {
+          "title": "光影落幕，深耕不止｜华拓半导体聚力光电智造，精研光模块 AOI 检测技术",
+          "link": "https://www.vatoptec.com/sys-nd/140.html",
+          "label": "PASS",
+          "reason": "AOI检测技术展会总结"
+        },
+        {
+          "title": "圆满收官｜华拓半导体亮相上海双展，彰显半导体精测硬实力",
+          "link": "https://www.vatoptec.com/sys-nd/144.html",
+          "label": "PASS",
+          "reason": "半导体中后道检测装备动态"
+        },
+        {
+          "title": "双展同期・诚邀莅临 | 华拓半导体：以AOI精测，共筑半导体芯征程",
+          "link": "https://www.vatoptec.com/sys-nd/139.html",
+          "label": "BLOCK",
+          "reason": "纯展会邀约软文"
+        }
+      ]
+    }
+  }
+}

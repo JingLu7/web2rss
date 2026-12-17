@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-nvidia-cn",
+  "interest": "AI开发者社区(中国):视觉大模型、边缘视觉部署、机器视觉SDK/算法的技术内容与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:03:40.421Z",
+  "done": true,
+  "sites": {
+    "nvidia-cn": {
+      "done": true,
+      "items": [
+        {
+          "title": "在 NVIDIA Cosmos 中使用两个提示词构建可供训练的物理 AI 数据集",
+          "link": "https://developer.nvidia.cn/blog/build-training-ready-physical-ai-datasets-with-two-prompts-in-nvidia-cosmos/",
+          "label": "PASS",
+          "reason": "世界模型训练数据构建，开发者内容"
+        },
+        {
+          "title": "使用 cuDLA 在 NVIDIA Jetson AGX Orin 上运行 Python 中的原生 DLA 推理",
+          "link": "https://developer.nvidia.cn/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/",
+          "label": "PASS",
+          "reason": "边缘端推理部署技术"
+        },
+        {
+          "title": "几行命令部署本地模型 轻松开发边缘应用",
+          "link": "https://developer.nvidia.cn/blog/run-ai-models-for-edge-application-development-with-just-a-few-commands/",
+          "label": "PASS",
+          "reason": "边缘AI部署开发内容"
+        },
+        {
+          "title": "借助 NVIDIA VSS Blueprint 3.3 降低构建和运行视觉 AI 智能体的成本",
+          "link": "https://developer.nvidia.cn/blog/lower-the-cost-of-building-and-running-visual-ai-agents-with-nvidia-vss-blueprint-3-3/",
+          "label": "PASS",
+          "reason": "视觉AI智能体技术动态"
+        },
+        {
+          "title": "何时使用“编码-预填充-解码”解耦技术来加速多模态模型服务",
+          "link": "https://developer.nvidia.cn/blog/when-to-use-encode-prefill-decode-disaggregation-to-accelerate-multimodal-model-serving/",
+          "label": "PASS",
+          "reason": "多模态模型推理优化"
+        }
+      ]
+    }
+  }
+}

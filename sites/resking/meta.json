@@ -1,0 +1,21 @@
+{
+  "id": "resking",
+  "url": "https://www.resking.com.cn/",
+  "interest": "光源与光学:视觉光源/工业相机/镜头产品与行业技术动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:26.831Z",
+  "updatedAt": "2026-12-16T16:15:03.656Z",
+  "title": "Resking",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "光源与光学"
+  },
+  "sessionId": "session-f9aa847c-80bb-459e-9c0b-4358ae305c05",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T12:29:09.361Z",
+    "agentResult": "ok: 抓取锐星视觉「知识分享」栏目 11 条镜头/光学技术文章,rss.xml 已生成且 XML 合法"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-modelscope",
+  "interest": "开源模型社区:视觉大模型、目标检测、OCR模型动态与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:01:02.461Z",
+  "done": true,
+  "sites": {
+    "modelscope": {
+      "done": true,
+      "items": [
+        {
+          "title": "OCRia-nano-1（llamaindex）",
+          "link": "https://www.modelscope.cn/models/llamaindex/OCRia-nano-1",
+          "label": "PASS",
+          "reason": "OCR模型动态"
+        },
+        {
+          "title": "Qwen4-35B-A3B（Qwen）",
+          "link": "https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B",
+          "label": "PASS",
+          "reason": "视觉多模态大模型"
+        },
+        {
+          "title": "PaddleOCR-VL-1.8（PaddlePaddle）",
+          "link": "https://www.modelscope.cn/models/PaddlePaddle/PaddleOCR-VL-1.8",
+          "label": "PASS",
+          "reason": "OCR视觉模型"
+        },
+        {
+          "title": "Inkling-2-Mini（thinkingmachines）",
+          "link": "https://www.modelscope.cn/models/thinkingmachines/Inkling-2-Mini",
+          "label": "PASS",
+          "reason": "视觉多模态模型"
+        },
+        {
+          "title": "Unlimited-SVG（baidu）",
+          "link": "https://www.modelscope.cn/models/baidu/Unlimited-SVG",
+          "label": "PASS",
+          "reason": "视觉生成模型"
+        }
+      ]
+    }
+  }
+}

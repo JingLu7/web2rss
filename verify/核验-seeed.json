@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-seeed",
+  "interest": "开源硬件与边缘视觉部署:树莓派/视觉传感器/嵌入式机器视觉的教程实践与产品发布",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:07:19.733Z",
+  "done": true,
+  "sites": {
+    "seeed": {
+      "done": true,
+      "items": [
+        {
+          "title": "Mobile Robot Full-stack Development In Practice Ⅵ: How Does a Robot Find Its Way? ROS 2 Nav2 Localization and Path Planning",
+          "link": "https://www.seeedstudio.com/blog/2026/12/04/mobile-robot-full-stack-development-m6-ros2-nav2-navigation/",
+          "label": "PASS",
+          "reason": "机器人定位导航教程实践"
+        },
+        {
+          "title": "How to Choose a Robot Arm for Imitation Learning",
+          "link": "https://www.seeedstudio.com/blog/2026/12/04/how-to-choose-a-robot-arm-for-imitation-learning/",
+          "label": "PASS",
+          "reason": "机器人硬件选型教程"
+        },
+        {
+          "title": "reComputer RK3576 and RK3588 AI Boxes: Beyond Ethernet and Wi-Fi with 4G, Wi-Fi HaLow, and LoRaWAN",
+          "link": "https://www.seeedstudio.com/blog/2026/12/03/recomputer-rk3576-and-rk3588-ai-boxes-beyond-ethernet-and-wi-fi-with-4g-wi-fi-halow-and-lorawan/",
+          "label": "PASS",
+          "reason": "边缘AI盒子产品与视觉监控"
+        },
+        {
+          "title": "Zone Robotics: Build Browser-Controlled LEGO Technic Robots with XIAO ESP32-S3 Sense",
+          "link": "https://www.seeedstudio.com/blog/2026/12/01/zone-robotics-zrcar-xiao-esp32-s3-sense/",
+          "label": "PASS",
+          "reason": "开源硬件机器人制作教程"
+        },
+        {
+          "title": "Introducing XIAO Robot Kit: Build Your Own Robot with ESP32-S3",
+          "link": "https://www.seeedstudio.com/blog/2026/12/01/introducing-xiao-robot-kit-build-your-own-robot-with-esp32-s3/",
+          "label": "PASS",
+          "reason": "开源硬件套件产品发布"
+        }
+      ]
+    }
+  }
+}

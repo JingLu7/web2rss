@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-aq",
+  "interest": "工业视觉大模型",
+  "exclude": "",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:44:23.174Z",
+  "done": true,
+  "sites": {
+    "aq": {
+      "done": true,
+      "items": [
+        {
+          "title": "新加坡SWITCH 2026 | 阿丘科技即将亮相NVIDIA联合展馆，展出AI+半导体制造解决方案",
+          "link": "https://cn.aqrose.com/id03451325.html",
+          "label": "PASS",
+          "reason": "工业AI视觉方案展出"
+        },
+        {
+          "title": "AIDI 3.4正式发布｜高效之上 更添智能",
+          "link": "https://cn.aqrose.com/id01782145.html",
+          "label": "PASS",
+          "reason": "引入视觉大模型VLM"
+        },
+        {
+          "title": "2026 NVIDIA GTC 开幕：阿丘科技邀你共话 Factory AI 的前沿未来",
+          "link": "https://cn.aqrose.com/id47747165.html",
+          "label": "PASS",
+          "reason": "工业AI视觉会议"
+        },
+        {
+          "title": "白皮书下载丨《生成式AI如何改变AI缺陷检测的传统范式》",
+          "link": "https://cn.aqrose.com/id47569575.html",
+          "label": "PASS",
+          "reason": "生成式AI工业缺陷检测"
+        },
+        {
+          "title": "AIDI 3.3与AQVision 2.5正式上线，开启AI视觉高效智能新篇章",
+          "link": "https://cn.aqrose.com/id45769575.html",
+          "label": "PASS",
+          "reason": "工业AI视觉平台发布"
+        }
+      ]
+    }
+  }
+}

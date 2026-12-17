@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-langguan",
+  "interest": "机器视觉应用(环保/工业视觉):朗观机器视觉产品发布、行业动态与落地案例(黑烟车抓拍、扬尘监测等视觉方案)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:58:36.550Z",
+  "done": true,
+  "sites": {
+    "langguan": {
+      "done": true,
+      "items": [
+        {
+          "title": "智能抓拍技术助力黑烟车治理",
+          "link": "https://www.langguan-vision.com/news/7118.html",
+          "label": "PASS",
+          "reason": "黑烟车视觉抓拍应用"
+        },
+        {
+          "title": "利剑对准“黑尾巴”，黑烟车非现场执法常态化",
+          "link": "https://www.langguan-vision.com/news/7117.html",
+          "label": "PASS",
+          "reason": "黑烟车视觉执法方案"
+        },
+        {
+          "title": "车尾一冒黑烟，电子眼即刻抓拍，守护蓝天行动升级",
+          "link": "https://www.langguan-vision.com/news/7116.html",
+          "label": "PASS",
+          "reason": "电子眼抓拍视觉应用"
+        },
+        {
+          "title": "智能监控抓黑烟，尾气超标必查处",
+          "link": "https://www.langguan-vision.com/news/7115.html",
+          "label": "PASS",
+          "reason": "黑烟视觉监控应用"
+        },
+        {
+          "title": "别再冒黑烟上路，黑烟抓拍设备全程在岗",
+          "link": "https://www.langguan-vision.com/news/7114.html",
+          "label": "PASS",
+          "reason": "黑烟抓拍设备应用"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-china-vision",
+  "interest": "工业视觉:机器视觉、视觉检测、相机/镜头/光源/工业相机、机器视觉大模型、视觉算法等行业资讯",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:48:06.615Z",
+  "done": true,
+  "sites": {
+    "china-vision": {
+      "done": true,
+      "items": [
+        {
+          "title": "焕新接口，高速成像再进阶！首款USB3.2接口面阵相机正式发布",
+          "link": "https://www.china-vision.org/news-detail/241352.html",
+          "label": "PASS",
+          "reason": "工业相机接口产品发布"
+        },
+        {
+          "title": "The Imaging Source 携手 DEEPX，加速边缘 AI 视觉开发",
+          "link": "https://www.china-vision.org/news-detail/241350.html",
+          "label": "PASS",
+          "reason": "嵌入式视觉开发方案"
+        },
+        {
+          "title": "喜报｜深耕精密光学，优恩立获评国家级专精特新 “小巨人”企业",
+          "link": "https://www.china-vision.org/news-detail/241325.html",
+          "label": "PASS",
+          "reason": "光学镜头企业行业资讯"
+        },
+        {
+          "title": "喜报 | 天准科技牵头项目入选省工业和信息化领域行业高质量数据集建设先行先试（第二批）",
+          "link": "https://www.china-vision.org/news-detail/241324.html",
+          "label": "PASS",
+          "reason": "工业AI视觉检测项目"
+        },
+        {
+          "title": "思特威推出32MP 0.56μm小像素尺寸智能手机CMOS图像传感器",
+          "link": "https://www.china-vision.org/news-detail/241225.html",
+          "label": "PASS",
+          "reason": "CMOS图像传感器新品"
+        }
+      ]
+    }
+  }
+}

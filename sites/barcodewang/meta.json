@@ -1,0 +1,21 @@
+{
+  "id": "barcodewang",
+  "url": "https://barcodewang.com/",
+  "interest": "读码OCR:扫码模块/二维码读取设备与行业应用教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:33.938Z",
+  "updatedAt": "2026-12-16T17:45:17.237Z",
+  "title": "兴通物联",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "读码OCR"
+  },
+  "sessionId": "session-15a3fb41-b83e-49c0-85d6-3eaf7ce95913",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T05:34:21.924Z",
+    "agentResult": "ok, entries=10, withContent=8"
+  }
+}

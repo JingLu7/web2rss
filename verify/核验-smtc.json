@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-smtc",
+  "interest": "半导体制造装备:SMTC晶圆/封装检测(视觉AOI)产品发布与行业动态(海外)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:07:19.733Z",
+  "done": true,
+  "sites": {
+    "smtc": {
+      "done": true,
+      "items": [
+        {
+          "title": "2025 Company of the Year in the Global Mid-Tier EMS industry by Frost & Sullivan",
+          "link": "https://www.smtc.com/news-media/in-the-news/detail/5102/2025-company-of-the-year-in-the-global-mid-tier-ems-industry-by-frost-sullivan",
+          "label": "UNKNOWN",
+          "reason": "摘要乱码且标题笼统难判"
+        },
+        {
+          "title": "MC Assembly Invests in New Quality Assurance Equipment",
+          "link": "https://www.smtc.com/news-media/in-the-news/detail/4903/mc-assembly-invests-in-new-quality-assurance-equipment",
+          "label": "PASS",
+          "reason": "质检设备投入检测案例"
+        },
+        {
+          "title": "MC Assembly Adds Fully Automated Conformal Coating System",
+          "link": "https://www.smtc.com/news-media/in-the-news/detail/4886/mc-assembly-adds-fully-automated-conformal-coating-system",
+          "label": "PASS",
+          "reason": "PCBA产线自动化装备动态"
+        },
+        {
+          "title": "Nordson YESTECH Investment Improves MC Assembly’s Quality Inspection Capabilities",
+          "link": "https://www.smtc.com/news-media/in-the-news/detail/4885/nordson-yestech-investment-improves-mc-assemblys-quality-inspection-capabilities",
+          "label": "PASS",
+          "reason": "视觉检测设备应用案例"
+        },
+        {
+          "title": "MC Assembly® Deploys Koh Young’s Zenith 3D Automated Optical Inspection Equipment",
+          "link": "https://www.smtc.com/news-media/in-the-news/detail/4841/mc-assembly-deploys-koh-youngs-zenith-3d-automated-optical-inspection-equipment",
+          "label": "PASS",
+          "reason": "3D AOI设备部署案例"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-greatbit",
+  "interest": "光源与光学:机器视觉光源产品与行业技术动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:55:13.881Z",
+  "done": true,
+  "sites": {
+    "greatbit": {
+      "done": true,
+      "items": [
+        {
+          "title": "为什么机器视觉光源会越来越普及",
+          "link": "http://www.great-bit.com/news_view.aspx?id=190",
+          "label": "PASS",
+          "reason": "机器视觉光源行业动态"
+        },
+        {
+          "title": "什么是视觉光源",
+          "link": "http://www.great-bit.com/news_view.aspx?id=189",
+          "label": "PASS",
+          "reason": "视觉光源科普技术"
+        },
+        {
+          "title": "环形光源之图像处理技术！",
+          "link": "http://www.great-bit.com/news_view.aspx?id=193",
+          "label": "PASS",
+          "reason": "光源与图像处理技术"
+        },
+        {
+          "title": "机器视觉系统的辅件包括什么？",
+          "link": "http://www.great-bit.com/news_view.aspx?id=192",
+          "label": "PASS",
+          "reason": "机器视觉光源辅件技术"
+        },
+        {
+          "title": "平行同轴光源（CX2-PG系列)",
+          "link": "http://www.great-bit.com/products_view.aspx?id=172",
+          "label": "PASS",
+          "reason": "光源产品动态，标题明确相关"
+        }
+      ]
+    }
+  }
+}

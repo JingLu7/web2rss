@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>rakinda - web2rss</title>
+    <link>https://www.rakindaaidc.cn/</link>
+    <description>读码OCR:条码扫描/二维码识别设备与仓储物流应用</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 17:45:04 GMT</lastBuildDate>
+    <item>
+      <title>刀具流转不只看标签：数控车间把DPM核对前移到预调与换刀环节</title>
+      <link>https://www.rakindaaidc.cn/xingy/3735.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3735.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>
+      <description>数控车间的刀具流转往往跨过刀具库、预调间和机床工位。刀柄型号相近、刀片包装相似，纸质领用单又容易与实物分离，一旦预调值、刀补记录或任务单对应错误，问题通常要到首件检测甚至加工过程中才被发现。把激光刻写</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>缸体缸盖清砂之后：铸字号与炉批怎么核对，才经得起回查</title>
+      <link>https://www.rakindaaidc.cn/xingy/3734.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3734.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0800</pubDate>
+      <description>发动机缸体、缸盖经落砂、清砂和表面清理后，铸出的型号字、炉次号还留在侧壁或冒口附近。这些字符是铸件身份的一部分，也是回查熔炼炉批的入口。难处在于清砂后的铸字深浅不一，表面带着铸造粗糙度和浮灰；靠人眼辨</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>出库面单打印质量抽检：在包裹进入分拣线前识别批次风险</title>
+      <link>https://www.rakindaaidc.cn/xingy/3733.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3733.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
+      <description>电商仓和配送中心每天会集中打印大量出库面单、箱标与交接标签。打印机状态、碳带张力、纸张表面、打印头污染或模板缩放发生变化时，肉眼看似完整的条码仍可能出现缺线、对比度不足和边缘扩散。若只用普通扫描枪判断</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>铝型材挤压后的装框批次核对：让端面码与生产记录同步</title>
+      <link>https://www.rakindaaidc.cn/xingy/3732.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3732.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+      <description>铝型材从铝棒加热、模具挤压到牵引、冷却和定尺锯切，往往以多支并行的方式连续流转。相同截面的型材可能来自不同合金批次、模具或机台班次，如果锯切后仅按外观装框，端面码与生产任务没有及时绑定，后续时效、表面</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>注塑件成型后的穴号核对：如何把混穴问题留在机边</title>
+      <link>https://www.rakindaaidc.cn/xingy/3731.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3731.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+      <description>在多穴注塑生产中，同一模具一次开模可以形成多个外观相近的塑件。不同穴位的尺寸波动、表面状态和后续装配表现可能存在差异，因此不少工厂会在制品上保留穴号或对应标签。若取件、去毛刺和装箱只按料号管理，穴号在</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>制造商入厂卸货如何衔接：预约核销、月台贴标与待检分流</title>
+      <link>https://www.rakindaaidc.cn/xingy/3729.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3729.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0800</pubDate>
+      <description>制造企业接收原材料、零部件或包装辅料时，通常需要协调供应商预约、车辆到厂、月台分配、卸货清点和质量待检等环节。若预约单、实物包装与入库任务之间缺少连续关系，容易出现车辆到错月台、货物卸下后无法对应采购</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>包装材料印后贴标如何衔接：任务下发、标签输出与异常补打</title>
+      <link>https://www.rakindaaidc.cn/xingy/3728.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3728.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
+      <description>彩盒、外包装套和其他印刷包装材料完成印刷、覆膜、模切与糊盒后，常需在后道工位贴附内部流转标签或交付标识。不同客户、版次和包装规格可能在同一车间切换，若打印任务、标签批次与实际包装材料没有保持对应，容易</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>家电钣金件折弯后如何流转：料架绑定、工序交接与异常隔离</title>
+      <link>https://www.rakindaaidc.cn/xingy/3727.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3727.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0800</pubDate>
+      <description>冰箱、洗衣机和空调等家电产品的外壳及内部支撑件，需要经过下料、冲压、折弯、焊接和表面处理等环节。折弯后的钣金件外观相近，同一料架还可能承载多个生产批次。若工件、周转料架和后续工序之间缺少连续记录，容易</description>
+      <content:encoded><![CDATA[家电钣金件折弯后如何流转：料架绑定、工序交接与异常隔离
+当前位置: 新闻动态
+>
+行业资讯
+>
+家电钣金件折弯后如何流转：料架绑定、工序交接与异常隔离
+冰箱、洗衣机和空调等家电产品的外壳及内部支撑件，需要经过下料、冲压、折弯、焊接和表面处理等环节。折弯后的钣金件外观相近，同一料架还可能承载多个生产批次。若工件、周转料架和后续工序之间缺少连续记录，容易出现错送工位、混批或待返修件进入正常流程。固定式读码器可辅助建立家电钣金件工序追溯，但身份采集不能替代尺寸测量、外观检查、首件确认和工艺放行。
+一、折弯完成后建立工件批次状态
+钣金件离开折弯工位前，应根据生产任务核对零件号、批次、数量和当前工序状态。操作人员完成自检后，将工件放入带有软质隔垫的周转料架，并建立工件批次与料架的关系。不同型号、不同状态或需要返修的工件不得混放在同一料架中。
+发现折弯角度异常、边缘损伤、标识缺失或任务不明时，应转入待复核区域，不根据外形推测型号。工件被重新加工或更换料架时，应结束原位置关系并保存变更原因。现场记录只保留当前作业需要的信息，不展示订单价格、客户名称或无关人员资料。
+二、固定采集连接料架与后续任务
+MV-ID3013PM-12M-WBN-8具备1280×1024分辨率、60fps、12毫米机械对焦镜头，可作为料架交接点的设备评估对象。设备与标签的实际距离需通过真实工件和料架测试确定。
+设备应固定在刚性支架上，使正面镜头及灯珠朝向料架标签，M12接口和线缆则转向上方或侧后方进入线槽。料架经过交接位置后，系统将其身份与当前生产任务比对。读取成功只说明料架标识已被采集，不代表架内工件数量、折弯尺寸或表面状态符合要求。
+三、工序交接按实物状态确认
+料架送往焊接、整形或表面处理区域时，发送岗位和接收岗位应核对任务、料架、工件批次和实际数量。接收方确认后，再更新保管区域及后续工序。料架尚未到达、数量存在差异或工件需要复检时，应保持待交接状态，不能因一次读取直接写成已过站。
+需要拆分料架、合并同批工件或临时改变工艺路线时，应保留原批次和原工序记录，再生成新的流转关系。空料架返回后应解除占用，确认其中没有遗留工件或旧标签，避免下一批任务继续引用失效信息。
+四、异常料架单独隔离并保留记录
+出现重复标识、任务不符、漏读、工件混批或料架数量差异时，应暂停交接并转入指定区域。人员根据实物、生产任务和质量状态决定重新采集、换架或返修。手工补录需保存原因、时间和账号，原始异常记录不能删除。班次交接时，还应清点待交接、待返修和空料架，确认未完成任务与现场实物一致。
+试运行可选择一种钣金件，覆盖正常上架、料架拆分、工件撤回、跨班交接、返修返回和网络中断。日常检查镜头窗口、灯珠、支架、触发器和线缆。MV-ID3013PM工业读码器负责料架标识采集，工艺执行、尺寸检验和工序放行仍由相应岗位承担。
+钣金件流转管理的重点，是让工件批次、周转料架、工序任务和质量状态保持可查询关系。设备应嵌入现有生产流程，不能用一次读取替代实物清点和专业检验。
+联系我们：400-801-5819，18912780653
+欢迎转载，本文标题：家电钣金件折弯后如何流转：料架绑定、工序交接与异常隔离 ，转载请注明原文网址：https://www.rakindaaidc.cn/xingy/3727.html
+农机零部件来料如何建账：多箱核对、批次分区与生产备料
+没有了
+相关产品
+相关文章
+家电钣金件折弯后如何流转：料架绑定、工序交接与异常隔离2026-11-30
+新闻动态
+销售动态
+行业资讯
+经验分享
+联系我们
+咨询热线：400-801-5819,18612097990,13776119687
+邮箱：jsyjd@rakindaaidc.cn
+地址：江苏省苏州市相城区元和街道阳澄湖中路21号元合商务广场A幢5楼
+热门推荐
+新大陆采集器
+新大陆扫描枪
+新大陆扫描模块
+工业读码器
+Copyright©2011-2021 rakindaaidc.cn 苏州远景达 版权所 增值电信业务经营许可证：苏ICP备12045750号-6 网站地图
+友情链接加微信18912780653]]></content:encoded>
+      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>农机零部件来料如何建账：多箱核对、批次分区与生产备料</title>
+      <link>https://www.rakindaaidc.cn/xingy/3726.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3726.html</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0800</pubDate>
+      <description>拖拉机、收割机等农机装备生产涉及壳体、轴承座、传动件和标准件等多类零部件。同一供应批次可能由多个料箱或托盘组成，外观相近的部件还可能服务于不同机型。若收货记录、箱体标识和生产批次之间缺少连续关系，容易</description>
+      <content:encoded><![CDATA[农机零部件来料如何建账：多箱核对、批次分区与生产备料
+当前位置: 新闻动态
+>
+行业资讯
+>
+农机零部件来料如何建账：多箱核对、批次分区与生产备料
+拖拉机、收割机等农机装备生产涉及壳体、轴承座、传动件和标准件等多类零部件。同一供应批次可能由多个料箱或托盘组成，外观相近的部件还可能服务于不同机型。若收货记录、箱体标识和生产批次之间缺少连续关系，容易出现错区、少收或不合格物料进入备料环节。固定式读码器可辅助建立农机零部件来料追溯，但身份采集不能替代尺寸检验、材质核验、外观检查和供应商质量判定。
+一、到货后先建立批次与包装层级
+零部件进入收货区后，人员应核对采购任务、供应批次、包装数量和箱体状态，再建立内部收货记录。托盘、周转箱和单件属于不同包装层级，系统需明确它们之间的对应关系。一个托盘包含多个料箱时，应分别记录箱体身份，不能只登记托盘总数后直接入库。
+包装破损、标识模糊、数量不符或单据缺失时，应转入待核对区。补录信息要注明资料来源和操作岗位，不能依据相邻料箱推测型号或批次。收货界面只保留当前作业需要的物料、任务和状态，不展示与现场无关的价格、联系人等信息。
+二、多箱采集后仍需逐箱建账
+MV-ID6120PM-00C-NNG产品页列有千万像素视野、视野内多码制和多条码识别、千兆网络传输、原图存档、组网及IP67等特性，可作为收货口多料箱采集设备的评估对象。页面没有完整参数表，因此正文不补写分辨率、帧率或读取速度等精确数值，实际视野也应使用真实料箱测试。
+设备可固定在刚性框架上，使多个料箱标签进入同一采集区域。系统取得多个标识后，仍需按照料箱位置逐箱建账，不能把一幅图中的全部结果直接合并为一个批次。料箱被移出、换位或重新贴标时，应更新位置和状态，避免后续备料继续引用旧关系。
+三、检验结论决定入库与备料方向
+身份核对完成后，质量岗位按照检验计划抽检或全检。通过检验的料箱进入对应库位，待判或不符合要求的物料进入隔离区域。读码成功只表示箱体身份已被采集，不代表零部件尺寸、材质或表面状态符合要求。
+生产领料时，人员根据排产任务提取指定批次，并记录料箱、工单和实际数量。需要拆箱或混合多个批次时，应分别保留来源关系。余料返回仓库时，继续沿用原批次并更新剩余状态，不能重新生成一个没有来源的新批次。
+四、差异料箱单独分流并保留原记录
+出现重复标识、批次不符、漏读、箱体破损或数量差异时，应暂停当前料箱并转入复核。人员根据采购记录、实物和检验状态决定重新采集、换标或退回供应商。手工修改应保存原因、时间和账号，原始异常不能删除。班次交接时，应清点待检、待复核和已放行料箱，并核对未完成收货任务；交接双方不能仅依据系统总数判断现场状态。
+试运行可选择一种常用机械件，覆盖整托收货、拆托、换箱、待检分区、生产领料、余料退回和网络中断。日常检查镜头窗口、支架、触发器、挡停机构和线缆。MV-ID6120PM工业读码器负责标识采集，检验判定、批次放行和生产备料仍由相关岗位承担。
+农机零部件来料管理的重点，是让供应批次、料箱身份、检验结论和生产任务保持可查询关系。设备应嵌入既有质量流程，不能用一次采集替代实物清点和专业检验。
+联系我们：400-801-5819，18912780653
+欢迎转载，本文标题：农机零部件来料如何建账：多箱核对、批次分区与生产备料 ，转载请注明原文网址：https://www.rakindaaidc.cn/xingy/3726.html
+港口拼箱库内装箱如何核对：箱唛采集、装箱单关联与差异分流
+没有了
+相关产品
+相关文章
+农机零部件来料如何建账：多箱核对、批次分区与生产备料2026-11-27
+新闻动态
+销售动态
+行业资讯
+经验分享
+联系我们
+咨询热线：400-801-5819,18612097990,13776119687
+邮箱：jsyjd@rakindaaidc.cn
+地址：江苏省苏州市相城区元和街道阳澄湖中路21号元合商务广场A幢5楼
+热门推荐
+新大陆采集器
+新大陆扫描枪
+新大陆扫描模块
+工业读码器
+Copyright©2011-2021 rakindaaidc.cn 苏州远景达 版权所 增值电信业务经营许可证：苏ICP备12045750号-6 网站地图
+友情链接加微信18912780653]]></content:encoded>
+      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>港口拼箱库内装箱如何核对：箱唛采集、装箱单关联与差异分流</title>
+      <link>https://www.rakindaaidc.cn/xingy/3725.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3725.html</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0800</pubDate>
+      <description>港口拼箱业务需要在集装箱货运站内接收多个发货方的纸箱或托盘货物，再按照订舱与装箱计划完成核对、暂存和合并装箱。不同货主的包装可能尺寸接近，箱唛位置和版式也不统一；若箱体、装箱单与暂存区域之间缺少连续记</description>
+      <content:encoded><![CDATA[港口拼箱库内装箱如何核对：箱唛采集、装箱单关联与差异分流
+当前位置: 新闻动态
+>
+行业资讯
+>
+港口拼箱库内装箱如何核对：箱唛采集、装箱单关联与差异分流
+港口拼箱业务需要在集装箱货运站内接收多个发货方的纸箱或托盘货物，再按照订舱与装箱计划完成核对、暂存和合并装箱。不同货主的包装可能尺寸接近，箱唛位置和版式也不统一；若箱体、装箱单与暂存区域之间缺少连续记录，容易出现错区、漏装或差异货物无法对应原交接信息。固定式读码器可辅助建立港口拼箱库内核对，但身份采集不能替代单证审核、包装检查、海关监管或装箱责任确认。
+一、进仓时先建立货物与交接记录
+货物进入CFS仓库后，人员应根据交接资料核对件数、包装状态、作业批次和暂存区域，再建立内部收货记录。运输标签、货主箱唛和仓库内部标识可以同时存在，但系统要明确用于库内流转的业务主键，不能把任意可读编号直接当作装箱依据。
+纸箱破损、标签脱落、件数不符或单证缺失时，应进入待核对区，不直接并入正常装箱任务。补录信息需注明来源和操作岗位，不根据相邻纸箱推测货主或目的地。现场界面只展示当前作业所需字段，不暴露联系方式、地址或贸易单据中的其他信息。
+二、装箱工位逐件关联箱体与计划
+货物从暂存区转入装箱工位时，人员先打开当前装箱任务，再逐件核对内部箱唛。系统将箱体身份与装箱单项目比对，确认属于当前批次后进入待装区域。需要拆托、换箱或重新组合包装时，应结束原包装关系并建立新记录，不能只修改件数而保留旧箱清单。
+CX513-07M-RHN-GR属于紧凑型固定读码器，1280×1024分辨率、60fps、40至300毫米读取范围、IP67以及以太网和多种工业通信协议，可作为室内近距装箱工位的设备评估对象。该读取范围不适合月台或货架远距采集，实际安装仍需根据标签尺寸、箱体高度和工位节拍测试。
+三、合并装箱保留箱体与载具关系
+箱体进入共享托盘、拼箱笼或集装箱前，应按照实际装载顺序建立载具与箱体关系。人员还要检查包装强度、受压风险、隔离要求和装载位置；读码成功只说明身份数据已采集，不代表货物符合装载或运输条件。
+箱体被移出、调整位置或转入其他装箱任务时，应同步更新载具清单。装箱完成后，由相关岗位复核件数、封装状态和单证关系，再进入后续交接。本流程限定在CFS库内逐箱核对，不涉及闸口集装箱号OCR、车辆预约或铅封监管。
+四、差异货物单独分流并保留原记录
+出现重复箱唛、任务不符、漏读、包装破损或件数差异时，工位可暂停当前箱体并转入复核。人员根据收货记录、实物和装箱计划决定重新采集、换标或退回暂存区。手工补录应保存原因、时间和账号，原始异常不能被新记录覆盖。班次交接时，还要清点待复核箱和未完成任务。
+试运行可选择一个航次或一组拼箱任务，覆盖正常进仓、拆托、换箱、装箱撤销、差异退回和网络中断。日常检查镜头窗口、红色照明、支架、触发器和线缆护管。CX513紧凑型读码器负责近距箱唛采集，单证审核、装载安全和最终放行仍由相关岗位承担。
+港口拼箱数字化的重点，是让进仓记录、箱体身份、装箱计划和载具清单保持可查询关系。设备应嵌入既有作业流程，不能用一次读取替代实物清点和交接复核。
+联系我们：400-801-5819，18912780653
+欢迎转载，本文标题：港口拼箱库内装箱如何核对：箱唛采集、装箱单关联与差异分流 ，转载请注明原文网址：https://www.rakindaaidc.cn/xingy/3725.html
+陶瓷卫浴成品下线如何核对：质量等级、包装箱号与托盘关系
+没有了
+相关产品
+相关文章
+港口拼箱库内装箱如何核对：箱唛采集、装箱单关联与差异分流2026-11-25
+新闻动态
+销售动态
+行业资讯
+经验分享
+联系我们
+咨询热线：400-801-5819,18612097990,13776119687
+邮箱：jsyjd@rakindaaidc.cn
+地址：江苏省苏州市相城区元和街道阳澄湖中路21号元合商务广场A幢5楼
+热门推荐
+新大陆采集器
+新大陆扫描枪
+新大陆扫描模块
+工业读码器
+Copyright©2011-2021 rakindaaidc.cn 苏州远景达 版权所 增值电信业务经营许可证：苏ICP备12045750号-6 网站地图
+友情链接加微信18912780653]]></content:encoded>
+      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>零售二维条码迁移进入准备期：AIDC系统如何衔接打印、识读与数据处理</title>
+      <link>https://www.rakindaaidc.cn/xingy/3701.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3701.html</guid>
+      <pubDate>Fri, 16 Oct 2026 00:00:00 +0800</pubDate>
+      <description>随着商品信息管理和供应链追溯需求增加，零售端正在关注从传统一维条码向二维码、GS1 DataMatrix等二维条码过渡。GS1 US发布的Sunrise 2027资料显示，这一行业倡议的重要方向，是推</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>仓储条码扫描设备怎么选：固定式读码器与手持终端的应用指南</title>
+      <link>https://www.rakindaaidc.cn/xingy/3699.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3699.html</guid>
+      <pubDate>Fri, 11 Sep 2026 00:00:00 +0800</pubDate>
+      <description>在仓储物流数字化改造中，条码扫描设备是投入产出比最高的基础设施之一。一台设备选对了，出入库效率、库存准确率随之提升；选错了，则可能出现漏读率高、设备频繁宕机、系统对接困难等问题。苏州远景达自动识别技术</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>无线扫码枪怎么选?一维/二维、蓝牙/2.4G、场景适配全攻略</title>
+      <link>https://www.rakindaaidc.cn/xingy/3697.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3697.html</guid>
+      <pubDate>Mon, 07 Sep 2026 00:00:00 +0800</pubDate>
+      <description>在仓储盘点、门店收银、快递物流、生产巡检等作业场景中,无线扫码枪已经逐渐取代有线扫描枪,成为企业提升作业效率的主流选择。但市面上的无线扫码枪品牌众多、参数繁杂,价格从几百元到数千元不等,很多采购人员在</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>5G工业PDA怎么选？新大陆NLS‑MT95‑5G使用优势解析</title>
+      <link>https://www.rakindaaidc.cn/xingy/3695.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3695.html</guid>
+      <pubDate>Thu, 03 Sep 2026 00:00:00 +0800</pubDate>
+      <description>在仓储出入库、车间生产溯源、外勤巡检等场景，对移动手持终端的网络实时性提出更高要求。传统4G工业PDA在大文件传输、多终端并发数据上传时，容易出现延迟，5G工业PDA逐步成为现场数字化硬件的优选，新大</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>苏州高速流水线二维码识别全套方案</title>
+      <link>https://www.rakindaaidc.cn/xingy/3692.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3692.html</guid>
+      <pubDate>Thu, 23 Jul 2026 00:00:00 +0800</pubDate>
+      <description>在苏州电子制造、汽车零部件、食品包装、3C 加工产业蓬勃发展的当下，高速流水线自动化追溯早已成为工厂提质增效的刚需。不少苏州工厂都遇到同类痛点：产线流转速度快，二维码模糊、反光、小尺寸、高速运动下识别</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>新大陆EM3596模组：适配多行业的嵌入式扫码解决方案</title>
+      <link>https://www.rakindaaidc.cn/xingy/3690.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3690.html</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 +0800</pubDate>
+      <description>伴随物联网终端小型化、一体化发展趋势，嵌入式条码识读引擎成为智能零售、工业采集、医疗信息化等领域终端设备的核心配套硬件。新大陆推出的NLS-EM3596一体式二维识读模组，依托自研解码算法与紧凑型硬件</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>海康工业读码器落地自动化产线，解决条码识别与生产追溯难题</title>
+      <link>https://www.rakindaaidc.cn/xingy/3689.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3689.html</guid>
+      <pubDate>Tue, 07 Jul 2026 00:00:00 +0800</pubDate>
+      <description>在 3C 电子、汽车零部件、锂电光伏、PCB 加工等标准化工业产线中，条码、DPM 激光刻码是产品全流程追溯的核心载体。传统扫码设备易受油污、反光、高速流转、残缺码影响，频繁漏读、重读拖慢产线节拍，增</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>国产工业PDA优选iData T3 Pro，全场景作业高效可靠</title>
+      <link>https://www.rakindaaidc.cn/xingy/3688.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3688.html</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 +0800</pubDate>
+      <description>现在各行各业都离不开稳定好用的手持PDA。不少企业过去依赖海外设备，不仅采购、售后成本偏高，适配国内业务系统也常有阻碍。如今国产手持终端技术成熟，自主研发、适配本土场景、售后响应及时，iData T3</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>为高强度作业而生：iData T5智能终端，以良好性能赋能行业数字化</title>
+      <link>https://www.rakindaaidc.cn/xingy/3687.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3687.html</guid>
+      <pubDate>Mon, 15 Jun 2026 00:00:00 +0800</pubDate>
+      <description>在仓储物流、零售盘点、制造巡检等高强度作业场景中，设备的性能与稳定性直接关系到工作效率。iData T5智能终端正是为应对这类挑战而设计，它融合了比较强劲的硬件配置、先进的识别技术与全面的配件支持，致</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>条码扫描器：连接现实与数字的桥梁</title>
+      <link>https://www.rakindaaidc.cn/xingy/3571.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3571.html</guid>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 +0800</pubDate>
+      <description>条码扫描器：连接现实与数字的桥梁在超市收银台的“滴”声里，在物流分拣线的轰鸣中，甚至医院手术室的药品车上，总有一束红色光线在无声游走。这束光承载着人类最伟大的发明之一——条码扫描器，它用每秒300次的</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>扫码枪市场需求分析：增长趋势与行业机遇</title>
+      <link>https://www.rakindaaidc.cn/xingy/3572.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3572.html</guid>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 +0800</pubDate>
+      <description>近年来，随着数字化转型的加速和自动识别技术的广泛应用，中国扫码枪市场需求持续增长。扫码枪广泛应用于零售、物流、医疗、制造等多个行业，为企业提供高效的数据采集解决方案。特别是在疫情期间，无接触支付和智慧</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>极速解码·全场景适配｜新大陆NLS-Soldier300S工业扫码器解析</title>
+      <link>https://www.rakindaaidc.cn/xingy/3573.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3573.html</guid>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 +0800</pubDate>
+      <description>在工业4.0浪潮中，生产追溯与精准管理成为制造业升级的关键。新大陆NLS-Soldier300S工业固定式条码扫描器凭借‌硬核性能、智能算法与全场景适配能力‌，正成为电子制造、新能源、汽车零部件等领域</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>iData扫码枪的优势有哪些？</title>
+      <link>https://www.rakindaaidc.cn/xingy/3575.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3575.html</guid>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 +0800</pubDate>
+      <description>想象一下，在忙碌的工厂流水线和堆满包裹的物流中心，iData扫码枪就像是一个不知疲倦的“超级眼睛”，它能在眨眼间捕捉到每一个条码的信息。这款专为工业和物流设计的扫码神器，有着三大特别厉害的本领，让工作</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>解码“工业之眼”：新大陆NVH220B条码扫描器技术解析</title>
+      <link>https://www.rakindaaidc.cn/xingy/3576.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3576.html</guid>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 +0800</pubDate>
+      <description>在物流仓储扫码入库、超市自助结账、工厂零件追溯等场景中，工业手持条码扫描器如同“数字世界的眼睛”，将物理信息快速转化为数据流。这类设备为何能适应严苛环境？国产明星产品新大陆NLS-NVH220B又有何</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+    <item>
+      <title>新大陆模组热门型号解析：从工业物联到5G智能终端的全能覆盖</title>
+      <link>https://www.rakindaaidc.cn/xingy/3577.html</link>
+      <guid isPermaLink="true">https://www.rakindaaidc.cn/xingy/3577.html</guid>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 +0800</pubDate>
+      <description>新大陆（Newland）的通信模组凭借高性能、多场景适配能力，成为物联网领域的核心组件。本文将聚焦其热门型号——‌NLS-N1-ER‌、‌NLS-CM-60‌和‌NLS-N1-W‌，解析其技术特性与行</description>      <source>苏州远景达 rakindaaidc.cn</source>
+    </item>
+  </channel>
+</rss>

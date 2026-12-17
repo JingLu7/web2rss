@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-quicktron",
+  "interest": "物流仓储自动化:仓储物流机器人视觉、AMR视觉导航、机器视觉引导的产品发布与落地案例",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:05:40.092Z",
+  "done": true,
+  "sites": {
+    "quicktron": {
+      "done": true,
+      "items": [
+        {
+          "title": "Revolutionizing Piece Picking: How QuickBin Ultra Accelerates Footwear Fulfillment",
+          "link": "https://www.quicktron.com/en_US/blogs/437",
+          "label": "PASS",
+          "reason": "仓储拣选机器人落地案例"
+        },
+        {
+          "title": "MODEX 2026 Recap: Advancing Warehouse Automation Together",
+          "link": "https://www.quicktron.com/en_US/blogs/426",
+          "label": "PASS",
+          "reason": "仓储自动化展会总结"
+        },
+        {
+          "title": "Rethinking Cold Chain Logistics: From Operational Challenges to Scalable Automation Solutions",
+          "link": "https://www.quicktron.com/en_US/blogs/429",
+          "label": "PASS",
+          "reason": "冷链物流自动化方案"
+        },
+        {
+          "title": "Quicktron to Showcase QuickMix Unified Automation at MODEX 2026",
+          "link": "https://www.quicktron.com/en_US/blogs/255",
+          "label": "PASS",
+          "reason": "AMR物流自动化产品发布"
+        },
+        {
+          "title": "Quicktron to Showcase Multi-Scenario Intralogistics Automation at LogiMAT 2026",
+          "link": "https://www.quicktron.com/en_US/blogs/254",
+          "label": "PASS",
+          "reason": "仓储物流自动化展示"
+        }
+      ]
+    }
+  }
+}

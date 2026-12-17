@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-siarobot",
+  "interest": "机器人产业:沈阳新松工业机器人、视觉引导机器人产品发布、行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:07:19.733Z",
+  "done": true,
+  "sites": {
+    "siarobot": {
+      "done": true,
+      "items": [
+        {
+          "title": "智装配・高可靠 | 新松新能源汽车逆变器自动化装配产线再交付，赋能三电量产",
+          "link": "https://www.siasun.com/news-detail1037.html",
+          "label": "PASS",
+          "reason": "新松自动化装配产线案例"
+        },
+        {
+          "title": "船舶海工智造升级再提速！新松获批中国船舶工业行业协会会员单位",
+          "link": "https://www.siasun.com/news-detail1035.html",
+          "label": "PASS",
+          "reason": "新松智能制造行业动态"
+        },
+        {
+          "title": "【多机智联，向实而行】新松亮相CeMAT亚洲国际物流展",
+          "link": "https://www.siasun.com/news-detail1033.html",
+          "label": "PASS",
+          "reason": "新松机器人参展行业动态"
+        },
+        {
+          "title": "【预告】新松即将参加亚洲国际物流展",
+          "link": "https://www.siasun.com/news-detail1032.html",
+          "label": "PASS",
+          "reason": "标题明确新松参展动态"
+        },
+        {
+          "title": "快・易・稳・活一站打通柔性生产｜新松柔性智能制造平台重磅发布",
+          "link": "https://www.siasun.com/news-detail1029.html",
+          "label": "PASS",
+          "reason": "智能制造平台产品发布"
+        }
+      ]
+    }
+  }
+}

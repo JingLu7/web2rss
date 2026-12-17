@@ -1,0 +1,732 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>nvidia-cn - web2rss</title>
+    <link>https://developer.nvidia.cn/</link>
+    <description>AI开发者社区(中国):视觉大模型、边缘视觉部署、机器视觉SDK/算法的技术内容与行业动态</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:00:10 GMT</lastBuildDate>
+    <item>
+      <title>在 NVIDIA Cosmos 中使用两个提示词构建可供训练的物理 AI 数据集</title>
+      <link>https://developer.nvidia.cn/blog/build-training-ready-physical-ai-datasets-with-two-prompts-in-nvidia-cosmos/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/build-training-ready-physical-ai-datasets-with-two-prompts-in-nvidia-cosmos/</guid>
+      <pubDate>Wed, 18 Nov 2026 09:00:00 +0800</pubDate>
+      <description>世界模型的准确性始于高质量、多样化的训练数据集。然而，捕获罕见缺陷、夜间事故和其他具有挑战性的场景不仅成本高昂</description>
+      <content:encoded><![CDATA[Simulation / Modeling / Design
+English中文
+Build Training-Ready Physical AI Datasets with Two Prompts in NVIDIA Cosmos
+Curate, augment, generate, and label physical AI data, orchestrated by your coding agent.
+Nov 18, 2026
+By Nakul Arora
+Discuss (0)
+L
+T
+F
+R
+E
+AI-Generated Summary
+NVIDIA Cosmos is an open platform of frontier models, datasets, frameworks, and skills for world model development.
+NVIDIA Cosmos Data Factory (CDF) provides five cloud-native blueprints and six composable skills to accelerate data curation, processing, and synthetic data generation for physical AI.
+The CDF Orchestration core skill coordinates workflow steps, deploys required services, and manages execution on a cluster for all five reference blueprints.
+Five training data use cases include generating driving scenarios for autonomous vehicle training, augmenting image attributes for search and re-identification, augmenting videos across weather and lighting, generating rare event videos, and generating defect images for visual inspection.
+Core agent skills such as Auto Labeling, AnomalyGen, Augmentation, Curation and Retrieval, Simulation, and Orchestration can be used independently or combined to build custom workflows.
+NVIDIA measured daily throughput on a cloud server with eight NVIDIA RTX PRO 6000 Blackwell Series GPUs, reporting up to 60x faster dataset assembly and 45x cheaper autonomous vehicle scenario generation compared to traditional methods.
+Next Steps
+Explore the NVIDIA Cosmos Data Factory blueprints and composable skills to accelerate data curation and synthetic data generation.
+Watch the Build Training-Ready Datasets in Two Prompts livestream to learn how to curate and augment datasets for autonomous vehicles, robotics, and vision AI agents.
+Powered by NVIDIA Nemotron. AI-generated content may summarize information incompletely. Verify important information. Learn more
+World model accuracy starts with high-quality, diverse training datasets. Yet capturing rare defects, nighttime incidents, and other challenging scenarios is costly and time-consuming. Turning raw data into training-ready datasets adds complexity, particularly when using disconnected tools and manual processes for curation, labeling, generation, and evaluation.
+NVIDIA technology is helping developers more easily build high-quality, diverse training datasets at scale for physical AI. NVIDIA Cosmos is an open platform of frontier models, datasets, frameworks, and skills for world model development. As part of this platform, NVIDIA Cosmos Data Factory (CDF) is a collection of five cloud-native blueprints and six composable skills to accelerate data curation, processing, and synthetic data generation (SDG). Frontier AI agents can be used to orchestrate these blueprints, enabling prompt-to-data without human steering.
+This post walks you through how to curate and augment datasets or create anomalous events for physical AI model training with just two prompts in Cosmos. It features five different use cases.
+Video 1. Learn how to use a coding agent to turn a single warehouse image into labeled synthetic fall-event videos—with just a few prompts
+Set up and configure Cosmos blueprints and skills: Prompt 1
+Cosmos Data Factory contains five reference blueprints for common tasks. All five blueprints run using the CDF Orchestration core skill, which coordinates workflow steps, deploys the required services, and manages execution on your cluster.
+To set it up, enter the following prompt into your coding agent:
+Example prompt:
+“Clone the CDF Orchestration repository, then run orchestration preflight and setup.”
+Preflight checks your environment without making changes and flags anything missing. Once those checks pass, setup prepares your environment to run the blueprints.
+Run the blueprint for your training data use case: Prompt 2
+This section features five training data use cases for running the blueprint, including example prompts:
+Generate driving scenarios for autonomous vehicle (AV) training
+Augment image attributes for search and re-identification
+Augment videos across weather, lighting, and environments
+Generate rare event videos for model training
+Generate defect images for visual inspection
+If you already have footage or images and need to curate and add more variety, the first use case in this section covers generating driving scenarios, varying clothing attributes in person images, and transforming videos across weather, lighting, and environmental conditions. The augmentation use cases expand the variety in your existing data, but some training gaps call for creating entirely new events or defects.
+Your model might need to recognize a leaking product or a defective circuit board, but your dataset may contain few examples or none. Waiting to capture enough rare cases can take years, and staging them can be dangerous or expensive. The last two use cases cover generating rare event videos and defect images from images or 3D assets to fill these gaps.
+Use case 1: Generate driving scenarios for AV training
+The Autonomous Vehicle Dataset Generation blueprint helps you search large databases of driving scenarios and generate novel datasets for downstream model training and validation tasks. NVIDIA Cosmos Curator extracts metadata for your video dataset inputs, and NVIDIA Cosmos Dataset Search finds relevant videos through those embeddings. The retrieved videos are passed to NVIDIA Cosmos3-Super-Image2Video style transfer, and Cosmos Evaluator checks the generated videos for physical plausibility.
+Example prompt:
+“Search for driving scenes similar to our input video.mp4, transform them into rainy, snowy, and foggy while preserving layout and motion, and check physical plausibility.​”
+Figure 1. An AI agent orchestrates AV dataset generation, augmenting driving scenes with varied weather and lighting and checking physical plausibility
+Use case 2: Augment image attributes for search and re-identification
+The Image Attribute Augmentation reference bl]]></content:encoded>
+      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>使用 cuDLA 在 NVIDIA Jetson AGX Orin 上运行 Python 中的原生 DLA 推理</title>
+      <link>https://developer.nvidia.cn/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/</guid>
+      <pubDate>Fri, 13 Nov 2026 10:57:10 +0800</pubDate>
+      <description>边缘 AI 应用通常需要在有限的计算和功耗预算内运行多个神经网络。NVIDIA 深度学习加速器 (DLA) 平</description>
+      <content:encoded><![CDATA[计算机视觉/视频分析
+English中文
+使用 cuDLA 在 NVIDIA Jetson AGX Orin 上运行 Python 中的原生 DLA 推理
+2026年 11月 13日
+作者：Nikshay Shrivastava
+W
+W
+Email
+边缘 AI 应用通常需要在有限的计算和功耗预算内运行多个神经网络。NVIDIA 深度学习加速器 (DLA) 平台提供用于深度学习推理的专用硬件。在 NVIDIA Jetson AGX Orin 上，DLA 可执行受支持的神经网络运算，从而允许应用从 GPU 中卸载推理工作。这可以提高能效，并为其他应用程序任务保留 GPU 容量。
+NVIDIA cuDLA 是用于管理此加速器执行的运行时 API。应用程序使用它来创建 DLA 设备、加载编译的网络、注册内存缓冲区以及提交推理任务。cuda.bindings.cudla 模块将这些 API 直接公开给 Python，因此开发者可以将 DLA 执行集成到其应用中，而无需编写 C++ 代码来管理运行时。
+本文使用图像分类示例介绍 Jetson AGX Orin 上的推理生命周期。它简要介绍了安装模型并将其编译为可加载的 DLA，然后遵循从创建设备和加载网络到管理缓冲区、同步执行和读取输出的执行过程。该示例还展示了 GPU 和 DLA 阶段如何在单个 Python 应用程序中协同工作。
+cuDLA 如何适应 Python 应用
+DLA 是固定功能加速器。这意味着它可以高效执行现代神经网络架构中常见的固定运算，例如卷积和池化。其支持的层数不如 GPU 多，但它仍然支持许多热门神经网络架构中使用的各种层。如需详细了解何时以及为何使用 DLA，请参阅 NVIDIA Jetson Orin 上的深度学习加速器入门。
+cuda.bindings.cudla 是在 cuDLA C++ API 上由 Cython 生成的纤薄 Python 层，是 CUDA Python 项目的一部分，已在 cuda-bindings 13.3.0 中引入，可用于混合模式工作流。它为混合模式工作流提供了 13 种函数、9 种数据类型和 8 种枚举，其中 CUDA 流负责协调 DLA 执行与 GPU 工作。在 Jetson Orin 上， NVIDIA JetPack 提供底层 libcudla.so 运行时。
+Python 绑定将该运行时直接显示给您的应用，而推理则在 DLA 硬件上执行。这通过允许运行时管理和推理编排保留在 Python 中，对现有的 C++ 工作流进行了补充。图 1 显示了 cuda.bindings.cudla 在堆栈中的合适位置。虽然本文重点介绍 Jetson，但 NVIDIA RTX Spark 首次将 DLA 推理引入主流 Windows AI 开发者笔记本电脑，将 cuDLA 扩展到了嵌入式和机器人领域之外。cuda.bindings.cudla API 在两个平台上完全相同，因此本文中与 cuDLA API 相关的所有内容也直接适用于 RTX Spark。
+图 1. 软件堆栈：从 Python 应用程序到 Jetson Orin 上的 DLA 硬件，再到 cuda.bindings.cudla
+预备知识和安装
+如果您使用的是运行 JetPack 的 NVIDIA Jetson Orin，libcudla.so 随附 JetPack 安装，并可通过绑定自动发现。DLA 运行时本身无需额外安装，既无需单独的 cuDLA SDK，也无需额外的运行时库。
+安装 cuDLA Python 绑定：
+pip install "cuda-bindings>=13.3.0"
+JetPack 默认 Python 版本可能低于 3.10，这是最低要求版本。如有需要，请安装 Python 3.12，使用“死蛇 ( deadsnakes) ”中的 PPA：
+sudo apt update && sudo apt install -y software-properties-common
+sudo add-apt-repository -y ppa:deadsnakes/ppa
+sudo apt update && sudo apt install -y python3.12 python3.12-venv python3.12-dev
+python3.12 -m venv ~/dla-env
+~/dla-env/bin/pip install "cuda-bindings>=13.3.0"
+您只需使用 TensorRT ，即可将经过训练的模型编译为可加载的 DLA 。要运行现有的可加载组件，您只需要附带 JetPack 的 libcudla.so。
+编译可加载的 DLA
+可加载的 DLA 是 TensorRT trtexec 工具生成的二进制构件。它以 DLA 硬件可以直接执行的格式对经过训练的网络进行编码。此编译示例面向 TensorRT 11.4.1 和 CUDA 13.4 Update 1 (在 Jetson AGX Orin 上运行 JetPack 7.2.2 或更高版本) 。对于可加载的 FP16 CHW16，使用具有固定输入维度的 FP16 类型的 ONNX 模型，请使用以下内容：
+trtexec \
+--onnx=your_model_fp16.onnx \
+--useDLACore=0 \
+--inputIOFormats=chw16 \
+--outputIOFormats=chw16 \
+--memPoolSize=dlaSRAM:1 \
+--saveEngine=model.bin \
+--buildDLAStandalone
+关键标志如下：
+--useDLACore=0 针对 Orin 上的首个 DLA 引擎
+--buildDLAStandalone 生成可加载的原始 DLA，在推理时不需要 TensorRT
+I/ O 格式选项选择 CHW16 布局
+TensorRT 11 的精度来自模型的张量类型；不再支持 --fp16 和 --int8 。本示例假设输入维度固定，因此省略 --shapes。
+这反映了示例当前的 FP16 路径和 TensorRT 11 标志更改。
+并非每个网络层都与 DLA 兼容，因此通常需要对 ONNX 图进行预处理，以修剪与 DLA 不兼容的头层和尾层。下一节中的 Python 工作流适用于您生成的任何 .bin 或 .nvdla 文件。图 2 显示了一次性构建步骤与设备端运行时之间的分割。
+图 2. 编译一次可加载的独立 DLA，并使用 JetPack libcudla.so 在 Python 中运行推理
+Python 工作流程
+对于 CUDA 和 cuDLA 调用，三种导入涵盖所有内容：
+import numpy as np
+from cuda.bindings import cudla
+from cuda.bindings import driver, runtime
+cudla 是新模块。 driver 和 runtime 是 CUDA 驱动程序和运行时 API 的现有 cuda-python 绑定，此处用于流管理、内存分配和数据传输。一切都通过单个 CUDA 流运行，而 CUDA 流是混合模式下 DLA 和 GPU 工作的协调点。
+第 1 步：初始化 CUDA 并创建 DLA 设备
+cudla.Mode.CUDA_DLA 选择混合模式，即通过 CUDA 流提交 DLA 任务。这将启用 GPU-DLA 工作流：预处理核函数、DLA 推理和后处理核函数均可在同一流上排队并按顺序执行。
+driver.cuInit(0)
+runtime.cudaSetDevice(0)
+cudla_device = cudla.create_device(0, int(cudla.Mode.CUDA_DLA))
+此版本不支持独立模式 (需要 NvSci 缓冲区和同步基元) 。如果您提出要求， create_device 会引发 CudlaError(ErrorUnsupportedOperation)。
+图 3. 混合模式可在一个 CUDA 流上按顺序提供 GPU 预处理、DLA 推理和 GPU 后处理
+第 2 步：加载可加载内容
+将可加载的 Python bytes 对象直接传递给 module_load_from_memory 。没有文件路径或文件系统句柄，只有原始字节，同样易于从内存映射文件、嵌入式资源或网络流中加载。
+with open("model.bin", "rb") as f:
+loadable_data = f.read()
+module_handle = cudla.module_load_from_memory(
+cudla_device, loadable_data, len(loadable_data), 0
+)
+第 3 步：内省加载的模块
+在分配内存之前，请查询该模块，以确切了解其期望的张量：
+num_inputs = cudla.module_get_attributes(
+module_handle, int(cudla.ModuleAttributeType.NUM_INPUT_TENSORS)
+)
+num_outputs = cudla.module_get_attributes(
+module_handle, int(cudla.ModuleAttributeType.NUM_OUTPUT_TENSORS)
+)
+input_descs = cudla.module_get_attributes(
+module_handle, int(cudla.ModuleAttributeType.INPUT_TENSOR_DESCRIPTORS)
+)
+output_descs = cudla.module_get_attributes(
+module_handle, int(cudla.ModuleAttributeType.OUTPUT_TENSOR_DESCRIPTORS)
+)
+每个描述符都是一个 cudla.ModuleTensorDescriptor ，具有缓冲区大小 ( size_ ) 、张量形状 ( n, c, h, w ) 、名称、数据格式和步长的属性。所有后续分配调用均由 desc.size_ 驱动，且应用程序中的任何位置都没有硬编码大小。此自检步骤使工作流程与模型无关：无论网络架构如何，相同的代码路径均可处理任何可加载的内容。
+第 4 步：分配 GPU 显存
+input_gpu = runtime.cudaMalloc(input_descs[0].size_)[1]
+output_gpu = runtime.cudaMalloc(output_descs[0].size_)[1]
+CUDA 驱动程序和运行时调用会返回状态代码，将其作为元组的第一个元素。完整示例会将每个此类调用封装在一个辅助程序中，该辅助程序会检查返回的状态并在发生故障时进行提升。为实现可读性，此处删除了这些代码片段，但错误检查在产品级代码中至关重要。对于具有多个输入或输出的模型，请对 input_descs 和 output_descs 进行迭代，并为每个张量分配一个缓冲区。每个描述符上的 size_ 字段提供确切的字节数量。
+第 5 步：使用 cuDLA 注册 GPU 缓冲区
+这是 cuDLA 独有的步骤。GPU 缓冲区必须先在 DLA 设备中注册，然后才能显示在任务中。注册会返回硬件用于访问缓冲区的 DLA 侧句柄：
+input_registered = cudla.mem_register(
+cudla_device, int(input_gpu), input_descs[0].size_, 0
+)
+output_registered = cudla.mem_register(
+cudla_device, int(output_gpu), output_descs[0].size_, 0
+)
+int() 类型转换会从 CUDA 内存对象中提取原始指针。 cuda.bindings 返回不透明的句柄对象，而 int() 则是将其传递给需要指针的 C 级 API 的方式。
+第 6 步：准备输入数据并复制到 GPU
+预处理 (对值进行归一化、匹配预期的张量步长和数据格式) 是脚本中唯一特定于模型的代码。张量描述符 stride、data_format 和 data_type 字段确切地告诉您如何布局数据。对于多输入模型，为每个输入缓冲区重复复制。无论可加载块内部是什么网络，此块之前和之后的所有内容都相同。
+stream = driver.cuStreamCreate(driver.CUstream_flags.CU_STREAM_NON_BLOCKING)[1]
+# Preprocess your input into a numpy array `input_cpu`
+# matching the tensor layout described by input_descs[0] ...
+runtime.cudaMemcpyAsync(
+input_gpu, input_cpu, input_descs[0].size_,
+runtime.cudaMemcpyKind.cudaMemcpyHostToDevice, stream
+)
+runtime.cudaMemsetAsync(output_gpu, 0, output_descs[0].size_, stream)
+第 7 步：构建任务并提交
+cudla.Task 包装了 cudlaTask C 结构体。将 Python 列表分配给 task.input_tensor 或 task.output_tensor 会自动更新相应的计数字段。 submit_task 会将推理工作排队到 CUDA 流上，并使用同一流上其前后的任何 GPU 核函数对其进行排序。
+task = cudla.Task()
+task.module_handle = module_handle
+task.input_tensor = [int(input_registered)]
+task.output_tensor = [int(outp]]></content:encoded>
+      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>几行命令部署本地模型 轻松开发边缘应用</title>
+      <link>https://developer.nvidia.cn/blog/run-ai-models-for-edge-application-development-with-just-a-few-commands/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/run-ai-models-for-edge-application-development-with-just-a-few-commands/</guid>
+      <pubDate>Fri, 30 Oct 2026 13:33:18 +0800</pubDate>
+      <description>随着开发者构建端侧的新一代智能体，AI 正在扩展到数据中心之外：监测驾驶员注意力和座舱状况，帮助机器人了解周围</description>
+      <content:encoded><![CDATA[边缘计算
+English中文
+几行命令部署本地模型 轻松开发边缘应用
+借助 NVIDIA TensorRT Edge-LLM，开发者能够在 NVIDIA DGX Spark 64GB 上轻松开启嵌入式设备的 AI 开发。
+2026年 10月 30日
+作者：Joe Halabi, Lin Chai, Maximilien Breughe, Michael Ferry 和 Charlotte Mallo
+W
+W
+Email
+随着开发者构建端侧的新一代智能体，AI 正在扩展到数据中心之外：监测驾驶员注意力和座舱状况，帮助机器人了解周围环境并规划任务，以及协调生产线上的机器集群。这些物理 AI 应用依赖的模型，需要在有限的内存、功耗预算以及严格的延迟要求下，进行感知、推理和行动。然而，让模型具备运行条件，往往需要进行大量的步骤。
+NVIDIA DGX Spark 现推出 64GB 配置，为嵌入式开发者提供了一个平台，用于对模型和智能体进行设计、微调和测试。NVIDIA TensorRT Edge-LLM 提供专为嵌入式工作负载设计的轻量级 C++ 推理运行时。开发者可使用相同的推理框架，在 Spark 上进行开发，并在 NVIDIA Jetson Thor、NVIDIA DRIVE AGX Thor 和 NVIDIA IGX Thor 等平台上进行部署。
+通过 trtedge 命令行界面 (CLI)，只需几条命令即可快速上手。它会下载您选择的模型，并构建经过优化、适合在 Spark 进行推理的 TensorRT 引擎。
+在本教程中，您将借助纯文本模型 NVIDIA Nemotron-3.5 Lightning 在 Spark 上运行 TensorRT Edge-LLM。您将在终端中进行对话，并通过 API 提供模型以进行应用开发。您还可启用 DSpark 推测解码，以加快生成速度。
+前期准备：设置开发环境
+开始之前，请确保您的 DGX Spark 已安装：受支持的 NVIDIA 软件栈、NVIDIA CUDA 13、10.x 系列中的 TensorRT 10.16.1.11 或更高版本、以及 Python 3.10 至 3.12 其中一款。以下示例已在 TensorRT Edge-LLM 0.11.1 和 TensorRT 10.16.1.11 进行过测试。
+在 DGX Spark 上打开终端，创建并激活虚拟环境，然后安装 TensorRT Edge-LLM：
+python3 -m venv --system-site-packages .venv-edgellm
+source .venv-edgellm/bin/activate
+python -m pip install --upgrade pip
+python -m pip install "tensorrt-edgellm[server]==0.11.1"
+注意：该虚拟环境会将新安装的软件包与系统环境隔离，同时仍允许访问包括 TensorRT 在内的所有系统 Python 软件包。
+检查 TensorRT 版本并确认 TensorRT Edge-LLM 运行时可正常加载：
+python -c "import tensorrt as trt; v = tuple(map(int, trt.__version__.split('.'))); assert (10, 16, 1, 11) <= v < (11,), f'TensorRT >=10.16.1.11 and <11 required; found {trt.__version__}'; from tensorrt_edgellm import runtime; runtime.load()"
+注意：如果兼容的系统 TensorRT 绑定不可用，请按照 NVIDIA TensorRT pip 安装说明，在激活的环境中安装兼容的 TensorRT 10.x 版本，然后重新运行验证命令。
+在虚拟环境中，开启与 Nemotron-3.5 Lightning 对话：
+trtedge chat nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4
+首次启动时，请等待模型下载 (约 21GB) 和引擎构建完成。默认情况下，文件存储在 ~/.cache/tensorrt-edgellm 中，请确保为模型和引擎留出足够空间。后续启动将复用匹配的缓存引擎。
+出现对话提示后，输入：
+Convert 25°C to Fahrenheit. Answer in one sentence.
+响应示例：
+25°C is equal to 77°F.
+继续提问以展开对话，或输入 /exit 结束会话。
+启动模型服务
+在 Spark 上，通过兼容 OpenAI 的本地 API 提供模型服务，用于应用开发和测试。
+激活虚拟环境后，启动服务器：
+trtedge serve nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 \
+--host 127.0.0.1 \
+--port 8000
+服务器会为此配置构建或重用引擎。启动完成后，在 DGX Spark 上打开第二个终端并检查其是否准备就绪：
+curl -fsS http://127.0.0.1:8000/health/ready
+响应中包含 "status":"ready" 表示服务已准备就绪。将您的第一个提示词发送到聊天 completions 端点：
+curl -fsS -N http://127.0.0.1:8000/v1/chat/completions \
+-H "Content-Type: application/json" \
+-d '{
+"model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+"messages": [
+{
+"role": "user",
+"content": "Convert 25°C to Fahrenheit. Answer in one sentence."
+}
+],
+"stream": true,
+"temperature": 0,
+"max_tokens": 128
+}'
+响应以 JSON 事件的形式流式传输。保持服务器运行以处理更多请求，或在服务器终端按 Ctrl+C 将其停止。
+可选：启用推测解码
+您可以使用 DSpark 推测解码加快生成速度，推测解码会使用草稿模型提出多个 token，再由主模型通过一次前向传播进行验证。如需启用该功能并将草稿 token 数量设为 3，请在服务终端中按 Ctrl+C 停止服务，然后启用 DSpark 并重新启动服务：
+trtedge serve nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 \
+--host 127.0.0.1 \
+--port 8000 \
+--speculative-config '{
+"method": "dspark",
+"model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DSpark",
+"num_speculative_tokens": 3
+}'
+服务就绪后，再向聊天 completions 端点发送一个提示词，体验启用 DSpark 后的生成效果。
+您可以尝试调整 num_speculative_tokens 等设置，针对您的工作负载调优生成速度。如需了解详情，请参阅推测解码文档。
+DGX Spark 64GB 上的性能表现
+在 DGX Spark 64GB 上运行 NVIDIA Nemotron-3.5 Lightning 时，TensorRT Edge-LLM 可实现低延时响应和快速 token 生成。
+下表列出了启用和未启用 DSpark 推测解码时的首个 token 生成时间 (TTFT) 和生成速度。
+解码
+工作负载
+TTFT 中位数 (毫秒)
+平均生成速度 (token/s)
+未启用 DSpark
+SpeedBench 1K
+201.0
+73.3
+未启用 DSpark
+SpeedBench 2K
+329.5
+72.8
+未启用 DSpark
+HumanEval 提示
+98.1
+73.4
+启用 DSpark
+SpeedBench 1K
+203.0
+108.5
+启用 DSpark
+SpeedBench 2K
+331.6
+105.3
+启用 DSpark
+HumanEval 提示
+98.7
+126.9
+表 1. DGX Spark 64GB 上的 Nemotron-3.5 Lightning 性能，启用和未启用 DSpark 推测解码。
+生成速度是指每个请求的平均 token 生成速率，不计入首 token 生成时间。DSpark 使用三个草稿 token。启用 DSpark 进行推理时，系统总内存占用峰值为 27.9GB (包括操作系统)。
+测试环境为运行 DGX OS 7.6.0 (Ubuntu 24.04.4 LTS) 的 DGX Spark 64GB，使用 NVFP4 并启用思考模式，批量大小为 1，同时处理 1 个流式传输请求，输出长度上限为 128 个 token。SpeedBench 1K、SpeedBench 2K 和 HumanEval 的平均输入长度分别为 1153、2247 和 139 个 token。
+后续步骤
+试用受支持的模型列表中的其他模型，继续在 Spark 上开发您的应用。可选项包括能够理解图像和视频的视觉语言模型，以及语音识别和文本转语音模型。
+探索 TensorRT Edge-LLM 文档，了解目标嵌入式平台上使用不同模型的具体工作流程和相关要求。
+此外，您还可以访问 Nemotron 开发者页面获取入门资源。或在 Hugging Face 上探索开放的 Nemotron 模型和数据集。
+标签
+开发工具与技巧 | 智能体/生成式 AI | 边缘计算 | 汽车/ 运输 | 医疗健康和生命科学 | Nemotron | TensorRT | TensorRT-LLM | 中级技术水平 | 教程 | AI 推理 | DGX Spark | LLMs | 机器学习与人工智能
+关于作者
+Joe Halabi 是 NVIDIA 的高级深度学习软件工程师，从事 TensorRT Edge-LLM 的工作，为边缘平台优化大语言模型推理。他的工作涵盖 GPU 内核开发、运行时系统以及功耗和性能优化。此前，他从事 NVIDIA cuDNN 库的开发工作，开发即时编译功能，并针对 LLM 工作负载优化 GPU 内核。他拥有洛杉矶加利福尼亚大学计算机科学硕士学位。
+查看 Joe Halabi 所有文章
+Lin Chai 是 NVIDIA 的高级产品经理，负责领导 TensorRT 和 TensorRTEdge-LLM，这是 NVIDIA 跨数据中心和嵌入式平台深度学习的 AI 推理平台。凭借在自动驾驶和汽车原始设备制造商 (OEM) 方面的背景，她受到启发，想要构建生产级推理系统，为数据中心、边缘和物理 AI 应用中的深度学习工作负载提供一流的性能，使系统能够在现实世界中感知、推理和行动。
+查看 Lin Chai 所有文章
+Maximilien Breughe 是 NVIDIA 的工程经理兼软件工程师，主要研究 AI 推理系统和边缘 AI 技术。他在 FlashInfer 和 cuDNN 等深度学习库方面拥有丰富经验，并拥有计算机架构博士学位，专注于性能模拟技术。Maximilien 特别感兴趣的是构建能够将研究和现实世界部署联系起来的实用、高性能 AI 系统。
+查看 Maximilien Breughe 所有文章
+Michael Terry 是 NVIDIA TensorRT 团队的软件工程经理，负责领导 TensorRT Edge-LLM、Automotive Safety 和 New Platformsteams。他的工作重点是为安全关键型机器人和汽车边缘系统提供优化、可靠的 AI 推理。在 2018 年加入 NVIDIA 之前，Michael 在英特尔创建并领导了几个以浮点为中心的验证工具。他拥有加州大学圣地亚哥分校数值优化专业的数学博士学位。
+查看 Michael Ferry 所有文章
+Charlotte Mallo 是 NVIDIA 的高级产品营销人员，专注于 AI 推理优化软件产品，包括 TensorRT、TensorRT LLM、TensorRT Edge-LLM、TensorRT RTX 和 NVIDIA Model Optimizer。她的背景涵盖 AI 软硬件、沉浸式技术和半导体领域的产品营销和以人为中心的用户研究。她拥有梅隆商学院 (EMLYON Business School) 的管理硕士学位。
+查看 Charlotte Mallo 所有文章
+Theme
+Light
+System
+Dark
+W
+W
+Email]]></content:encoded>
+      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>借助 NVIDIA VSS Blueprint 3.3 降低构建和运行视觉 AI 智能体的成本</title>
+      <link>https://developer.nvidia.cn/blog/lower-the-cost-of-building-and-running-visual-ai-agents-with-nvidia-vss-blueprint-3-3/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/lower-the-cost-of-building-and-running-visual-ai-agents-with-nvidia-vss-blueprint-3-3/</guid>
+      <pubDate>Tue, 29 Sep 2026 11:35:09 +0800</pubDate>
+      <description>视觉语言模型使构建能够理解生产级视频的视觉 AI 智能体成为可能。更棘手的问题是将这种能力转变为可维护的系统，</description>
+      <content:encoded><![CDATA[计算机视觉/视频分析
+English中文
+借助 NVIDIA VSS Blueprint 3.3 降低构建和运行视觉 AI 智能体的成本
+2026年 9月 29日
+作者：Hassan Moustafa, Debraj Sinha 和 Ashwani Agarwal
+W
+W
+Email
+视觉语言模型使构建能够理解生产级视频的视觉 AI 智能体成为可能。更棘手的问题是将这种能力转变为可维护的系统，将提取、流处理、事件检测、检索、总结和报告结合起来。
+用于视频搜索和总结 (VSS) 的 NVIDIA Metropolis Blueprint 及其智能体技能可帮助开发者更快地构建视觉 AI 智能体。VSS 可连接NVIDIA Cosmos 等视觉语言模型 (VLM) 、NVIDIA Nemotron 等 LLM、检索增强生成 (RAG) 和模型上下文协议 (MCP) 工具，将实时和录制的视频转化为自然语言搜索、视觉问答、验证警报和自动报告。
+VSS Blueprint 3.3 还可同时降低成本：借助新的 Build Vision Agent 技能 (vss-build-vision-ai) 加快应用程序合成速度，并借助自适应高效视频采样 (EVS) 在运行时降低 VLM 处理成本。
+本文将介绍成本降低的两个方面。在开发方面，只需一个提示，即可在 30 分钟内构建和部署生产线溢出代理，只需使用几美元的编码代理。在运行时方面，自适应 EVS 在 60 分钟的总结中提供的 VLM 输入token减少了 80%，在同一 GPU 上并发流的数量增加了 46%。
+要了解更多信息，请参加我们于 10 月 1 日上午 9 点 (太平洋时间) 举办的直播活动，届时我们将根据单个提示构建视觉 AI 智能体。
+视频 1：只需一个提示，即可为橘汁装瓶生产线构建并部署视觉 AI 智能体，然后该智能体发出并验证溢出警报。溢出是为演示合成生成的
+为什么视觉 AI 智能体价格昂贵
+生产级视觉 AI 智能体 通常涵盖多个工作流。智慧城市应用可能需要车辆检测、碰撞警报、可搜索的事件片段、每小时摘要和操作员报告。仓库应用程序可能需要人员和叉车跟踪、差强人意警报、SOP 检查以及后续问答。每个工作流本身都很有用，但当这些工作流协同工作时，真正的部署就变得很有价值。
+这就产生了 3 个递归成本驱动因素：
+开发成本：团队必须选择并连接微服务、共享服务 (如 Kafka、Redis、Elasticsearch 和 Video IO and Storage (VIOS)) 、模型端点、环境变量和 API，而无需复制基础设施。
+运营成本：视觉 AI 工作负载可能会导致大量 token 使用，每增加一个流、帧窗口、提示和视觉 token，都会增加 GPU 使用率、排队延迟和端到端摘要延迟。
+更改成本：团队必须从概念验证转向生产，添加功能，并保持配置、文档和操作的一致性。
+VSS 3.3 更新，用于构建和运行视频分析 AI 智能体
+VSS 智能体技能可让编程智能体 (如克劳德 Code、Codex) 或任何与 agentskills.io 兼容的智能体根据自然语言请求部署和操作 VSS。VSS 3.3 增加了两项更新，可降低部署双方的成本：
+构建视觉代理技能 (vss-build-vision-ai)：将警报、搜索和摘要等 VSS 工作流整合到一个应用中，用于 SOP 合规性或流量管理等用例，并扩展正在运行的部署，而无需重建整个堆栈。
+自适应 EVS：这项新功能通过为帧中与前一帧相比没有变化的部分裁剪视觉标记，并在发生事情的时刻批处理 VLM 工作，从而减少冗余 VLM 处理。EVS 已经以固定的剪枝率在 vLLM 和 Cosmos NIM 微服务中推出。VSS 3.3 中的自适应版本集成到实时 VLM 微服务中，并决定每个补丁和每帧要保留哪些 token。
+图 1. 一个提示会变成一个合成、验证、运行的视觉 AI 智能体，这里是仓库，然后回答有关其视频的问题
+Build Vision Agent 技能通过编写和扩展部署来降低开发和变更成本。自适应 EVS 通过减少 VLM token 和在不变视频上花费的 GPU 时间来降低运营成本。
+借助 Build Vision Agent 技能降低开发成本
+早期的 VSS 技能可处理单个操作，例如部署、摄像头设置、摘要、搜索、警报和分析。VSS 3.3 将其整理为部署技能、操作技能、工具和基准，其余部分由 vss-build-vision-ai 组成。
+开发者会描述他们想要的应用，而 Build Vision Agent 技能会将该意图转化为涵盖配置文件、微服务、配置和运行时操作的部署计划。
+该技能并非从头开始生成部署，而是从最接近的四个经过验证的开发者配置文件开始，每个配置文件都是针对一个工作流的完整、经过测试的堆栈 (请参阅下表 1) 。该技能称为“新手分析基础”，仅更改请求所需的内容。
+配置文件
+能力
+base
+VLM 密集字幕和剪辑问答
+alerts
+实时 VLM 警报，或带有行为分析和 VLM 警报验证的 RT-CV 检测
+lvs
+长视频摘要
+search
+借助代理式搜索实现物体和视频嵌入
+表 1：构建可以从四个开发者配置文件开始。技能选择一个作为基础，并在其上计算最小的增量
+然后，该技能计算最小的增量：仅添加或删除精确的服务密钥，仅保留所请求功能实际到达的服务，并将共享角色聚合到一个实例上。
+两种功能都需要检测器，一种是检测器。两个都需要 Kafka 和 Elasticsearch 的应用程序共享一个消息总线和一个 Elasticsearch 部署，每个都编写自己的索引。当规则无法解决某个选择时，技能会提出一个结构化问题，而不是猜测。
+图 2：每个构建都是经过验证的基础上的增量：仅添加功能需求，修剪无法达到的内容，并将共享角色收到一个实例
+技能的自动化程度
+将应用目标映射到所需的 VSS 工作流和微服务。
+将警报、搜索和摘要等工作流整合到一个部署计划中。
+重用共享基础设施，包括 VIOS、Kafka、Redis、Elasticsearch、HAProxy ingress 和 MCP 服务。
+将部署生成为自包含的构建：_builds/ <name>/override.env (基础、有效的 Compose 配置文件以及仅您更改的设置) 、compose.yml 和 resolved.yml，这是一个使用 docker compose 配置文件生成的扁平化 Compose 文件，可自行部署。永远不会修改存储库的 deploy/docker/tree。
+在编写或部署任何内容之前显示架构图以供审核，然后运行验证、部署和就绪性检查，以便开发者在构建应用程序逻辑之前验证堆栈。
+询问是否部署智能体工具。默认为 NemoClaw，这是一个安装了 VSS 技能的主机侧沙盒；回答“否”会产生由 VSS CLI 驱动的无外设堆栈。
+通过重复使用现有服务的较小增量扩展正在运行的部署。
+这可缩短发现时间，使合成具有可重复性，并避免跨工作流重复提取、存储、消息传递和分析基础架构。
+使用 VSS 构建生产线视觉 AI 智能体
+对于橘汁装瓶生产线，该团队需要一个智能体来观察灌装机和封盖机的摄像头，对溢出或溢出发出警报，搜索过去的事件，并生成轮班报告。
+手动开发将连接事件检测、警报验证、存储、搜索提取、摘要和报告。借助 Build Vision Agent 技能，开发始于预期结果。
+示例提示
+Build a VSS vision agent for an orange juice bottling line. Use two RTSP cameras on the filler and capper. Detect bottle overflows and juice spills, verify each alert with the VLM, make alert clips searchable, and generate a shift report for the line supervisor.
+智能体组装的内容
+由 VIOS 支持的 RTSP 摄像头和录制片段的摄取。
+实时检测、跟踪、字幕或基于 VLM 的警报，具体取决于基金会配置文件。
+针对溢出、溢出和线路中断事件的行为分析或规则。
+VLM 验证，用于确认警报并解释其推理。
+在经过验证的片段和编入索引的视频中进行自然语言搜索。
+为操作员交接和事故审查提供总结和报告。
+共享消息传递、存储、API 和可观察性。
+在双 GPU RTX PRO Blackwell 主机上，该技能通过重复使用现有服务并仅添加警报桥接器和实时 VLM，将搜索和警报相结合。FP8 Cosmos 3 Nano 共享探测器的 GPU，可避免重复工作。录制的警报构建在 30 分钟内就完成了可预览的实时部署。
+其结果是一种可重复使用的模式：只提取一次视频，跨工作流共享证据，并为操作员提供自然语言搜索、提醒、摘要和报告。
+自适应 EVS 如何降低运营成本
+上述示例中的生产线智能体运行后，其摄像头会全天候制作视频，而且每个帧中的大部分内容都不会改变：填充物、防护罩和地板。只有瓶子在其中移动，而且溢出现象很少见。
+每个帧窗口仍然会成为 VLM 的视觉环境，因此模型的大部分计算都会重新读取看起来与之前的帧完全一样的区域。这种 VLM 处理是已部署的视觉 AI 智能体的主要运行时成本驱动因素之一，也是 Adaptive EVS 所追求的成本。
+图 3：四个场景，其中大多数帧重复之前的帧。自适应 EVS 会将 VLM token用于活动，而非等待
+自适应电动汽车在工作流中的变化
+动态剪枝。使用余弦相似性将每个分块与上一帧进行比较；在到达语言模型之前，会丢弃未改变的分块。
+事件感知批处理。Token 保留表示活动：超过 70% 的片段会被批处理为事件，低于 30% 的片段会被丢弃或刷新，其余片段会正常运行。
+图 4：大多数帧都会重复之前的帧。自适应 EVS 仅保留更改的补丁，删除安静的帧，保持事件，VLM 的答案在部分token上保持不变
+性能影响
+在运行 Cosmos 3 Super FP8 的 NVIDIA RTX PRO 6000 Blackwell 上，自适应 EVS：
+将警报上下文化延迟从 1021 毫秒降低到 844 毫秒，同时同样减少 token 使用量。
+并发实时 VLM 流数量增加 46%，从 13% 增加到 19%。
+对 60 分钟视频进行总结的时间大约缩短了一半，VLM 输入token减少了 80%。
+结果因场景运动、数据块长度和相似性值而异；在选择生产默认设置之前，对具有代表性的素材进行基准测试。
+当 VLM 读取多帧并产生简短响应时，自适应 EVS 非常有用，例如密集字幕、长视频摘要和警报验证。它对于几帧的长输出优势较小，在 RT-VLM 容器内运行，而不是针对远程端点运行，并且是可选的。在 override.env 中启用该功能，然后对具有代表性的视频片段的准确性、吞吐量和延迟进行基准测试：
+VIA_EVS_SESSION=true
+VLM_VIDEO_PRUNING_RATE=0.5 # 0.0 to 1.0; higher prunes more
+VLLM_EVS_SIMILARITY_THRESHOLD=0.2
+成本影响：为团队带来哪些变化
+通过多工作流应用的自然语言合成减少集成工作量。
+减少警报、搜索、总结、报告和问答等基础设施的重复性。
+通过修剪不变的视觉区域来提高 GPU 效率。
+跳过平淡无奇的视频，从而降低总结和事件审查延迟。
+通过增量增量进行更轻松的扩展，重复使用正在运行的部署。
+这些变化共同减少了前期开发工作，以及在各种环境和应用中使用 VLM 处理视频所需的 GPU 工作。
+VSS 3.3 入门
+克隆 VSS Blueprint 资源库，并查看包含 3.3 技能的分支。
+在编码智能体的标准技能目录中安装 VSS 技能。
+描述所需的智能体，包括视频源、工作流和部署限制，或者说“构建视觉智能体”以获取指导。
+查看架构图和_builds/ <name>/override.env，尤其是 GPU 布局、模型端点、端口、存储和安全边界。
+对于 RT-VLM 工作负载，启用自适应 EVS，调整剪枝率，并对代表性视频的准确性、吞吐量和延迟进行基准测试。
+在具有身份验证、TLS、速率限制和外部控制的可信隔离网络上进行部署。
+设置命令示例
+git clone https://github.com/NVIDIA-AI-Blueprints/video-search-and-summarization.git
+cd video-search-and-summarization
+请您的编码智能体安装以下技能：
+Read skills/README.md and every SKILL.md under skills/. Install each skill for this host
+using the standard skills directory, symlinking rather than copying so a git pull keeps
+them current.
+安装技能后，您可以从以下提示开始：
+Build a VSS vision agent that combines alert verification, natural-language video search,
+and hourly summarization for my warehouse cameras. Reuse existing Kafka and Elasticsearch
+services where possible, and produce a deployment plan before running Docker Compose.
+深入了解
+克隆 VSS Blueprint 资源库
+安装VSS 智能体技能
+使用上面的示例提示，在您自己的摄像头上试用 Build Vision Agent 技能
+标签
+计算机视觉/视频分析 | 制造业 | 零售/ 消费品 | 智慧城市/ 空间 | Cosmos | Metropolis | Nemotron | 中级技术水平 | V]]></content:encoded>
+      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>何时使用“编码-预填充-解码”解耦技术来加速多模态模型服务</title>
+      <link>https://developer.nvidia.cn/blog/when-to-use-encode-prefill-decode-disaggregation-to-accelerate-multimodal-model-serving/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/when-to-use-encode-prefill-decode-disaggregation-to-accelerate-multimodal-model-serving/</guid>
+      <pubDate>Wed, 09 Sep 2026 13:31:04 +0800</pubDate>
+      <description>编码 – 预填充 – 解码 (EPD) 分解是一种适用于多模态模型的推理优化技术，可将</description>
+      <content:encoded><![CDATA[Computer Vision / Video Analytics
+English中文
+When to Use Encode-Prefill-Decode Disaggregation to Accelerate Multimodal Model Serving
+Sep 09, 2026
+By Jesse Gu, Ryan McCormick and Akshatha Kamath
+Discuss (0)
+L
+T
+F
+R
+E
+AI-Generated Summary
+NVIDIA Dynamo implements encode-prefill-decode (EPD) disaggregation to separate vision encoding from LLM prefill and decode stages for multimodal inference.
+EPD disaggregation delivers up to 5x faster time to first token and 7x faster end-to-end response time for image-heavy prompts, short-to-medium outputs, and quantized mixture-of-experts models.
+Three encoder placement topologies exist: aggregated serving, colocated encoder workers sharing GPUs with prefill-decode workers, and disaggregated encoder workers on a separate lower-cost GPU tier connected via NVIDIA Inference Transfer Library (NIXL).
+Benefits depend on input media load, output sequence length, model size and precision, and traffic mix; gains shrink when decode dominates latency or when large dense models reduce the vision encoder's share of compute.
+In mixed text and multimodal traffic, EPD reduces mean TTFT for text requests by 42.2% and for image requests by 30.8% by eliminating head-of-line blocking.
+Quantizing LLM weights to NVFP4 while keeping the vision encoder in BF16 increases colocated EPD goodput from 1.78x to 2.64x over aggregated serving.
+Next Steps
+Follow the ai-dynamo/dynamo GitHub guide to reproduce the EPD disaggregation experiments.
+Enable parallel media decoding to move download and decode out of the worker and into the Dynamo front end.
+Use embedding cache to store and reuse computed embeddings for repeated media content.
+Apply multimodal KV routing to route requests sharing media to workers already holding relevant KV blocks.
+Powered by NVIDIA Nemotron. AI-generated content may summarize information incompletely. Verify important information. Learn more
+Encode-prefill-decode (EPD) disaggregation is an inference optimization technique for multimodal models that separates the vision encoder stage from the prefill and decode stages. It is most effective for image-heavy prompts, short-to-medium outputs, and quantized mixture-of-experts (MoE) models.
+This post shows when and how to use EPD disaggregation with NVIDIA Dynamo to achieve up to 5x faster time to first token (TTFT) and 7x faster end-to-end response time. The post also addresses the scenarios where EPD disaggregation is not recommended.
+Dynamo is an open source inference framework for serving AI models in distributed environments. It supports EPD disaggregation, separating these phases into independently scalable stages rather than running them together with tightly coupled scheduling and scaling patterns. Dedicated encoder workers can improve batching, memory efficiency, and overall throughput.
+Why is EPD disaggregation important?
+A multimodal request adds work before LLM prefill can begin. The serving stack must preprocess the media and run the vision transformer (ViT) to produce embeddings. In aggregated serving, vision encoding, LLM prefill, and decode all share one worker and one scheduling domain. This simple design works well when media processing accounts for only a small portion of the workload.
+Figure 1. TTFT breakdown across single-image, multi-image, and video requests, separated into media preprocessing, ViT forward and projection, and LLM prefill
+The balance changes as requests contain more images or video. Vision encoding can take hundreds of milliseconds or longer. Because encoder and LLM work share the same GPU, a media-heavy request can delay its own prefill and contend with concurrent prefill and decode work. In contrast, under mixed traffic, text-only requests may also wait behind multimodal requests even though they do not require vision encoding.
+Dynamo implements EPD serving by separating the encoder and PD worker roles without fixing their hardware placement. Encoder workers produce vision embeddings, while PD workers consume those embeddings and run the LLM. This separation allows the stages to batch, schedule, and scale independently. Figure 2 compares aggregated and EPD serving, with encode workers passing embeddings to PD workers through NVIDIA Inference Transfer Library (NIXL).
+Figure 2. Aggregated and EPD request flows in Dynamo. EPD separates encode execution from the PD workers and transfers embeddings through NIXL
+Encode disaggregation can reduce TTFT and increase same-SLO goodput only in certain scenarios. The encode work being isolated must be large enough to offset worker coordination and embedding transfer overhead. Encode workers may share the PD GPUs or run on a separate GPU tier, leading to different placement options. Here, we explore the different placement options for the encode worker and the benefits they yield under various scenarios.
+Three encode placement topologies
+Figure 3 compares aggregated serving with the two encoder disaggregated topologies, colocated and disaggregated:
+Aggregated: Each GPU runs a single aggregated worker whose scheduler manages vision encoding, LLM prefill, and decode as part of the same request lifecycle.
+Colocated encoder: Each GPU runs one or more encoder workers alongside one PD worker. This allows the workers to share GPU compute while maintaining separate request queues and batching. On a homogeneous cluster, Colocated Encoder is generally the better fit. The vision encoder is lightweight relative to the LLM, so reserving an entire same-class GPU for encoder work can leave much of that GPU underutilized. Colocation separates the workers without dedicating a GPU exclusively to the encoder.
+Disaggregated encoder: Disaggregated Encoder becomes attractive when the cluster includes a lower cost GPU tier better matched to encoder work while the primary GPU tier hosts the PD workers. Dynamo transfers the resulting vision embeddings to the PD tier through NIXL. In our test environment, two NVIDIA RTX 6000D GPUs ran the encoder workers, while four N]]></content:encoded>
+      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>前沿推理触手可及：如何在 NVIDIA Jetson 上部署和优化模型</title>
+      <link>https://developer.nvidia.cn/blog/frontier-reasoning-reaches-the-edge-how-to-deploy-and-optimize-models-on-nvidia-jetson/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/frontier-reasoning-reaches-the-edge-how-to-deploy-and-optimize-models-on-nvidia-jetson/</guid>
+      <pubDate>Fri, 04 Sep 2026 09:21:04 +0800</pubDate>
+      <description>在边缘运行推理和代理式 AI 比以往更加困难。直到最近，能够进行多步骤推理的模型还过于庞大，无法在边缘硬件上本</description>
+      <content:encoded><![CDATA[Edge Computing
+English中文
+Frontier Reasoning Reaches the Edge: How to Deploy and Optimize Models on NVIDIA Jetson
+Sep 04, 2026
+By Khalil BenKhaled, Aditya Sahu and Chitoku Yato
+Discuss (0)
+L
+T
+F
+R
+E
+AI-Generated Summary
+Compact open models released in 2026 now deliver reasoning and agentic capabilities that previously required large data center systems, and NVIDIA Jetson can run them locally at the edge.
+Nemotron 3.5 Lightning uses a mixture-of-experts architecture with 30 billion total parameters but activates only 3 billion per token, while Qwen3.8-27B is a dense model activating all 27 billion parameters, making each suited to different agent workloads.
+NVFP4 quantization reduces the work and memory required for model operations, and speculative decoding generates multiple accepted tokens per verification step; together they deliver up to 6.28x decode throughput speedup over BF16 on Jetson.
+The fastest speculative decoding configuration differs by model: Nemotron 3.5 Lightning performs best with DSpark, while Qwen3.8-27B performs best with DFlash2, so developers should test methods and draft checkpoints with their target model.
+Application-level validation with representative prompts is essential because throughput varies by workload category, and general benchmarks cannot confirm whether a checkpoint preserves behavior critical to specific data.
+Next Steps
+Visit the Jetson AI Lab Models page to explore models, benchmark results, recommended recipes, and performance comparisons across Jetson platforms.
+Review the running LLMs and VLMs on Jetson tutorial for hands-on deployment guidance.
+Explore the getting started with speculative decoding tutorial to implement optimization techniques on popular frameworks.
+Powered by NVIDIA Nemotron. AI-generated content may summarize information incompletely. Verify important information. Learn more
+Running reasoning and agentic AI at the edge has been harder than it needs to be. Until recently, models capable of multi-step reasoning were too large to run locally on edge hardware. Developers building agents have had to route inference through a data center, adding network dependency, increasing costs, and exposing data that may need to stay on device.
+That constraint is lifting. Several model families released throughout the summer have collectively marked a turning point for edge AI. This new generation of compact open models now delivers reasoning and agentic capabilities that required large data center systems only a few months ago, and NVIDIA Jetson can run them today.
+This could power in-cab assistants, real-time anomaly detection, and robots working in harsh or remote environments. On-site experts could spend less time troubleshooting, and critical systems could keep running when connectivity is limited or unavailable.
+This post walks through what you need to know to deploy this new generation of open models on Jetson, using Nemotron 3.5 Lightning and Qwen3.8-27B as examples. You’ll learn what to look for when comparing model architectures, how to apply inference optimization techniques to get the most out of your hardware, and how to validate the configuration for your workload.
+Specifically, this post answers the following developer questions:
+How do you choose a reasoning model for Jetson?
+How do NVFP4 quantization and speculative decoding improve inference performance?
+How do you serve Nemotron 3.5 Lightning and Qwen3.8-27B with vLLM?
+How do you validate the configuration for your application?
+Figure 1, below, shows this shift. It plots the Artificial Analysis Intelligence Index by model size and release date. Open models released in 2026 now reach scores similar to leading models from 2025, while using far fewer parameters.
+Figure 1. Edge-capable 2026 models (green) reach intelligence scores comparable to 2025 frontier models at a fraction of the parameter count
+How do you choose a reasoning model for Jetson?
+Better training methods and more efficient architectures are driving this change. For example, distillation transfers some of Nemotron 3 Ultra’s capabilities into the smaller Nemotron 3.5 Lightning model. Different architectures also create different tradeoffs in capability, memory use, and generation speed.
+Qwen3.8-27B is a dense model, so it activates all 27 billion parameters for each token. Nemotron 3.5 Lightning uses a mixture-of-experts (MoE) architecture. It has 30 billion total parameters but activates only 3 billion for each token. This makes the two models suitable for different types of workloads.
+These differences become especially important for long-running agents. For example, an agent can monitor a system using live sensor data and device logs, take approved corrective actions, verify the results against predefined tests, and escalate to an expert only when needed. All of this runs locally at the edge without an internet connection, keeping latency low.
+Nemotron 3.5 Lightning is a good fit for these response-heavy workflows, where faster token generation can shorten the overall process. Qwen3.8-27B is a better fit for tasks that require fewer, harder decisions and allow the agent to spend more time generating each response.
+Benchmark both models on the decisions, tools, and response patterns required by your application before selecting one.
+On Jetson, these agent loops can run next to the sensors and systems they work with. You can deploy models locally through popular frameworks, including vLLM and llama.cpp, so the reasoning loop does not depend entirely on the data center.
+Gemma 4 E4B is a strong starting point for Jetson Orin Nano. For Jetson AGX Orin and Jetson AGX Thor, Nemotron 3.5 Lightning and Qwen3.8-27B are strong options. These model families have high-quality quantized checkpoints and optimized deployment options across popular inference engines.
+How do you optimize reasoning-model inference on Jetson?
+Two complementary techniques can improve inference performance: NVFP4 quantization reduces the work and m]]></content:encoded>
+      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>构建面向大规模 VLA 的端云协同后训练闭环：使用 verl-vla 统一数据采集、微调与强化学习</title>
+      <link>https://developer.nvidia.cn/blog/build-large-scale-vla-cloud-edge-post-training-loop-with-verl-vla/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/build-large-scale-vla-cloud-edge-post-training-loop-with-verl-vla/</guid>
+      <pubDate>Tue, 01 Sep 2026 08:41:01 +0800</pubDate>
+      <description>随着 NVIDIA Isaac GR00T、PI0.5 等大规模视觉—语言—动作（VLA）</description>
+      <content:encoded><![CDATA[机器人
+构建面向大规模 VLA 的端云协同后训练闭环：使用 verl-vla 统一数据采集、微调与强化学习
+2026年 9月 1日
+作者：刘锦程, 张瑞, 王宇杰, 李涛, 许晨超, 梁潇, 张伟华 和 申意
+W
+W
+Email
+随着 NVIDIA Isaac GR00T、PI0.5 等大规模视觉—语言—动作（VLA）模型不断发展，机器人策略开始具备更强的多模态理解与跨任务泛化能力。但要将这些能力转化为稳定的任务表现，开发者仍需要持续完成数据采集、模型微调、策略评测和强化学习后训练。如何将这些环节组织为可持续迭代的闭环，成为大规模 VLA 落地的关键挑战。
+verl-vla 是一个构建在 verl 之上的开源 VLA 后训练框架，面向这一需求，将真实机器人、仿真环境、遥操作设备和计算资源组织为统一闭环。本文将介绍其统一架构，以及它如何通过分布式训练集群、基于 Web 的数据采集和可组合 workflow，打通数据采集、微调、评测与强化学习，并以可复现 recipe 加速 VLA 落地。
+在这一演进中，NVIDIA 与 verl-vla 社区围绕“策略模型—仿真环境—强化学习 recipe”开展协作：将 Isaac GR00T 接入统一训练与评测接口，将 Isaac Lab Arena 纳入可跨节点调度的环境层，并将 RECAP和DSRL 等强化学习方法落地为可复现的在线后训练路径。这些开源贡献让开发者能够在同一框架内完成从 GPU 并行仿真、数据采集到 VLA 适配和策略优化的闭环。
+从本地流程到端云协同：VLA 后训练为何需要新基础设施？
+机器人学习长期围绕本地流程展开：开发者在机械臂旁采集示范，在本地工作站训练策略，再将模型部署回机器人。对于 ACT、Diffusion Policy 等规模可控的策略，机器人、数据、模型与 GPU 通常位于同一环境，数据采集、模仿学习、部署和人类干预能够快速迭代。
+但当模型演进至大规模 VLA，这种本地闭环开始面临新的约束。模型推理与微调通常依赖云端 GPU 或多节点集群，高保真仿真环境也可能运行在独立服务器上，真实机器人和遥操作设备则留在端侧。同时，后训练还需适配不同环境、输入设备和训练范式，包括监督微调、纠错数据再训练以及离线、在线强化学习。若每次切换其中一项都重新搭建流程，工程成本很快会超过算法本身。
+因此，面向大规模 VLA 的后训练，需要的不是若干彼此割裂的工具，而是一套统一的端云系统，在同一闭环中完成数据采集、策略优化与评测。下图展示了 verl-vla 围绕这一目标构建的统一架构。
+图 1. verl-vla 的端云协同 VLA 后训练统一架构
+Workflow 编排数据采集、微调和强化学习流程，TrainCluster 统一调度训练、rollout、环境交互与资源；模型、仿真器、真实机器人和遥操作设备可按需接入同一后训练闭环。
+跨越端云与异构资源的统一训练集群：TrainCluster
+正如前文所述，端云场景下，资源分散是 VLA 后训练首先面对的问题。模型、环境、训练任务和人类输入不再共享单一运行环境，资源的部署、调度与协同也随之成为每个流程必须处理的复杂性。要解决这一问题，首先需要将分散的资源聚合为一个统一系统。TrainCluster 正是 verl-vla 为此构建的执行底座。
+如图 1 所示，TrainCluster 将训练、rollout、环境交互、评测、数据记录和 checkpoint 管理收敛为统一接口。上层 workflow 只需描述当前阶段的操作，无需直接处理 Ray、资源池或模拟器进程；TrainCluster 则根据集群配置启动所需 worker、调度资源并管理其生命周期。资源按角色而非位置组织：环境 worker 可以运行在端侧或仿真节点，rollout worker 可以与训练同机或部署在独立 GPU 上，actor worker 则可扩展至多卡、多节点集群。数据采集、评测和在线强化学习只需组合各自所需的角色。
+start()、record()、rollout()、train()、eval() 和 shutdown() 等 API 将这些能力以一致方式暴露；在训推分离部署中，TrainCluster 还负责训练模型与 rollout 模型之间的权重同步。开发者可以先在单机验证流程，再按需将环境、rollout 和训练扩展至不同节点，而无需为新的部署方式重新实现后训练逻辑。
+面向端云分布式场景的 Web 数据采集与人类干预
+TrainCluster 将分散的计算与环境资源组织为统一系统，但人类参与的数据采集仍面临设备与环境分离的问题：操作者的键盘、游戏手柄或 XR 控制器等遥操设备连接在本地，而环境可能运行在云端仿真器或端侧机器人上。传统遥操作将输入设备直接绑定到环境进程，难以适应这种跨设备、跨网络的场景。
+为此，verl-vla 在环境侧启动 Web 服务，操作者可从任意设备打开遥操作界面，并接入自己的本地输入设备。无论环境运行在云端的 LIBERO、Isaac Lab Arena，还是连接到端侧机器人，操作者都能通过一致界面观测状态、发送控制指令并记录轨迹。遥操作适配策略负责将设备信号映射为具体环境动作，因此接入新环境时只需补充适配逻辑，无需重建设备连接、Web 可视化或数据采集链路。图 2 展示了这一统一 Web 界面在不同环境中的遥操作体验。
+图 2. 基于 Web 的统一遥操作界面。同一套浏览器交互界面可复用于 LIBERO、Isaac Lab Arena 和端侧机器人环境，操作者可从任意设备接入本地输入设备，完成状态观测、遥操作与轨迹记录。
+端云场景下的 DAgger 也需要新的交互方式。本地小模型能够高频推理，可逐步用遥操作动作替换模型动作；而大规模 VLA 的推理和端云通信存在延迟，实际部署通常以 action chunk 保持端侧执行平滑。verl-vla 因而采用轨迹级控制权切换：如图 3 所示，操作者可随时中断自主执行，插入任意长度的恢复或纠正轨迹，再将控制权交还给策略。完整轨迹及其控制状态会被统一记录，并进入后续微调与强化学习 workflow。
+图 3. 端云场景下的轨迹级人类干预。 云端策略生成并下发 action chunk，端侧自主执行；操作者可在任意时刻中断执行，插入任意长度的恢复或纠正轨迹，再将控制权交还给策略。
+以 Workflow 统一编排完整后训练流程
+TrainCluster 统一端云资源，Web 环境循环统一数据采集与人类干预；而 Workflow 则将这些能力编排为完整的后训练流程。它定义各阶段的执行顺序与数据流转，TrainCluster 负责资源调度和 worker 生命周期，Trainer 专注于算法更新，从而将流程编排、分布式执行与算法实现解耦。
+RECAP recipe 展示了这一机制：它复用已有的评测、轨迹采集、SFT 训练和 rollout 能力，依次完成评测、数据收集、return 计算、value model 训练、advantage 标注与策略更新。RECAP 特有的部分集中在 return、advantage 及 value model 的数据处理，其余能力均由已有组件提供；Workflow 则将这些阶段串联为可执行、可恢复的迭代过程。
+当模型和环境完成一次适配后，开发者可以在数据采集、微调、评测与不同强化学习 workflow 之间传递数据、模型与 checkpoint，并按需编排新的后训练流程。实现类似 RECAP 的新算法时，只需补充算法特有的数据流与少量逻辑，无需重复集成端云基础设施。
+以细粒度可复现 Recipe 打通具身落地的最后一公里
+统一基础设施解决了流程搭建问题，但开发者仍需要知道：面对具体模型、环境和后训练目标，应如何选择配置并复现结果。verl-vla 将模型、环境、数据、资源拓扑、训练流程和评测协议固化为端到端 recipe；开发者可以直接运行参考配置，也可以在同一 workflow 中替换自己的模型、环境或算法。
+下表列出了当前已验证的代表性 recipe。它们覆盖从 Web 遥操作与示范采集、监督微调，到 RECAP、DSRL 等强化学习后训练流程。
+Recipe模型与环境流程参考结果
+ACT Quick StartACT / LIBERO Spatial Task 0Web 采集 demonstration → SFT → TD3+BC成功率约从 40% 提升至 80%
+PI0.5 SFTPI0.5 / LIBERO Spatial监督微调与全任务评测10 个任务共 100/100 成功，成功率 100%
+PI0.5 RECAPPI0.5 / LIBERO-10 Task 810 条 demonstration → 3 轮 RECAP16% 提升至 46%；相同数据池的 plain SFT 为 12%
+Isaac GR00T RECAPIsaac GR00T / Isaac Lab Arena GR1两节点端云集群上的一轮 RECAP长程任务成功率 12% 提升至 34%
+PI0.5 DSRLPI0.5 / LIBERO Spatial在线 DSRL Task 9：60%→82%；Task 2：74%→88%
+Isaac GR00T DSRLIsaac GR00T / Isaac Lab Arena LIBERO冻结基础 VLA，在线优化轻量 steering 模块Arena LIBERO Spatial Suite：10 个任务平均提升15.2%
+这些 recipe 为不同规模的 VLA、不同环境和不同后训练范式提供了可直接复用的起点，帮助开发者更快完成从环境接入到策略验证的闭环。
+上图展示了 Isaac GR00T 使用 DSRL 方法在 Isaac Lab Arena LIBERO Spatial Suite 上的在线后训练效果。该 recipe 冻结基础 VLA 模型，仅通过在线 reward 优化轻量 steering 模块，在 10 个空间操作任务上实现了平均 15.2% 的成功率提升。这一结果验证了在不重训 GR00T 基础模型的前提下，借助 verl-vla 的端云协同闭环和 Isaac Lab 仿真器， 强化学习后训练持续改进策略表现的可行性。
+NVIDIA 与 verl-vla 共建：打通策略、仿真与强化学习闭环
+这次合作围绕 VLA 后训练的三个关键层次补齐能力：新的 VLA Policy Model、GPU 并行高保真仿真环境，以及轻量强化学习 recipe。三者通过 verl-vla 的统一接口独立接入，并可组合成端到端后训练工作流。
+Isaac Lab Arena：连接社区具身智能 Benchmark 生态
+在环境侧，Isaac Lab Arena 被集成到 verl-vla。它基于 NVIDIA Isaac Lab，提供 GPU 并行、高保真仿真，并由社区持续建设覆盖不同机器人、场景与技能的具身智能 benchmark。
+所有基于 Isaac Lab Arena 构建的社区具身智能 benchmark，都可受益于 verl-vla 的环境接入、并行 rollout、数据记录、评测与后训练流程。随着社区贡献新的场景、机器人和任务，一次集成即可持续扩展 benchmark 覆盖面。
+Isaac GR00T：新的 VLA Policy Model
+合作将 Isaac GR00T 作为新的 VLA Policy Model 接入 verl-vla，支持在 LIBERO 和 Isaac Lab Arena 中完成微调、评测与强化学习后训练。
+开发者因此可以在统一接口下复用 Isaac GR00T checkpoint，并按需组合不同环境、训练流程和 GPU 资源，无需维护独立脚本。
+RECAP/DSRL：新的 VLA 强化学习 Recipe
+在算法侧，合作将 RECAP（RL with Experience and Corrections via Advantage-conditioned Policies）和 DSRL（Diffusion Steering via Reinforcement Learning）引入 Isaac GR00T 与 PI0/PI0.5 的 Isaac Lab Arena pipeline。RECAP 结合策略自主执行经验与人工纠正数据，通过 return 和 advantage 信号训练 advantage-conditioned policy，使模型更倾向于复用高质量动作并从失败中持续改进。DSRL 保留基础 VLA 的既有能力，只训练轻量 steering 模块，并通过在线 reward 优化动作。
+NVIDIA 与 verl-vla共同合作把数据采集、策略评测和分布式后训练串成可复现 recipe，通过GPU 并行仿真持续加速基础策略模型的训练优化。通过这些工作，Isaac GR00T、Isaac Lab Arena 、RECAP和 DSRL 在 verl-vla 中形成可复用组合。社区开发者可以从现有 checkpoint 和仿真任务出发，在同一套 API 下完成评测、数据收集、微调和强化学习，并继续扩展新模型、新环境与新 recipe。
+verl-vla v0.1.0 正式发布
+verl-vla v0.1.0 现已正式发布。作为构建在 verl 之上的统一 VLA 后训练框架，它让模型、环境与训练算法能够独立接入、按需组合，并贯通从人类示范和监督微调，到评测、强化学习与人类干预的完整后训练生命周期。
+当前版本已支持 ACT、Gaussian Actor、PI0.5 和 Isaac GR00T 等策略模型，覆盖 LIBERO 与 Isaac Lab Arena 环境，并提供 SFT、SAC 风格 off-policy 训练、DSRL 和 RECAP 等后训练流程。开发者还可通过键盘、游戏手柄或 XR 控制器进行遥操作与干预，并通过浏览器实时观察环境状态与执行过程。
+接下来，我们将继续扩展模型、环境、输入设备、后训练方法和端到端 recipe。其中，将真机训练纳入统一的端云后训练闭环，是后续的重要方向：让真实机器人能够与云端推理、数据采集、人类干预和持续优化更紧密地协同。欢迎访问 verl-vla GitHub 仓库 和项目文档，体验现有]]></content:encoded>
+      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>使用 NVIDIA FLARE 构建联邦多模态 AI 工作流</title>
+      <link>https://developer.nvidia.cn/blog/building-federated-multimodal-ai-workflows-with-nvidia-flare/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/building-federated-multimodal-ai-workflows-with-nvidia-flare/</guid>
+      <pubDate>Wed, 19 Aug 2026 10:50:47 +0800</pubDate>
+      <description>现代视觉语言模型 (VLM)可以支持视觉问答、字幕和图像文本推理等任务。然而，在实践中，调整这些模型所需的数据</description>
+      <content:encoded><![CDATA[数据科学
+English中文
+使用 NVIDIA FLARE 构建联邦多模态 AI 工作流
+2026年 8月 19日
+作者：Ziyue Xu, Holger Roth, Zhihong Zhang 和 Peter Cnudde
+W
+W
+Email
+现代视觉语言模型 (VLM)可以支持视觉问答、字幕和图像文本推理等任务。然而，在实践中，调整这些模型所需的数据可能会分布在无法集中其原始记录的机构或组织之间。
+联合学习提供了一种跨这些数据本地站点协调训练的方法。对于 VLM 而言，挑战不仅仅在于编排。站点可能会提供不同的任务或模态组合，并且模型更新可能会大到足以让网络带宽和服务器内存捉见肘。
+本文将重点介绍联邦多模态 AI 工作流的两个设计决策：应通过网络实现何种模型状态，以及应如何高效地进行传输和聚合？它展示了 NVIDIA FLARE 如何协调跨站点的联邦训练，以及如何通过外部化、张量流和磁盘支持的聚合来处理大型模型更新。
+这些设计问题也适用于统一多模态模型 (UMM) ，这些模型支持共享架构中的多种模式和任务。FedUMM，通过 William & Mary 和 NVIDIA 合作开发的，提供了一个具体示例，即在冻结的多模态主干上联合轻量级适配器。
+FedUMM 由 NVIDIA 学术资助计划提供支持，并在 TheWebConf 2026 的 FL+ FM 研讨会上获得了杰出学生论文奖。
+为什么 VLM 难以联合？
+在集中式视觉语言实验中，图像、描述、视觉问答示例和生成提示可以输入一个训练工作流。在联合设置中，这些示例分布在具有不同数据、任务组合和操作限制的站点之间。
+这会产生两个工程问题。首先，站点可能会基于不同的任务或模态组合进行训练，因此工作流必须定义每个客户端的更新内容以及这些更新的组合方式。其次，在服务器内存中序列化、传输和保留完整模型更新的成本可能很高。
+因此，第一个决定是联合对象。有些方法可以交换提取的知识，而不是模型权重。另一些则会冻结预训练主干，仅聚合轻量级可训练组件。CreamFL 展示了第一种方法，而 FedCLIP、FedPIA 和 FedUMM 则展示了第二种方法。当需要更大规模的更新时，系统还必须支持流式传输和内存高效聚合。
+NVIDIA FLARE 是用于联邦学习和协作计算的开源、可扩展 Python SDK 和框架,可以支持参数高效型和全模型通信模式。
+图 1 显示了常规工作流程。站点会在本地保留不同的图像、文本和提示词组合，而服务器则会协调训练并汇总经批准的模型更新。大型对象外部化、张量流和磁盘支持的聚合有助于管理更大的负载。
+图 1. 采用 NVIDIA FLARE 的联邦多模态 AI 工作流
+跨客户协调培训
+每个 NVIDIA FLARE 作业都将全局协调与本地执行分离开来。服务器会安排对更新进行四舍五入和聚合，而每个客户端会根据其本地数据进行训练或评估。特定于站点的预处理、提示构建和批处理仍保留在客户端内部。
+NVIDIA FLARE Recipe API 提供了一个简洁的起点。FedAvg recipe 将模型与客户端训练脚本配对。同样的方法可以在仿真中运行，也可以在实际调配的多站点部署中运行。
+在实现模型之前，请定义客户端更新合同：哪些仍然是本地的，哪些可能会离开站点，每个客户端可以更新哪些模型组件，以及哪些指标会返回到服务器。当客户端更新不同的模型组件时，合同还应指定如何组合这些组件级更新。
+高效移动和聚合大型模型更新
+联邦 VLM 训练的一种常见基准方法是微调和聚合整个模型参数。这将导致大规模模型更新。随着许多客户端加入联合，它们会产生两种不同的内存压力：序列化和传输一次更新，以及在聚合期间在内存中保留多个客户端更新。NVIDIA FLARE 支持多种功能来应对这一挑战。
+外化大型对象
+NVIDIA FLARE 可以使用轻量级引用替换消息中的大型对象，并单独传输底层数据。这样可以使控制消息保持较小，并支持超过普通序列化消息限制的有效载荷。内置分解器涵盖 PyTorch 张量、NumPy 数组和常见的 FLARE 结构；自定义分解器仅适用于应用程序特定的对象类型。
+流张量
+对于 PyTorch 工作流，FLARE Tensor 下载器使用基于拉取的协议逐步流式传输张量。一次仅对请求的数据块进行序列化，从而减少模型分发期间的峰值内存。可以调整块大小，以平衡每个块的请求开销和内存开销。TensorFlow 工作流使用传统的序列化路径。
+将聚合卸载到磁盘
+流式传输可降低传输过程中的内存压力，但服务器可能仍需要在聚合过程中保留多个客户端更新。这会导致服务器的峰值内存随客户端数量呈线性增长。在 NVIDIA FLARE 2.8.0 中，张量磁盘卸载会将传入的 PyTorch FedAvg 更新写入临时 safetensors 文件，并根据需要进行加载，从而防止 CPU 内存线性增长。
+这些机制补充了基于适配器的训练的有效载荷减少，从而实现了全模型训练、更大的适配器或与许多客户端的联邦学习。
+有关测试的配置示例，请参阅 NVIDIA FLARE Recipe API、FLARE Tensor 下载器 和 Tensor 磁盘卸载文档。
+使用 FedUMM 在冻结的 VLM 上联合轻量级适配器
+FedUMM 提供了一个具体示例，用于在 NVIDIA FLARE 中最大限度地减少跨网络的内容。每个模拟客户端都保留了一个冻结的 BLIP 主干，并在本地训练 LoRA 适配器。NVIDIA FLARE 负责协调轮次，并仅汇总适配器更新。FedUMM 专为通用性而设计，具有适用于视觉、音频和文本的模态特定编码器，而其目前的实验侧重于视觉语言。
+所报告的实验在多达 16 个客户端的 Dirichlet 控制异构下评估 VQA v2 和 GenEval。在对 8 个客户的比较中，与全模型 FedAvg 相比，仅使用适配器的联合可将每个客户的通信从每轮 28.6 GB 减少到 0.094 GB，并将 VQA v2 提高了 0.7 个百分点。在这两个基准测试中，八个客户端的性能仍占集中式参考的 97% 左右 (图 2) 。
+图 2. FedUMM 在冻结的 BLIP3o 主干上训练 LoRA 适配器，并且只聚合可训练的组件
+评估使用模拟站点、合成分区和公共通用域基准。它并不建立临床表现或正式的隐私保证；它表明原始训练数据仍然是模拟联邦工作流程中的本地数据。
+通过仅交换小型 LoRA 适配器，FedUMM 从源头上减轻了系统负担。并非每个 AI 工作流都能做到这一点。当客户端必须发送更大的更新时，张量流可降低传输过程中的内存压力；当服务器必须聚合来自许多客户端的更新时，磁盘支持的聚合会减少必须在内存中保留的数据量。
+用于设计联合多模态 AI 工作流的清单
+在设计联合多模态工作流时，请考虑每个客户端应贡献的内容，以及这些更新将如何在系统中进行。以下检查清单总结了平衡模型质量、通信成本和系统内存需求的关键决策。
+定义更新合同：确定哪些内容保持本地状态、每个客户端发送哪些内容以及如何组合更新。
+更大限度地减少负载：尽可能交换轻量级适配器，仅在任务需要时更新全模型。
+选择更新的移动方式和聚合方式：使用外部化和张量流处理大型内存更新，以及在聚合多个更新超过服务器内存时在服务器上卸载磁盘。
+端到端评估：测量模型质量以及通信、运行时、内存使用情况、数据异质性和故障。
+开始构建联邦多模态 AI 工作流
+首先，为您的工作流程定义更新合同：什么仍然是本地的，每个客户端可能返回的模型状态，以及哪些客户端应该为每个聚合做出贡献。使用 NVIDIA FLARE Recipe API 实施工作流，并在模拟中按照预期的客户端数量对其进行验证。
+接下来，选择与瓶颈相匹配的负载处理机制。使用large-object externalization和 FLARE Tensor Downloader用于大型模型更新，以及在服务器端聚合内存受到约束时张量磁盘卸载。
+如需了解基于适配器的具体示例，请阅读论文“FedUMM：A General Framework for Federated Learning with Unified Multimodal Models” (使用统一多模态模型进行联邦学习的通用框架)及其在NVIDIA FLARE 资源库中的实现。建立工作基准后，使用Auto-FL针对您自己的数据集和任务调整联邦实验。
+如需了解更多信息，请与我们一起参加 NVIDIA Flare Day 2026，这是一项免费的在线活动，旨在探索联邦学习在各行各业中的前沿应用。
+标签
+数据科学 | 智能体/生成式 AI | 边缘计算 | 学术/ 教育 | FLARE | 中级技术水平 | 最佳实践 | 深入了解 | AI 模型训练 | VLMs | 精选 | 联合学习
+关于作者
+Ziyue Xu 是 NVIDIA 的资深科学家。他的研究兴趣是图像分析和计算机视觉领域，在生物医学和临床成像中的应用。自 2007 年以来，他一直与其他研究人员和临床医生一起致力于医学人工智能。子跃于 2006 年获得清华大学学士学位， 2009 / 2012 年获得爱荷华大学硕士/博士学位。他是 IEEE 高级成员，也是《 IEEE 医学成像汇刊》（ TMI ）、《生物医学与健康信息学杂志》（ JBHI ）、《计算机医学成像与图形学》（ C MIG ）和《生物与医学计算机》（ CBM ）等期刊的副主编。
+查看 Ziyue Xu 所有文章
+Holger Roth 是 NVIDIA 的高级应用研究科学家，专注于医学成像的深度学习。在过去几年中，他一直与临床医生和学者密切合作，为放射应用开发基于深度学习的医学图像计算和计算机辅助检测模型。他拥有博士学位。来自英国伦敦大学学院。
+查看 Holger Roth 所有文章
+Zhihong Zhang 是一名软件工程师，在 NVIDIA 研究联邦学习框架。此外，他还开发了 F3 (眩光联邦框架) 和 FOBS (眩光对象序列化)。他在分布式系统和大数据处理方面拥有丰富的经验。加入 NVIDIA 之前，他曾在 PIXIA 和 AOL 从事连接和卫星图像处理工作。
+查看 Zhihong Zhang 所有文章
+Peter Cnudde 是 NVIDIA 联邦学习工程总监，他与客户、合作伙伴和研究团队合作，利用 NVIDIA FLARE 实现现实世界的联邦学习。他在构建分布式系统方面拥有 30 多年的经验。在加入 NVIDIA 之前，他曾担任雅虎工程副总裁，负责雅虎的大数据和机器学习平台。在职业生涯早期，他曾在 Alcatel 和 RF Micro Devices 等公司从事无线电信工作。他拥有比利时根特大学非电气工程硕士学位。
+查看 Peter Cnudde 所有文章
+Theme
+Light
+System
+Dark
+W
+W
+Email]]></content:encoded>
+      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>NVIDIA JetPack 7.2.1 新增代理式视频技能和 T3000 仿真</title>
+      <link>https://developer.nvidia.cn/blog/nvidia-jetpack-7-2-1-adds-agentic-video-skills-and-t3000-emulation/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/nvidia-jetpack-7-2-1-adds-agentic-video-skills-and-t3000-emulation/</guid>
+      <pubDate>Tue, 11 Aug 2026 12:00:00 +0800</pubDate>
+      <description>从机器人和智能视频分析到工业自动化、医疗健康、媒体处理和远程操作，视频是 NVIDIA Jetson 应用的核</description>      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>超越 VLA：世界动作模型如何重塑机器人操控</title>
+      <link>https://developer.nvidia.cn/blog/beyond-vlas-how-world-action-models-reshape-robot-manipulation/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/beyond-vlas-how-world-action-models-reshape-robot-manipulation/</guid>
+      <pubDate>Tue, 04 Aug 2026 09:00:00 +0800</pubDate>
+      <description>机器人领域的一个核心挑战是构建超越其训练演示的泛化策略。当物体形状、位置或照明发生变化时，在训练场景中取得成功</description>      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>NVIDIA 视频编解码器 SDK 13.1：零拷贝转码、AV1 B 帧和帧精确搜索</title>
+      <link>https://developer.nvidia.cn/blog/nvidia-video-codec-sdk-13-1-zero-copy-transcode-av1-b-frames-and-frame-accurate-seek/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/nvidia-video-codec-sdk-13-1-zero-copy-transcode-av1-b-frames-and-frame-accurate-seek/</guid>
+      <pubDate>Fri, 31 Jul 2026 08:13:02 +0800</pubDate>
+      <description>各行各业对高质量视频的需求持续加速，为从沉浸式串流体验到远程协作、生成式 AI 媒体工具和大规模内容交付等各个</description>      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>将上下文感知型视频 AI 智能体集成到企业工作流中</title>
+      <link>https://developer.nvidia.cn/blog/integrating-context-aware-video-ai-agents-into-enterprise-workflows/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/integrating-context-aware-video-ai-agents-into-enterprise-workflows/</guid>
+      <pubDate>Thu, 16 Jul 2026 09:03:35 +0800</pubDate>
+      <description>能够根据大量视频片段进行感知、推理和行动的视频分析 AI 智能体 必须与现有工作流程和应用集成，才能发挥作用。</description>      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>借助 NVIDIA DeepStream 9.1 技能构建多摄像头 3D 追踪应用</title>
+      <link>https://developer.nvidia.cn/blog/build-a-multi-camera-3d-tracking-application-with-nvidia-deepstream-9-1-skills/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/build-a-multi-camera-3d-tracking-application-with-nvidia-deepstream-9-1-skills/</guid>
+      <pubDate>Wed, 15 Jul 2026 16:00:00 +0800</pubDate>
+      <description>在大型空间中构建视频分析应用程序的开发者必须在同一物体在摄像头视图之间移动时对其进行跟踪。单摄像头 2D 追踪</description>      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>使用代理技能在一天内对 NVIDIA Cosmos 3 进行后训练</title>
+      <link>https://developer.nvidia.cn/blog/post-train-nvidia-cosmos-3-in-one-day-using-agent-skills/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/post-train-nvidia-cosmos-3-in-one-day-using-agent-skills/</guid>
+      <pubDate>Tue, 14 Jul 2026 09:00:00 +0800</pubDate>
+      <description>如果自主编码 AI 智能体 能够在几乎无需人工操作的情况下将您的视觉推理模型的准确率提高 90% 以上，那该多</description>      <source>NVIDIA 开发者技术博客</source>
+    </item>
+    <item>
+      <title>在 NVIDIA JetPack 7.2 中部署具有高显存效率的边缘代理就绪型 AI</title>
+      <link>https://developer.nvidia.cn/blog/deploy-agentic-ready-ai-at-the-edge-with-memory-efficiency-in-nvidia-jetpack-7-2/</link>
+      <guid isPermaLink="true">https://developer.nvidia.cn/blog/deploy-agentic-ready-ai-at-the-edge-with-memory-efficiency-in-nvidia-jetpack-7-2/</guid>
+      <pubDate>Mon, 01 Jun 2026 19:00:00 +0800</pubDate>
+      <description>随着 AI 智能体 从数字世界转向物理环境，他们可以轻松使用 NVIDIA Jetson，通过优化的内存和性能</description>      <source>NVIDIA 开发者技术博客</source>
+    </item>
+  </channel>
+</rss>

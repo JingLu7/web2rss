@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>添加网站订阅 · web2rss</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 640px; padding: 24px; }
+  h1 { font-size: 19px; }
+  label { display: block; margin: 14px 0 6px; font-weight: 500; }
+  .hint { font-size: 12px; color: #888; margin-top: 4px; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(128,128,128,.4); font: inherit; background: transparent; }
+  textarea { min-height: 64px; resize: vertical; }
+  .btns { margin-top: 22px; display: flex; gap: 10px; align-items: center; }
+  button { padding: 9px 20px; border-radius: 8px; border: 1px solid #4a7dff; background: #4a7dff; color: #fff; font-size: 14px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  a { color: #4a7dff; }
+  .notice { margin-top: 16px; padding: 12px; border-radius: 8px; background: #b7791f22; color: #b7791f; font-size: 14px; display: none; }
+  .error { margin-top: 12px; color: #c53030; display: none; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>添加网站订阅</h1>
+  <p class="hint">提交后系统会派一个 agent 用真实浏览器观察该网站,写出抓取脚本并产出 RSS,通常 2–10 分钟。填完可直接回主页等状态变化。</p>
+
+  <form id="f">
+    <label for="id">id(目录与 RSS 路径,可留空自动生成)</label>
+    <input id="id" name="id" pattern="[a-z0-9_-]{2,64}" placeholder="留空则从域名自动生成,如 gongkong" autocomplete="off">
+    <div class="hint">小写字母/数字/下划线/中划线,2–64 位,全站唯一</div>
+
+    <label for="title">站点名称(可选)</label>
+    <input id="title" name="title" placeholder="如:工控网" autocomplete="off">
+
+    <label for="url">网站 URL</label>
+    <input id="url" name="url" required type="url" placeholder="https://www.example.com/" autocomplete="off">
+
+    <label for="interest">关注的信息</label>
+    <textarea id="interest" name="interest" required placeholder="例:储能、电力电子相关的行业新闻;或:某板块的每日新增文章"></textarea>
+    <div class="hint">agent 依此在网站上定位正确的栏目/列表页</div>
+
+    <label for="exclude">不关注的信息(可选)</label>
+    <textarea id="exclude" name="exclude" placeholder="例:企业招聘、广告软文、论坛灌水"></textarea>
+
+    <label for="cats">分类(可选,每行一个:一级/二级)</label>
+    <textarea id="cats" name="cats" placeholder="工业视觉/3D视觉&#10;工业自动化"></textarea>
+    <div class="hint">二级可省略;一个站点可归多个分类</div>
+
+    <label for="tags">标签(可选,逗号分隔)</label>
+    <input id="tags" name="tags" placeholder="新闻站,中文" autocomplete="off">
+
+    <div class="error" id="err"></div>
+    <div class="btns">
+      <button id="go" type="submit">创建订阅</button>
+      <a href="/">← 回主页</a>
+    </div>
+  </form>
+
+  <div class="notice" id="done">
+    已提交!agent 正在观察站点并编写抓取脚本。<br>
+    <a href="/">回主页查看进度 →</a> (每 5 秒自动刷新,状态会翻转为 ready / failed)
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id)
+$('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault()
+  const btn = $('go')
+  btn.disabled = true
+  $('err').style.display = 'none'
+  try {
+    const res = await fetch('/api/subscriptions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        id: $('id').value.trim().toLowerCase() || undefined,
+        url: $('url').value.trim(),
+        title: $('title').value.trim(),
+        interest: $('interest').value.trim(),
+        exclude: $('exclude').value.trim(),
+        categories: $('cats').value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+          const [l1, l2] = l.split('/')
+          return { l1: l1.trim(), l2: (l2 || '').trim() }
+        }).filter((c) => c.l1),
+        tags: $('tags').value.split(/[,，]/).map((t) => t.trim()).filter(Boolean),
+      }),
+    })
+    const data = await res.json()
+    if (!res.ok) {
+      $('err').textContent = data.error || ('HTTP ' + res.status)
+      $('err').style.display = 'block'
+      btn.disabled = false
+      return
+    }
+    $('f').style.display = 'none'
+    $('done').style.display = 'block'
+  } catch (e) {
+    $('err').textContent = String(e)
+    $('err').style.display = 'block'
+    btn.disabled = false
+  }
+})
+// 自动把 URL 末段填进 id
+$('url').addEventListener('input', () => {
+  if ($('id').value) return
+  try {
+    const h = new URL($('url').value).hostname
+    $('id').value = h.replace(/^www\./, '').split('.')[0].toLowerCase().replace(/[^a-z0-9_-]/g, '')
+  } catch {}
+})
+// 用现有分类做占位提示
+fetch('/api/categories').then((r) => r.json()).then((d) => {
+  const l1s = new Set()
+  for (const row of d.tree || []) l1s.add(row.l2 ? `${row.l1}/${row.l2}` : row.l1)
+  $('cats').placeholder = [...l1s].slice(0, 6).join('\n') || '工业视觉/3D视觉'
+}).catch(() => {})
+</script>
+</body>
+</html>

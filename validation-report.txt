@@ -1,0 +1,202 @@
+✓ 21ic (19 条链接)
+✓ adlink (15 条链接)
+✓ aiera (20 条链接)
+✓ alliedvision (24 条链接)
+✓ aq (8 条链接)
+✗ arduino (25 条链接)
+    fetch failed https://projecthub.arduino.cc/give-your-treadmill-eyes-with-edge-ai-15e10a/
+✓ arxivcv (50 条链接)
+✓ ascend (15 条链接)
+✓ autohome (11 条链接)
+✗ barcodewang (10 条链接)
+    404 https://barcodewang.com/index.php?c=show&amp;id=1286
+    404 https://barcodewang.com/index.php?c=show&amp;id=1284
+    404 https://barcodewang.com/index.php?c=show&amp;id=1283
+    404 https://barcodewang.com/index.php?c=show&amp;id=1282
+    404 https://barcodewang.com/index.php?c=show&amp;id=1281
+    404 https://barcodewang.com/index.php?c=show&amp;id=1280
+    404 https://barcodewang.com/index.php?c=show&amp;id=1279
+    404 https://barcodewang.com/index.php?c=show&amp;id=1278
+    404 https://barcodewang.com/index.php?c=show&amp;id=1277
+    404 https://barcodewang.com/index.php?c=show&amp;id=1276
+✗ basler-vision (9 条链接)
+    406 https://www.baslerweb.cn/zh-cn/news/lens-lighting-control/
+    406 https://www.baslerweb.cn/zh-cn/news/10gige/
+    406 https://www.baslerweb.cn/zh-cn/news/vision-2026/
+    406 https://www.baslerweb.cn/zh-cn/news/stereo-mini/
+    406 https://www.baslerweb.cn/zh-cn/news/tdi/
+    406 https://www.baslerweb.cn/zh-cn/news/basler-orbbec-partnership/
+    406 https://www.baslerweb.cn/zh-cn/gmsl-vision-complete-system/
+    406 https://www.baslerweb.cn/zh-cn/news/logimat-2026/
+    406 https://www.baslerweb.cn/zh-cn/news/management-board-changes/
+✓ byd (12 条链接)
+✓ cambricon (10 条链接)
+✓ catl (14 条链接)
+✓ china-vision (19 条链接)
+✓ chuandong (47 条链接)
+✗ circuitnet (24 条链接)
+    fetch failed https://www.aimsolder.com/news/aim-signs-new-distributor-rich-nel-industrial-supply-in-the-philippines/
+    [WAF?] 403 https://www.manufacturingtodayindia.com/why-design-engineering
+✓ cnblogs (11 条链接)
+✓ cnenergynews (30 条链接)
+✗ csdn (40 条链接)
+    521 https://blog.csdn.net/weixin_33212799/article/details/171731566
+    521 https://blog.csdn.net/weixin_27064205/article/details/171732432
+    521 https://blog.csdn.net/weixin_29047919/article/details/171730944
+    521 https://blog.csdn.net/weixin_29038303/article/details/171731514
+    521 https://blog.csdn.net/weixin_29057163/article/details/170584292
+    521 https://blog.csdn.net/weixin_31062533/article/details/170584284
+    521 https://blog.csdn.net/weixin_29041767/article/details/169787434
+    521 https://blog.csdn.net/weixin_29047919/article/details/168959257
+    521 https://blog.csdn.net/weixin_29043895/article/details/168364217
+    521 https://blog.csdn.net/weixin_32667955/article/details/168337243
+    521 https://blog.csdn.net/weixin_34216614/article/details/168070750
+    521 https://blog.csdn.net/weixin_29035405/article/details/168042972
+    521 https://blog.csdn.net/weixin_32377497/article/details/167567827
+    521 https://blog.csdn.net/weixin_33158887/article/details/167427490
+    521 https://blog.csdn.net/weixin_29051811/article/details/167378130
+    521 https://blog.csdn.net/weixin_29055137/article/details/167383487
+    521 https://blog.csdn.net/zhxup606/article/details/167034355
+    521 https://blog.csdn.net/zhxup606/article/details/167034691
+    521 https://blog.csdn.net/weixin_29046611/article/details/165786725
+    521 https://blog.csdn.net/weixin_29054195/article/details/165809783
+    521 https://blog.csdn.net/weixin_32285357/article/details/165786726
+    521 https://blog.csdn.net/weixin_34079177/article/details/165661585
+    521 https://blog.csdn.net/weixin_34216614/article/details/164582249
+    521 https://blog.csdn.net/weixin_29038345/article/details/164623034
+    521 https://blog.csdn.net/u011945431/article/details/164360118
+    521 https://blog.csdn.net/weixin_32660831/article/details/164246949
+    521 https://blog.csdn.net/iamqianrenzhan/article/details/163503932
+    521 https://blog.csdn.net/weixin_42520661/article/details/163204980
+    521 https://blog.csdn.net/wzylala201101/article/details/163076543
+    521 https://blog.csdn.net/luminwave/article/details/162732911
+    521 https://blog.csdn.net/iamqianrenzhan/article/details/162578476
+    521 https://blog.csdn.net/qq_36130719/article/details/160329718
+    521 https://blog.csdn.net/weixin_39806242/article/details/159547495
+    521 https://blog.csdn.net/weixin_36019375/article/details/149318151
+    521 https://blog.csdn.net/http9protocoller/article/details/151951674
+    521 https://blog.csdn.net/qq_38960753/article/details/158264152
+    521 https://blog.csdn.net/weixin_35750747/article/details/158105091
+    521 https://blog.csdn.net/flower/article/details/155968543
+    521 https://blog.csdn.net/weixin_28913879/article/details/157885902
+✓ cvf-openaccess (60 条链接)
+✓ d1ev (15 条链接)
+✓ daheng-imaging (27 条链接)
+✓ dahuatech (18 条链接)
+✓ datatang (9 条链接)
+✓ demo-fake (8 条链接)
+✓ dji (12 条链接)
+✗ eefocus (10 条链接)
+    404 https://www.eefocus.com/article/2126906.html
+✓ eepw (12 条链接)
+✗ eetrend (14 条链接)
+    超时 https://www.eetrend.com/content/2026-10/a002ab72-3875-4c47-9c1c-1ea7c8efb792-100604747.html
+    超时 https://fpga.eetrend.com/content/2026-11/86162693-3cfd-4508-9591-8bca7ae09116-100606137.html
+✗ ejohon (32 条链接)
+    超时 https://www.ejohon.com/news/html/?3446.html
+    超时 https://www.ejohon.com/news/html/?3440.html
+✓ elecfans (8 条链接)
+✓ gasgoo (30 条链接)
+✓ geekplus (8 条链接)
+✗ gitee (30 条链接)
+    405 https://gitee.com/mirrors/gImageReader
+    405 https://gitee.com/mirrors/libvips
+    405 https://gitee.com/mirrors/ImageMagick
+    405 https://gitee.com/mirrors/Squoosh
+    405 https://gitee.com/mirrors/Caire
+    405 https://gitee.com/mirrors/EasyOCR
+    405 https://gitee.com/mirrors/minimind-v
+    405 https://gitee.com/mirrors/InsightFace
+✓ github (30 条链接)
+✓ gongkong (22 条链接)
+✓ gongkong-vision (12 条链接)
+✓ greatbit (31 条链接)
+✓ hairobotics (24 条链接)
+✓ halcon (21 条链接)
+✓ hikrobotics (36 条链接)
+✓ humanplus (18 条链接)
+✓ ijiwei (21 条链接)
+✓ inovance (14 条链接)
+✓ intelliblink (105 条链接)
+✓ jazzyear (6 条链接)
+✓ jdl (6 条链接)
+✓ jiqizhixin (30 条链接)
+✓ juejin (30 条链接)
+✓ keras (64 条链接)
+✓ keyence (7 条链接)
+✓ kunlunxin (14 条链接)
+✓ langguan (46 条链接)
+✓ lanxin (17 条链接)
+✓ leiphone (15 条链接)
+✓ lotsmv (30 条链接)
+✓ lusterinc (47 条链接)
+✓ mech-mind (18 条链接)
+✓ megvii (25 条链接)
+✓ miit (40 条链接)
+✓ modelscope (18 条链接)
+✓ nea (40 条链接)
+✓ numethod (12 条链接)
+✓ numimag (15 条链接)
+✓ nvidia-cn (15 条链接)
+✓ ofweek-vm (24 条链接)
+✓ omron (18 条链接)
+✓ opendatalab (97 条链接)
+✓ optmv (23 条链接)
+✓ orbbec (75 条链接)
+✓ oschina (30 条链接)
+✓ paddle (11 条链接)
+✓ ppxmv (7 条链接)
+✗ pytorch (25 条链接)
+    fetch failed https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/
+    fetch failed https://pytorch.org/blog/fast-by-default-compile-time-heuristics-for-helion-kernels/
+    fetch failed https://pytorch.org/blog/integrating-sglang-into-spyre-in-under-a-week-with-ai/
+✓ qbitai (20 条链接)
+✓ quicktron (10 条链接)
+✓ rakinda (25 条链接)
+✓ resking (11 条链接)
+✓ saic (6 条链接)
+✗ seeed (19 条链接)
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/12/04/mobile-robot-full-stack-development-m6-ros2-nav2-navigation/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/12/04/how-to-choose-a-robot-arm-for-imitation-learning/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/12/03/recomputer-rk3576-and-rk3588-ai-boxes-beyond-ethernet-and-wi-fi-with-4g-wi-fi-halow-and-lorawan/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/12/01/zone-robotics-zrcar-xiao-esp32-s3-sense/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/12/01/introducing-xiao-robot-kit-build-your-own-robot-with-esp32-s3/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/26/on-vehicle-forklift-safety-ai-with-recomputer-rugged-series/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/25/lerobot-v070-update-robot-learning-rebot-b601-rs-support/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/24/mobile-robot-full-stack-development-m5-3d-reconstruction-slam/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/24/into-industrial-ai-with-regoggles-building-the-right-frontline-interface-to-ai/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/24/bringing-vision-to-the-edge-on-device-ai-and-flrc-image-transmission-with-wio-lr2021/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/23/talk-to-your-so-101-exploring-robot-learning-with-lerobot-v0-7/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/19/edge-ai-box-vs-ai-camera-a-retail-deployment-guide/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/19/jetson-orin-nano-vs-orin-nx-how-to-choose-for-industrial-edge-ai/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/17/so-arm101-lerobot-troubleshooting-guide/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/17/which-robotic-arms-are-compatible-with-pi0-5/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/13/building-ai-goggles-what-its-brain-should-look-like/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/11/mobile-robot-full-stack-development-in-practice-m4-jetson-ai-vision/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/09/choose-a-robot-arm-to-buy-for-vla-research-seeed-rebot-arm-is-built-for-it-industrial-precision-with-nvidia-isaac-and-hf-lerobot/
+    [WAF?] 403 https://www.seeedstudio.com/blog/2026/11/06/ip66-vs-ip67-vs-ip69k-rugged-j4012/
+✓ semiengineering (12 条链接)
+✓ sf-express (7 条链接)
+✓ siarobot (20 条链接)
+✓ siemens (20 条链接)
+✓ smtc (7 条链接)
+✓ solarbe (30 条链接)
+✓ sophgo (7 条链接)
+✓ superlead (24 条链接)
+✗ teledynevision (12 条链接)
+    fetch failed https://www.teledynevisionsolutions.com/company/news/dalsa/teledyne-launches-linea-ml-32k-camera-for-ultra-high-resolution-imaging/
+✓ test-cat-flow (4 条链接)
+✓ tztek (39 条链接)
+✓ v-club (8 条链接)
+✓ vatoptec (23 条链接)
+✓ visionorg (43 条链接)
+✓ visionportal (18 条链接)
+✓ wisautic (7 条链接)
+✓ xamv (20 条链接)
+✓ yjvisual (24 条链接)
+✓ ytxvision (6 条链接)
+✓ zhidx (20 条链接)
+✓ zjrobots (5 条链接)
+✓ zometric (17 条链接)
+
+== 共 103 个站点,12 个异常 ==

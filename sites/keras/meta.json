@@ -1,0 +1,21 @@
+{
+  "id": "keras",
+  "url": "https://keras.io/",
+  "interest": "深度学习框架:Keras视觉模型教程与模型算法动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T09:42:03.533Z",
+  "updatedAt": "2026-12-16T16:25:06.167Z",
+  "title": "Keras",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "深度学习框架"
+  },
+  "sessionId": "session-f3e1bb77-37fd-46b6-87be-e4c53ecc9b4b",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T09:22:50.664Z",
+    "agentResult": "ok: 静态HTML分支B抓取 keras.io 视觉教程30条+视觉预训练模型34族共64条,rss.xml 已生成且 XML 合法"
+  }
+}

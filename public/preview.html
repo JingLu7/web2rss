@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>web2rss · 预览</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 860px; padding: 24px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: #888; font-size: 13px; margin-bottom: 18px; word-break: break-all; }
+  a.back { font-size: 13px; color: #4a7dff; text-decoration: none; }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    border: 1px solid rgba(128,128,128,.25); border-radius: 10px;
+    padding: 12px 16px; margin-bottom: 12px;
+  }
+  .card:hover { border-color: #4a7dff; }
+  .card h2 { font-size: 15px; margin: 0 0 6px; color: #4a7dff; }
+  .card .desc { color: #555; font-size: 13px; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .meta { color: #999; font-size: 12px; margin-top: 6px; }
+  .empty { color: #888; padding: 40px 0; text-align: center; }
+</style>
+</head>
+<body>
+  <a class="back" href="/index.html">← 返回订阅列表</a>
+  <h1 id="title">加载中…</h1>
+  <div class="sub" id="sub"></div>
+  <div id="cards"></div>
+
+<script>
+const $ = (s) => document.querySelector(s)
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const id = new URLSearchParams(location.search).get('id') || ''
+
+async function load() {
+  try {
+    const res = await fetch(`/api/subscriptions/${encodeURIComponent(id)}/items`)
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}))
+      $('#title').textContent = '预览不可用'
+      $('#sub').textContent = d.error || `HTTP ${res.status}`
+      return
+    }
+    const d = await res.json()
+    document.title = `web2rss · ${d.id}`
+    $('#title').textContent = d.channelTitle || d.id
+    $('#sub').innerHTML = `共 ${d.total} 条 · 来源:<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.url)}</a>` +
+      (d.interest ? ` · 关注:${esc(d.interest)}` : '') +
+      ` · <a href="/rss/${encodeURIComponent(d.id)}" target="_blank">rss.xml</a>`
+    $('#cards').innerHTML = d.items.length
+      ? d.items.map((it) => `
+        <a class="card" href="${esc(it.link)}" target="_blank" rel="noopener">
+          <h2>${esc(it.title)}</h2>
+          <p class="desc">${esc(it.description)}</p>
+          <div class="meta">${esc(it.pubDate)}${it.source ? ' · ' + esc(it.source) : ''}</div>
+        </a>`).join('')
+      : '<div class="empty">feed 里没有条目</div>'
+  } catch (e) {
+    $('#title').textContent = '加载失败'
+    $('#sub').textContent = String(e)
+  }
+}
+
+load()
+</script>
+</body>
+</html>

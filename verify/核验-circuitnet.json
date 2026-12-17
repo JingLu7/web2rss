@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-circuitnet",
+  "interest": "电子制造与组装行业:AOI与SMT、光学检测、缺陷检测的产品发布、行业动态与教程",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:50:53.129Z",
+  "done": true,
+  "sites": {
+    "circuitnet": {
+      "done": true,
+      "items": [
+        {
+          "title": "AIM Solder Signs New Distributor Rich-Nel Industrial Supply in the Philippines",
+          "link": "https://www.aimsolder.com/news/aim-signs-new-distributor-rich-nel-industrial-supply-in-the-philippines/",
+          "label": "UNKNOWN",
+          "reason": "仅经销签约信息，未涉及AOI/SMT检测"
+        },
+        {
+          "title": "Automotive Ethernet Controller with FPGA-Based Special Functions",
+          "link": "https://www.circuitnet.com/press-files/26-12-02-pr-gpcie6242ethernet-eng.pdf",
+          "label": "UNKNOWN",
+          "reason": "摘要为PDF乱码，主题不明"
+        },
+        {
+          "title": "Cut Tape Feeder Finger Technology Streamlines SMT Assembly",
+          "link": "https://www.circuitnet.com/press-files/feeder-finger-article-for-circuitnet.pdf",
+          "label": "UNKNOWN",
+          "reason": "标题相关但摘要为乱码"
+        },
+        {
+          "title": "A.R.T. to Highlight IPC Standards and Training at Southern Manufacturing & Electronics 2027",
+          "link": "https://www.circuitnet.com/press-files/a-r-t-to-highlight-ipc-standards-and-training-at-southern-pr-final.pdf",
+          "label": "UNKNOWN",
+          "reason": "摘要乱码，IPC培训或属行业动态"
+        },
+        {
+          "title": "SolderKing Highlights Product Development and Customer Support at Southern Manufacturing & Electronics",
+          "link": "https://www.circuitnet.com/press-files/solderking-highlights-product-development-southern-manufacturing-2027-final.pdf",
+          "label": "UNKNOWN",
+          "reason": "摘要乱码，无法确认与检测相关"
+        }
+      ]
+    }
+  }
+}

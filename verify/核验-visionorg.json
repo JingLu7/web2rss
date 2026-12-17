@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-visionorg",
+  "interest": "机器视觉(AOI/标准):Vision 视觉检测行业标准与行业动态(替补)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:09:37.452Z",
+  "done": true,
+  "sites": {
+    "visionorg": {
+      "done": true,
+      "items": [
+        {
+          "title": "Water Made Us",
+          "link": "https://www.vision.org/water-made-us-9952",
+          "label": "BLOCK",
+          "reason": "水资源议题，与机器视觉无关"
+        },
+        {
+          "title": "Pill or Prevention?",
+          "link": "https://www.vision.org/pill-or-prevention-9855",
+          "label": "BLOCK",
+          "reason": "健康医药话题，与视觉无关"
+        },
+        {
+          "title": "Superbugs",
+          "link": "https://www.vision.org/superbugs-emergency-our-own-making-9840",
+          "label": "BLOCK",
+          "reason": "耐药菌话题，与视觉无关"
+        },
+        {
+          "title": "The Limits of Science and the Unfinished Puzzle",
+          "link": "https://foundations.vision.org/limits-science-and-unfinished-puzzle-9762",
+          "label": "BLOCK",
+          "reason": "科学哲学话题，与视觉无关"
+        },
+        {
+          "title": "Forever Chemicals, Forever Troubles",
+          "link": "https://www.vision.org/forever-chemicals-forever-troubles-9515",
+          "label": "BLOCK",
+          "reason": "化工环境话题，与视觉无关"
+        }
+      ]
+    }
+  }
+}

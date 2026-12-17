@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-yjvisual",
+  "interest": "视觉大模型/缺陷检测:工业视觉AI检测设备与落地案例动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:12:11.352Z",
+  "done": true,
+  "sites": {
+    "yjvisual": {
+      "done": true,
+      "items": [
+        {
+          "title": "YJ-9204-D 小引线电解电容高速离线外观检测系统",
+          "link": "https://www.yjvisual-ai.com/#catalog-model-9204d",
+          "label": "PASS",
+          "reason": "AI外观缺陷检测设备"
+        },
+        {
+          "title": "YJ-9204-A / B 大引线电解电容联机外观检测系统",
+          "link": "https://www.yjvisual-ai.com/#catalog-model-9204a",
+          "label": "PASS",
+          "reason": "外观检测系统发布"
+        },
+        {
+          "title": "YJ-9206 牛角 / 螺栓型电容全自动外观分选机",
+          "link": "https://www.yjvisual-ai.com/#catalog-model-9206",
+          "label": "PASS",
+          "reason": "外观分选设备"
+        },
+        {
+          "title": "YJ-9231 牛角盖板全自动外观分选机",
+          "link": "https://www.yjvisual-ai.com/#catalog-model-9231",
+          "label": "PASS",
+          "reason": "外观检测设备"
+        },
+        {
+          "title": "YJ-9235 薄膜电容全自动外观分选机",
+          "link": "https://www.yjvisual-ai.com/#catalog-model-9235",
+          "label": "PASS",
+          "reason": "缺陷检测设备"
+        }
+      ]
+    }
+  }
+}

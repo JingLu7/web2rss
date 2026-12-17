@@ -1,0 +1,21 @@
+{
+  "id": "zjrobots",
+  "url": "http://www.zjrobots.com/",
+  "interest": "机器人/物流:协作机器人与视觉应用行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:38.016Z",
+  "updatedAt": "2026-12-16T17:45:03.880Z",
+  "title": "中匠机器人",
+  "category": {
+    "l1": "物流仓储",
+    "l2": "物流科技"
+  },
+  "sessionId": "session-c977c402-e06f-4222-838e-26b131b65827",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T14:45:43.159Z",
+    "agentResult": "ok: 分支A(JSON API getNewsAll/getInfo)抓取新闻中心,产出 5 条智能物流与机器人行业条目,rss.xml 已生成且 XML 合法"
+  }
+}

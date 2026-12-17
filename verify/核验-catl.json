@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-catl",
+  "interest": "新能源动力电池与储能:宁德时代产品发布、行业动态与制造/质检(含视觉检测)案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:48:06.615Z",
+  "done": true,
+  "sites": {
+    "catl": {
+      "done": true,
+      "items": [
+        {
+          "title": "10GWh！荷兰Return集团与宁德时代签约",
+          "link": "https://www.catl.com/news/10399.html",
+          "label": "PASS",
+          "reason": "储能系统供应行业动态"
+        },
+        {
+          "title": "东方汇理银行与宁德时代签约，5亿美元融资助力储能客户出海",
+          "link": "https://www.catl.com/news/10384.html",
+          "label": "PASS",
+          "reason": "储能业务行业动态"
+        },
+        {
+          "title": "南方电网与宁德时代达成战略合作",
+          "link": "https://www.catl.com/news/10382.html",
+          "label": "PASS",
+          "reason": "储能生态战略合作动态"
+        },
+        {
+          "title": "宁德时代主办ABAC午餐会，亚太工商界共商零碳未来",
+          "link": "https://www.catl.com/news/10369.html",
+          "label": "UNKNOWN",
+          "reason": "零碳活动，与产品制造关联弱"
+        },
+        {
+          "title": "中国民航大学与宁德时代签约，共建航空电池适航实验室",
+          "link": "https://www.catl.com/news/10367.html",
+          "label": "PASS",
+          "reason": "电池技术验证合作动态"
+        }
+      ]
+    }
+  }
+}

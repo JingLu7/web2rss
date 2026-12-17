@@ -1,0 +1,21 @@
+{
+  "id": "opendatalab",
+  "url": "https://opendatalab.com/",
+  "interest": "上海AI实验室:视觉基础模型、多模态大模型、图像数据集与开源动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:03:46.120Z",
+  "updatedAt": "2026-12-16T17:45:04.989Z",
+  "title": "OpenDataLab",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "开源社区"
+  },
+  "sessionId": "session-0af685e0-3a79-44f1-b1bc-0caa87ed26d0",
+  "lastRun": {
+    "ok": false,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T05:08:03.961Z",
+    "error": "timeout after 45min"
+  }
+}

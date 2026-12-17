@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-21ic",
+  "interest": "半导体制造/芯片行业:半导体行业新闻、IC设计与封测技术教程实践、行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:44:23.172Z",
+  "done": true,
+  "sites": {
+    "21ic": {
+      "done": true,
+      "items": [
+        {
+          "title": "TheDNA of tech.®Vishay推出新款高额定电压电容器，在降低系统成本的同时提高系统可靠性",
+          "link": "https://www.21ic.com/a/1018146.html",
+          "label": "PASS",
+          "reason": "被动元件新品，属电子行业动态"
+        },
+        {
+          "title": "Project Solas™：推进面向物理智能的AI原生工程",
+          "link": "https://www.21ic.com/a/1018130.html",
+          "label": "PASS",
+          "reason": "ADI工程师AI工具动态"
+        },
+        {
+          "title": "Melexis推出高密度矩阵控制方案，驱动汽车外饰照明迈入新一代",
+          "link": "https://www.21ic.com/a/1018131.html",
+          "label": "PASS",
+          "reason": "LED驱动芯片发布"
+        },
+        {
+          "title": "艾迈斯欧司朗携手荣耀创新，打造智能手机背屏健康检测新应用",
+          "link": "https://www.21ic.com/a/1018133.html",
+          "label": "PASS",
+          "reason": "光学传感器芯片应用"
+        },
+        {
+          "title": "双新品布局 | 兆易创新GD32H727系列正式发布，算力进阶，完善工业高性能产品矩阵",
+          "link": "https://www.21ic.com/a/1018132.html",
+          "label": "PASS",
+          "reason": "MCU芯片新品发布"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网站核验 · web2rss</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 1080px; padding: 24px; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 0; }
+  h3 { font-size: 15px; margin: 0; }
+  .sub { color: #888; font-size: 13px; margin-bottom: 16px; }
+  label { display: block; margin: 12px 0 5px; font-weight: 500; font-size: 14px; }
+  input[type=text], textarea, select { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(128,128,128,.4); font: inherit; background: transparent; }
+  textarea { min-height: 56px; resize: vertical; }
+  .hint { font-size: 12px; color: #888; margin-top: 4px; }
+  button { padding: 7px 16px; border-radius: 8px; border: 1px solid #4a7dff; background: #4a7dff; color: #fff; font-size: 14px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.ghost { background: transparent; color: #4a7dff; }
+  a { color: #4a7dff; }
+  .error { color: #c53030; font-size: 14px; margin-top: 10px; display: none; }
+  fieldset { border: 1px solid rgba(128,128,128,.3); border-radius: 10px; margin: 14px 0; padding: 10px 14px; }
+  legend { font-size: 13px; color: #888; padding: 0 6px; }
+  .site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 2px 10px; max-height: 260px; overflow: auto; }
+  .site-grid label { display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 13px; margin: 0; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+
+  /* ---- 任务列表 ---- */
+  .panel { border: 1px solid rgba(128,128,128,.25); border-radius: 12px; padding: 16px; margin-top: 20px; }
+  .tasklist table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tasklist th { text-align: left; color: #888; font-weight: 500; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid rgba(128,128,128,.25); }
+  .tasklist td { padding: 7px 8px; border-bottom: 1px solid rgba(128,128,128,.12); }
+  .tasklist tr { cursor: pointer; }
+  .tasklist tr:hover { background: rgba(74,125,255,.06); }
+  .tasklist tr.selected { background: rgba(74,125,255,.12); }
+  .chip { display: inline-block; min-width: 30px; text-align: center; padding: 0 7px; border-radius: 10px; font-size: 12px; margin-right: 4px; }
+  .chip.PASS { background: #1f8a4c22; color: #1f8a4c; }
+  .chip.BLOCK { background: #c5303022; color: #c53030; }
+  .chip.UNKNOWN { background: #b7791f22; color: #b7791f; }
+
+  /* ---- 徽标 ---- */
+  .badge { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .badge.PASS { background: #1f8a4c22; color: #1f8a4c; }
+  .badge.BLOCK { background: #c5303022; color: #c53030; }
+  .badge.UNKNOWN { background: #b7791f22; color: #b7791f; }
+  .badge.running { background: #5a67d622; color: #5a67d6; }
+  .badge.done { background: #1f8a4c22; color: #1f8a4c; }
+  .badge.muted { background: rgba(128,128,128,.15); color: #888; }
+
+  /* ---- 结果详情 ---- */
+  .detail-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 4px; }
+  .detail-meta { font-size: 12px; color: #888; margin-bottom: 10px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 14px; }
+  .fbtn { border: 1px solid rgba(128,128,128,.4); background: transparent; color: inherit; padding: 5px 12px; border-radius: 16px; font-size: 13px; cursor: pointer; }
+  .fbtn.on { border-color: #4a7dff; color: #4a7dff; background: rgba(74,125,255,.1); font-weight: 600; }
+  .filters input { width: 240px; padding: 6px 10px; }
+  .filters select { width: auto; padding: 6px 10px; }
+  .count-note { font-size: 12px; color: #888; margin-left: auto; }
+
+  .site-group { margin-bottom: 10px; border: 1px solid rgba(128,128,128,.2); border-radius: 10px; overflow: hidden; }
+  .site-head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: rgba(128,128,128,.07); cursor: pointer; font-size: 14px; font-weight: 500; user-select: none; }
+  .site-head:hover { background: rgba(128,128,128,.13); }
+  .site-head .grow { flex: 1; }
+  .site-head .caret { transition: transform .15s; color: #888; font-size: 11px; }
+  .site-group.open .caret { transform: rotate(90deg); }
+  .site-body { display: none; }
+  .site-group.open .site-body { display: block; }
+
+  .item { display: flex; gap: 10px; padding: 9px 12px; border-top: 1px solid rgba(128,128,128,.12); align-items: baseline; }
+  .item .main { flex: 1; min-width: 0; }
+  .item .title { font-size: 14px; }
+  .item .title a { text-decoration: none; }
+  .item .title a:hover { text-decoration: underline; }
+  .item .reason { font-size: 13px; color: #888; margin-top: 2px; }
+  .item .when { font-size: 11px; color: #999; white-space: nowrap; }
+  .item .act { white-space: nowrap; }
+  .item .act button { font-size: 12px; padding: 3px 10px; }
+  .item .act button:disabled { opacity: .5; }
+  .empty { padding: 24px; text-align: center; color: #888; font-size: 13px; }
+  .loading { padding: 16px; color: #888; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>网站核验</h1>
+  <div class="sub">用 AI 对已生成的 RSS 条目做召回核验:与"关注内容"实质相关的打 PASS,确认无关的打 BLOCK(仅标记,不丢弃),证据不足打 UNKNOWN。</div>
+
+  <form id="f">
+    <div class="row">
+      <div>
+        <label for="taskId">任务 id</label>
+        <input type="text" id="taskId" placeholder="如:工业视觉网站核验" autocomplete="off">
+        <div class="hint">用于区分每次核验,同名任务重跑会保留已完成站点的判定</div>
+      </div>
+      <div>
+        <label for="limit">每站点核验条数</label>
+        <select id="limit">
+          <option value="5" selected>最新 5 条</option>
+          <option value="10">最新 10 条</option>
+          <option value="0">全部</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="interest">需要关注的内容</label>
+    <textarea id="interest" placeholder="例:工业视觉:机器人视觉引导、3D视觉、缺陷检测、读码OCR的行业动态、落地案例与产品发布"></textarea>
+    <div class="hint">将嵌入核验提示词,作为召回判断的标准;选中站点后可用「带入首个站点的关注词」快速填充</div>
+
+    <label for="exclude">不关注的内容(可选)</label>
+    <input type="text" id="exclude" placeholder="例:企业招聘、广告软文">
+
+    <fieldset>
+      <legend>选择要核验的站点(已生成 RSS 的站点)</legend>
+      <div class="site-grid" id="siteGrid">加载中…</div>
+      <div style="margin-top:8px">
+        <button type="button" class="ghost" id="selAll">全选</button>
+        <button type="button" class="ghost" id="selNone">清空</button>
+        <button type="button" class="ghost" id="fillInterest">带入首个选中站点的关注词</button>
+      </div>
+    </fieldset>
+
+    <div class="error" id="err"></div>
+    <button id="go" type="submit">开始核验</button>
+    <a href="/index.html" style="margin-left:10px">← 回主页</a>
+  </form>
+
+  <div class="panel tasklist">
+    <h2>核验任务</h2>
+    <table style="margin-top:8px">
+      <thead><tr><th>任务 id</th><th>关注内容</th><th>站点</th><th>判定分布</th><th>状态</th></tr></thead>
+      <tbody id="tasks"><tr><td colspan="5" class="loading">加载中…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div id="detail"></div>
+
+<script>
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const LABELS = ['PASS', 'BLOCK', 'UNKNOWN']
+const LABEL_CN = { PASS: '相关', BLOCK: '无关', UNKNOWN: '存疑' }
+let allSites = []
+let polls = new Set()
+let curTask = null          // 当前选中任务 id
+let detailData = null       // 当前任务详情
+let filterLabel = ''        // '' = 全部
+let query = ''
+let siteFilter = ''
+let openSites = new Set()
+
+async function loadSites() {
+  const res = await fetch('/api/subscriptions')
+  allSites = (await res.json()).filter((s) => s.hasRss)
+  $('siteGrid').innerHTML = allSites.map((s) => {
+    const label = s.title && s.title !== s.id ? `${esc(s.title)}(${esc(s.id)})` : esc(s.id)
+    return `<label title="${esc(s.interest)}"><input type="checkbox" value="${esc(s.id)}"> ${label}</label>`
+  }).join('')
+}
+
+async function loadTasks() {
+  const res = await fetch('/api/verify/tasks')
+  const tasks = await res.json()
+  tasks.sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
+  $('tasks').innerHTML = tasks.length
+    ? tasks.map((t) => `
+      <tr data-task="${esc(t.taskId)}" class="${t.taskId === curTask ? 'selected' : ''}">
+        <td>${esc(t.taskId)}</td>
+        <td title="${esc(t.interest)}">${esc((t.interest || '').slice(0, 30))}${(t.interest || '').length > 30 ? '…' : ''}</td>
+        <td>${t.sites}</td>
+        <td>
+          <span class="chip PASS" title="PASS ${t.counts?.PASS ?? 0}">✓ ${t.counts?.PASS ?? 0}</span>
+          <span class="chip BLOCK" title="BLOCK ${t.counts?.BLOCK ?? 0}">✗ ${t.counts?.BLOCK ?? 0}</span>
+          <span class="chip UNKNOWN" title="UNKNOWN ${t.counts?.UNKNOWN ?? 0}">? ${t.counts?.UNKNOWN ?? 0}</span>
+        </td>
+        <td>${t.done ? '<span class="badge done">完成</span>' : '<span class="badge running">进行中</span>'}</td>
+      </tr>`).join('')
+    : '<tr><td colspan="5" class="empty">暂无任务</td></tr>'
+  for (const tr of document.querySelectorAll('tr[data-task]')) {
+    tr.addEventListener('click', () => selectTask(tr.dataset.task))
+  }
+  for (const tid of [...polls]) {
+    const t = tasks.find((x) => x.taskId === tid)
+    if (t?.done) { polls.delete(tid); if (tid === curTask) viewTask(tid) }
+  }
+  loadTasks.last = tasks
+}
+
+function selectTask(taskId) {
+  curTask = taskId
+  filterLabel = ''; query = ''; siteFilter = ''
+  openSites = new Set()
+  for (const tr of document.querySelectorAll('tr[data-task]')) {
+    tr.classList.toggle('selected', tr.dataset.task === taskId)
+  }
+  viewTask(taskId)
+}
+
+function fmtTime(iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (isNaN(d)) return ''
+  return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
+function itemMatches(it) {
+  if (filterLabel && it.label !== filterLabel) return false
+  if (siteFilter && !it._site.includes(siteFilter.toLowerCase())) return false
+  if (query) {
+    const q = query.toLowerCase()
+    if (!(it.title || '').toLowerCase().includes(q) && !(it.reason || '').toLowerCase().includes(q)) return false
+  }
+  return true
+}
+
+async function viewTask(taskId) {
+  const res = await fetch(`/api/verify/tasks/${encodeURIComponent(taskId)}`)
+  if (!res.ok) { $('detail').innerHTML = ''; return }
+  detailData = await res.json()
+  renderDetail()
+}
+
+function renderDetail() {
+  const d = detailData
+  if (!d) return
+  const counts = { PASS: 0, BLOCK: 0, UNKNOWN: 0 }
+  let total = 0
+  for (const s of Object.values(d.sites ?? {})) for (const it of s.items ?? []) { counts[it.label] = (counts[it.label] ?? 0) + 1; total++ }
+
+  const rows = Object.entries(d.sites ?? {}).map(([sid, s]) => {
+    const items = (s.items ?? []).map((it) => ({ ...it, _site: sid }))
+    const vis = items.filter(itemMatches)
+    return { sid, s, items, vis }
+  })
+  const visTotal = rows.reduce((n, r) => n + r.vis.length, 0)
+
+  let groups = ''
+  for (const { sid, s, items, vis } of rows) {
+    if (!items.length) continue
+    const c = { PASS: 0, BLOCK: 0, UNKNOWN: 0 }
+    for (const it of items) c[it.label] = (c[it.label] ?? 0) + 1
+    const open = openSites.has(sid) || (filterLabel !== '' || query || siteFilter)
+    const body = vis.length
+      ? vis.map((it) => itemHtml(it)).join('')
+      : `<div class="empty">${items.length ? '该站点无匹配条目' : '尚无判定数据'}</div>`
+    groups += `
+      <div class="site-group ${open ? 'open' : ''}" data-site="${esc(sid)}">
+        <div class="site-head" data-toggle="${esc(sid)}">
+          <span class="caret">▶</span>
+          <span>${esc(sid)}</span>
+          <span class="grow"></span>
+          <span class="chip PASS">✓ ${c.PASS}</span><span class="chip BLOCK">✗ ${c.BLOCK}</span><span class="chip UNKNOWN">? ${c.UNKNOWN}</span>
+        </div>
+        <div class="site-body">${body}</div>
+      </div>`
+  }
+
+  $('detail').innerHTML = `
+    <div class="detail-head">
+      <h2>任务「${esc(d.taskId)}」</h2>
+      <span class="badge ${d.done ? 'done' : 'running'}">${d.done ? '完成' : '进行中…'}</span>
+      <span class="badge muted">模型 ${esc(d.model || '-')}</span>
+      <button class="ghost" id="closeDetail" style="margin-left:auto">收起 ✕</button>
+    </div>
+    <div class="detail-meta">
+      关注:${esc(d.interest || '-')}${d.exclude ? ` · 排除:${esc(d.exclude)}` : ''}
+      · 创建于 ${fmtTime(d.createdAt)}
+    </div>
+    <div class="filters">
+      <button class="fbtn ${!filterLabel ? 'on' : ''}" data-fl="">全部 ${total}</button>
+      ${LABELS.map((l) => `<button class="fbtn ${filterLabel === l ? 'on' : ''}" data-fl="${l}">${l} ${LABEL_CN[l]} ${counts[l]}</button>`).join('')}
+      <select id="siteSel">
+        <option value="">全部站点</option>
+        ${rows.filter((r) => r.items.length).map((r) => `<option value="${esc(r.sid)}" ${siteFilter === r.sid.toLowerCase() ? 'selected' : ''}>${esc(r.sid)}</option>`).join('')}
+      </select>
+      <input type="text" id="q" placeholder="搜索标题 / 判定依据…" value="${esc(query)}">
+      <span class="count-note">显示 ${visTotal} / ${total} 条</span>
+    </div>
+    ${groups || '<div class="empty">该任务尚无判定数据</div>'}`
+
+  $('closeDetail').addEventListener('click', () => { curTask = null; detailData = null; $('detail').innerHTML = ''; loadTasks() })
+  for (const b of document.querySelectorAll('.fbtn[data-fl]')) {
+    b.addEventListener('click', () => { filterLabel = b.dataset.fl; renderDetail() })
+  }
+  $('siteSel').addEventListener('change', (e) => { siteFilter = e.target.value.toLowerCase(); renderDetail() })
+  const qEl = $('q')
+  qEl.addEventListener('input', () => { query = qEl.value.trim() })
+  qEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderDetail() })
+  for (const h of document.querySelectorAll('.site-head[data-toggle]')) {
+    h.addEventListener('click', () => {
+      const sid = h.dataset.toggle
+      openSites.has(sid) ? openSites.delete(sid) : openSites.add(sid)
+      h.closest('.site-group').classList.toggle('open')
+    })
+  }
+  for (const b of document.querySelectorAll('.rejudge')) {
+    b.addEventListener('click', () => rejudge(b))
+  }
+}
+
+function itemHtml(it) {
+  return `
+    <div class="item">
+      <span class="badge ${it.label}" title="${esc(it.reason)}">${it.label}</span>
+      <div class="main">
+        <div class="title"><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a></div>
+        ${it.reason ? `<div class="reason">${esc(it.reason)}</div>` : ''}
+      </div>
+      <span class="when">${it.judgedAt ? fmtTime(it.judgedAt) : ''}</span>
+      <span class="act"><button class="ghost rejudge" data-site="${esc(it._site)}" data-link="${esc(it.link)}">重判</button></span>
+    </div>`
+}
+
+async function rejudge(btn) {
+  btn.disabled = true
+  const old = btn.textContent
+  btn.textContent = '…'
+  try {
+    const res = await fetch(`/api/verify/tasks/${encodeURIComponent(curTask)}/rejudge`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ site: btn.dataset.site, link: btn.dataset.link }),
+    })
+    if (!res.ok) { const d = await res.json(); alert(d.error || `HTTP ${res.status}`); return }
+    await viewTask(curTask)
+    loadTasks()
+  } catch (e) { alert(String(e)) }
+  finally { btn.disabled = false; btn.textContent = old }
+}
+
+$('selAll').addEventListener('click', () => { for (const c of $('siteGrid').querySelectorAll('input')) c.checked = true })
+$('selNone').addEventListener('click', () => { for (const c of $('siteGrid').querySelectorAll('input')) c.checked = false })
+$('fillInterest').addEventListener('click', () => {
+  const first = $('siteGrid').querySelector('input:checked')
+  if (!first) { alert('先勾选一个站点'); return }
+  const s = allSites.find((x) => x.id === first.value)
+  if (s) { $('interest').value = s.interest; $('exclude').value = s.exclude ?? '' }
+})
+
+$('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault()
+  const sites = [...$('siteGrid').querySelectorAll('input:checked')].map((c) => c.value)
+  const err = $('err')
+  if (!sites.length) { err.textContent = '请至少勾选一个站点'; err.style.display = 'block'; return }
+  err.style.display = 'none'
+  const btn = $('go'); btn.disabled = true
+  try {
+    const res = await fetch('/api/verify', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        taskId: $('taskId').value.trim(),
+        interest: $('interest').value.trim(),
+        exclude: $('exclude').value.trim(),
+        sites, limit: Number($('limit').value),
+      }),
+    })
+    const d = await res.json()
+    if (!res.ok) { err.textContent = d.error || `HTTP ${res.status}`; err.style.display = 'block'; btn.disabled = false; return }
+    polls.add(d.taskId)
+    selectTask(d.taskId)
+  } catch (e) { err.textContent = String(e); err.style.display = 'block'; btn.disabled = false }
+})
+
+setInterval(() => loadTasks().catch(() => {}), 5000)
+loadSites().then(loadTasks).catch(() => {})
+</script>
+</body>
+</html>

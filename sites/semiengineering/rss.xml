@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>semiengineering - web2rss</title>
+    <link>https://semiengineering.com/</link>
+    <description>半导体制造:先进封装/测试/AOI与良率工程深度趋势、观点与技术动态</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:55:16 GMT</lastBuildDate>
+    <item>
+      <title>Unlocking Z-Pitch Scaling For Next-Generation 3D NAND Flash</title>
+      <link>https://semiengineering.com/unlocking-z-pitch-scaling-for-next-generation-3d-nand-flash/</link>
+      <guid isPermaLink="true">https://semiengineering.com/unlocking-z-pitch-scaling-for-next-generation-3d-nand-flash/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:01:28 +0800</pubDate>
+      <description>Reducing oxide/word-line layer thicknesses to stack more layers at a manageable cost.</description>
+      <content:encoded><![CDATA[By Sana Rachidi and Maarten Rosmeulen
+To meet the growing demand for bit storage capacity, the memory industry continues to add oxide/word-line layers to 3D NAND flash. But higher layer counts come with greater processing complexity and cost.
+Z-pitch scaling offers a way forward: reducing oxide/word-line layer thicknesses to stack more layers at a manageable cost.
+Fig. 1: Schematic of a 3D NAND flash gate-all-around (GAA) structure with indication of the z-pitch between adjacent word-lines.
+At the 2026 International Electron Devices Meeting (2026 IEDM), imec presented two complementary technologies that enable z-pitch scaling without compromising memory operation and reliability:
+Fig. 2: Schematics of (left) a continuous gate stack and (right) a gate stack with a combined charge trap layer (CTL) cut and airgap (AG) integration approach (as presented at 2026 IEDM).
+The novel integration approach uses area selective deposition for fully separating and confining the SiN charge trap layer. The integration process relies on the local growth of the charge trap layers from within the 3D NAND memory holes: the SiN layers are selectively grown on top of a thin, conformal high-k (HfO2) or SiN seed layer deposited within recessed word-line regions. As such, the presented self-aligned charge trap layer growth scheme does not depend on critical high-aspect ratio patterning techniques, setting it apart from other approaches. In addition, it enables the co-integration of airgaps to reside locally within the Si-oxide layers, in between the interrupted charge trap layers.
+Fig. 3: Structural results for charge trap layer (CTL) separation using area selective deposition (ASD): (a-b) TEM images after separation of the ASD seed liner using SiN (a) or HfO2 (b) seed materials; (c-f) TEM and ESD maps after selective SiN charge trap layer ASD using SiN (c-e) or HfO2 (d-f) seed liners (as presented at 2026 IEDM).
+Fig. 4: TEM images (a) after charge trap layer (CTL) confinement and inter-gate spacing (IGS) recess; and (b) following airgap integration (as presented at 2026 IEDM).
+Electrical performance measurements confirm that the proposed charge trap layer separation delivers the anticipated benefits: reduced electrostatic cell-to-cell interference and improved retention. For example, compared to a reference structure with continuous charge trap layer, the threshold voltage (VT) loss improved with 90% after one week programmed state retention at 85°C following 100 program/erase cycles – demonstrating reduced retention loss. The results were obtained on a 5-word-line test vehicle with 30nm z-pitch, used for both confined and reference structures. Importantly, the presented approach also preserves the programming performance, a remarkable achievement that could be attributed to the enabling role of the wrap-around high-k seed liner.
+Fig. 5: Experimental results from retention tests at 85°C for continuous charge trap layer (CTL) and high-k liner charge trap cut (CTC) cells (as presented at 2026 IEDM).
+Integrating airgaps between the separated charge trap layers further reduced the electrostatic cell-to-cell interference, indicating stronger gate control than in a structure without airgaps.
+By enabling physical separation of the charge trap layers together with airgap integration, the presented approach holds promise as a scalable solution for the z-pitch scaling challenges of future 3D NAND technologies, potentially enabling z-pitch scaling from 40nm down to ~20nm pitch.
+The results were presented in the 2026 IEDM paper ‘Self-aligned charge-trap-layer confinement by area-selective-deposition and airgap co-integration for improved retention and cell interference in 30nm z-pitch 3D-NAND,’ by S. Rachidi et al.
+Further reading: https://www.imec-int.com/en/articles/unlocking-z-pitch-scaling-next-generation-3d-nand-flash
+Maarten Rosmeulen is program director of the Storage Memory Program at imec. Rosmeulen received his M.Sc. degree in physics in 1993 and his M.Sc. degree in physics of micro-electronics and materials science in 1994, both from the KU Leuven, Belgium. In 2005, he received his Ph.D. in electrical engineering from the KU Leuven. Since then, he has been with imec, in Leuven, Belgium, where he has been active as an R&D engineer in process integration, semiconductor device design, and electrical device characterization for multiple internal and external projects. In 2009 he became a project leader in developing GaN-on-silicon light emitting diodes (LEDs). In 2014 he became the team leader of the pixel design and testing team and has been responsible for the development of CMOS image sensor (CIS) technologies. In 2019 he became the program director of the storage memory program, the position he holds today.]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>Gain-Cell Memory For Energy-Efficient LLM Inference On 2.5D Chiplet Architectures (USC, Stanford, Yale)</title>
+      <link>https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/</link>
+      <guid isPermaLink="true">https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/</guid>
+      <pubDate>Mon, 14 Dec 2026 21:36:42 +0800</pubDate>
+      <description>Researchers at University of Southern California (USC), Stanford University, and Yale University published “Let2Gain: Efficient LLM Inference on 2.5D Chiplet Architecture using 2T Gain-Cell Memory.” Abstract “As computation and memory demands for AI workloads grow, 2.5D accelerators offer a scalable</description>
+      <content:encoded><![CDATA[Researchers at University of Southern California (USC), Stanford University, and Yale University published “Let2Gain: Efficient LLM Inference on 2.5D Chiplet Architecture using 2T Gain-Cell Memory.”
+Abstract
+“As computation and memory demands for AI workloads grow, 2.5D accelerators offer a scalable alternative to low-yield monolithic dies. While prior work has focused on reducing data communication, on-chip SRAM dominates energy and area costs during LLM inference. 2T GainCell (GC) memories are a promising alternative due to higher density and lower-leakage than SRAM. However, their limited retention and read bandwidth have prevented their use as general-purpose cache. No prior work has explored LLM inference mapping on 2.5D accelerators while replacing the SRAM cache hierarchy with such energy-efficient but short-retention, slower memories. We present Let2Gain, an end-to-end framework evaluating 2T GainCells as on-chip cache in 2.5D LLM accelerators. Using a GainCell-aware scheduler/mapper along with data-lifetime and thermal simulation-guided refresh energy evaluation, Let2Gain shows that SRAM can be fully replaced by GainCells if occasional throughput loss is acceptable. Across diverse LLMs and serving workloads, we find that for moderately sized caches, nearly all data tiles fit within retention limits, yielding <1% refresh energy overhead. A pure GainCell cache hierarchy reduces inference energy by up to 2.15x, improves efficiency (tokens/s/(W-mm2)) by up to 2.83x-though at the cost of up to 1.21x slower inference than SRAM-based designs. Design space exploration (DSE) further finds that throughput-prioritized designs favor a hybrid GC-SRAM split, achieving up to 2.2x efficiency at iso-runtime with SRAM, while energy-optimal designs converge on a pure GainCell stack with >2x inference energy reduction.”
+Find the technical paper here. November 2026.
+Arkapravo Ghosh, XinXin Wang, Shuhan Liu, Varun Manjunath, H.-S. Philip Wong, and Priyadarshini Panda. “Let2Gain: Efficient LLM Inference on 2.5D Chiplet Architecture using 2T Gain-Cell Memory.” arXiv:2611.40538, November 30, 2026. DOI: 10.48550/arXiv.2611.40538.]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>Room-Temp Deposition Of Low-k Boron Nitride Dielectrics For Advanced Interconnects (UT Austin, TEL)</title>
+      <link>https://semiengineering.com/room-temp-deposition-of-low-k-boron-nitride-dielectrics-for-advanced-interconnects-ut-austin-tel/</link>
+      <guid isPermaLink="true">https://semiengineering.com/room-temp-deposition-of-low-k-boron-nitride-dielectrics-for-advanced-interconnects-ut-austin-tel/</guid>
+      <pubDate>Mon, 14 Dec 2026 21:11:08 +0800</pubDate>
+      <description>Researchers at The University of Texas at Austin and Tokyo Electron published “Room-temperature plasma-enhanced growth of low-κ amorphous boron nitride thin films integrated on silicon.” Abstract excerpt “Here, we show that plasma-enhanced growth with borazine at 25 °C produces stoichiometric a-BN f</description>
+      <content:encoded><![CDATA[Researchers at The University of Texas at Austin and Tokyo Electron published “Room-temperature plasma-enhanced growth of low-κ amorphous boron nitride thin films integrated on silicon.”
+Abstract excerpt
+“Here, we show that plasma-enhanced growth with borazine at 25 °C produces stoichiometric a-BN films with tunable thicknesses from 1 to 50 nm and low impurity content.”
+Find the technical paper here. December 2026.
+Ko, D., Reynaud, M., Matthews, K.C. et al. Room-temperature plasma-enhanced growth of low-κ amorphous boron nitride thin films integrated on silicon. Nat Commun (2026). https://doi.org/10.1038/s41467-026-80097-4
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>Integration Of MicroLED Chiplets Using Fluidic Self-Assembly</title>
+      <link>https://semiengineering.com/integration-of-microled-chiplets-using-fluidic-self-assembly/</link>
+      <guid isPermaLink="true">https://semiengineering.com/integration-of-microled-chiplets-using-fluidic-self-assembly/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:19:15 +0800</pubDate>
+      <description>Researchers at Technische Universität Ilmenau and Friedrich Schiller University Jena published “Microscopic light-emitting diode integration by fluidic self-assembly.” Abstract excerpt “Here we present the FSA of microscopic light-emitting diodes (microLEDs) onto molten-solder-based receptor arrays,</description>
+      <content:encoded><![CDATA[Researchers at Technische Universität Ilmenau and Friedrich Schiller University Jena published “Microscopic light-emitting diode integration by fluidic self-assembly.”
+Abstract excerpt
+“Here we present the FSA of microscopic light-emitting diodes (microLEDs) onto molten-solder-based receptor arrays, in which the chiplets attach, self-align and form electrical connections autonomously. MicroLEDs with dimensions 18 × 18 × 2 µm3 are assembled with a 99.77% yield and at rates exceeding 12,000 chiplets per minute, reaching 99.92% at 75 s.”
+Find the technical paper here. December 2026.
+Soydan, A.K., Isaac, N.A., Kambala, G.A. et al. Microscopic light-emitting diode integration by fluidic self-assembly. Nature (2026). https://doi.org/10.1038/s41586-026-11402-w]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>Extending Advanced Inspection and Metrology Into Front-End Process Control</title>
+      <link>https://semiengineering.com/extending-advanced-inspection-and-metrology-into-front-end-process-control/</link>
+      <guid isPermaLink="true">https://semiengineering.com/extending-advanced-inspection-and-metrology-into-front-end-process-control/</guid>
+      <pubDate>Tue, 08 Dec 2026 08:06:41 +0800</pubDate>
+      <description>Connecting information from the wafer surface, edge, and backside to support better manufacturing decisions.</description>
+      <content:encoded><![CDATA[A warning light is most valuable when it turns on before a small problem becomes a costly failure.
+Front-end semiconductor process control operates on the same principle.
+Finding a defect, nonuniformity or process excursion early gives manufacturers an opportunity to investigate before the wafer moves through additional steps, accumulates more value and puts downstream yield at greater risk.
+The difficulty is that the defects and process variations behind those warning signs are becoming smaller, more varied and harder to interpret.
+This is an important industry inflection point. AI-driven demand is accelerating manufacturing roadmaps for technologies including gate-all-around logic and advanced memory, particularly high-bandwidth memory. At the same time, manufacturers are working across increasingly diverse materials, surfaces and device structures. For process engineers, the result is not one universal inspection requirement. Some processes create isolated defects, others produce systematic wafer-level signatures, and still others introduce edge, backside or topography conditions that can affect later patterning.
+For manufacturers, the objective is to apply the right inspection strategy at process steps where that information can support a better manufacturing decision.
+In the first blog in this two-part series, “Finding Critical Defects Before They Become Costly Failures: Process Control for Hybrid Bonding and Advanced Packaging,” we examined this principle in advanced packaging. As devices progress through increasingly complex process flows, finding a critical defect too late can mean continuing to invest manufacturing time and value in a compromised device.
+The same principle applies upstream in front-end wafer fabrication, but the applications can be quite different.
+Advanced optical inspection and metrology can provide actionable process information at selected front-end process steps, including chemical mechanical planarization (CMP), as well as at wafer edge, backside and whole-wafer monitoring points. These functions can support a range of front-end and specialty-device manufacturing applications.
+One of the most straightforward applications is inspection following a front-end process step that could introduce defects.
+Manufacturers need enough sensitivity to identify defects relevant to the process, but sensitivity cannot be considered in isolation. Increasing sensitivity can also increase the number of detected events, including nuisance detections that may have little effect on yield. The right balance depends on the process step and the manufacturing risk associated with it. At a critical layer where a relatively small defect could threaten yield, greater sensitivity may be warranted. At another layer, the optimum strategy may place more emphasis on throughput and cost of ownership.
+High-resolution optical inspection provides another option within this process control strategy by combining sub-micron inspection sensitivity with production-capable throughput. Advanced detection and classification algorithms can then help manufacturers separate yield-relevant defects from nuisance events that consume engineering time.
+By combining high sensitivity with production-capable throughput and effective nuisance reduction, this approach can improve cost of ownership without compromising the process information manufacturers need.
+Sometimes the important signal is not one defect. It is a pattern.
+After CMP and other critical process steps, manufacturers may need to identify local defects while also recognizing nonuniformities or systematic signatures developing across the wafer.
+Whole-wafer imaging can reveal spatial relationships that may be difficult to recognize from isolated defect coordinates, while machine-learning-based detection and classification can help separate relevant defects from process variation. An isolated defect may require one response; a recurring wafer-level signature may indicate a systematic process condition requiring broader investigation.
+Another challenge occurs at the wafer perimeter.
+Not every region of a wafer consists of a complete die, and not every yield-relevant condition occurs neatly within the interior device area. Partial dies, edge regions and the wafer backside can introduce different challenges, including particles, edge defects and conditions that can affect downstream patterning.
+Backside conditions can also have consequences well beyond the backside itself. Particles and topography variations can correlate with lithography hotspots and subsequent patterning defects, creating a connection between backside inspection and downstream process performance. Identifying these conditions earlier can help manufacturers flag wafers that may require additional review before more value is added through downstream processing. In this way, backside inspection provides more than defect detection; it can provide information that helps manufacturers make earlier process control decisions.
+For manufacturers, the rationale is straightforward. Focusing exclusively on complete dies can leave part of the wafer outside the inspection strategy. Edge, backside and partial-die inspection help extend that visibility to areas that might otherwise be overlooked.
+These applications illustrate why there is no single recipe for front-end defect inspection. A critical process step may demand greater sensitivity, while CMP monitoring may place more emphasis on wafer-level signatures and edge-sensitive applications require visibility beyond complete dies. Across these use cases, inspection must still operate at production-worthy throughput.
+Meeting these different requirements calls for a flexible combination of inspection and metrology capabilities, including brightfield and darkfield inspection, multiple illumination conditions, metrology, whole-wafer imaging, edge and backside inspection, and machine-learning-based algorithms.
+Multiple illumination conditions can improve]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>Keeping Pace With Advanced Packaging: The Case For Adaptable X-Ray Metrology</title>
+      <link>https://semiengineering.com/keeping-pace-with-advanced-packaging-the-case-for-adaptable-x-ray-metrology/</link>
+      <guid isPermaLink="true">https://semiengineering.com/keeping-pace-with-advanced-packaging-the-case-for-adaptable-x-ray-metrology/</guid>
+      <pubDate>Tue, 08 Dec 2026 08:04:45 +0800</pubDate>
+      <description>Accommodate changing materials and designs by bringing together precise handling, imaging hardware, automation, analytical software, and radiation-dose control.</description>
+      <content:encoded><![CDATA[Across semiconductor production, X-ray has long served applications ranging from research and product development to final assembly and volume manufacture. Its role has changed with each generation of device technology, as new structures create fresh measurement challenges and prompt corresponding developments in the equipment used to examine them.
+Advanced packaging makes that relationship particularly clear, as optical and acoustic methods can struggle to separate specific buried features or individual layers in some multilayer designs. X-ray techniques, by contrast, can distinguish internal connections and structures that surface-focused inspection cannot reach. Combined with accurate positioning, a high-resolution imaging chain and suitable analysis software, they allow manufacturers to investigate concealed features in considerable detail, generally without destroying the sample.
+The dimensions involved illustrate how quickly requirements are shifting. Where earlier automated X-ray metrology applications used 2D techniques to examine bumps of approximately 100µm, subsequent developments brought 2.5D machine-learning analysis and 3D examination of through-silicon vias (TSVs). Current structures can include TSVs around 3×30µm and microbumps approaching 10µm in diameter. With more connections being packed into smaller spaces and packages containing additional layers, defects consequently become harder to detect. This places simultaneous pressure on X-ray sources, flat-panel detectors, positioning mechanisms, software and the control of radiation exposure.
+These changes also affect the underlying design philosophy. Equipment built for a single inspection task or a particular package configuration risks becoming restrictive as manufacturing requirements move on. The more useful starting point is a metrology platform capable of adapting to successive stages of the packaging roadmap.
+An X-ray inspection image provides the basis for deciding whether a component passes or fails, whether that decision is made by a person or by automated analysis. Metrology extends the process by deriving consistent numerical measurements from the X-ray information. This means that instead of depending entirely on how an image is interpreted, manufacturers can quantify bump area and diameter, voiding and fill within TSVs, die displacement, chip gap height and the alignment of important interconnects.
+Once a product enters high-volume manufacture, the ability to supply measurement values becomes particularly significant because yield management and process control depend on results that can be processed automatically. With automated X-ray metrology, statistical process control systems can receive the data directly, without an operator having to assess each image. The results can also populate wafer maps, showing which dies meet the specified limits, which fail and which need closer engineering attention.
+Early identification of a failing die avoids spending further processing time and cost on material that will not be usable. Consider a wafer with hundreds of dies: measurement results can pinpoint locations to be ignored by later process equipment, allowing the remaining acceptable dies to proceed.
+Retaining the underlying images is still valuable for traceability and retrospective investigation. Nevertheless, an increasing share of routine production decisions can be based on numerical outputs, allowing X-ray inspection to develop into a repeatable, automated metrology process suited to scale.
+Detailed information is valuable only if it can be obtained at a rate compatible with production. For some structures, a fast 2D, top-down X-ray view supplies sufficient evidence. Microbump measurements, for instance, may cover diameter, area, position and internal voiding over a relatively broad field of view without requiring a more elaborate acquisition.
+Other structures call for a different perspective, such as an oblique 2.5D view that can reveal voids along a TSV and provide information about its height or length. To examine stacked dies, overlapping layers or vertically integrated packages in greater depth, multiple angled projections can instead be reconstructed in 3D. The resulting volume can be virtually sectioned so that obstructing material is removed from the view of the feature being studied. However, this additional detail comes with a cost in acquisition and processing time.
+Choosing between those methods should therefore begin with the measurement requirement, not an assumption that the most complex image is always preferable. Nordson’s XM8000 Pro follows this production-oriented principle. Intended for operator-free, high-throughput TSV metrology, wafer-level packaging analysis and defect review, the system uses a high-speed, high-precision manipulator supported by accurate encoders and motors. Rapid linear travel and short settling times help the sample or selected field of view reach the required position quickly, allowing images to be captured efficiently during continuous automated operation.
+Fig. 1: Nordson’s XM8000 Pro integrates leading x-ray technology with high-level automation to provide a high-throughput operator-free system for TSV metrology, wafer-level packaging analysis and defect review.
+Performance also depends on treating the imaging chain as one system. Sample geometry, detector, X-ray source and analytical software all influence the result, so optimizing them separately is insufficient. Nordson designs this chain in-house for semiconductor and electronics applications, developing the source and detector together. That integration supports the magnification, resolution, low detector noise and image quality needed for fine package features, while accounting for exposure and the speed required on a production line.
+As multilayer packages become harder to analyze, artificial intelligence is likely to take on more work within X-ray metrology, although it is not the best answer to every me]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>Photonics Qualification Faces High-Volume Test</title>
+      <link>https://semiengineering.com/photonics-qualification-faces-high-volume-test/</link>
+      <guid isPermaLink="true">https://semiengineering.com/photonics-qualification-faces-high-volume-test/</guid>
+      <pubDate>Tue, 08 Dec 2026 08:03:54 +0800</pubDate>
+      <description>Shifts in optical performance after assembly are forcing manufacturers to rethink how and when optical engines should be qualified.</description>
+      <content:encoded><![CDATA[Key Takeaways:
+Chipmakers spend immense resources identifying good die before committing them to an expensive package, but that gets complicated when AI’s demand for bandwidth pulls silicon photonics into the same package as the switches and accelerators they serve.
+A photonic integrated circuit (PIC) can pass wafer-level testing, and its companion electrical IC (EIC) can pass electrical test, yet the optical engine built from the two can still fall out of spec once assembled. The cause can be as seemingly insignificant as slight misalignment, mechanical stress during assembly, or a modest temperature shift. But with multiple optical engines integrated into a single expensive package, a failure caught at final test can mean losing far more than just the photonic IC.
+For manufacturers moving toward co-packaged optics (CPO), that leaves a pair of uncomfortable questions: How much can they know about an optical engine before assembly, and how much of what they know survives it?
+“Unlike traditional design for test at the IC level, where the focus is primarily on shorts and opens, timing faults and logic errors, photonic design must consider much more,” said John Ferguson, senior director of product management at Siemens EDA. “Multiphysics simulation can help predict reliability risks arising from interactions among optical, electrical, thermal, and mechanical behavior, but there are also electro-optic interactions and associated faults between the ASIC and PIC content, laser placement in conjunction with the associated heat, as well as drift, aging, and optical alignment errors.”
+Those challenges have become more pressing over the past year. Nvidia has moved co-packaged optical switches into production, and TSMC has targeted volume manufacturing of its COUPE photonics platform. And test equipment suppliers are developing automated systems for higher-volume electro-optical testing. As production increases, manufacturers need to establish which measurements reliably predict how optical engines will perform after assembly, and which problems can only be caught later.
+The more engineers can learn about an optical engine before integrating it with expensive logic, the lower the risk of failures at final test. But getting that information means bringing optical measurements into a manufacturing environment built largely around electrical testing. Optical connections require far tighter alignment tolerances, and every measurement and handling step has to be repeatable at production speeds. A connection that works on a lab bench has to be reproduced thousands of times in production without slowing the line.
+Getting the test right
+The first challenge is getting a trustworthy optical measurement. Electrical wafer probing is a mature, highly automated process, but optical testing requires considerably more precise alignment. A fiber must be temporarily positioned against the device’s optical interface, often with accuracy well below one micrometer, and positioning that fiber involves more than just moving it closer to the wafer.
+“You need to find the optimum position in x, y, and z — the distance from the wafer, but also the three rotational angles,” said Clemens Leichtle, senior director and V93000 photonic business lead at Advantest. “This is a six-dimensional space, plus the polarization, so you need to optimize the signal coupling in seven different dimensions.”
+The tester then has to repeat that alignment for every die. Even when the equipment achieves the required alignment, issues such as vibration, probe movement, or contamination on the fiber tip can change coupling efficiency enough to affect the measurement. A poor optical connection can make a good device appear defective.
+And that’s just the first test. Depending on the architecture, an optical engine may go through four or five test insertions, beginning with the PIC wafer and extending through EIC integration, optical-engine assembly, and final packaging. Each test is a chance to catch a bad part before more money goes into it.
+“When many of those optical engines — up to, let’s say, more than 30 — are co-packaged, you really want to make sure that those optical engines are known-good, because otherwise the yield drops significantly,” said Leichtle. “This is why manufacturers, especially for CPO, try to push test content to the left.”
+The payoff from catching defects early extends well beyond photonics. A problem caught at wafer sort may cost one die, but the same problem discovered after assembly can mean scrapping a far more expensive component.
+“The opportunity to create value is in catching a problem early and saving the device or changing the way individual devices are tested or calibrated,” said Eli Roth, smart manufacturing product manager at Teradyne. “That’s where the biggest gains are seen.”
+However, moving tests earlier gets harder when the design itself gets in the way. Once an EIC is stacked on the PIC, some designs require electrical probing from above and optical probing from below. That calls for custom wafer chucks, extra optical positioners, and equipment that can handle different optical interfaces without losing accuracy.
+Moving to volume production adds another layer of complexity. A tester has to repeat that sub-micrometer alignment on thousands of devices, coordinating optical and electrical measurements with wafer handling and environmental controls but without slowing the line.
+“It’s one thing to say that CPO is ready for volume production,” said Tim Kryman, product marketing senior director at Onto Innovation. “But the bigger question is, ‘What kind of volume are you driving with the production?'”
+What metrology can see
+Optical testing can tell manufacturers how much light gets through a device, but it doesn’t always explain why the signal is weaker than expected. A waveguide can be physically intact yet perform poorly because of variations in its geometry or refractive index. Even the structures used to attach o]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>New Frontiers In Multimodal Analytics</title>
+      <link>https://semiengineering.com/new-frontiers-in-multimodal-analytics/</link>
+      <guid isPermaLink="true">https://semiengineering.com/new-frontiers-in-multimodal-analytics/</guid>
+      <pubDate>Tue, 08 Dec 2026 08:02:25 +0800</pubDate>
+      <description>Machine learning analytics enables better outlier detection and data connections in test insertions and in the field.</description>
+      <content:encoded><![CDATA[Key Takeaways:
+Some of the most consequential outliers in semiconductor manufacturing are no longer just extreme values of individual parameters. Instead, they arise from subtle interactions between multiple parameters, rendering traditional outlier detection methods insufficient.
+Ideally, marginal behavior is identified at wafer sort, before costly device packaging occurs. To enable that, various machine-learning-based models are filling in the gaps as engineers seek the best way to drive defect density to the lowest DPPM levels.
+For example, a marginal hybrid bond might demonstrate slightly elevated resistance, a small variation in surface topography, or bonding misalignment. For each, the measurement may be within its respective control limits, but a combination of two or three of these parameters points to a higher risk of interconnect failure for that bond.
+Two conditions are needed to reveal such outliers — sufficient compute power and a multidimensional analytics platform.
+“In testing, it’s difficult to tell which combination of tests will find outliers, so the tool must be able to run thousands to tens of thousands of combinations for the multivariate outlier detection,” said Eddy Chen, vice president of ACS R&D and product engineering group at Advantest. “Developments in deep learning algorithms enable multidimensional analytics by training the model on huge data, exploring multiple combinations of data sets in place of traditional statistical or linear models that can no longer find special outliers. Access to sufficient computing power is available to train the right model on the data and run multiple combinations of data sets to find all outliers.”
+“The most important developments, when it comes to processing time-series or raw sensor data, have been in deep representation learning models, and a variational encoder works well for that,” said Evelyn Marotta, senior machine learning scientist at Teradyne. “There are a number of self-supervised techniques developed to train these models effectively.”
+Rather than relying on the domain engineer’s hand-crafted rules, a deep representation learning model utilizes a multi-layered neural network to automatically discover useful features and abstract patterns directly from raw data. “When you add in the advances in cloud infrastructure for data storage and machine learning, from Azure, AWS, Snowflake, you name it, it becomes feasible to connect, read and process all this data in a scalable way,” said Marotta.
+Silent data errors (SDEs) are a well-known problem in data centers, because they can elude conventional testing. These rare faults are typically triggered by specific combinations of voltage, thermal, and workload conditions. “Silent data corruption is more of a statistical anomaly, for lack of a better word,” said Kimon Michaels, executive vice president of products and solutions at PDF Solutions. “And so, for uncovering a priori, the equivalent of a ppb event, standard data analysis is not going to get you there.”
+Models also need to be sensitive to semiconductor-specific data. “Our data is not static. It drifts. It’s physics-based,” said Michaels. “So when you get field failures of silent data collection, the question is, ‘How do you now leverage all the data from the supply chain across a complex number of suppliers to uncover the root cause, and then put the controls in place going forward with what’s required to fix it? It’s a super multidimensional problem.”
+As semiconductor manufacturing becomes increasingly complex with chiplet-based modules, reconstituted wafers, and panel-level assembly, multidimensional effects on yield and reliability are becoming more frequent.
+Catching failures that DPAT misses
+One application of outlier detection using Dynamic Part Average Testing (DPAT) uses statistical analysis to dynamically set test limits, rather than fixed limits, to identify and remove outlier parts likely to cause quality and reliability issues.
+Chipmakers commonly use part average testing from wafer-to-wafer or lot-to-lot to check process variation, and also to bin different devices to meet different end-user quality requirements. But engineers are finding better ways to identify outliers than today’s PAT method.
+“Traditionally, PAT [separates devices based on] an absolute value,” explained Nir Sever, senior director of business development at proteanTecs. “So, for example, if I take a leakage as an indicator and I know what my average leakage is, then I can identify the one-sigma deviation or three-sigma deviation limits, and everything outside that limit is thrown away without knowing if indeed that chip is defective.”
+The alternative, smart outlier detection, involves model training on available data, followed by inferencing to see which model performs with the best accuracy. “When a customer produces its first few hundred samples, then he tests those samples in the traditional way, but he also captures the process signature or the timing signature out of our on-chip monitors,” Sever said. “Next, he feeds all these test results into our data analytics platform that trains the models. We are supporting many different types of models. The cloud analytics platform runs the models in parallel, computes the accuracy of each of those models, and the engineer then chooses the model that produces the best correlation between the process signature captured by the monitors and that measured timing value.”
+Advantest’s Chen elaborated on the limits of part average testing. “Non-supervised ML based on model learning can detect new failures that no reference or rule learned before, due to mismatch with the model. From wafer map failure patterns, it can identify special, non-random failure patterns that happened frequently, or multifactor dimensional failures. ML can do better than PAT because in some scenarios — for example, multidimensional correlation — PAT can only check one parameter at a time. And even if two parameters pass PAT]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>Beyond The Silicon Age: Part 1</title>
+      <link>https://semiengineering.com/beyond-the-silicon-age-part-1/</link>
+      <guid isPermaLink="true">https://semiengineering.com/beyond-the-silicon-age-part-1/</guid>
+      <pubDate>Tue, 08 Dec 2026 08:01:36 +0800</pubDate>
+      <description>How advanced manufacturing technologies are challenging traditional semiconductor production.</description>
+      <content:encoded><![CDATA[Throughout the history of semiconductors, we’ve become really good at making smaller and smaller transistors. But what if the next breakthrough isn’t about making things smaller? What if the bigger question is whether we should be manufacturing things the same way at all?
+Today the semiconductor industry relies on one of the most sophisticated manufacturing systems ever created built on lithography edge deposition and hundreds of tightly controlled process steps. But as complexity cost and development cycles continue to increase a growing number of innovators are beginning to ask a very different questions.
+If we could start from a blank piece of paper today, how would we build the future?
+Advantest’s Dong Ong discusses this with Maksym Plakhotnyuk and Bonnie Tsim of Atlant 3D.]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>Agentic AI Accelerates Test And Data Analytics</title>
+      <link>https://semiengineering.com/agentic-ai-accelerates-test-and-data-analytics/</link>
+      <guid isPermaLink="true">https://semiengineering.com/agentic-ai-accelerates-test-and-data-analytics/</guid>
+      <pubDate>Tue, 08 Dec 2026 08:01:23 +0800</pubDate>
+      <description>Natural language processing captures engineering intent, AI does the work, engineers own the decisions</description>      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>What Happened To High-Level Synthesis?</title>
+      <link>https://semiengineering.com/what-happened-to-high-level-synthesis/</link>
+      <guid isPermaLink="true">https://semiengineering.com/what-happened-to-high-level-synthesis/</guid>
+      <pubDate>Mon, 07 Dec 2026 08:01:02 +0800</pubDate>
+      <description>Not all technologies have the impact initially expected, so will AI-generated HLS have more success than the first?</description>      <source>Semiconductor Engineering</source>
+    </item>
+    <item>
+      <title>Coarse-Grained Data Access In 3D-Stacked HBM-On-GPU With Fine-Pitch TSVs (imec, SK hynix)</title>
+      <link>https://semiengineering.com/coarse-grained-data-access-in-3d-stacked-hbm-on-gpu-with-fine-pitch-tsvs-imec-sk-hynix/</link>
+      <guid isPermaLink="true">https://semiengineering.com/coarse-grained-data-access-in-3d-stacked-hbm-on-gpu-with-fine-pitch-tsvs-imec-sk-hynix/</guid>
+      <pubDate>Mon, 30 Nov 2026 21:57:15 +0800</pubDate>
+      <description>Researchers at imec and SK hynix America published “Coarse-Grained Access for 3-D-Stacked HBM-on-GPU Using DTCO of Fine-Pitch TSV and Integration Constraints.” Abstract excerpt “The growing mismatch between GPU compute throughput and achievable memory bandwidth has made 2.5-D memory integration a cr</description>
+      <content:encoded><![CDATA[Researchers at imec and SK hynix America published “Coarse-Grained Access for 3-D-Stacked HBM-on-GPU Using DTCO of Fine-Pitch TSV and Integration Constraints.”
+Abstract excerpt
+“The growing mismatch between GPU compute throughput and achievable memory bandwidth has made 2.5-D memory integration a critical bottleneck for future high-performance systems. In this work, we analyze dense TSV integration and hybrid bonding as enablers for next-generation bandwidth scaling in 3-D HBM-on-GPU stacks. Our design-technology co-optimization (DTCO) study jointly explores substrate thickness, TSV aspect ratio, and keep-out-zone (KOZ) sensitivities to quantify realistic design envelopes for ultradense vertical interconnects.”
+Find the technical paper here. October 2026.
+Khakim Akhunov, Aakash Patel, Mario Gonzalez, Nicolas Pantano, Marie Garcia Bardon, Julien Ryckaert, Gouri Sankar Kar, Zsolt Tokei, Jaesik Lee, and Dwaipayan Biswas. “Coarse-Grained Access for 3-D-Stacked HBM-on-GPU Using DTCO of Fine-Pitch TSV and Integration Constraints.” IEEE Journal on Exploratory Solid-State Computational Devices and Circuits, vol. 12, pp. 302–309, 2026.]]></content:encoded>
+      <source>Semiconductor Engineering</source>
+    </item>
+  </channel>
+</rss>

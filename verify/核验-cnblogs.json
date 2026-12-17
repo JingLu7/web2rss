@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-cnblogs",
+  "interest": "开发者博客:机器视觉、OpenCV、视觉算法、缺陷检测的教程实践与技术文章",
+  "exclude": "广告软文、商城、招聘、灌水、与视觉无关内容",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:50:53.130Z",
+  "done": true,
+  "sites": {
+    "cnblogs": {
+      "done": true,
+      "items": [
+        {
+          "title": "随想，用于判断图像中图形是否为立体图形的猜想",
+          "link": "https://www.cnblogs.com/reasa/p/23827726",
+          "label": "PASS",
+          "reason": "图像三维结构判定，属计算机视觉"
+        },
+        {
+          "title": "单卡训练为何误入 DDP：一次 Ultralytics Default process group has not been initialized 故障复盘",
+          "link": "https://www.cnblogs.com/satsuki26681534/p/23707459",
+          "label": "PASS",
+          "reason": "Ultralytics视觉模型训练故障复盘"
+        },
+        {
+          "title": "目标检测中的长尾类别问题：稀有类样本不足的完整处理方案",
+          "link": "https://www.cnblogs.com/satsuki26681534/p/23551482",
+          "label": "PASS",
+          "reason": "目标检测稀有类处理教程"
+        },
+        {
+          "title": "Ultralytics Platform 全解读：从标注、训练到部署的一站式云端视觉 AI 平台",
+          "link": "https://www.cnblogs.com/satsuki26681534/p/23549500",
+          "label": "PASS",
+          "reason": "视觉AI平台教程实践"
+        },
+        {
+          "title": "车辆流量统计项目：先跑通“假闭环”，再替换真模型",
+          "link": "https://www.cnblogs.com/satsuki26681534/p/23539167",
+          "label": "PASS",
+          "reason": "视觉检测跟踪项目实战"
+        }
+      ]
+    }
+  }
+}

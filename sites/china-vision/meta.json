@@ -1,0 +1,21 @@
+{
+  "id": "china-vision",
+  "url": "https://www.china-vision.org/",
+  "interest": "工业视觉:机器视觉、视觉检测、相机/镜头/光源/工业相机、机器视觉大模型、视觉算法等行业资讯",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-04T12:40:57.803Z",
+  "updatedAt": "2026-12-16T18:02:48.747Z",
+  "title": "机器视觉网",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "综合资讯"
+  },
+  "sessionId": "session-c6ec8270-f52b-40ad-a7ca-162e0c532815",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T04:23:03.861Z",
+    "agentResult": "ok: entries=22 withContent=8 (前8条全文全抓成功,并补回企业动态第3页使原19条全部保留)"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-elecfans",
+  "interest": "电子产业媒体:工业相机、机器视觉传感器、视觉检测的行业动态、产品发布与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:52:53.056Z",
+  "done": true,
+  "sites": {
+    "elecfans": {
+      "done": true,
+      "items": [
+        {
+          "title": "格科推出1:1方形堆栈式图像传感器 GC68F0",
+          "link": "https://m.elecfans.com/article/8989122.html",
+          "label": "BLOCK",
+          "reason": "手机前摄传感器，非工业视觉"
+        },
+        {
+          "title": "格科微2亿像素图像传感器已量产出货，5000像素CIS出货量超2亿颗",
+          "link": "https://m.elecfans.com/article/8999352.html",
+          "label": "BLOCK",
+          "reason": "手机CIS市场消息，非视觉检测"
+        },
+        {
+          "title": "拓影Twyn2.7正式发布：AI+AR工业视觉质检，提升装配完整性检测效率",
+          "link": "https://m.elecfans.com/article/9009706.html",
+          "label": "PASS",
+          "reason": "工业视觉质检产品发布"
+        },
+        {
+          "title": "多层透明材料涂层厚度怎么测？深视智能SCI00447专为复杂测量需求而设计",
+          "link": "https://m.elecfans.com/article/8997228.html",
+          "label": "PASS",
+          "reason": "工业检测传感器产品动态"
+        },
+        {
+          "title": "基于北醒NOVA20与ESP32的开发实践测评",
+          "link": "https://m.elecfans.com/article/8991625.html",
+          "label": "BLOCK",
+          "reason": "激光雷达测评，非视觉检测"
+        }
+      ]
+    }
+  }
+}

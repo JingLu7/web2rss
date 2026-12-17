@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-miit",
+  "interest": "工信部:智能制造、机器视觉、工业传感器等产业政策、标准与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水文件、人事任免",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:01:02.461Z",
+  "done": true,
+  "sites": {
+    "miit": {
+      "done": true,
+      "items": [
+        {
+          "title": "工业和信息化部等五部门办公厅关于联合开展制造业中试验证需求征集工作的通知",
+          "link": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_b982af075a1e49b5af5a5b611811ee12.html",
+          "label": "PASS",
+          "reason": "制造业中试产业政策"
+        },
+        {
+          "title": "《道路机动车辆生产企业及产品应用新技术、新工艺、新材料准入管理办法（试行）》解读",
+          "link": "https://www.miit.gov.cn/zwgk/zcjd/art/2026/art_ff591bebc48e4b199dcc4ab93ccd1915.html",
+          "label": "BLOCK",
+          "reason": "车辆准入管理，非智能制造"
+        },
+        {
+          "title": "《关于规范互联网数据中心业务计费管理工作的通知》政策解读",
+          "link": "https://www.miit.gov.cn/zwgk/zcjd/art/2026/art_32f0a2a30d0f4be7a9569b63148ea91a.html",
+          "label": "BLOCK",
+          "reason": "IDC计费政策，与智能制造无关"
+        },
+        {
+          "title": "中巴高委会工业、信息技术和通信分委会第八次会议在巴西利亚举行",
+          "link": "https://www.miit.gov.cn/xwfb/bldhd/art/2026/art_ea9b9b334afa48b89b3bda10bd8b7676.html",
+          "label": "BLOCK",
+          "reason": "外交会议，无产业政策内容"
+        },
+        {
+          "title": "一图读懂强制性国家标准GB 21085—2026《机动车出厂合格证》",
+          "link": "https://www.miit.gov.cn/zwgk/zcjd/art/2026/art_c2bcb20efe13483092d6dc21c170782c.html",
+          "label": "BLOCK",
+          "reason": "车辆合格证标准，与智能制造无关"
+        }
+      ]
+    }
+  }
+}

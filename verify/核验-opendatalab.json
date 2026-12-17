@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-opendatalab",
+  "interest": "上海AI实验室:视觉基础模型、多模态大模型、图像数据集与开源动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:03:40.422Z",
+  "done": true,
+  "sites": {
+    "opendatalab": {
+      "done": true,
+      "items": [
+        {
+          "title": "OpenLane-V2",
+          "link": "https://opendatalab.com/datasets/OpenDriveLab/OpenLane-V2",
+          "label": "PASS",
+          "reason": "自动驾驶视觉感知数据集"
+        },
+        {
+          "title": "OpenLane",
+          "link": "https://opendatalab.com/datasets/OpenDriveLab/OpenLane",
+          "label": "PASS",
+          "reason": "3D车道视觉数据集"
+        },
+        {
+          "title": "AgiBot World",
+          "link": "https://opendatalab.com/datasets/OpenDriveLab/AgiBot-World",
+          "label": "PASS",
+          "reason": "具身多传感器开源数据集"
+        },
+        {
+          "title": "COIG",
+          "link": "https://opendatalab.com/datasets/OpenDataLab/COIG",
+          "label": "PASS",
+          "reason": "中文大模型语料数据集"
+        },
+        {
+          "title": "OmniObject3D",
+          "link": "https://opendatalab.com/datasets/omniobject3d/OmniObject3D-New",
+          "label": "PASS",
+          "reason": "3D物体感知数据集"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "cnenergynews",
+  "url": "https://www.cnenergynews.cn/",
+  "interest": "能源行业媒体:新能源、光伏、储能行业动态与政策趋势(与智能制造/视觉检测相关部分)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:42:36.470Z",
+  "updatedAt": "2026-12-16T17:45:12.225Z",
+  "title": "中国能源网",
+  "category": {
+    "l1": "汽车与新能源",
+    "l2": "新能源"
+  },
+  "sessionId": "session-ff6c8466-c0d3-43ef-8a4b-df0a2399c674",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T05:36:09.684Z",
+    "agentResult": "ok: entries=30, withContent=8"
+  }
+}

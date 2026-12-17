@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-leiphone",
+  "interest": "智能科技媒体中机器视觉与机器人视觉方向:视觉大模型、机器人视觉引导、机器视觉落地案例的行业动态、观点趋势与观点新闻",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:01:02.460Z",
+  "done": true,
+  "sites": {
+    "leiphone": {
+      "done": true,
+      "items": [
+        {
+          "title": "大湾区最大 AI 顶会十年回顾：大模型高歌猛进，机器人久久为功丨GAIR 2026",
+          "link": "https://www.leiphone.com/category/ai/IOrGSTvT3wAgCOgL.html",
+          "label": "PASS",
+          "reason": "AI与机器人大会行业动态"
+        },
+        {
+          "title": "75.7%！清华系具身大脑公司拿下 LADDER-Lite 最高公开成绩",
+          "link": "https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html",
+          "label": "PASS",
+          "reason": "具身智能机器人方向动态"
+        },
+        {
+          "title": "Astra 冲击下具身需要什么数据？自变量：只堆数量做不出好模型",
+          "link": "https://www.leiphone.com/category/ai/CibWe2P4OqaoAw6A.html",
+          "label": "PASS",
+          "reason": "具身智能落地趋势"
+        },
+        {
+          "title": "独家丨前地平线、爱芯元智高管龚惠民入局物理AI，成立观界启策",
+          "link": "https://www.leiphone.com/category/robot/cvamzRihHRIwFfDo.html",
+          "label": "PASS",
+          "reason": "机器人/物理AI行业动态"
+        },
+        {
+          "title": "「机器人黑手党」要来了，这群从 DeepMind 出走的人，正在搅动硅谷",
+          "link": "https://www.leiphone.com/category/robot/UkImYjWVGQylI4iz.html",
+          "label": "PASS",
+          "reason": "VLA机器人视觉趋势报道"
+        }
+      ]
+    }
+  }
+}

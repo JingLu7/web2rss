@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-cambricon",
+  "interest": "AI芯片:寒武纪边缘AI/视觉AI芯片产品发布、边缘视觉部署动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:48:06.615Z",
+  "done": true,
+  "sites": {
+    "cambricon": {
+      "done": true,
+      "items": [
+        {
+          "title": "2022 WAIC：寒武纪展现全算力产品实力 用“芯”助力行业快速升级",
+          "link": "https://www.cambricon.com/index.php?m=content&c=index&a=show&catid=127&id=51",
+          "label": "PASS",
+          "reason": "云边端AI芯片产品动态"
+        },
+        {
+          "title": "硬核产品、多行业落地案例，寒武纪强势亮相2021 WAIC",
+          "link": "https://www.cambricon.com/index.php?m=content&c=index&a=show&catid=127&id=41",
+          "label": "PASS",
+          "reason": "AI芯片产品与落地案例"
+        },
+        {
+          "title": "寒武纪与百度飞桨Paddle Lite完成适配 加速AI多场景落地",
+          "link": "https://www.cambricon.com/index.php?m=content&c=index&a=show&catid=127&id=33",
+          "label": "UNKNOWN",
+          "reason": "软件生态适配，未明确边缘视觉"
+        },
+        {
+          "title": "第二十一届高交会圆满落幕，寒武纪思元220成为关注热点",
+          "link": "https://www.cambricon.com/index.php?m=content&c=index&a=show&catid=127&id=12",
+          "label": "PASS",
+          "reason": "边缘AI芯片思元220动态"
+        },
+        {
+          "title": "寒武纪推出边缘AI芯片「思元220」",
+          "link": "https://www.cambricon.com/index.php?m=content&c=index&a=show&catid=127&id=11",
+          "label": "PASS",
+          "reason": "边缘AI芯片产品发布"
+        }
+      ]
+    }
+  }
+}

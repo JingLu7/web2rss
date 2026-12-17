@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-ejohon",
+  "interest": "读码OCR:工业读码解决方案与机器视觉产品动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:52:53.056Z",
+  "done": true,
+  "sites": {
+    "ejohon": {
+      "done": true,
+      "items": [
+        {
+          "title": "2026广东大视野多码同读设备哪家靠谱？专业方案解析",
+          "link": "https://www.ejohon.com/news/html/?3454.html",
+          "label": "BLOCK",
+          "reason": "广告软文式推广内容"
+        },
+        {
+          "title": "【深度解析】工业读码设备自动化设备：核心原理与工业应用",
+          "link": "https://www.ejohon.com/news/html/?3453.html",
+          "label": "BLOCK",
+          "reason": "正文仅导航，软文推广"
+        },
+        {
+          "title": "2026年广东大视野多码同读设备供应商：英聚恒助力产线降本增效",
+          "link": "https://www.ejohon.com/news/html/?3452.html",
+          "label": "BLOCK",
+          "reason": "供应商广告软文"
+        },
+        {
+          "title": "深度解析：缩短调试周期的工业产线读码解决方案",
+          "link": "https://www.ejohon.com/news/html/?3451.html",
+          "label": "BLOCK",
+          "reason": "正文仅导航，软文推广"
+        },
+        {
+          "title": "工业产线读码解决方案定制多少钱：一篇读懂定价逻辑、核心构成与价值",
+          "link": "https://www.ejohon.com/news/html/?3448.html",
+          "label": "BLOCK",
+          "reason": "报价营销软文"
+        }
+      ]
+    }
+  }
+}

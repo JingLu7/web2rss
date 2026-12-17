@@ -1,0 +1,21 @@
+{
+  "id": "semiinsights",
+  "url": "https://www.semiinsights.com/",
+  "interest": "半导体制造与检测:AOI缺陷检测、半导体视觉检测的行业动态与产品发布",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:20.794Z",
+  "updatedAt": "2026-12-17T03:16:02.520Z",
+  "title": "SemiInsights",
+  "category": {
+    "l1": "半导体",
+    "l2": "晶圆检测"
+  },
+  "sessionId": "session-5b9d1a25-1090-47fb-b922-bdecdb117e8a",
+  "lastRun": {
+    "ok": false,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T14:29:49.576Z",
+    "error": "fail: 深度排查(含新发现的2157条URL sitemap、RSS/feed端点、站内搜索页)确认 www.semiinsights.com 仍是停放的体育直播站且无任何半导体内容,scraper 解析正常但兴趣命中0条,按宁缺毋滥产出0条未生成rss.xml,需更换入口URL为真实半导体站点"
+  }
+}

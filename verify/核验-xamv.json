@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-xamv",
+  "interest": "视觉大模型/缺陷检测:维视智造AI工业视觉产品发布与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:12:11.352Z",
+  "done": true,
+  "sites": {
+    "xamv": {
+      "done": true,
+      "items": [
+        {
+          "title": "产线跑得越快，视觉检测越不能只盯着精度",
+          "link": "https://mp.weixin.qq.com/s/Kw-hH08h8U7GQ-86xcyeNQ",
+          "label": "PASS",
+          "reason": "视觉检测落地经验"
+        },
+        {
+          "title": "焊缝好不好，用数据说了算 | 激光焊接 3D 视觉检测方案",
+          "link": "https://mp.weixin.qq.com/s/fTbWS4yONn-VEMnan87MyQ",
+          "label": "PASS",
+          "reason": "3D视觉检测方案"
+        },
+        {
+          "title": "花几十万上的视觉检测，为什么上线三个月就没人用了？",
+          "link": "https://mp.weixin.qq.com/s/Mq1DjL3OG7RIsbchHewGpA",
+          "label": "PASS",
+          "reason": "视觉检测落地问题"
+        },
+        {
+          "title": "手电一照就看清，相机怎么拍都是一片灰",
+          "link": "https://mp.weixin.qq.com/s/s8zN9Kzpwsi9qgKm29gYSg",
+          "label": "PASS",
+          "reason": "视觉成像/打光问题"
+        },
+        {
+          "title": "换一次型号，视觉要动多少东西",
+          "link": "https://mp.weixin.qq.com/s/7M6lEun6FgD5LdtuWogd2w",
+          "label": "PASS",
+          "reason": "工业视觉换型实践"
+        }
+      ]
+    }
+  }
+}

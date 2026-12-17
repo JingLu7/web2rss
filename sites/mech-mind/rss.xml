@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>mech-mind - web2rss</title>
+    <link>https://www.mech-mind.com/</link>
+    <description>3D智能与机器人视觉:梅卡曼德3D视觉/机械臂引导产品发布、行业动态与落地案例</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:00:13 GMT</lastBuildDate>
+    <item>
+      <title>Mech-Mind at ROBONEXT 2026 | Bringing Embodied AI to Real-World Applications</title>
+      <link>https://www.mech-mind.com/news/mech-mind-at-robonext-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-at-robonext-2026.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
+      <description>Explore Mech-Mind's five live demos at ROBONEXT 2026 in Japan, showcasing Embodied AI and 3D Vision for robotic handling, precision assembly, and inspection.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind Launches the Mech-Eye LNX-7000 Series: Region-Specific Imaging for Complex Surfaces and Full-Range Scan Rates up to 20 kHz</title>
+      <link>https://www.mech-mind.com/news/mech-mind-launches-mech-eye-lnx-7000-series-imaging-complex-surfaces-scan-rates.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-launches-mech-eye-lnx-7000-series-imaging-complex-surfaces-scan-rates.html</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0800</pubDate>
+      <description>Next-Generation All-in-One Intelligent Adaptive 3D Laser Profilers</description>
+      <content:encoded><![CDATA[In 3C electronics, lithium-ion battery, and semiconductor manufacturing, 3D inspection needs to deliver accurate, repeatable measurements without slowing production. But a single part may combine reflective metal, dark surfaces, and fine features—and the same image settings may not work well for all of them. As cycle times shrink, there is less room for rescanning, adjusting settings, or waiting for intermittent faults to recur before they can be diagnosed.
+To address these challenges, Mech-Mind has launched the Mech-Eye LNX-7000 Series, its next-generation intelligent adaptive 3D laser profilers and the latest addition to the company’s embodied AI “Eye-Brain-Hand” portfolio.
+Combining an all-in-one design with Region-Specific Imaging, Dynamic ROI and Multi-ROI scanning, the LNX-7000 Series adapts zone by zone to complex surface conditions and delivers full-range scan rates of up to 20 kHz. Paired with the Mech-MSR 3D measurement and inspection software, it forms a complete solution spanning image acquisition, parameter tuning, inspection workflow development, and production deployment — bringing reliable, high-throughput 3D inspection to lines where complex workpieces once forced a compromise.
+The Mech-Eye LNX-7000 Series, Mech-Mind’s next-generation intelligent adaptive 3D laser profilers.
+Region-Specific Imaging for Complex Surfaces
+Enabling reliable imaging on reflective metals, dark surfaces, and mixed-material areas
+A single workpiece often combines reflective metal, dark material, and textured zones. When a single parameter set is applied across a mixed-material workpiece, some regions may be overexposed or underexposed, reducing profile quality. Poor profile quality can increase the risk of false rejects and missed defects.
+The LNX-7000 Series addresses this with Region-Specific Imaging. Users can configure profile-extraction settings for regions across the laser line (X), or apply region-specific acquisition and extraction settings along the scan direction (Y). Available settings depend on the selected imaging mode. Settings can be tailored to reflective, dark, and fine-featured regions to help improve profile quality across the workpiece.
+Single-parameter acquisition (left) versus multi-parameter acquisition (right) on a PCB assembly.
+Region-specific settings along the profile or scan direction, depending on the selected imaging mode.
+Region-Specific Imaging is further supported by Single-Frame and Dual-Frame HDR, Automatic Laser Intensity Control, Reflection Artifact Suppression, and Laser Halo Suppression. The result is less overexposure, underexposure, noise, and data loss; higher point cloud usability and scan-to-scan consistency; and fewer false calls on complex surfaces. Parameter setup moves from repeated compromise to precise, zone-by-zone configuration.
+Accelerated ROI Scanning for Higher Throughput
+Enabling 6–10× faster full-range scan rates without reducing Z-axis coverage
+On a real production line, only a narrow band of the profile usually needs measuring. Scanning the full height range on every frame consumes acquisition, transmission, and processing capacity on empty space — and with multi-step workpieces, the waste multiplies. The usual outcome is a compromise between scan resolution, line speed, and the number of sensors deployed.
+Dynamic ROI Mode moves the measurement window along a preconfigured ROI path that follows the workpiece’s height changes during scanning. Scan rates increase by up to 10×, reaching 20 kHz, while the full Z-axis measurement range is preserved.
+Dynamic ROI Mode: a preconfigured ROI path guides the measurement window along the expected workpiece contour while excluding unnecessary areas.
+Dynamic ROI Mode versus Fixed ROI Mode: full Z-axis coverage is preserved while acquisition concentrates on the effective ban
+For stepped parts and multilayer structures, Multi-ROI Mode focuses on key measurement areas and skips the gaps between them. Without reducing the Z-axis measurement range, scan rates increase by up to 6×, reaching 13.5 kHz to support high-throughput inspection.
+Multi-ROI Mode: individual ROIs are defined around each key measurement area, and the invalid areas in between are skipped automatically.
+Multi-ROI Mode versus Single-ROI Mode on a multi-step workpiece.
+By concentrating acquisition on the configured measurement regions, ROI modes help increase scan rates.
+Data Replay for Faster Setup
+Reducing commissioning time and dependence on individual experience
+Imaging conditions vary across a workpiece, so commissioning often means repeated cycles of mounting parts, capturing data, editing parameters, and re-verifying. It is slow, and it makes results heavily dependent on individual experience. When sample quantities are limited or line access is tight, repeated trial-and-error directly stretches validation and delivery timelines.
+The LNX-7000 Series shortens this with the Data Replay tool. Engineers capture once and then tune offline: isolating a problem zone, inspecting and adjusting laser-line extraction profile by profile, and validating across the full region with a single click — without remounting the part for every parameter change. This makes tuning results easier to compare and verify.
+Data Replay: use saved replay data to tune profile extraction and processing parameters offline, assess point cloud quality, and export parameter recipes for reuse.
+Troubleshooting follows the same principle. Interference in encoder signals, electromagnetic noise, and mechanical vibration rarely announce themselves, and intermittent faults leave little evidence once they pass. Built-in diagnostics record while scanning and retain waveform data, allowing engineers to review the signal before and after an event, narrow the search, and locate the root cause. Waveform anomaly detection, frequency limit monitoring, and direction change monitoring are supported. Trigger Interference Suppression helps reduce false triggers caused by encoder noise.
+S]]></content:encoded>
+      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind at VIMF 2026 | Empowering Precision Manufacturing Worldwide with Robotic “Eye-Brain-Hand” Technologies</title>
+      <link>https://www.mech-mind.com/news/mech-mind-at-vimf-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-at-vimf-2026.html</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0800</pubDate>
+      <description>Explore VIMF 2026, Vietnam's Industrial &amp; Manufacturing Fair in Bac Ninh, which brought together 700+ global exhibitors showcasing smart manufacturing innovations. Discover how Mech-Mind's embodied AI-powered &quot;Eye-Brain-Hand&quot; technologies address complex manufacturing challenges through seven live demonstrations, including FPC assembly, AI-powered defect inspection, and advanced 3D vision applications.</description>
+      <content:encoded><![CDATA[VIMF 2026, the Vietnam Industrial & Manufacturing Fair, took place from November 4 to 6 at the Kinh Bac Cultural Center in Bac Ninh, Vietnam. With a focus on smart manufacturing and industrial automation, the exhibition brought together more than 700 exhibitors from 25 countries and territories, showcasing technologies and solutions across precision machining, robotics, smart sensing, and other areas of advanced manufacturing.
+Mech-Mind’s Booth at VIMF 2026
+At VIMF 2026, Mech-Mind showcased seven live applications that demonstrated how its general-purpose “Eye-Brain-Hand” technologies address demanding tasks in consumer electronics, automotive electronics, and machining. The demonstrations covered flexible circuit assembly, GPU power cable handling, precision machine tending, AI-powered defect inspection, and high-precision measurement.
+Mech-Mind also presented new products and technologies designed to address key precision-manufacturing challenges, from handling deformable materials and recognizing fine features to imaging highly reflective metal parts.
+Click to relive Mech-Mind’s highlights from VIMF 2026.
+01 Robotic Handling and Precision Assembly
+● High-Precision Assembly of FPC Cables
+Flexible printed circuit (FPC) cables are thin, flexible, and prone to deformation. Their compact connectors leave little room for positional error, making precise insertion particularly challenging.
+The application features the new Mech-Eye UHP-040-5M-GL 3D camera, which offers an XY resolution as fine as 0.017 mm and Z-axis repeatability of ±1 μm, capturing fine features on both the cable and connector. AI-powered recognition accurately locates the cable end and connector despite variations in cable shape and position. The AI-driven software then calculates the insertion position and angle in real time, guiding the robot through precise alignment and compliant insertion in confined spaces.
+With coordinated vision, planning, and robotic execution, the system autonomously completes the full process, from picking and loading the FPC to opening the connector’s locking flap, aligning and inserting the cable, closing the flap, and unloading the finished assembly. The insertion success rate exceeds 99.7%.
+● Random Picking and Precision Assembly of GPU Power Cables
+GPU power cables are flexible and prone to deformation, and their plugs may arrive in varying positions and orientations. Misalignment can result in incomplete connections, while excessive insertion force can damage components.
+Combining high-precision visual recognition with AI-based task understanding and motion planning, the system accurately identifies the positions and orientations of both plugs and sockets, then autonomously plans the picking and insertion motions. This enables stable cable handling and compliant insertion with sub-millimeter accuracy.
+This coordinated “Eye-Brain-Hand” approach reduces the need for manual adjustments and repeated alignment, improving assembly efficiency and consistency.
+● High-Precision Machine Tending of Highly Reflective Gears
+Highly reflective gear surfaces, randomly oriented parts, and oil contamination make accurate part localization and reliable CNC machine loading challenging.
+With high-precision 3D vision and AI-based anti-reflection algorithms, the robot accurately identifies each gear's position and orientation. AI-driven motion planning then guides the robot to pick and load parts with sub-millimeter positioning accuracy.
+The coordinated “Eye-Brain-Hand” system autonomously handles the full sequence of loading, unloading, stacking finished parts, and transferring empty bins, demonstrating high-precision handling and continuous multi-step operation in challenging environments.
+02 AI-Powered Inspection and Precision Measurement
+● Screw Height Inspection on Laptop Cooling Modules
+On-Site Photo
+Production Interface
+Multiple screws are positioned across laptop cooling modules. Dark surfaces and partial occlusion make accurate height measurement more challenging.
+This application features the new Mech-Eye LNX-7080-GL 3D laser profiler, which offers Z-axis repeatability of 0.5 μm and a full-range scan rate of up to 20 kHz. It rapidly captures high-resolution 3D point clouds of screws and other miniature features.
+The general-purpose “Eye + Brain” system accurately extracts screw-head features and measures their heights relative to a reference plane, identifying protruding screws and screws that are not fully seated. AI-based scan-path planning and multi-scan point-cloud stitching enable the system to cover spatially separated measurement points and inspect multiple screws, helping improve assembly consistency.
+● Solder-Joint Defect Inspection for Smartphone Camera Flash Modules
+On-Site Photo
+Production Interface
+Solder joints as small as 0.7 mm require high-quality imaging to identify subtle defects reliably.
+Using extended-depth-of-field and multi-view imaging, the system captures clear solder-joint features at different heights. Combined with deep-learning-based pixel-level segmentation and classification, it accurately detects various defects, including missing solder, insufficient solder, excess solder, open solder joints, and foreign objects.
+High-speed image acquisition and parallel model inference support efficient inspection. The system generates and visualizes inspection results in real time, helping manufacturers identify soldering issues promptly and improve quality control for precision electronic components.
+● Defect Inspection of USB Type-C Connectors
+On-Site Photo
+Production Interface
+Production Interface
+USB Type-C connectors have flat surfaces, curved sides, and port faces, often with highly reflective finishes. Their varied geometries and reflective surfaces make complete inspection and reliable identification of subtle defects challenging.
+The system combines multi-station, multi-view inspection with coordinated multi-source lighting to inspect all six sides of each connector: the top]]></content:encoded>
+      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind Japan Open Day | 10 Years of Mech-Mind, A New Chapter in Embodied AI</title>
+      <link>https://www.mech-mind.com/news/mech-mind-Japan-open-day-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-Japan-open-day-2026.html</guid>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 +0800</pubDate>
+      <description>As Mech-Mind celebrates its 10th anniversary and recent listing on the Hong Kong Stock Exchange, Mech-Mind Japan marked its fifth anniversary with an Open Day in Tokyo, welcoming more than 100 customers and partners to explore the latest &quot;Eye-Brain-Hand&quot; technologies and industrial applications.</description>
+      <content:encoded><![CDATA[On October 29, Mech-Mind Japan hosted an Open Day in Tokyo, welcoming more than 100 guests from robot manufacturers, system integrators, distributors, and other industry partners. The event marked Mech-Mind’s 10th anniversary and celebrated its listing on the Main Board of the Hong Kong Stock Exchange (HKEX). It also coincided with the fifth anniversary of Mech-Mind Japan. Guests explored the latest developments in Mech-Mind’s “Eye-Brain-Hand” technologies and industrial applications, while exchanging insights on the future of AI, robotics, and automation.
+Scenes from the Open Day
+A Decade of Growth, A New Chapter Ahead
+During the welcome remarks, Tianlan Shao, Founder and CEO of Mech-Mind Robotics, looked back on the company’s journey since its founding in 2016 and thanked customers and partners for their continued support. Looking ahead, he discussed how AI can expand the capabilities of industrial robots, enabling them to handle more complex tasks while reducing application-specific customization and making robotic systems easier to deploy and operate. He also outlined Mech-Mind’s continued investment in core technologies, product development, product quality, and customer service, reaffirming the company’s long-term commitment to the Japanese market.
+Tianlan Shao, Founder and CEO of Mech-Mind Robotics, Delivers Welcome Remarks
+Strong Partnerships, Shared Progress
+Mech-Mind was pleased to welcome representatives from different industries. They shared their experiences of collaborating with Mech-Mind, highlighting the company’s technical expertise, hands-on customer support, and collaborative approach to addressing complex robotics challenges.
+Industry Representatives Deliver Remarks
+They emphasized that successful automation requires not only advances in robotics and AI, but also a clear understanding of application-specific requirements and close coordination among partners. By combining the respective expertise, they can develop practical solutions to real-world challenges and bring these technologies to a wider range of robotic applications.
+“Eye-Brain-Hand” Technologies for Real-World Applications
+The event showcased Mech-Mind’s latest developments in the general-purpose robot “Eye-Brain-Hand” portfolio and embodied AI technologies. Combining 3D vision, AI-powered software, and robotic execution, Mech-Mind is translating core embodied AI technologies into practical products that are easier to integrate, deploy, and operate. These capabilities enable robots to handle more complex industrial tasks across a wider range of applications.
+Diverse Robotic Applications Demonstrated at the Mech-Lab
+During guided tours of the Mech-Lab, guests explored a range of robotic applications, including bin picking, precision assembly, high-precision measurement, and quality inspection. Covering industries such as consumer electronics, semiconductor manufacturing, and automotive production, the demonstrations illustrated how Mech-Mind’s technologies address diverse automation challenges across these industries.
+Guests Visit Mech-Mind’s Mech-Lab
+Global Reach, Continued Growth
+Founded in 2016, Mech-Mind has grown its business across nearly 50 countries and regions in Asia, Europe, the Americas, and beyond. More than 30,000 cameras have been installed worldwide, supporting industrial automation across a broad range of industries.
+Building on this foundation, Mech-Mind will continue to expand its international presence and strengthen local support, working closely with customers and ecosystem partners to accelerate the adoption of intelligent robotics and embodied AI in industrial applications.
+Back to News]]></content:encoded>
+      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind Korea Open Day | Visiting the New Seoul Office and Exploring the Future of Embodied AI</title>
+      <link>https://www.mech-mind.com/news/mech-mind-korea-open-day-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-korea-open-day-2026.html</guid>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0800</pubDate>
+      <description>As Mech-Mind marks its 10th anniversary, Mech-Mind Korea has relocated to a new Seoul office and hosted an Open Day, welcoming more than 100 local customers and partners to explore the latest &quot;Eye-Brain-Hand&quot; technologies and the industrial applications.</description>
+      <content:encoded><![CDATA[On October 20, Mech-Mind Korea hosted an Open Day in Seoul, welcoming more than 100 local customers and partners. The event marked the first major ecosystem gathering at the expanded office, which opened in September. Guests explored Mech-Mind’s latest embodied AI “Eye-Brain-Hand” technologies and industrial applications, while exchanging insights on developments in AI and robotics, ecosystem collaboration, and the global adoption of intelligent robots.
+Scenes from the Open Day
+An Expanded Office to Strengthen Local Support
+The new office represents a further investment in Mech-Mind’s presence in Korea, one of its key global markets. With a larger showroom and expanded training and warehousing facilities, the office provides a stronger foundation for product demonstrations, technical training, product supply, and customer support.
+Mech-Mind Korea’s New Seoul Office
+During a video address at the Open Day, Tianlan Shao, Founder and CEO of Mech-Mind Robotics, said the company would continue investing in technology R&D, product development, and customer service following its listing on the Hong Kong Stock Exchange. He also highlighted the importance of the Korean market and the expanded office’s role in supporting local operations.
+Tianlan Shao, Founder and CEO of Mech-Mind Robotics, Delivers Welcome Remarks
+As AI and robotics enter a new phase of development, Mech-Mind aims to accelerate the deployment of intelligent robots across industries worldwide, bringing embodied AI technologies into a growing range of real-world applications.
+Showcasing “Eye-Brain-Hand” Technologies in Real-World Applications
+Mech-Mind Korea’s technical lead introduced the company’s “Eye-Brain-Hand” portfolio and its latest products. By combining 3D vision, AI-driven decision-making, and robotic execution, Mech-Mind is turning core embodied AI technologies into products that are easier to integrate, deploy, and use.
+Mech-Mind Korea’s Technical Lead Delivers a Keynote Address
+Already deployed across dozens of industries, these products have demonstrated their reliability and adaptability in real-world industrial environments. Mech-Mind will continue to develop new products and capabilities for a wider range of industrial applications.
+During guided tours of the new office’s embodied AI showroom, guests explored a range of robotic applications, including bin picking, precision assembly, high-precision measurement, and quality inspection. Covering industries such as consumer electronics, semiconductor manufacturing, and automotive production, the demonstrations illustrated how Mech-Mind’s technologies address diverse automation challenges across these industries.
+Guests Visit the Showroom at Mech-Mind Korea’s New Seoul Office
+Growing Together with Local Ecosystem Partners
+Mech-Mind Korea’s business lead shared the team’s approach to growing alongside ecosystem partners. Drawing on its global experience, Mech-Mind aims to translate its product and technology capabilities into practical support and business opportunities that help partners succeed in real-world projects.
+Mech-Mind Korea’s Business Lead Delivers a Keynote Address
+To achieve this, the Korean team is strengthening coordination across technical, sales, and operations functions to provide support throughout the project lifecycle, from application assessment and project delivery to training, after-sales service, and product supply.
+Mech-Mind has established close collaborations with leading Korean robot manufacturers and system integrators. At the event, the company presented its 2026 Premier Partner Awards to several key partners in recognition of their collaboration. Looking ahead, Mech-Mind will continue working with partners to explore new market opportunities, validate solutions, and deliver projects across a wider range of industrial applications.
+Mech-Mind Presents the 2026 Premier Partner Awards to Key Partners at the Open Day
+Building on 10 Years of Innovation and Global Growth
+Founded in 2016, Mech-Mind marks its 10th anniversary in 2026. To date, more than 30,000 cameras have been installed worldwide, and the company has a presence in nearly 50 countries and regions across Asia, Europe, the Americas, and beyond.
+Building on this global experience, Mech-Mind will continue to expand its global presence and strengthen local support, working closely with customers and ecosystem partners to scale the adoption of intelligent robotics and advance automation across industries.
+Back to News]]></content:encoded>
+      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind at VISION 2026 | New Products, New Possibilities for 3D Vision and Embodied AI</title>
+      <link>https://www.mech-mind.com/news/mech-mind-at-vision-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-at-vision-2026.html</guid>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 +0800</pubDate>
+      <description>Discover Mech-Mind's highlights at VISION 2026, from embodied AI and 3D vision applications for robotic picking and inspection to three new industrial 3D cameras for challenging imaging tasks. Explore the latest innovations and Mech-Mind's global expansion in industrial automation.</description>
+      <content:encoded><![CDATA[VISION 2026, the world’s leading trade fair for machine vision, took place at Messe Stuttgart in Germany from October 6–8, 2026. It welcomed a record number of exhibitors, who presented the latest developments in machine vision, deep learning, and industrial applications. The VDMA AI Guided Tours also highlighted the growing convergence of artificial intelligence and machine vision.
+Mech-Mind’s booth at VISION 2026
+At VISION 2026, Mech-Mind showcased flagship products representing its general-purpose “Eye-Brain-Hand” approach to embodied AI and robotics. From generalized picking of transparent objects and sheet-metal bin picking for projection welding to tire DOT code reading, the live demonstrations illustrated how these technologies address real-world industrial challenges. Mech-Mind also previewed new 3D cameras designed for demanding tasks involving long working distances, highly reflective surfaces, miniature precision components, and ultra-thin parts.
+Click to relive Mech-Mind’s highlights from VISION 2026.
+01 Real-World Applications of Embodied AI
+Generalized Picking of Transparent Objects
+Transparent and translucent objects remain challenging for robots to perceive and pick reliably. Mech-Mind combines self-developed imaging algorithms for transparent materials with an AI “brain” trained on extensive real-world data, enabling robots to recognize and pick a wide range of such objects. Intelligent path planning and precise motion control help the robot adapt its grasping strategy to each object’s pose and pick reliably from randomly arranged objects and unsorted piles. This approach enables automated sorting and picking in retail and pharmaceutical applications.
+Mech-Station InstaPick: Robotic Station for Bin Picking and Precision Loading
+Mech-Mind demonstrated Mech-Station InstaPick in a sheet-metal handling and projection welding application. Powered by embodied AI and 3D vision, the station identifies thin-walled, irregularly shaped parts in deep bins and estimates their pose, including which side faces up. The Mech-Eye ULTRA M-GL captures 3D data for part recognition and pose estimation, while the Mech-Eye PRO S-GL supports fine position correction even on scratched surfaces. AI-based path planning and dynamic collision avoidance help the robot retrieve parts near bin edges and corners. It then orients each part, transfers it to a positioning station for projection welding, and unloads the finished part before repeating the cycle. The product is suited to sheet-metal handling in automotive, construction machinery, and home appliance manufacturing.
+Tire DOT Code Reading
+On-site photo
+Production interface
+This unit showcased Mech-Mind’s general-purpose “Eye + Brain” system for tire DOT code inspection. The upcoming Mech-Eye LNX-7300-GL 3D Laser Profiler and Mech-MSR 3D Measurement and Inspection Software work together as an integrated AI + 3D inspection solution, simplifying deployment of character-recognition applications.
+The Mech-Eye LNX-7300-GL offers wide X- and Z-axis measurement ranges and rapidly acquires high-quality 3D profiles of large tires, preserving fine details in embossed characters. Powered by deep-learning algorithms, the solution accurately locates and reads DOT codes despite light-absorbing black rubber, complex surface textures, and varying code positions, achieving a recognition accuracy of ≥ 99.99%.
+02 Brand-New 3D Cameras for Demanding Imaging Tasks
+Mech-Eye Range XL-GL
+Long-Range 3D Imaging for Large, Highly Reflective Metal Parts
+Point cloud generated by the Mech-Eye Range XL-GL 3D Camera
+Mech-Mind previewed the upcoming Mech-Eye Range XL-GL, a long-range industrial 3D camera designed for demanding imaging conditions. Its wide field of view (FOV) and extended depth of field (DOF) enable the camera to capture high-quality 3D point clouds of large, highly reflective brake discs at working distances of 2–5 m. The camera maintains stable 3D imaging under ambient light levels exceeding 600,000 lx and captures 3D data from red-hot parts at temperatures up to 1,300°C. These capabilities support applications such as loading and unloading large parts, depalletizing and palletizing large loads, and handling or inspecting red-hot parts.
+Mech-Eye UHP-040-5M-GL:
+High-Precision 3D Imaging for Miniature Electronic Components
+Point cloud generated by the Mech-Eye UHP-040-5M-GL 3D Camera
+Designed for miniature precision applications, the Mech-Eye UHP-040-5M-GL offers an XY resolution as fine as 0.017 mm and Z-axis repeatability of ±1 μm. It captures detailed 3D point clouds of small electronic components, including flexible printed circuit (FPC) connectors, printed circuit board (PCB) connectors, and graphics-card cable connectors. The resulting data resolves fine features such as dense pin arrays and narrow, deep slots, supporting precision assembly, measurement, and inspection in consumer electronics and semiconductor manufacturing.
+Mech-Eye ULTRA M-GL
+High-Quality 3D Imaging for Ultra-thin Parts & Transparent Objects
+Point cloud generated by the Mech-Eye ULTRA M-GL 3D Camera
+The Mech-Eye ULTRA M-GL combines self-developed thin-wall imaging algorithms with high-performance optics to generate detailed 3D point clouds of sheet-metal parts as thin as 1 mm, clearly revealing fine details such as edges and holes. This supports robotic handling, machining, and assembly of thin-walled parts in automotive and construction machinery. The camera also supports transparent-object imaging and captures data in as little as 0.08 seconds, enabling high-speed robotic recognition and picking for transparent objects in retail, healthcare, and logistics. It provides 5 MP depth resolution and 0.2 mm measurement accuracy at a 2 m working distance.
+03 Expanding Global Reach
+Mech-Mind’s presence at VISION 2026 marks another step in its expansion across Europe and other global markets, deepening relationships with local customers and ecosystem partners. Through its local teams, showrooms, and]]></content:encoded>
+      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Meet Mech-Mind at VISION 2026 | Embodied AI + 3D Vision for Real-World Applications</title>
+      <link>https://www.mech-mind.com/news/meet-mind-at-vision-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/meet-mind-at-vision-2026.html</guid>
+      <pubDate>Wed, 16 Sep 2026 00:00:00 +0800</pubDate>
+      <description>Meet Mech-Mind at VISION 2026, the world's leading machine vision trade fair in Stuttgart (Oct 6–8). Visit Booth E24, Hall 10 for live demos of embodied AI + 3D vision, newly launched 3D cameras and practical automation solutions for logistics, manufacturing and automotive industries.</description>
+      <content:encoded><![CDATA[VISION 2026, the world’s leading trade fair for machine vision, will take place at Messe Stuttgart in Stuttgart, Germany, from October 6–8, 2026. As a flagship industry event, VISION brings together global industry leaders and technical experts to showcase cutting-edge technologies, products, and applications. It offers a valuable opportunity to explore emerging trends in machine vision, discover real-world solutions, and connect with experts shaping the future of the industry.
+As a global leader in embodied intelligence, Mech-Mind is proud to participate in VISION 2026. At the exhibition, Mech-Mind will showcase how its embodied intelligence “Eye-Brain-Hand” brings together advanced 3D perception, AI-powered decision-making, and robotic action to address challenging real-world applications. We warmly invite you to visit Booth E24 (Hall 10) to experience the latest advancements in Embodied AI + 3D Vision.
+Click here to register for VISION 2026 and meet Mech-Mind.
+Why Visit Us?
+Step into our 54 m² immersive space and explore Mech-Mind’s embodied intelligence technologies and latest innovations across four key areas:
+Experience Our Core Technologies
+- Embodied AI + 3D Vision Applications: Witness several live demos of Mech-Mind’s embodied AI + 3D vision technologies in complex automation scenarios across logistics, manufacturing, automotive, and other industries.
+- High-Precision Data Acquisition: Experience high-quality 3D imaging for challenging objects, from transparent and ultra-thin parts to miniature electronic components, highly reflective metal parts, and dark rubber surfaces.
+Discover Our Innovation Highlights
+- End-to-End Automation: See how embodied intelligence integrates perception, AI-powered decision-making, and robotic manipulation to enable generalized picking, reliable bin picking, and precision loading.
+- New Releases Debut: Discover Mech-Mind's latest 3D vision innovations, including the Mech-Eye ULTRA M-GL, UHQ-040-GL, and RANGE XL-GL high-precision 3D cameras.
+Visitor Guide
+DatesOct 6 - 8 (Tue -Thu), 2026
+Admission Hours09:00 - 17:00 (GMT+2)
+VenueMesse Stuttgart
+LocationMessepiazza 1, 70629 Stuttgart, Germany
+Mech-Mind BoothBooth No.E24, Hall 10
+Mech-Mind has a global customer and partner network, with applications deployed across nearly 50 countries and regions and trusted by customers worldwide. With advanced technology and established global operations, Mech-Mind continues to expand the application of embodied intelligence across industries.
+At VISION 2026, Mech-Mind looks forward to connecting with customers and industry partners from around the world and exploring the latest developments in machine vision and embodied intelligence. Visit Mech-Mind’s booth (Hall 10, E24) to experience our latest technologies and solutions firsthand.
+See you at VISION 2026!
+Back to News]]></content:encoded>
+      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>The New Mech-Eye ULTRA M-GL Redefines 3D Vision for Sub-1 mm Thin Parts, Transparent Objects, and High-Speed Robotics</title>
+      <link>https://www.mech-mind.com/news/the-new-mech-eye-ultra-m-gl.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/the-new-mech-eye-ultra-m-gl.html</guid>
+      <pubDate>Wed, 12 Aug 2026 00:00:00 +0800</pubDate>
+      <description>Mech-Mind launches Mech-Eye ULTRA M-GL, a flagship industrial 3D camera delivering sub-1 mm precision, transparent-object imaging, and 0.08 s scanning for high-speed robotics.</description>
+      <content:encoded><![CDATA[High-quality industrial 3D vision enables robots to accurately perceive, understand, and interact with the physical world. Yet real-world manufacturing and logistics environments continue to present major challenges for robot vision. Sub-1 mm thin parts and transparent materials are difficult to reconstruct reliably with industrial 3D cameras, while increasingly demanding cycle times leave little room for lengthy image acquisition.
+To address these challenges, Mech-Mind launches Mech-Eye ULTRA M-GL, its flagship industrial 3D camera with high resolution and high speed as well as the latest addition to the company's embodied AI “Eye-Brain-Hand” portfolio.
+Powered by Mech-Mind's proprietary optical technologies and advanced AI-powered imaging algorithms, the Mech-Eye ULTRA M-GL industrial 3D camera combines ultra-high-resolution 3D imaging with image acquisition in as little as 0.08 s. This industrial 3D camera enables robots to precisely detect thin parts less than 1 mm thick, reliably recognize transparent objects, and keep pace with demanding throughput requirements of high-speed applications — expanding the possibilities for robotic automation in challenging industrial environments.
+Field of View & Specifications
+High-Precision Imaging for Sub-1 mm Thin Parts
+Enabling Reliable Bin Picking of Ultra-Thin Automotive Sheet Metal Parts
+Typical Application: Random Bin Picking of Ultra-Thin Automotive Sheet Metal Parts
+Random bin picking of ultra-thin automotive sheet metal parts remains one of the most challenging applications for industrial 3D camera and robotic automation. These parts are typically less than 1 mm thick, densely stacked in random orientations, and often feature highly reflective surfaces and irregular shapes. These characteristics make reliable 3D reconstruction particularly difficult, increasing the risk of missed detections and failed picks.
+Mech-Eye ULTRA M-GL addresses these challenges with proprietary high-performance optics and advanced AI-powered imaging algorithms. This industrial 3D camera delivers 5 MP depth resolution and 12 MP RGB resolution, generating high-fidelity 3D point clouds of ultra-thin parts with exceptional detail. Even subtle features — including small holes, sharp edges, and surface warpage — can be reconstructed with high accuracy, providing reliable 3D data for robot guidance and pose estimation.
+Comparison of 3D point clouds for densely stacked ultra-thin & irregular sheet metal parts.
+Comparison of 3D point clouds for ultra-thin & black-painted reflective sheet metal parts.
+More precise 3D data improves recognition accuracy and picking success rates for ultra-thin parts, allowing manufacturers to automate random bin picking applications that have traditionally relied on manual handling while improving productivity and reducing labor costs.
+Advanced 3D Capture of Transparent Objects
+Enabling Reliable Robotic Picking in Retail and Medical Applications
+Typical Application: Generalized Picking of Transparent Objects
+Typical Application: High-Speed, High-Precision Sorting of Transparent Test Tubes
+Transparent objects have long been among the most difficult targets for industrial 3D camera and robot vision systems. Optical effects such as weak and multipath reflections often result in missing or distorted 3D data, preventing reliable object recognition.
+The Mech-Eye ULTRA M-GL industrial 3D camera combines dedicated transparent-object imaging algorithms with specialized optics to reduce these artifacts. It generates more complete, high-contrast 3D point clouds across a wide range of transparent and translucent objects, including retail goods, medical supplies, and automotive components.
+By improving 3D imaging quality for transparent materials, Mech-Eye ULTRA M-GL enables reliable transparent object picking across retail distribution, pharmaceutical logistics, and automotive manufacturing — opening up applications that have traditionally been difficult to automate.
+Comparison of 3D point clouds for transparent & translucent packaged retail goods.
+Comparison of 3D point clouds for transparent & translucent medical supplies.
+Ultra-Fast Scanning as Fast as 0.08 s
+Built for High-Speed Parcel Induction, Piece Picking, and Other High-Throughput Applications
+High-throughput robotic applications such as parcel induction and piece picking require exceptionally short vision cycle times. In parcel induction, for example, a single workstation may process up to 1,800 parcels per hour, leaving little time for 3D image acquisition and robot guidance.
+Leveraging optimized optical design and advanced image processing algorithms, the Mech-Eye ULTRA M-GL industrial 3D camera achieves image acquisition in as little as 0.08 s — up to 4× faster than the previous generation.
+Shorter acquisition times help robot vision systems meet demanding throughput targets without compromising picking reliability. In parcel induction and warehouse piece picking, the Mech-Eye ULTRA M-GL helps operators increase throughput, shorten cycle times, and achieve a faster return on their automation investment.
+Adaptive Flicker Suppression for Stable 3D Vision
+Enabling Reliable 3D Imaging Around Barcode Scanners, Code Readers, and LED Lighting
+Real production environments often present complex lighting conditions, including high-frequency flicker from LED lighting, barcode scanners, code readers, and other industrial equipment. This interference can introduce image artifacts and destabilize 3D data, reducing recognition accuracy and potentially disrupting production.
+Typical Flicker Sources in Parcel Induction Applications
+Mech-Eye ULTRA M-GL features adaptive anti-flicker algorithms that effectively suppress high-frequency flicker interference. Even under challenging lighting conditions, this industrial 3D camera maintains stable, high-quality 3D data without slowing image acquisition, supporting reliable robotic operation and reducing production interruptions.
+Comparison of 3D Point Clouds for]]></content:encoded>
+      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind at Automate 2026 | Showcasing Next-Generation General-Purpose “Eye + Brain” Breakthroughs</title>
+      <link>https://www.mech-mind.com/news/mech-mind-at-automate-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-at-automate-2026.html</guid>
+      <pubDate>Wed, 01 Jul 2026 00:00:00 +0800</pubDate>
+      <description>Mech-Mind made its fourth consecutive appearance at Automate. Mech-Mind showcased its latest advances in the general-purpose “Eye + Brain” for real-world applications across industries including automotive, logistics, retail, and consumer electronics. Within more than 10 live demonstrations, Mech-Mind presented its latest product innovations and technological breakthroughs in complex scenarios.</description>
+      <content:encoded><![CDATA[From June 22 to 25, Automate 2026 took place at McCormick Place in Chicago, bringing together the global robotics and automation community at a record-breaking scale. As one of the industry’s most influential events, this year’s show featured over 1,000 exhibitors and welcomed more than 50,000 visitors from around the world. The exhibition covered key areas of automation, including robotics, machine vision, and motion control, while dedicated zones and expert forums also highlighted emerging technologies such as humanoid robotics and physical AI.
+The Mech-Mind booth (Booth 621) drew strong interest from visitors.
+As a global leader in embodied AI and 3D vision, Mech-Mind made its fourth consecutive appearance at Automate. Mech-Mind showcased its latest advances in the general-purpose “Eye + Brain” for real-world applications across industries including automotive, logistics, retail, and consumer electronics. Within more than 10 live demonstrations, Mech-Mind presented its latest product innovations and technological breakthroughs in complex scenarios such as generalized picking of transparent objects, precise machine-tending of sheet metal parts, and dynamic part tracking & picking on conveyor. A key highlight included the newly introduced Mech-Station InstaPick robotic station for loading and unloading, as well as the Mech-Station InstaDepal robotic station for depalletizing and palletizing. With its evolving product portfolio and proven application expertise, Mech-Mind attracted strong interest from visitors worldwide.
+01 Mech-Station: Production-Ready Embodied AI Robotic Stations Deliver Autonomous Material Handling
+Mech-Station InstaPick: Robotic Station for Loading and Unloading
+On-site image
+Mech-Station InstaPick, Mech-Mind’s brand-new production-ready robotic station, delivers advanced capabilities for multi-SKU loading and unloading in industrial automation. It integrates perception, planning, and motion control to enable adaptive operation in dynamic environments, supporting flexible item-level workflows. Its compact footprint maximizes space efficiency and ROI. With a no-code interface and plug-and-play deployment, the robotic station enables rapid setup without requiring robotics expertise or programming knowledge, and is ready for production use from day one. Mech-Station InstaPick can be widely applied across industries such as metal & machining and automotive.
+Mech-Station InstaDepal: Robotic Station for Depalletizing and Palletizing
+On-site image
+Mech-Station InstaDepal, Mech-Mind’s brand-new production-ready robotic station, is designed for high-efficiency mixed-SKU depalletizing and palletizing in industrial automation. It handles boxes, bags, and parcels without per-SKU pre-registration, while generating stable, space-efficient stacking patterns for flexible material flow. Its compact 1.8 m² footprint and mobile base support flexible deployment across dynamic production environments. With a no-code interface and plug-and-play deployment, the robotic station enables rapid setup without requiring robotics expertise or programming knowledge, and is ready for production use from day one. Mech-Station InstaDepal can be widely deployed across industries such as logistics and food & beverage.
+02 General-Purpose “Eye + Brain” Continues to Evolve, Tackling Complex Real-World Scenarios
+Generalized Picking of Transparent Objects
+On-site image
+General-Purpose “Eye + Brain” enables reliable recognition and handling of transparent and translucent objects in complex scenarios. Powered by self-developed AI imaging algorithms and an AI “Brain” trained on massive real-world data, the system accurately identifies and picks common items such as transparent packaged goods, plastic storage boxes, and plastic bottles. With intelligent collision detection and path planning, it ensures stable picking and loading of randomly placed or densely stacked objects.
+Mech-Mind’s brand-new flagship product, the Mech-Eye ULTRA M-GL high-resolution, high-speed industrial 3D camera, features a dedicated transparent object imaging mode that effectively handles optical interference from highly transparent materials, including multipath refraction and multiple reflections. The Mech-Eye ULTRA M-GL significantly improves imaging quality for transparent and translucent objects, helping address automation challenges in retail, healthcare, and more applications.
+Dynamic Part Tracking & Picking on Conveyor
+On-site image
+Powered by general-purpose “Eye + Brain”, the robot addresses key challenges in dynamic conveyor scenarios, including part vibration, random poses, and inconsistent spacing. The system reliably captures 3D data of moving objects, enabling precise tracking, localization, picking, and loading. It adapts to different conveyor layouts and cycle times, ensuring continuous and efficient material flow across production lines.
+The Mech-Eye Range XL-GL, Mech-Mind’s upcoming flagship industrial 3D camera, supports ultra-long-range imaging at 2–5 meters with enhanced imaging stability in dynamic environments. It further extends the capabilities of the general-purpose “Eye + Brain” system for demanding industrial applications such as automotive part handling and logistics parcel sorting.
+Precise Machine Tending of Sheet Metal Parts from a Deep Bin
+On-site image
+Mech-Mind’s general-purpose “Eye + Brain” delivers strong performance in complex loading scenarios, including thin-walled parts, deep bins, and randomly stacked materials. It enables robots to accurately detect reflective and irregular sheet metal parts from long distances, while autonomously planning collision-free grasping paths for precise deep-bin loading. With accuracy, cycle time, and bin clearance rate meeting production requirements, the solution has already been deployed at scale in the automotive industry.
+The Mech-Eye ULTRA M-GL industrial 3D camera features dedicated hardware upgrades and algorithm optimizations for thin-walled parts. With en]]></content:encoded>
+      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Join Mech-Mind at Automate 2026 | See How Embodied AI + 3D Vision Power Real-World Applications Across 10+ Live Demos</title>
+      <link>https://www.mech-mind.com/news/join-mech-mind-at-automate-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/join-mech-mind-at-automate-2026.html</guid>
+      <pubDate>Wed, 27 May 2026 00:00:00 +0800</pubDate>
+      <description>Automate 2026, North America's largest robotics and automation event, returns to Chicago on June 22–25. Visit Mech-Mind at Booth #621 (South Hall) for 10+ live demos, new launches, and embodied AI + 3D vision innovations. Pre-register now for free admission.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind at AW 2026 | Advancing Embodied Intelligence &quot;Eye-Brain-Hand&quot; with New Products and Applications</title>
+      <link>https://www.mech-mind.com/news/mech-mind-at-aw-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-at-aw-2026.html</guid>
+      <pubDate>Thu, 12 Mar 2026 00:00:00 +0800</pubDate>
+      <description>At AW 2026, Mech-Mind showcased its cutting-edge embodied intelligence “Eye-Brain-Hand” products and applications, demonstrating its deep technical foundation and rapid innovation capabilities across core technologies in real-world industrial deployments.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Join Mech-Mind at AW 2026 | See How Mech-Mind Powers Robots to See, Think, and Act</title>
+      <link>https://www.mech-mind.com/news/join-mech-mind-at-aw-2026.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/join-mech-mind-at-aw-2026.html</guid>
+      <pubDate>Mon, 02 Feb 2026 00:00:00 +0800</pubDate>
+      <description>Join Mech-Mind at AW 2026 to experience how our &quot;Eye-Brain-Hand&quot; robotics bring industrial robots, cobots, and humanoids to see, think, and act. Discover live demos, global product debuts, and cross-industry automation solutions that redefine what robots can do.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Precise, Efficient, Fast to Deploy—Mech-Mind &quot;Eye + Brain&quot; Enables 100% Inline Inspection on Automotive Production Lines</title>
+      <link>https://www.mech-mind.com/news/mech-mind-3d-vision-inline-measurement-system.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-3d-vision-inline-measurement-system.html</guid>
+      <pubDate>Mon, 15 Dec 2025 00:00:00 +0800</pubDate>
+      <description>Mech-Mind 3D Vision Inline Measurement System delivers ultra-precise, high-speed, 100% inline inspection for automotive parts and assemblies, enabling real-time quality control, full-process traceability, and rapid deployment across production lines.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind at iREX 2025 | Winning Industry-Wide Acclaim for Full-Stack Robot &quot;Eye-Brain-Hand&quot; Showcase and Global Product Premieres</title>
+      <link>https://www.mech-mind.com/news/mech-mind-at-irex-2025.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-at-irex-2025.html</guid>
+      <pubDate>Mon, 08 Dec 2025 00:00:00 +0800</pubDate>
+      <description>Mech-Mind showcased its full-stack &quot;Eye-Brain-Hand&quot; robotics portfolio at iREX 2025, featuring AI-powered 3D vision, intelligent software, and dexterous robot hands across industrial and service scenarios, while premiering several newly developed products.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Join Mech-Mind at iREX 2025 | Experience the Embodied &quot;Eye-Brain-Hand&quot; for Robots and the Exciting New Launches</title>
+      <link>https://www.mech-mind.com/news/join-mech-mind-at-irex-2025.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/join-mech-mind-at-irex-2025.html</guid>
+      <pubDate>Mon, 10 Nov 2025 00:00:00 +0800</pubDate>
+      <description>Visit Mech-Mind at iREX 2025 (Dec 3–6, Tokyo Big Sight) — Mech-Mind Booth: E7-64 — to see our self-developed general-purpose robots “Eye-Brain-Hand” products and the world premiere of newly developed intelligent 2D cameras in a 360-square-meter booth with nearly 20 dynamic demonstration units, experience embodied intelligence and explore partnership opportunities.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>No-Code GUI, One-Step Setup, Supports typical 2D/3D Applications — Mech-MSR 3D Measurement and Inspection Software Newly Upgraded</title>
+      <link>https://www.mech-mind.com/news/mech-msr-3d-measurement-and-inspection-software-newly-upgraded.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-msr-3d-measurement-and-inspection-software-newly-upgraded.html</guid>
+      <pubDate>Mon, 25 Aug 2025 00:00:00 +0800</pubDate>
+      <description>Recently, Mech-Mind has released a major upgrade to Mech-MSR 3D Measurement and Inspection Software. The new version of Mech-MSR features a 100% graphical, wizard user-interface, enabling users to rapidly deploy a wide range of 2D/3D quality-inspection applications. The software also integrates a suite of advanced AI algorithms and robust tools to help customers enhance quality-inspection precision and efficiency.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind at AUTOMATICA 2025 | Showcasing Cutting-Edge AI + 3D Vision Technologies at the World's Leading Automation Show</title>
+      <link>https://www.mech-mind.com/news/mech-mind-at-automatica-2025.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-at-automatica-2025.html</guid>
+      <pubDate>Fri, 04 Jul 2025 00:00:00 +0800</pubDate>
+      <description>At AUTOMATICA 2025—the world's leading trade fair with nearly 900 exhibitors, and 45,000+ attendees—Mech‑Mind, in its third appearance, showcased its AI + 3D vision technologies with demos from registration‑free high‑speed picking to high-quality imaging and AI‑driven quality inspection.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+    <item>
+      <title>Mech-Mind at Automate 2025 | Winning Industry Acclaim for Advanced AI + 3D Vision Robotics Technologies</title>
+      <link>https://www.mech-mind.com/news/mech-mind-at-automate-2025.html</link>
+      <guid isPermaLink="true">https://www.mech-mind.com/news/mech-mind-at-automate-2025.html</guid>
+      <pubDate>Wed, 21 May 2025 00:00:00 +0800</pubDate>
+      <description>Automate 2025—the largest robotics and automation event in the Americas—drew over 800 exhibitors and welcomed 40,000+ industry professionals, setting new records for scale. Mech‑Mind, a global leader in AI + 3D Vision robotics, marked its third consecutive appearance with immersive, industry‑specific demos across logistics, automotive manufacturing, and AI‑driven quality inspection.</description>      <source>梅卡曼德 Mech-Mind 新闻中心</source>
+    </item>
+  </channel>
+</rss>

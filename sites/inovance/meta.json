@@ -1,0 +1,21 @@
+{
+  "id": "inovance",
+  "url": "https://www.inovance.com/",
+  "interest": "工业自动化:汇川技术伺服/视觉/机器人控制产品发布、行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:03:44.085Z",
+  "updatedAt": "2026-12-16T16:00:08.689Z",
+  "title": "汇川技术",
+  "category": {
+    "l1": "工业自动化",
+    "l2": "综合资讯"
+  },
+  "sessionId": "session-d0853cb3-05c3-4c1d-869b-950655c5c4aa",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T14:20:20.232Z",
+    "agentResult": "ok: 修复 WAF 406（Accept 头）并清除遗留正文代码，恢复契约输出 14 条，XML 合法"
+  }
+}

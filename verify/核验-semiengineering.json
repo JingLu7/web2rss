@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-semiengineering",
+  "interest": "半导体制造:先进封装/测试/AOI与良率工程深度趋势、观点与技术动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:07:19.733Z",
+  "done": true,
+  "sites": {
+    "semiengineering": {
+      "done": true,
+      "items": [
+        {
+          "title": "Coarse-Grained Data Access In 3D-Stacked HBM-On-GPU With Fine-Pitch TSVs (imec, SK hynix)",
+          "link": "https://semiengineering.com/coarse-grained-data-access-in-3d-stacked-hbm-on-gpu-with-fine-pitch-tsvs-imec-sk-hynix/",
+          "label": "PASS",
+          "reason": "3D封装TSV先进封装研究"
+        },
+        {
+          "title": "Optical Analysis Of Masks And Mirrors For Beyond-EUV Lithography",
+          "link": "https://semiengineering.com/optical-analysis-of-masks-and-mirrors-for-beyond-euv-lithography/",
+          "label": "PASS",
+          "reason": "EUV光刻制造技术动态"
+        },
+        {
+          "title": "Tuning Opto-Memristive Dynamics For Reservoir Computing Through Wafer-Scale WS2 Atomic-Layer Control",
+          "link": "https://semiengineering.com/tuning-opto-memristive-dynamics-for-reservoir-computing-through-wafer-scale-ws2-atomic-layer-control/",
+          "label": "PASS",
+          "reason": "晶圆级器件制造研究"
+        },
+        {
+          "title": "E-Beam Stitching Errors Increase Loss In SOI Waveguides (AMO GmbH, RWTH Aachen)",
+          "link": "https://semiengineering.com/e-beam-stitching-errors-increase-loss-in-soi-waveguides-amo-gmbh-rwth-aachen/",
+          "label": "PASS",
+          "reason": "电子束光刻工艺研究"
+        },
+        {
+          "title": "Beyond Pass/Fail: Characterizing Silicon Margin With PVTW",
+          "link": "https://semiengineering.com/beyond-pass-fail-characterizing-silicon-margin-with-pvtw/",
+          "label": "PASS",
+          "reason": "芯片测试表征与良率工程"
+        }
+      ]
+    }
+  }
+}

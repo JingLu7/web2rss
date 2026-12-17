@@ -1,0 +1,21 @@
+{
+  "id": "jiqizhixin",
+  "url": "https://www.jiqizhixin.com/",
+  "interest": "AI行业媒体:视觉大模型、机器视觉、多模态算法的行业动态、观点趋势与产品发布",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:37.686Z",
+  "updatedAt": "2026-12-16T16:00:10.545Z",
+  "title": "机器之心",
+  "category": {
+    "l1": "行业媒体与政策",
+    "l2": "行业媒体"
+  },
+  "sessionId": "session-23caf77a-e4fa-4bc6-bc2f-c5959edb0dd8",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T19:41:49.069Z",
+    "agentResult": "ok: Branch A (jiqizhixin article library + SOTA model ranking JSON APIs, 3 total requests) generated 30 vision/multimodal-related entries and passed filtering, rss.xml generated with valid XML"
+  }
+}

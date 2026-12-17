@@ -1,0 +1,21 @@
+{
+  "id": "eepw",
+  "url": "https://www.eepw.com.cn/",
+  "interest": "电子产业媒体:机器视觉、工业相机、视觉传感器、边缘视觉的行业动态、产品发布与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:50:56.770Z",
+  "updatedAt": "2026-12-16T16:10:16.464Z",
+  "title": "电子产品世界",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "相机与成像"
+  },
+  "sessionId": "session-03d571d6-3979-4672-b6b1-5e5819aaea7e",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T03:16:54.075Z",
+    "agentResult": "ok: 分支B(静态列表页机器视觉/工业相机/图像传感器标签,详情页JSON-LD取精确日期),12条相关条目,rss.xml生成且XML合法"
+  }
+}

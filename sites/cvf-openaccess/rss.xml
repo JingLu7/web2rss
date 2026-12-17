@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>cvf-openaccess - web2rss</title>
+    <link>https://openaccess.thecvf.com/</link>
+    <description>视觉研究与基准:CVPR/ICCV/ECCV 等顶会论文与基准</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:16:10 GMT</lastBuildDate>
+    <item>
+      <title>Choreographing a World of Dynamic Objects</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Lyu_Choreographing_a_World_of_Dynamic_Objects_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Lyu_Choreographing_a_World_of_Dynamic_Objects_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Dynamic objects in our physical 4D (3D + time) world are constantly evolving, deforming, and interacting with other objects, leading to diverse 4D scene dynamics. In this paper, we present a universal generative pipeline, CHORD, for CHOReographing Dynamic objects and scenes and synthesizing this type of phenomena. Traditional rule-based graphics pipelines to create these dynamics are based on category-specific heuristics, yet are labor-intensive and not scalable. Recent learning-based methods typically demand large-scale datasets, which may not cover all object categories in interest. Our approach instead inherits the universality from the video generative models by proposing a distillation-based pipeline to extract the rich Lagrangian motion information hidden in the Eulerian representati</description>
+      <content:encoded><![CDATA[CVPR 2026 Open Access Repository
+CVPR 2026 open access
+These CVPR 2026 papers are the Open Access versions, provided by the
+Computer Vision Foundation.
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked
+by each author's copyright.
+Powered by:
+Sponsored by:
+Choreographing a World of Dynamic Objects
+Yanzhe Lyu, Chen Geng, Karthik Dharmarajan, Yunzhi Zhang, Hadi Alzayer, Shangzhe Wu, Jiajun Wu; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026, pp. 32647-32658
+Abstract
+Dynamic objects in our physical 4D (3D + time) world are constantly evolving, deforming, and interacting with other objects, leading to diverse 4D scene dynamics. In this paper, we present a universal generative pipeline, CHORD, for CHOReographing Dynamic objects and scenes and synthesizing this type of phenomena. Traditional rule-based graphics pipelines to create these dynamics are based on category-specific heuristics, yet are labor-intensive and not scalable. Recent learning-based methods typically demand large-scale datasets, which may not cover all object categories in interest. Our approach instead inherits the universality from the video generative models by proposing a distillation-based pipeline to extract the rich Lagrangian motion information hidden in the Eulerian representations of 2D videos. Our method is universal, versatile, and category-agnostic. We demonstrate its effectiveness by conducting experiments to generate a diverse range of multi-body 4D dynamics, show its advantage compared to existing methods, and demonstrate its applicability in generating robotics manipulation policies.
+Related Material
+[pdf]
+[supp]
+[arXiv]
+[bibtex]
+@InProceedings{Lyu_2026_CVPR,
+author = {Lyu, Yanzhe and Geng, Chen and Dharmarajan, Karthik and Zhang, Yunzhi and Alzayer, Hadi and Wu, Shangzhe and Wu, Jiajun},
+title = {Choreographing a World of Dynamic Objects},
+booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+month = {June},
+year = {2026},
+pages = {32647-32658}
+}]]></content:encoded>
+      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>HybridDriveVLA: Vision-Language-Action Model with Visual CoT reasoning and ToT Evaluation for Autonomous Driving</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Bassole_HybridDriveVLA_Vision-Language-Action_Model_with_Visual_CoT_reasoning_and_ToT_Evaluation_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Bassole_HybridDriveVLA_Vision-Language-Action_Model_with_Visual_CoT_reasoning_and_ToT_Evaluation_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Vision-Language-Action (VLA) models are emerging as an important technology in autonomous driving, recognized for their sophisticated reasoning and interpretability. However, traditional VLA models often rely on image-to-text with Chain-of-Thought (CoT) reasoning, which converts sequential visual scenes into textual symbols, thereby under-utilizing spatial context in visual information. Existing autonomous driving systems using VLA models predict only a single sequence of waypoints as a trajectory considering a given command and multiple aspects. However, we suggest evaluating each sequence of waypoints to reveal the importance of the corresponding aspect. We introduce HybridDriveVLA, a VLA model that integrates visual Chain-of-Thought (V-Cot) reasoning and a proposed Tree-of-Thought (ToT)</description>
+      <content:encoded><![CDATA[CVPR 2026 Open Access Repository
+CVPR 2026 open access
+These CVPR 2026 papers are the Open Access versions, provided by the
+Computer Vision Foundation.
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked
+by each author's copyright.
+Powered by:
+Sponsored by:
+HybridDriveVLA: Vision-Language-Action Model with Visual CoT reasoning and ToT Evaluation for Autonomous Driving
+Yipene Cedric Francois Bassole, Sungwoo Kim, Jiwoo Jung, Yunsick Sung; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026, pp. 32421-32430
+Abstract
+Vision-Language-Action (VLA) models are emerging as an important technology in autonomous driving, recognized for their sophisticated reasoning and interpretability. However, traditional VLA models often rely on image-to-text with Chain-of-Thought (CoT) reasoning, which converts sequential visual scenes into textual symbols, thereby under-utilizing spatial context in visual information. Existing autonomous driving systems using VLA models predict only a single sequence of waypoints as a trajectory considering a given command and multiple aspects. However, we suggest evaluating each sequence of waypoints to reveal the importance of the corresponding aspect. We introduce HybridDriveVLA, a VLA model that integrates visual Chain-of-Thought (V-Cot) reasoning and a proposed Tree-of-Thought (ToT)-inspired waypoint evaluation (ToT-evaluation). V-Cot reasoning anticipates future scenes, which serve as goals for ToT-evaluation. The ToT-evaluation generates and scores waypoints based each on safety, progress, and comfort aspects. The highest cumulated score of the waypoints based on the three aspects is optimal. To the best of our knowledge, we are the first to propose a unified method integrating both a CoT and a ToT approach in a VLA model. Experimental results demonstrated that HybridDriveVLA achieved strong performance on comfort, progress, and safety metrics with and average collision rate of 0.17% on the nuScenes benchmark, outperforming traditional VLA models.
+Related Material
+[pdf]
+[supp]
+[bibtex]
+@InProceedings{Bassole_2026_CVPR,
+author = {Bassole, Yipene Cedric Francois and Kim, Sungwoo and Jung, Jiwoo and Sung, Yunsick},
+title = {HybridDriveVLA: Vision-Language-Action Model with Visual CoT reasoning and ToT Evaluation for Autonomous Driving},
+booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+month = {June},
+year = {2026},
+pages = {32421-32430}
+}]]></content:encoded>
+      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Catalyst4D: High-Fidelity 3D-to-4D Scene Editing via Dynamic Propagation</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Catalyst4D_High-Fidelity_3D-to-4D_Scene_Editing_via_Dynamic_Propagation_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Catalyst4D_High-Fidelity_3D-to-4D_Scene_Editing_via_Dynamic_Propagation_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Shifeng Chen, Yihui Li, Jun Liao, Hongyu Yang, Di Huang</description>
+      <content:encoded><![CDATA[CVPR 2026 Open Access Repository
+CVPR 2026 open access
+These CVPR 2026 papers are the Open Access versions, provided by the
+Computer Vision Foundation.
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked
+by each author's copyright.
+Powered by:
+Sponsored by:
+Catalyst4D: High-Fidelity 3D-to-4D Scene Editing via Dynamic Propagation
+Shifeng Chen, Yihui Li, Jun Liao, Hongyu Yang, Di Huang; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026, pp. 29792-29802
+Abstract
+Recent advances in 3D scene editing using NeRF and 3DGS enable high-quality static scene editing. In contrast, dynamic scene editing remains challenging, as methods that directly extend 2D diffusion models to 4D often produce motion artifacts, temporal flickering, and inconsistent style propagation. We introduce Catalyst4D, a framework that transfers high-quality 3D edits to dynamic 4D Gaussian scenes while maintaining spatial and temporal coherence. At its core, Anchor-based Motion Guidance (AMG) builds a set of structurally stable and spatially representative anchors from both original and edited Gaussians. These anchors serve as robust region-level references, and their correspondences are established via optimal transport to enable consistent deformation propagation without cross-region interference or motion drift. Complementarily, Color Uncertainty-guided Appearance Refinement (CUAR) preserves temporal appearance consistency by estimating per-Gaussian color uncertainty and selectively refining regions prone to occlusion-induced artifacts. Extensive experiments demonstrate that Catalyst4D achieves temporally stable, high-fidelity dynamic scene editing and outperforms existing methods in both visual quality and motion coherence.
+Related Material
+[pdf]
+[supp]
+[arXiv]
+[bibtex]
+@InProceedings{Chen_2026_CVPR,
+author = {Chen, Shifeng and Li, Yihui and Liao, Jun and Yang, Hongyu and Huang, Di},
+title = {Catalyst4D: High-Fidelity 3D-to-4D Scene Editing via Dynamic Propagation},
+booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+month = {June},
+year = {2026},
+pages = {29792-29802}
+}]]></content:encoded>
+      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Cloning Deterministic Worlds: The Critical Role of Latent Geometry in Long-Horizon World Models</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Xia_Cloning_Deterministic_Worlds_The_Critical_Role_of_Latent_Geometry_in_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Xia_Cloning_Deterministic_Worlds_The_Critical_Role_of_Latent_Geometry_in_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Zaishuo Xia, Yukuan Lu, Xinyi Li, Yifan Xu, Yubei Chen</description>
+      <content:encoded><![CDATA[CVPR 2026 Open Access Repository
+CVPR 2026 open access
+These CVPR 2026 papers are the Open Access versions, provided by the
+Computer Vision Foundation.
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked
+by each author's copyright.
+Powered by:
+Sponsored by:
+Cloning Deterministic Worlds: The Critical Role of Latent Geometry in Long-Horizon World Models
+Zaishuo Xia, Yukuan Lu, Xinyi Li, Yifan Xu, Yubei Chen; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026, pp. 32602-32612
+Abstract
+A world model is an internal model that simulates how the world evolves. Given past observations and actions, it predicts the future physical state of both the embodied agent and its environment. Accurate world models are essential for enabling agents to think, plan, and reason effectively in complex, dynamic settings. However, existing world models often focus on random generation of open worlds, but neglect the need for high-fidelity modeling of deterministic scenarios (such as fixed-map mazes and static space robot navigation). In this work, we take a step toward building a truly accurate world model by addressing a fundamental yet open problem: constructing a model that can fully clone a deterministic world. 1) Through diagnostic experiment, we quantitatively demonstrate that high-fidelity cloning is feasible and the primary bottleneck for long-horizon fidelity is the geometric structure of the latent representation, not the dynamics model itself. 2) Building on this insight, we show that applying temporal contrastive learning principle as a geometric regularization can effectively curate a latent space that better reflects the underlying physical state manifold, demonstrating that contrastive constraints can serve as a powerful inductive bias for stable world modeling; we call this approach Geometrically-Regularized World Models (GRWM). At its core is a lightweight geometric regularization module that can be seamlessly integrated into standard autoencoders, reshaping their latent space to provide a stable foundation for effective dynamics modeling. By focusing on representation quality, GRWM offers a simple yet powerful pipeline for improving world model fidelity. Code is available at https://github.com/XiaFire/Clone_Deterministic_Environment.
+Related Material
+[pdf]
+[supp]
+[arXiv]
+[bibtex]
+@InProceedings{Xia_2026_CVPR,
+author = {Xia, Zaishuo and Lu, Yukuan and Li, Xinyi and Xu, Yifan and Chen, Yubei},
+title = {Cloning Deterministic Worlds: The Critical Role of Latent Geometry in Long-Horizon World Models},
+booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+month = {June},
+year = {2026},
+pages = {32602-32612}
+}]]></content:encoded>
+      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>CME-CAD: Heterogeneous Collaborative Multi-Expert Reinforcement Learning for CAD Code Generation</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Niu_CME-CAD_Heterogeneous_Collaborative_Multi-Expert_Reinforcement_Learning_for_CAD_Code_Generation_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Niu_CME-CAD_Heterogeneous_Collaborative_Multi-Expert_Reinforcement_Learning_for_CAD_Code_Generation_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Ke Niu, Haiyang Yu, Zhuofan Chen, Zhengtao Yao, Weitao Jia, Xiaodong Ge et al.</description>
+      <content:encoded><![CDATA[CVPR 2026 Open Access Repository
+CVPR 2026 open access
+These CVPR 2026 papers are the Open Access versions, provided by the
+Computer Vision Foundation.
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked
+by each author's copyright.
+Powered by:
+Sponsored by:
+CME-CAD: Heterogeneous Collaborative Multi-Expert Reinforcement Learning for CAD Code Generation
+Ke Niu, Haiyang Yu, Zhuofan Chen, Zhengtao Yao, Weitao Jia, Xiaodong Ge, Jingqun Tang, Benlei Cui, Bin Li, Xiangyang Xue; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026, pp. 39272-39281
+Abstract
+Computer-Aided Design (CAD) is essential in industrial design, but the complexity of traditional CAD modeling and workflows presents significant challenges for automating the generation of high-precision, editable CAD models. Existing methods, such as 3D reconstruction from sketches, often produce non-editable, approximate models that fall short of meeting the stringent requirements for precision and editability in industrial design. Moreover, the reliance on text or image-based inputs often requires significant manual annotation, limiting their scalability and applicability in industrial settings. To overcome these challenges, we propose the Heterogeneous Collaborative Multi-Expert Reinforcement Learning (CME-CAD) paradigm, a novel training paradigm for CAD code generation. Our approach integrates the complementary strengths of these models, facilitating collaborative learning and improving the model's ability to generate accurate, constraint-compatible, and fully editable CAD models. We introduce a two-stage training process: Multi-Expert Fine-Tuning (MEFT), and Multi-Expert Reinforcement Learning (MERL). Additionally, we present CADExpert, an open-source benchmark consisting of 17,299 instances, including orthographic projections with precise dimension annotations, expert-generated Chain-of-Thought (CoT) processes, executable CADQuery code, and rendered 3D models. The CADExpert dataset is publicly available at https://modelscope.cn/datasets/zhuofanChen/CADExpert.
+Related Material
+[pdf]
+[supp]
+[arXiv]
+[bibtex]
+@InProceedings{Niu_2026_CVPR,
+author = {Niu, Ke and Yu, Haiyang and Chen, Zhuofan and Yao, Zhengtao and Jia, Weitao and Ge, Xiaodong and Tang, Jingqun and Cui, Benlei and Li, Bin and Xue, Xiangyang},
+title = {CME-CAD: Heterogeneous Collaborative Multi-Expert Reinforcement Learning for CAD Code Generation},
+booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+month = {June},
+year = {2026},
+pages = {39272-39281}
+}]]></content:encoded>
+      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>SynCLIP: Synonym-Coherent Language-Image Pretraining for Robust Open-Vocabulary Dense Perception</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Xie_SynCLIP_Synonym-Coherent_Language-Image_Pretraining_for_Robust_Open-Vocabulary_Dense_Perception_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Xie_SynCLIP_Synonym-Coherent_Language-Image_Pretraining_for_Robust_Open-Vocabulary_Dense_Perception_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Mingjie Xie, Guangjun He, Dongli Xu, Youtian Lin, Hongjue Li, Pengming Feng et al.</description>
+      <content:encoded><![CDATA[CVPR 2026 Open Access Repository
+CVPR 2026 open access
+These CVPR 2026 papers are the Open Access versions, provided by the
+Computer Vision Foundation.
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked
+by each author's copyright.
+Powered by:
+Sponsored by:
+SynCLIP: Synonym-Coherent Language-Image Pretraining for Robust Open-Vocabulary Dense Perception
+Mingjie Xie, Guangjun He, Dongli Xu, Youtian Lin, Hongjue Li, Pengming Feng, Jian Guan, Yue Deng; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026, pp. 31524-31533
+Abstract
+Open-vocabulary dense perception (OVDP) aims to localize objects unseen during training by leveraging textual knowledge. Despite the remarkable progress of recent CLIP-based approaches, we identify a critical limitation: synonym-induced grounding inconsistency, where semantically equivalent expressions yield disparate spatial attention patterns. This inconsistency undermines the robustness and performance of existing methods in real-world OVDP applications. To address this issue, we propose SynCLIP, a Synonym-Coherent Language-Image Pretraining framework that enhances synonym-robust grounding for OVDP. SynCLIP introduces a Semantic-consistent Spatial Attention alignment (SSA) module to enhance spatial attention consistency by minimizing discrepancies between attention maps of original and synonymous expressions. Furthermore, a Spatial Attention Refinement (SAR) module selectively strengthens the most semantically relevant spatial regions within aligned maps for more precise and stable grounding. To support synonym-coherent pretraining, we also construct a Synonym-Enriched Visual Corpus (SEViC), which augments each category with multiple synonyms and textual definitions. Extensive experiments on multiple benchmarks demonstrate that SynCLIP substantially improves grounding consistency under diverse linguistic variants and achieves state-of-the-art performance among CLIP-based OVDP methods. Code is available at https://github.com/Justlovesmile/SynCLIP.
+Related Material
+[pdf]
+[supp]
+[bibtex]
+@InProceedings{Xie_2026_CVPR,
+author = {Xie, Mingjie and He, Guangjun and Xu, Dongli and Lin, Youtian and Li, Hongjue and Feng, Pengming and Guan, Jian and Deng, Yue},
+title = {SynCLIP: Synonym-Coherent Language-Image Pretraining for Robust Open-Vocabulary Dense Perception},
+booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+month = {June},
+year = {2026},
+pages = {31524-31533}
+}]]></content:encoded>
+      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>More than the Sum: Panorama-Language Models for Adverse Omni-Scenes</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Fan_More_than_the_Sum_Panorama-Language_Models_for_Adverse_Omni-Scenes_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Fan_More_than_the_Sum_Panorama-Language_Models_for_Adverse_Omni-Scenes_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Weijia Fan, Ruiping Liu, Jiale Wei, Yufan Chen, Junwei Zheng, Zichao Zeng et al.</description>
+      <content:encoded><![CDATA[CVPR 2026 Open Access Repository
+CVPR 2026 open access
+These CVPR 2026 papers are the Open Access versions, provided by the
+Computer Vision Foundation.
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked
+by each author's copyright.
+Powered by:
+Sponsored by:
+More than the Sum: Panorama-Language Models for Adverse Omni-Scenes
+Weijia Fan, Ruiping Liu, Jiale Wei, Yufan Chen, Junwei Zheng, Zichao Zeng, Jiaming Zhang, Qiufu Li, Linlin Shen, Rainer Stiefelhagen; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026, pp. 30874-30884
+Abstract
+Existing vision-language models (VLMs) are tailored for pinhole imagery, stitching multiple narrow field-of-view inputs to piece together a complete omni-scene understanding. Yet, such multi-view perception overlooks the holistic spatial and contextual relationships that a single panorama inherently preserves. In this work, we introduce the Panorama-Language Modeling (PLM) paradigm, a unified 360deg vision-language reasoning that is more than the sum of its pinhole counterparts. Besides, we present PanoVQA, a large-scale panoramic VQA dataset that involves adverse omni-scenes, enabling comprehensive reasoning under object occlusions and driving accidents. To establish a foundation for PLM, we develop a plug-and-play panoramic sparse attention module that allows existing pinhole-based VLMs to process equirectangular panoramas without retraining. Extensive experiments demonstrate that our PLM achieves superior robustness and holistic reasoning under challenging omni-scenes, yielding understanding greater than the sum of its narrow parts. Project page: https://github.com/InSAI-Lab/PanoVQA.
+Related Material
+[pdf]
+[supp]
+[arXiv]
+[bibtex]
+@InProceedings{Fan_2026_CVPR,
+author = {Fan, Weijia and Liu, Ruiping and Wei, Jiale and Chen, Yufan and Zheng, Junwei and Zeng, Zichao and Zhang, Jiaming and Li, Qiufu and Shen, Linlin and Stiefelhagen, Rainer},
+title = {More than the Sum: Panorama-Language Models for Adverse Omni-Scenes},
+booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+month = {June},
+year = {2026},
+pages = {30874-30884}
+}]]></content:encoded>
+      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Anomaly-Related Residual Fields for Cross-domain Anomaly Detection</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Gao_Anomaly-Related_Residual_Fields_for_Cross-domain_Anomaly_Detection_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Gao_Anomaly-Related_Residual_Fields_for_Cross-domain_Anomaly_Detection_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Kewei Gao, Jiayi Xie, Zhengda Shen, Weijun Qin, Lingxiang Jia, Kejia Chen et al.</description>
+      <content:encoded><![CDATA[CVPR 2026 Open Access Repository
+CVPR 2026 open access
+These CVPR 2026 papers are the Open Access versions, provided by the
+Computer Vision Foundation.
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked
+by each author's copyright.
+Powered by:
+Sponsored by:
+Anomaly-Related Residual Fields for Cross-domain Anomaly Detection
+Kewei Gao, Jiayi Xie, Zhengda Shen, Weijun Qin, Lingxiang Jia, Kejia Chen, Zunlei Feng, Yijun Bei; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026, pp. 35617-35627
+Abstract
+Label-free image anomaly detection is difficult because anomalies must be separated from intra-normal variability. Diffusion models learn a manifold for normal data, and, under the common assumption that off-manifold anomalies are harder to generate and yield larger prediction errors, many methods build detectors from prediction residuals; yet reverse-process stochasticity and complex but normal structure also produce large residuals, so magnitude alone is non-diagnostic. To clarify what is recoverable from such noisy residuals, the theory examines how residual signals propagate through later reverse steps, showing that variability consistent with normal statistics is gradually absorbed toward stationarity, whereas anomalous regions retain an additional non-stationary signal that persists. Building on this insight, the Residual-Evolution Field (REF) isolates this persistent signal, with labeled source data calibrating the extractor and Cross-domain Field Alignment (CFA) transferring it to unlabeled targets. A theoretical framework with formal analysis is established, and experiments across multiple benchmarks under substantial domain shifts demonstrate state-of-the-art performance, improving over strong baselines by 2.01-14 percentage points (pp).
+Related Material
+[pdf]
+[supp]
+[bibtex]
+@InProceedings{Gao_2026_CVPR,
+author = {Gao, Kewei and Xie, Jiayi and Shen, Zhengda and Qin, Weijun and Jia, Lingxiang and Chen, Kejia and Feng, Zunlei and Bei, Yijun},
+title = {Anomaly-Related Residual Fields for Cross-domain Anomaly Detection},
+booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+month = {June},
+year = {2026},
+pages = {35617-35627}
+}]]></content:encoded>
+      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>DreamSR: Towards Ultra-High-Resolution Image Super-Resolution via a Receptive-Field Enhanced Diffusion Transformer</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Dong_DreamSR_Towards_Ultra-High-Resolution_Image_Super-Resolution_via_a_Receptive-Field_Enhanced_Diffusion_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Dong_DreamSR_Towards_Ultra-High-Resolution_Image_Super-Resolution_via_a_Receptive-Field_Enhanced_Diffusion_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Qingji Dong, Hang Dong, Mingqin Chen, Rui Zhang, Yitong Wang</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>VisRef: Visual Refocusing while Thinking Improves Test-Time Scaling in Multi-Modal Large Reasoning Models</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Ghosal_VisRef_Visual_Refocusing_while_Thinking_Improves_Test-Time_Scaling_in_Multi-Modal_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Ghosal_VisRef_Visual_Refocusing_while_Thinking_Improves_Test-Time_Scaling_in_Multi-Modal_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Soumya Suvra Ghosal, Youngeun Kim, Zhuowei Li, Ritwick Chaudhry, Linghan Xu, Hongjing Zhang et al.</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Enhancing the Security of Visual Speaker Authentication Based on Dynamic Lip-Print Analysis</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/He_Enhancing_the_Security_of_Visual_Speaker_Authentication_Based_on_Dynamic_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/He_Enhancing_the_Security_of_Visual_Speaker_Authentication_Based_on_Dynamic_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Yi He, Lei Yang, Bofan Chen, Shilin Wang</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Beyond Mimicry: Learning Whole-Body Human-Humanoid Interaction from Human-Human Demonstrations</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Beyond_Mimicry_Learning_Whole-Body_Human-Humanoid_Interaction_from_Human-Human_Demonstrations_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Beyond_Mimicry_Learning_Whole-Body_Human-Humanoid_Interaction_from_Human-Human_Demonstrations_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Wei-Jin Huang, Yue-Yi Zhang, Yi-Lin Wei, Zhi-Wei Xia, Juantao Tan, Yuan-Ming Li et al.</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Rethinking Asymmetric Quantization: Hidden Symmetry in Vision Model Weights</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Mori_Rethinking_Asymmetric_Quantization_Hidden_Symmetry_in_Vision_Model_Weights_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Mori_Rethinking_Asymmetric_Quantization_Hidden_Symmetry_in_Vision_Model_Weights_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Masafumi Mori, Shinya Gongyo, Mitsuru Ambai</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>PR-IQA: Partial-Reference Image Quality Assessment for Diffusion-Based Novel View Synthesis</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Choi_PR-IQA_Partial-Reference_Image_Quality_Assessment_for_Diffusion-Based_Novel_View_Synthesis_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Choi_PR-IQA_Partial-Reference_Image_Quality_Assessment_for_Diffusion-Based_Novel_View_Synthesis_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Inseong Choi, Siwoo Lee, Seung-Hun Nam, Soohwan Song</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Fine-VAD: Towards Fine-Grained Video Anomaly Detection via Progressive Cross-Granularity Learning</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Fine-VAD_Towards_Fine-Grained_Video_Anomaly_Detection_via_Progressive_Cross-Granularity_Learning_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Fine-VAD_Towards_Fine-Grained_Video_Anomaly_Detection_via_Progressive_Cross-Granularity_Learning_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Menghao Zhang, Yiyan Zhu, Pengfei Ren, Haifeng Sun, Qi Qi, Zirui Zhuang et al.</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>CausalVAD: De-confounding End-to-End Autonomous Driving via Causal Intervention</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Tang_CausalVAD_De-confounding_End-to-End_Autonomous_Driving_via_Causal_Intervention_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Tang_CausalVAD_De-confounding_End-to-End_Autonomous_Driving_via_Causal_Intervention_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Jiacheng Tang, Zhiyuan Zhou, Zhuolin He, Jia Zhang, Kai Zhang, Jian Pu</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>ReGenHOI: Unifying Reconstruction and Generation for 3D Human-Object Interaction Understanding</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Xu_ReGenHOI_Unifying_Reconstruction_and_Generation_for_3D_Human-Object_Interaction_Understanding_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Xu_ReGenHOI_Unifying_Reconstruction_and_Generation_for_3D_Human-Object_Interaction_Understanding_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Miao Xu, Xiangyu Zhu, Zidu Wang, Xusheng Liang, Bao Li, Jinlin Wu et al.</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Masked Region Transformer for Layered Image Generation and Editing at Scale</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Tang_Masked_Region_Transformer_for_Layered_Image_Generation_and_Editing_at_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Tang_Masked_Region_Transformer_for_Layered_Image_Generation_and_Editing_at_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Zhicong Tang, Jingye Chen, Zhao Zhang, Mohan Zhou, Yuchi Liu, Yifan Pu et al.</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>DROID-SLAM in the Wild</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Li_DROID-SLAM_in_the_Wild_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Li_DROID-SLAM_in_the_Wild_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Moyang Li, Zihan Zhu, Marc Pollefeys, Daniel Barath</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Intrinsic Concept Extraction Based on Compositional Interpretability</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Shi_Intrinsic_Concept_Extraction_Based_on_Compositional_Interpretability_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Shi_Intrinsic_Concept_Extraction_Based_on_Compositional_Interpretability_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Hanyu Shi, Hong Tao, Guoheng Huang, Jianbin Jiang, Xuhang Chen, Chi-Man Pun et al.</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Kontinuous Kontext: Continuous Strength Control for Instruction-based Image Editing</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Parihar_Kontinuous_Kontext_Continuous_Strength_Control_for_Instruction-based_Image_Editing_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Parihar_Kontinuous_Kontext_Continuous_Strength_Control_for_Instruction-based_Image_Editing_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Rishubh Parihar, Or Patashnik, Daniil Ostashev, Venkatesh Babu Radhakrishnan, Daniel Cohen-Or, Kuan-Chieh Jackson Wang</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>ExtrinSplat: Decoupling Geometry and Semantics for Open-Vocabulary Understanding in 3D Gaussian Splatting</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Ding_ExtrinSplat_Decoupling_Geometry_and_Semantics_for_Open-Vocabulary_Understanding_in_3D_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Ding_ExtrinSplat_Decoupling_Geometry_and_Semantics_for_Open-Vocabulary_Understanding_in_3D_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Jiayu Ding, Xinpeng Liu, Zhiyi Pan, Shiqiang Long, Ge Li</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>StyleDoctor: Towards Specialist Reward Model for Style-centric Generation Tasks</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/He_StyleDoctor_Towards_Specialist_Reward_Model_for_Style-centric_Generation_Tasks_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/He_StyleDoctor_Towards_Specialist_Reward_Model_for_Style-centric_Generation_Tasks_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Xilin He, Xiaole Xian, Xiangyu Yue, Muhammad Haris Khan</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>From Events to Clarity: The Event-Guided Diffusion Framework for Dehazing</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Wang_From_Events_to_Clarity_The_Event-Guided_Diffusion_Framework_for_Dehazing_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Wang_From_Events_to_Clarity_The_Event-Guided_Diffusion_Framework_for_Dehazing_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Ling Wang, Yunfan Lu, Wenzong Ma, Huizai Yao, Pengteng Li, Hui Xiong</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Beyond Text Prompts: Precise Concept Erasure through Text-Image Collaboration</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Li_Beyond_Text_Prompts_Precise_Concept_Erasure_through_Text-Image_Collaboration_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Li_Beyond_Text_Prompts_Precise_Concept_Erasure_through_Text-Image_Collaboration_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Jun Li, Lizhi Xiong, Ziqiang Li, Weiwei Jiang, Zhangjie Fu, Yong Li et al.</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>FlowMotion: Training-Free Flow Guidance for Video Motion Transfer</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Wang_FlowMotion_Training-Free_Flow_Guidance_for_Video_Motion_Transfer_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Wang_FlowMotion_Training-Free_Flow_Guidance_for_Video_Motion_Transfer_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Zhen Wang, Youcan Xu, Jun Xiao, Long Chen</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Visual Diffusion Models are Geometric Solvers</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Goren_Visual_Diffusion_Models_are_Geometric_Solvers_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Goren_Visual_Diffusion_Models_are_Geometric_Solvers_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Nir Goren, Shai Yehezkel, Omer Dahary, Andrey Voynov, Or Patashnik, Daniel Cohen-Or</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Image Diffusion Preview with Consistency Solver</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Image_Diffusion_Preview_with_Consistency_Solver_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Image_Diffusion_Preview_with_Consistency_Solver_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Fu-Yun Wang, Hao Zhou, Liangzhe Yuan, Sanghyun Woo, Boqing Gong, Bohyung Han et al.</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>Resolving the Identity Crisis in Text-to-Image Generation</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Borse_Resolving_the_Identity_Crisis_in_Text-to-Image_Generation_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Borse_Resolving_the_Identity_Crisis_in_Text-to-Image_Generation_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Shubhankar Borse, Farzad Farhadzadeh, Munawar Hayat, Fatih Porikli</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>High-Quality and Efficient Turbulence Mitigation with Events</title>
+      <link>https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_High-Quality_and_Efficient_Turbulence_Mitigation_with_Events_CVPR_2026_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_High-Quality_and_Efficient_Turbulence_Mitigation_with_Events_CVPR_2026_paper.html</guid>
+      <pubDate>Sun, 07 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Authors: Xiaoran Zhang, Jian Ding, Yuxing Duan, Haoyue Liu, Gang Chen, Yi Chang et al.</description>      <source>CVF Open Access (CVPR 2026)</source>
+    </item>
+    <item>
+      <title>kh: Symmetry Understanding of 3D Shapes via Chirality Disentanglement</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Wang_kh_Symmetry_Understanding_of_3D_Shapes_via_Chirality_Disentanglement_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Wang_kh_Symmetry_Understanding_of_3D_Shapes_via_Chirality_Disentanglement_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Chirality information (i.e. information that allows distinguishing left from right) is ubiquitous for various data modes in computer vision, including images, videos, point clouds, and meshes. While chirality has been extensively studied in the image domain, its exploration in shape analysis (such as point clouds and meshes) remains underdeveloped. Although many shape vertex descriptors have shown appealing properties (e.g. robustness to rigid-body transformations), they are often not able to disambiguate between left and right symmetric parts. Considering the ubiquity of chirality information in different shape analysis problems and the lack of chirality-aware features within current shape descriptors, developing a chirality feature extractor becomes necessary and urgent. Based on the rec</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>One Polyp Identifies All: One-Shot Polyp Segmentation with SAM via Cascaded Priors and Iterative Prompt Evolution</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Mao_One_Polyp_Identifies_All_One-Shot_Polyp_Segmentation_with_SAM_via_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Mao_One_Polyp_Identifies_All_One-Shot_Polyp_Segmentation_with_SAM_via_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Polyp segmentation is vital for early colorectal cancer detection, yet traditional fully supervised methods struggle with morphological variability and domain shifts, requiring frequent retraining. Additionally, reliance on large-scale annotations is a major bottleneck due to the time-consuming and error-prone nature of polyp boundary labeling. Recently, vision foundation models like Segment Anything Model (SAM) have demonstrated strong generalizability and fine-grained boundary detection with sparse prompts, effectively addressing key polyp segmentation challenges. However, SAM's prompt-dependent nature limits automation in medical applications, since manually inputting prompts for each image is labor-intensive and time-consuming. We propose OP-SAM, a One-shot Polyp segmentation framework</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>From Gaze to Movement: Predicting Visual Attention for Autonomous Driving Human-Machine Interaction based on Programmatic Imitation Learning</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Huang_From_Gaze_to_Movement_Predicting_Visual_Attention_for_Autonomous_Driving_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Huang_From_Gaze_to_Movement_Predicting_Visual_Attention_for_Autonomous_Driving_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Yexin Huang, Yongbin Lin, Lishengsa Yue, Zhihong Yao, Jie Wang</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>Rethinking Detecting Salient and Camouflaged Objects in Unconstrained Scenes</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_Rethinking_Detecting_Salient_and_Camouflaged_Objects_in_Unconstrained_Scenes_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_Rethinking_Detecting_Salient_and_Camouflaged_Objects_in_Unconstrained_Scenes_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Zhangjun Zhou, Yiping Li, Chunlin Zhong, Jianuo Huang, Jialun Pei, Hua Li et al.</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>OccluGaussian: Occlusion-Aware Gaussian Splatting for Large Scene Reconstruction and Rendering</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Liu_OccluGaussian_Occlusion-Aware_Gaussian_Splatting_for_Large_Scene_Reconstruction_and_Rendering_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Liu_OccluGaussian_Occlusion-Aware_Gaussian_Splatting_for_Large_Scene_Reconstruction_and_Rendering_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Shiyong Liu, Xiao Tang, Zhihao Li, Yingfan He, Chongjie Ye, Jianzhuang Liu et al.</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>Unsupervised RGB-D Point Cloud Registration for Scenes with Low Overlap and Photometric Inconsistency</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Shou_Unsupervised_RGB-D_Point_Cloud_Registration_for_Scenes_with_Low_Overlap_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Shou_Unsupervised_RGB-D_Point_Cloud_Registration_for_Scenes_with_Low_Overlap_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Yejun Shou, Haocheng Wang, Lingfeng Shen, Qian Zheng, Gang Pan, Yanlong Cao</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>Demeter: A Parametric Model of Crop Plant Morphology from the Real World</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Cheng_Demeter_A_Parametric_Model_of_Crop_Plant_Morphology_from_the_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Cheng_Demeter_A_Parametric_Model_of_Crop_Plant_Morphology_from_the_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Tianhang Cheng, Albert J. Zhai, Evan Z. Chen, Rui Zhou, Yawen Deng, Zitong Li et al.</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>VideoLLaMB: Long Streaming Video Understanding with Recurrent Memory Bridges</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Wang_VideoLLaMB_Long_Streaming_Video_Understanding_with_Recurrent_Memory_Bridges_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Wang_VideoLLaMB_Long_Streaming_Video_Understanding_with_Recurrent_Memory_Bridges_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Yuxuan Wang, Yiqi Song, Cihang Xie, Yang Liu, Zilong Zheng</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>HiERO: Understanding the Hierarchy of Human Behavior Enhances Reasoning on Egocentric Videos</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Peirone_HiERO_Understanding_the_Hierarchy_of_Human_Behavior_Enhances_Reasoning_on_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Peirone_HiERO_Understanding_the_Hierarchy_of_Human_Behavior_Enhances_Reasoning_on_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Simone Alberto Peirone, Francesca Pistilli, Giuseppe Averta</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>FVGen: Accelerating Novel-View Synthesis with Adversarial Video Diffusion Distillation</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Teng_FVGen_Accelerating_Novel-View_Synthesis_with_Adversarial_Video_Diffusion_Distillation_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Teng_FVGen_Accelerating_Novel-View_Synthesis_with_Adversarial_Video_Diffusion_Distillation_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Wenbin Teng, Gonglin Chen, Haiwei Chen, Yajie Zhao</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>ReconDreamer++: Harmonizing Generative and Reconstructive Models for Driving Scene Representation</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Zhao_ReconDreamer_Harmonizing_Generative_and_Reconstructive_Models_for_Driving_Scene_Representation_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Zhao_ReconDreamer_Harmonizing_Generative_and_Reconstructive_Models_for_Driving_Scene_Representation_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Guosheng Zhao, Xiaofeng Wang, Chaojun Ni, Zheng Zhu, Wenkang Qin, Guan Huang et al.</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>Mind the Gap: Aligning Vision Foundation Models to Image Feature Matching</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Liu_Mind_the_Gap_Aligning_Vision_Foundation_Models_to_Image_Feature_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Liu_Mind_the_Gap_Aligning_Vision_Foundation_Models_to_Image_Feature_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Yuhan Liu, Jingwen Fu, Yang Wu, Kangyi Wu, Pengna Li, Jiayi Wu et al.</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>CoStoDet-DDPM: Collaborative Training of Stochastic and Deterministic Models Improves Surgical Workflow Anticipation and Recognition</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Yang_CoStoDet-DDPM_Collaborative_Training_of_Stochastic_and_Deterministic_Models_Improves_Surgical_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Yang_CoStoDet-DDPM_Collaborative_Training_of_Stochastic_and_Deterministic_Models_Improves_Surgical_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Kaixiang Yang, Xin Li, Qiang Li, Zhiwei Wang</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>RareCLIP: Rarity-aware Online Zero-shot Industrial Anomaly Detection</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/He_RareCLIP_Rarity-aware_Online_Zero-shot_Industrial_Anomaly_Detection_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/He_RareCLIP_Rarity-aware_Online_Zero-shot_Industrial_Anomaly_Detection_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Jianfang He, Min Cao, Silong Peng, Qiong Xie</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>HERMES: A Unified Self-Driving World Model for Simultaneous 3D Scene Understanding and Generation</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_HERMES_A_Unified_Self-Driving_World_Model_for_Simultaneous_3D_Scene_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_HERMES_A_Unified_Self-Driving_World_Model_for_Simultaneous_3D_Scene_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Xin Zhou, Dingkang Liang, Sifan Tu, Xiwu Chen, Yikang Ding, Dingyuan Zhang et al.</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>ArgMatch: Adaptive Refinement Gathering for Efficient Dense Matching</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Deng_ArgMatch_Adaptive_Refinement_Gathering_for_Efficient_Dense_Matching_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Deng_ArgMatch_Adaptive_Refinement_Gathering_for_Efficient_Dense_Matching_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Yuxin Deng, Kaining  Zhang, Linfeng  Tang, Jiaqi Yang, Jiayi Ma</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>Free4D: Tuning-free 4D Scene Generation with Spatial-Temporal Consistency</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Liu_Free4D_Tuning-free_4D_Scene_Generation_with_Spatial-Temporal_Consistency_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Liu_Free4D_Tuning-free_4D_Scene_Generation_with_Spatial-Temporal_Consistency_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Tianqi Liu, Zihao Huang, Zhaoxi Chen, Guangcong Wang, Shoukang Hu, Liao Shen et al.</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>Spherical Epipolar Rectification for Deep Two-View Absolute Depth Estimation</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Brousseau_Spherical_Epipolar_Rectification_for_Deep_Two-View_Absolute_Depth_Estimation_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Brousseau_Spherical_Epipolar_Rectification_for_Deep_Two-View_Absolute_Depth_Estimation_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Pierre-André Brousseau, Sébastien Roy</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>ScenePainter: Semantically Consistent Perpetual 3D Scene Generation with Concept Relation Alignment</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Xia_ScenePainter_Semantically_Consistent_Perpetual_3D_Scene_Generation_with_Concept_Relation_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Xia_ScenePainter_Semantically_Consistent_Perpetual_3D_Scene_Generation_with_Concept_Relation_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Chong Xia, Shengjun Zhang, Fangfu Liu, Chang Liu, Khodchaphun Hirunyaratsameewong, Yueqi Duan</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>ESCNet:Edge-Semantic Collaborative Network for Camouflaged Object Detection</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Ye_ESCNetEdge-Semantic_Collaborative_Network_for_Camouflaged_Object_Detection_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Ye_ESCNetEdge-Semantic_Collaborative_Network_for_Camouflaged_Object_Detection_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Sheng Ye, Xin Chen, Yan Zhang, Xianming Lin, Liujuan Cao</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>PixelStitch: Structure-Preserving Pixel-Wise Bidirectional Warps for Unsupervised Image Stitching</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Jin_PixelStitch_Structure-Preserving_Pixel-Wise_Bidirectional_Warps_for_Unsupervised_Image_Stitching_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Jin_PixelStitch_Structure-Preserving_Pixel-Wise_Bidirectional_Warps_for_Unsupervised_Image_Stitching_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Hengzhe Jin, Lang Nie, Chunyu Lin, Xiaomei Feng, Yao Zhao</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>VLR-Driver: Large Vision-Language-Reasoning Models for Embodied Autonomous Driving</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Kong_VLR-Driver_Large_Vision-Language-Reasoning_Models_for_Embodied_Autonomous_Driving_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Kong_VLR-Driver_Large_Vision-Language-Reasoning_Models_for_Embodied_Autonomous_Driving_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Fanjie Kong, Yitong Li, Weihuang Chen, Chen Min, Yizhe Li, Zhiqiang Gao et al.</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>ResGS: Residual Densification of 3D Gaussian for Efficient Detail Recovery</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Lyu_ResGS_Residual_Densification_of_3D_Gaussian_for_Efficient_Detail_Recovery_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Lyu_ResGS_Residual_Densification_of_3D_Gaussian_for_Efficient_Detail_Recovery_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Yanzhe Lyu, Kai Cheng, Xin Kang, Xuejin Chen</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>Prior2Former - Evidential Modeling of Mask Transformers for Assumption-Free Open-World Panoptic Segmentation</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Schmidt_Prior2Former_-_Evidential_Modeling_of_Mask_Transformers_for_Assumption-Free_Open-World_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Schmidt_Prior2Former_-_Evidential_Modeling_of_Mask_Transformers_for_Assumption-Free_Open-World_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Sebastian Schmidt, Julius Koerner, Dominik Fuchsgruber, Stefano Gasperini, Federico Tombari, Stephan Günnemann</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>Optimal Transport for Brain-Image Alignment: Unveiling Redundancy and Synergy in Neural Information Processing</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Xiao_Optimal_Transport_for_Brain-Image_Alignment_Unveiling_Redundancy_and_Synergy_in_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Xiao_Optimal_Transport_for_Brain-Image_Alignment_Unveiling_Redundancy_and_Synergy_in_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Yang Xiao, Wang Lu, Jie  Ji, Ruimeng Ye, Gen Li, Xiaolong Ma et al.</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>E-SAM: Training-Free Segment Every Entity Model</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_E-SAM_Training-Free_Segment_Every_Entity_Model_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_E-SAM_Training-Free_Segment_Every_Entity_Model_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Weiming Zhang, Dingwen Xiao, Lei Chen, Lin Wang</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>RobuSTereo: Robust Zero-Shot Stereo Matching under Adverse Weather</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Wang_RobuSTereo_Robust_Zero-Shot_Stereo_Matching_under_Adverse_Weather_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Wang_RobuSTereo_Robust_Zero-Shot_Stereo_Matching_under_Adverse_Weather_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Yuran Wang, Yingping Liang, Yutao Hu, Ying Fu</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>HyPiDecoder: Hybrid Pixel Decoder for Efficient Segmentation and Detection</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_HyPiDecoder_Hybrid_Pixel_Decoder_for_Efficient_Segmentation_and_Detection_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_HyPiDecoder_Hybrid_Pixel_Decoder_for_Efficient_Segmentation_and_Detection_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Fengzhe Zhou, Humphrey Shi</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>Feature Purification Matters: Suppressing Outlier Propagation for Training-Free Open-Vocabulary Semantic Segmentation</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Jin_Feature_Purification_Matters_Suppressing_Outlier_Propagation_for_Training-Free_Open-Vocabulary_Semantic_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Jin_Feature_Purification_Matters_Suppressing_Outlier_Propagation_for_Training-Free_Open-Vocabulary_Semantic_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Shuo Jin, Siyue Yu, Bingfeng Zhang, Mingjie Sun, Yi Dong, Jimin Xiao</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+    <item>
+      <title>SparseLaneSTP: Leveraging Spatio-Temporal Priors with Sparse Transformers for 3D Lane Detection</title>
+      <link>https://openaccess.thecvf.com/content/ICCV2025/html/Pittner_SparseLaneSTP_Leveraging_Spatio-Temporal_Priors_with_Sparse_Transformers_for_3D_Lane_ICCV_2025_paper.html</link>
+      <guid isPermaLink="true">https://openaccess.thecvf.com/content/ICCV2025/html/Pittner_SparseLaneSTP_Leveraging_Spatio-Temporal_Priors_with_Sparse_Transformers_for_3D_Lane_ICCV_2025_paper.html</guid>
+      <pubDate>Thu, 23 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Authors: Maximilian Pittner, Joel Janai, Mario Faigle, Alexandru Paul Condurache</description>      <source>CVF Open Access (ICCV 2025)</source>
+    </item>
+  </channel>
+</rss>

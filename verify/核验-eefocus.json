@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-eefocus",
+  "interest": "电子半导体与机器视觉相关内容:相机与成像、机器视觉、边缘视觉、读码OCR的产品发布、行业动态与教程",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:52:53.056Z",
+  "done": true,
+  "sites": {
+    "eefocus": {
+      "done": true,
+      "items": [
+        {
+          "title": "康谋分享 | 工程机械多传感器数据采集 上篇：约束与系统骨架",
+          "link": "https://www.eefocus.com/article/2126906.html",
+          "label": "PASS",
+          "reason": "多相机传感数据采集教程"
+        },
+        {
+          "title": "基于PROFIBUS转PROFINET网关的机器视觉系统互联方案",
+          "link": "https://www.eefocus.com/article/2130052.html",
+          "label": "PASS",
+          "reason": "机器视觉系统方案内容"
+        },
+        {
+          "title": "不同尺寸电芯混盘读码怎么破？东集X5Pro工业读码器智能整盘读取自适应覆盖",
+          "link": "https://www.eefocus.com/article/2130040.html",
+          "label": "PASS",
+          "reason": "工业读码器产品动态"
+        },
+        {
+          "title": "零售门店如何用东集小码哥CRUISE2 5GC PDA手持机完成收货补货？",
+          "link": "https://www.eefocus.com/article/2129163.html",
+          "label": "BLOCK",
+          "reason": "零售PDA推广软文"
+        },
+        {
+          "title": "东集工业扫码枪解码实测：HS325DP凭什么拿下\"难读码\"车间？",
+          "link": "https://www.eefocus.com/article/2129123.html",
+          "label": "BLOCK",
+          "reason": "扫码枪品牌导购软文"
+        }
+      ]
+    }
+  }
+}

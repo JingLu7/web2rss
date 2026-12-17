@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-jdl",
+  "interest": "物流科技:京东物流仓储自动化、机器视觉分拣、物流机器人行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:58:36.548Z",
+  "done": true,
+  "sites": {
+    "jdl": {
+      "done": true,
+      "items": [
+        {
+          "title": "京东物流成都冷链“智狼”仓开仓，发布行业首个冷链全场景解决方案，服务覆盖全国超340个城市",
+          "link": "https://www.jdl.com/news/8432-content03671",
+          "label": "PASS",
+          "reason": "自动化冷链仓与机器人作业"
+        },
+        {
+          "title": "推出半导体行业首个智能物流解决方案！京东物流亮相IC China 2026",
+          "link": "https://www.jdl.com/news/8352-content03640",
+          "label": "PASS",
+          "reason": "仓储分拣无人化物流自动化"
+        },
+        {
+          "title": "京东物流开通新疆大型无人机货运航线，行业首次投用于11.11，较陆运时效提升近1倍",
+          "link": "https://www.jdl.com/news/8347-content03635",
+          "label": "PASS",
+          "reason": "物流科技无人机货运动态"
+        },
+        {
+          "title": "面向百所高职院校！京东物流与教育部职业教育发展中心启动智能物流装备产教融合项目",
+          "link": "https://www.jdl.com/news/7996-content03530",
+          "label": "BLOCK",
+          "reason": "人才培养合作，非物流科技动态"
+        },
+        {
+          "title": "京东物流亮相WAIC，AI智能体已应用于供应链全链路超千个场景",
+          "link": "https://www.jdl.com/news/7893-content03478",
+          "label": "PASS",
+          "reason": "物流机器人与AI调度应用"
+        }
+      ]
+    }
+  }
+}

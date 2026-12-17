@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-ijiwei",
+  "interest": "半导体与ICT:晶圆视觉检测、AOI、半导体制造行业的产品发布与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:56:59.079Z",
+  "done": true,
+  "sites": {
+    "ijiwei": {
+      "done": true,
+      "items": [
+        {
+          "title": "中瓷电子：在电子陶瓷新材料、半导体外壳仿真设计等方面具备技术优势",
+          "link": "https://www.ijiwei.com/n/1152249",
+          "label": "BLOCK",
+          "reason": "陶瓷外壳材料，非视觉检测制造动态"
+        },
+        {
+          "title": "台积电：晶圆产能已无额外分配空间，设备交付不足制约扩产",
+          "link": "https://www.ijiwei.com/n/1152247",
+          "label": "PASS",
+          "reason": "晶圆产能与设备行业动态"
+        },
+        {
+          "title": "万润半导体完成1.3亿元增资工商变更，软通动力出资3000万元入股",
+          "link": "https://www.ijiwei.com/n/1152220",
+          "label": "PASS",
+          "reason": "半导体行业资本动态"
+        },
+        {
+          "title": "【一周IC快报】黄仁勋国会证词曝光！大量英伟达GPU遭抛售；科技巨头转向国产芯片；三星裁员1万人",
+          "link": "https://www.ijiwei.com/n/1151688",
+          "label": "PASS",
+          "reason": "IC行业周报动态"
+        },
+        {
+          "title": "【中标】湿法腐蚀设备中标候选人公示",
+          "link": "https://www.ijiwei.com/n/1152207",
+          "label": "PASS",
+          "reason": "半导体制造设备行业动态"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-wisautic",
+  "interest": "光源与光学:视觉光源、影像检测与标定产品行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:12:11.352Z",
+  "done": true,
+  "sites": {
+    "wisautic": {
+      "done": true,
+      "items": [
+        {
+          "title": "在不同的使用场景中如何选用合适的视觉光源",
+          "link": "http://www.wisautic.com/news_view_197.html",
+          "label": "PASS",
+          "reason": "视觉光源选型，核心相关"
+        },
+        {
+          "title": "视觉光源",
+          "link": "http://www.wisautic.com/news_view_196.html",
+          "label": "PASS",
+          "reason": "视觉光源分类与选型"
+        },
+        {
+          "title": "机器视觉标定系统",
+          "link": "http://www.wisautic.com/news_view_195.html",
+          "label": "PASS",
+          "reason": "视觉标定，属interest范围"
+        },
+        {
+          "title": "光源概述",
+          "link": "http://www.wisautic.com/news_view_191.html",
+          "label": "UNKNOWN",
+          "reason": "摘要为空，标题宽泛"
+        },
+        {
+          "title": "机器视觉成像在现代工业中的应用与行业发展前景",
+          "link": "http://www.wisautic.com/news_view_190.html",
+          "label": "PASS",
+          "reason": "视觉成像行业动态"
+        }
+      ]
+    }
+  }
+}

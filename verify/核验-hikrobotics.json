@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-hikrobotics",
+  "interest": "工业视觉:机器人视觉引导、3D视觉、缺陷检测、读码OCR的行业动态、落地案例与产品发布",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:56:59.079Z",
+  "done": true,
+  "sites": {
+    "hikrobotics": {
+      "done": true,
+      "items": [
+        {
+          "title": "全阵容登陆德国VISION 2026！海康机器人以视觉创新连接全球智造",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=91",
+          "label": "PASS",
+          "reason": "机器视觉产品亮相行业展会"
+        },
+        {
+          "title": "“眼脚手”全栈出征，海康机器人亮相2026东京国际物流综合展",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=94",
+          "label": "PASS",
+          "reason": "机器视觉产品展会动态"
+        },
+        {
+          "title": "具身智造，自有节拍丨海康机器人全链路回应汽车行业双重命题",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=85",
+          "label": "PASS",
+          "reason": "机器视觉汽车行业落地"
+        },
+        {
+          "title": "海康机器人智行视界2026 | 深圳首站告捷，今年有何不同?",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=79",
+          "label": "PASS",
+          "reason": "机器视觉技术活动动态"
+        },
+        {
+          "title": "全力以赴，智启新程：海康机器人第四届“启智杯”机器智能大赛收官大捷",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=80",
+          "label": "BLOCK",
+          "reason": "高校赛事花絮，非行业动态"
+        }
+      ]
+    }
+  }
+}

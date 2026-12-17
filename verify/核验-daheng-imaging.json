@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-daheng-imaging",
+  "interest": "工业相机:大恒图像相机/成像产品发布、行业动态与视觉检测案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:50:53.130Z",
+  "done": true,
+  "sites": {
+    "daheng-imaging": {
+      "done": true,
+      "items": [
+        {
+          "title": "MVTec HALCON 26.11 全新发布｜AI检测、形状匹配与3D视觉迎来多项升级",
+          "link": "https://www.daheng-imaging.com/show-43-511-1.html",
+          "label": "PASS",
+          "reason": "机器视觉软件检测功能发布"
+        },
+        {
+          "title": "Teledyne DALSA 新一代 32K 线阵相机，为高精度电子检测而生",
+          "link": "https://www.daheng-imaging.com/show-43-493-1.html",
+          "label": "PASS",
+          "reason": "工业相机用于视觉检测"
+        },
+        {
+          "title": "上新｜大恒图像CXP2.0 工业相机两大系列型号扩充",
+          "link": "https://www.daheng-imaging.com/show-43-487-1.html",
+          "label": "PASS",
+          "reason": "大恒工业相机新品发布"
+        },
+        {
+          "title": "小视野3D检测，毫厘之间开启质检新纪元",
+          "link": "https://www.daheng-imaging.com/show-43-485-1.html",
+          "label": "PASS",
+          "reason": "3D视觉质检案例"
+        },
+        {
+          "title": "一次扫描，三重视界！HS2超高速彩色多场相机重磅发布",
+          "link": "https://www.daheng-imaging.com/show-43-486-1.html",
+          "label": "PASS",
+          "reason": "高速检测相机产品发布"
+        }
+      ]
+    }
+  }
+}

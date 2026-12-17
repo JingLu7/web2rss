@@ -1,0 +1,21 @@
+{
+  "id": "daheng-imaging",
+  "url": "https://www.daheng-imaging.com/",
+  "interest": "工业相机:大恒图像相机/成像产品发布、行业动态与视觉检测案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:50.915Z",
+  "updatedAt": "2026-12-16T16:15:15.057Z",
+  "title": "大恒图像",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "相机与成像"
+  },
+  "sessionId": "session-1cdf7ab1-794b-4c85-ae38-350a6f9c9fe5",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-10T03:28:11.603Z",
+    "agentResult": "ok: entries=27 withContent=8(前 8 条原文全文全覆盖,纯 fetch 12s 完成,XML 良构)"
+  }
+}

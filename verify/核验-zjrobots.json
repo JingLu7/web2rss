@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-zjrobots",
+  "interest": "机器人/物流:协作机器人与视觉应用行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:12:11.353Z",
+  "done": true,
+  "sites": {
+    "zjrobots": {
+      "done": true,
+      "items": [
+        {
+          "title": "《信用中国》20240514期2|莫祝坚：以智能技术促进生产力发展",
+          "link": "http://www.zjrobots.com/newsDetails?id=20",
+          "label": "BLOCK",
+          "reason": "软文宣传，exclude类型"
+        },
+        {
+          "title": "2025年中国智慧物流市场规模及行业发展前景预测分析",
+          "link": "http://www.zjrobots.com/newsDetails?id=21",
+          "label": "PASS",
+          "reason": "智慧物流行业动态"
+        },
+        {
+          "title": "2022年中国智慧物流行业产业链上中下游市场剖析",
+          "link": "http://www.zjrobots.com/newsDetails?id=17",
+          "label": "PASS",
+          "reason": "智能物流含AGV机器人"
+        },
+        {
+          "title": "2023年中国智能物流行业发展现状及痛点分析 行业保持高速增长态势",
+          "link": "http://www.zjrobots.com/newsDetails?id=18",
+          "label": "PASS",
+          "reason": "智能物流行业分析"
+        },
+        {
+          "title": "中匠机器人与某医药有限公司携手合作，共推智能药品运输线发展",
+          "link": "http://www.zjrobots.com/newsDetails?id=19",
+          "label": "PASS",
+          "reason": "机器人物流合作动态"
+        }
+      ]
+    }
+  }
+}

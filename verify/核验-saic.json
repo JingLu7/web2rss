@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-saic",
+  "interest": "汽车制造:上汽智能驾驶视觉、车载视觉感知、智能制造检测行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:07:19.732Z",
+  "done": true,
+  "sites": {
+    "saic": {
+      "done": true,
+      "items": [
+        {
+          "title": "上汽集团前瞻布局下一代智驾计算芯片：更聪明、更省电、更懂你",
+          "link": "https://www.saicmotor.com/chinese/xwzx/xwk/2026/65681.shtml",
+          "label": "PASS",
+          "reason": "智驾计算芯片与智能驾驶技术"
+        },
+        {
+          "title": "上汽集团智电新品亮相2026世界智能网联汽车大会",
+          "link": "https://www.saicmotor.com/chinese/xwzx/xwk/2026/65634.shtml",
+          "label": "PASS",
+          "reason": "智能网联自动驾驶行业动态"
+        },
+        {
+          "title": "上汽集团新能源“全明星阵容”亮相2026工博会",
+          "link": "https://www.saicmotor.com/chinese/xwzx/xwk/2026/65558.shtml",
+          "label": "PASS",
+          "reason": "AI智电新车与智造展示"
+        },
+        {
+          "title": "全球首款AI原生汽车领衔 上汽集团智电新品亮相世界新能源汽车大会",
+          "link": "https://www.saicmotor.com/chinese/xwzx/xwk/2026/65431.shtml",
+          "label": "PASS",
+          "reason": "AI智电新车技术发布"
+        },
+        {
+          "title": "海外销量历史新高 技术大会登陆英伦 上汽集团出海“半年考”交出亮眼答卷",
+          "link": "https://www.saicmotor.com/chinese/xwzx/xwk/2026/64910.shtml",
+          "label": "BLOCK",
+          "reason": "海外销量与品牌活动，与智驾制造无关"
+        }
+      ]
+    }
+  }
+}

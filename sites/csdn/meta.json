@@ -1,0 +1,21 @@
+{
+  "id": "csdn",
+  "url": "https://blog.csdn.net/",
+  "interest": "CSDN上工业视觉/机器视觉技术内容:读码OCR、定位与测量、3D视觉、缺陷检测、边缘视觉、开源视觉的教程实践与研究基准",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文、前端/非视觉技术内容",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:18.756Z",
+  "updatedAt": "2026-12-16T16:00:23.017Z",
+  "title": "CSDN",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "定位与测量"
+  },
+  "sessionId": "session-3c0594dd-da2b-4d42-9d59-01bb106adcb1",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T10:41:22.644Z",
+    "agentResult": "ok: 分支A(so.csdn.net/api/v3/search JSON API,7个主题查询×1页共7请求)产出40条工业视觉相关博客条目,rss.xml 生成且XML合法"
+  }
+}

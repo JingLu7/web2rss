@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-resking",
+  "interest": "光源与光学:视觉光源/工业相机/镜头产品与行业技术动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:05:40.093Z",
+  "done": true,
+  "sites": {
+    "resking": {
+      "done": true,
+      "items": [
+        {
+          "title": "MTF（调制传递函数）解析",
+          "link": "https://www.resking.com.cn/Knowledge/MTF.html",
+          "label": "PASS",
+          "reason": "镜头成像质量技术解析"
+        },
+        {
+          "title": "F.No/光圈数 深度解析",
+          "link": "https://www.resking.com.cn/Knowledge/光圈数.html",
+          "label": "PASS",
+          "reason": "镜头光圈参数技术"
+        },
+        {
+          "title": "光学像差（Aberration）深度解析",
+          "link": "https://www.resking.com.cn/Knowledge/像差解析.html",
+          "label": "PASS",
+          "reason": "镜头像差校正技术"
+        },
+        {
+          "title": "光学景深（DOF）深度解析",
+          "link": "https://www.resking.com.cn/Knowledge/光学景深.html",
+          "label": "PASS",
+          "reason": "成像景深与工业检测"
+        },
+        {
+          "title": "工作距离（WD）参数解析",
+          "link": "https://www.resking.com.cn/Knowledge/工作距离.html",
+          "label": "PASS",
+          "reason": "镜头工作距离工业应用"
+        }
+      ]
+    }
+  }
+}

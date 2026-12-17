@@ -1,0 +1,21 @@
+{
+  "id": "leiphone",
+  "url": "https://www.leiphone.com/",
+  "interest": "智能科技媒体中机器视觉与机器人视觉方向:视觉大模型、机器人视觉引导、机器视觉落地案例的行业动态、观点趋势与观点新闻",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:40.152Z",
+  "updatedAt": "2026-12-16T16:15:24.276Z",
+  "title": "雷峰网",
+  "category": {
+    "l1": "行业媒体与政策",
+    "l2": "行业媒体"
+  },
+  "sessionId": "session-703dc515-4fb7-4cf0-a08e-b1dd419ed6ff",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-16T16:15:24.269Z",
+    "agentResult": "ok: entries=15 withContent=8(前 8 条全覆盖,另 1 条旧全文按 link 合并,XML 良构)"
+  }
+}

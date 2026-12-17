@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-zometric",
+  "interest": "视觉大模型/模型算法:边缘视觉AI模型与工业质检软件动态、研究进展",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:12:11.353Z",
+  "done": true,
+  "sites": {
+    "zometric": {
+      "done": true,
+      "items": [
+        {
+          "title": "AI Visual Inspection Software for Defect Detection",
+          "link": "https://www.zometric.com/en/products/vision-ai-edge-models",
+          "label": "PASS",
+          "reason": "边缘视觉AI质检软件"
+        },
+        {
+          "title": "Vision AI Edge — Visual Defect Detection",
+          "link": "https://www.zometric.com/en/products/vision-ai-edge-models#capability-visual-defect-detection",
+          "label": "PASS",
+          "reason": "缺陷检测能力介绍"
+        },
+        {
+          "title": "Vision AI Edge — Component Verification",
+          "link": "https://www.zometric.com/en/products/vision-ai-edge-models#capability-component-verification",
+          "label": "PASS",
+          "reason": "工业质检组件校验"
+        },
+        {
+          "title": "Vision AI Edge — Line-Speed Inference",
+          "link": "https://www.zometric.com/en/products/vision-ai-edge-models#capability-line-speed-inference",
+          "label": "PASS",
+          "reason": "产线实时推理"
+        },
+        {
+          "title": "Vision AI Edge — 100% On-Edge AI",
+          "link": "https://www.zometric.com/en/products/vision-ai-edge-models#capability-100-on-edge-ai",
+          "label": "PASS",
+          "reason": "边缘AI部署能力"
+        }
+      ]
+    }
+  }
+}

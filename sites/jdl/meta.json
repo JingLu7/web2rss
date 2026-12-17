@@ -1,0 +1,21 @@
+{
+  "id": "jdl",
+  "url": "https://www.jdl.com/",
+  "interest": "物流科技:京东物流仓储自动化、机器视觉分拣、物流机器人行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:03:48.157Z",
+  "updatedAt": "2026-12-16T16:10:06.864Z",
+  "title": "京东物流",
+  "category": {
+    "l1": "物流仓储",
+    "l2": "物流科技"
+  },
+  "sessionId": "session-ccd84ea2-bce4-4bbb-9b7d-8d21b8683018",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T06:32:44.936Z",
+    "agentResult": "ok: 6条物流科技新闻(仓储自动化/机器人/机器视觉/无人机/AI),分支A直连京东物流CMS JSON API,XML合法"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "circuitnet",
+  "url": "https://www.circuitnet.com/",
+  "interest": "电子制造与组装行业:AOI与SMT、光学检测、缺陷检测的产品发布、行业动态与教程",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:41.170Z",
+  "updatedAt": "2026-12-16T17:12:39.370Z",
+  "title": "Circuitnet",
+  "category": {
+    "l1": "行业媒体与政策",
+    "l2": "行业媒体"
+  },
+  "sessionId": "session-1e706c06-0ab9-4ca0-83a5-a19a6993758d",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-14T04:47:10.753Z",
+    "agentResult": "ok: entries=23, withContent=6(前 8 条中 6 条抓到全文;flux.gmbh 520 源站故障、masterbond 403 Cloudflare challenge 不可达,未抓第 9 条及以后)"
+  }
+}

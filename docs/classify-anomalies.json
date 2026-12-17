@@ -1,0 +1,17 @@
+[
+ {
+  "slug": "visionorg",
+  "issue": "RSS 实际产出为科普/健康类文章(Water Made Us、Superbugs 等),与机器视觉标准定位完全不符",
+  "action": "已暂归 行业媒体与政策/行业媒体,建议剔除或重新提交"
+ },
+ {
+  "slug": "semiinsights",
+  "issue": "RSS 为空(0 条),仅按 interest 判定",
+  "action": "已归 半导体/晶圆检测,建议复核源可用性"
+ },
+ {
+  "slug": "mvision",
+  "issue": "无 RSS 且首页为默认建站页",
+  "action": "已按 interest 归 工业视觉/综合资讯,建议复核"
+ }
+]

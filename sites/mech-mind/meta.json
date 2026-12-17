@@ -1,0 +1,21 @@
+{
+  "id": "mech-mind",
+  "url": "https://www.mech-mind.com/",
+  "interest": "3D智能与机器人视觉:梅卡曼德3D视觉/机械臂引导产品发布、行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:39.713Z",
+  "updatedAt": "2026-12-16T16:00:13.443Z",
+  "title": "梅卡曼德",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "3D视觉"
+  },
+  "sessionId": "session-c58799e9-a984-443d-be49-8614bcba4456",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T20:14:40.605Z",
+    "agentResult": "ok: 分支B静态HTML抓取,news栏目3页18条3D视觉/机械臂引导产品发布与行业动态,全部绝对URL含日期摘要,rss.xml XML合法"
+  }
+}

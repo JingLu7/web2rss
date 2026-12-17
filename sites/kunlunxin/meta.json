@@ -1,0 +1,21 @@
+{
+  "id": "kunlunxin",
+  "url": "https://www.kunlunxin.com/",
+  "interest": "AI芯片:昆仑芯边缘视觉/智能计算产品发布与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T09:42:05.570Z",
+  "updatedAt": "2026-12-16T16:15:09.855Z",
+  "title": "昆仑芯",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "AI芯片"
+  },
+  "sessionId": "session-30399a38-3378-4994-aa3d-8eb3bd959533",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T10:08:16.223Z",
+    "agentResult": "ok: 抓取昆仑芯新闻中心(全部新闻/芯见闻/芯进展 3 个静态列表页+6 个详情页补日期),产出 14 条 AI芯片产品进展与行业动态条目,rss.xml 生成且 XML 合法"
+  }
+}

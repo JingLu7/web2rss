@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>demo-fake - web2rss</title>
+    <link>https://example.com/</link>
+    <description>测试宿主链路:观察 example.com,页面只有一个标题和链接,尽量产出条目,产不出就如实报 fail</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:20:07 GMT</lastBuildDate>
+    <item>
+      <title>Example Domain</title>
+      <link>https://example.com/</link>
+      <guid isPermaLink="true">https://example.com/</guid>
+      <pubDate>Wed, 16 Dec 2026 16:20:07 GMT</pubDate>
+      <description>example.com 是 IANA 保留给文档示例使用的域名,本条目为页面标题。</description>      
+    </item>
+    <item>
+      <title>[zh] Example Domain</title>
+      <link>https://example.com/#para-zh</link>
+      <guid isPermaLink="true">https://example.com/#para-zh</guid>
+      <pubDate>Wed, 16 Dec 2026 16:20:07 GMT</pubDate>
+      <description>该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。</description>      
+    </item>
+    <item>
+      <title>[en] Example Domain</title>
+      <link>https://example.com/#para-en</link>
+      <guid isPermaLink="true">https://example.com/#para-en</guid>
+      <pubDate>Wed, 16 Dec 2026 16:20:07 GMT</pubDate>
+      <description>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</description>      
+    </item>
+    <item>
+      <title>[ar] Example Domain</title>
+      <link>https://example.com/#para-ar</link>
+      <guid isPermaLink="true">https://example.com/#para-ar</guid>
+      <pubDate>Wed, 16 Dec 2026 16:20:07 GMT</pubDate>
+      <description>هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.</description>      
+    </item>
+    <item>
+      <title>[fr] Example Domain</title>
+      <link>https://example.com/#para-fr</link>
+      <guid isPermaLink="true">https://example.com/#para-fr</guid>
+      <pubDate>Wed, 16 Dec 2026 16:20:07 GMT</pubDate>
+      <description>L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.</description>      
+    </item>
+    <item>
+      <title>[ru] Example Domain</title>
+      <link>https://example.com/#para-ru</link>
+      <guid isPermaLink="true">https://example.com/#para-ru</guid>
+      <pubDate>Wed, 16 Dec 2026 16:20:07 GMT</pubDate>
+      <description>Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.</description>      
+    </item>
+    <item>
+      <title>[es] Example Domain</title>
+      <link>https://example.com/#para-es</link>
+      <guid isPermaLink="true">https://example.com/#para-es</guid>
+      <pubDate>Wed, 16 Dec 2026 16:20:07 GMT</pubDate>
+      <description>Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.</description>      
+    </item>
+    <item>
+      <title>Learn more — IANA: Example Domains</title>
+      <link>https://iana.org/help/example-domains</link>
+      <guid isPermaLink="true">https://iana.org/help/example-domains</guid>
+      <pubDate>Wed, 16 Dec 2026 16:20:07 GMT</pubDate>
+      <description>example.com 页面唯一链接 “Learn more”,指向 IANA 对示例域名的说明。</description>      
+    </item>
+  </channel>
+</rss>

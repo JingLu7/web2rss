@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-geekplus",
+  "interest": "物流仓储自动化:极智嘉仓储机器人视觉、物流AMR/视觉导航产品发布与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:55:13.880Z",
+  "done": true,
+  "sites": {
+    "geekplus": {
+      "done": true,
+      "items": [
+        {
+          "title": "Geekplus Demonstrates a New Level of Warehouse Productivity with RS Hyper at CeMAT Asia 2026",
+          "link": "https://www.geekplus.com/resources/news/geekplus-demonstrates-a-new-level-of-warehouse-productivity-with-rs-hyper-at-cemat-asia-2026",
+          "label": "PASS",
+          "reason": "仓储机器人产品发布"
+        },
+        {
+          "title": "Geek+ Unveils 24/7 Warehouse Autonomy Plan to Advance Self-Optimizing, Around-the-Clock Operation",
+          "link": "https://www.geekplus.com/resources/news/geek-unveils-24/7-warehouse-autonomy-plan-to-advance-self-optimizing-around-the-clock-operation",
+          "label": "PASS",
+          "reason": "仓储自动化战略发布"
+        },
+        {
+          "title": "Shaping tomorrow's warehouse: Geekplus and LPP Logistics transform retail logistics through intelligent automation",
+          "link": "https://www.geekplus.com/resources/news/lpp",
+          "label": "PASS",
+          "reason": "仓储自动化落地案例"
+        },
+        {
+          "title": "Geekplus Opens European Innovation Lab in Düsseldorf to Accelerate AI-Driven Robotics Across Europe",
+          "link": "https://www.geekplus.com/resources/news/geekplus-opens-european-innovation-lab-in-d%C3%BCsseldorf-to-accelerate-ai-driven-robotics-across-europe",
+          "label": "PASS",
+          "reason": "机器人创新实验室动态"
+        },
+        {
+          "title": "Geekplus Powers New Zealand's Most Advanced Healthcare Logistics Facility with DHL Supply Chain",
+          "link": "https://www.geekplus.com/resources/news/geekplus-powers-new-zealands-most-advanced-healthcare-logistics-facility-with-dhl-supply-chain",
+          "label": "PASS",
+          "reason": "仓储物流落地案例"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "langguan",
+  "url": "https://www.langguan-vision.com/",
+  "interest": "机器视觉应用(环保/工业视觉):朗观机器视觉产品发布、行业动态与落地案例(黑烟车抓拍、扬尘监测等视觉方案)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:28:03.690Z",
+  "updatedAt": "2026-12-16T16:10:09.438Z",
+  "title": "朗观视觉",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "综合资讯"
+  },
+  "sessionId": "session-90e96dfe-cb0d-4b8b-a443-5ebd5da3ba47",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T00:43:45.707Z",
+    "agentResult": "ok: Branch B (static HTML) crawled 5 sections (Black Smoke Capture / Eagle Eye Dust Suppression / Machine Vision / Customer Cases / Industry News) and output 46 valid entries, SEO soft articles and off-topic content have been removed, rss.xml generated and XML validated"
+  }
+}

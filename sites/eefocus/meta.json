@@ -1,0 +1,21 @@
+{
+  "id": "eefocus",
+  "url": "https://www.eefocus.com/",
+  "interest": "电子半导体与机器视觉相关内容:相机与成像、机器视觉、边缘视觉、读码OCR的产品发布、行业动态与教程",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:19.775Z",
+  "updatedAt": "2026-12-16T17:45:13.167Z",
+  "title": "与非网",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "读码OCR"
+  },
+  "sessionId": "session-c14003e3-d42a-4c0c-a0e3-e7aee406cb97",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T05:01:35.089Z",
+    "agentResult": "ok: entries=10 withContent=8 (前8条全覆盖,XML良构,无HTML泄漏)"
+  }
+}

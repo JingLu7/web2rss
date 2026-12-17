@@ -1,0 +1,21 @@
+{
+  "id": "orbbec",
+  "url": "https://www.orbbec.com/",
+  "interest": "3D视觉:奥比中光深度相机/3D传感器产品发布、行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:36.672Z",
+  "updatedAt": "2026-12-16T17:45:10.545Z",
+  "title": "奥比中光",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "3D视觉"
+  },
+  "sessionId": "session-bddeeeba-30ae-424c-b0c9-c67822fc5540",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-07T14:55:29.283Z",
+    "agentResult": "ok: 前 8 条全部补上纯文本全文(entries=75, withContent=8)"
+  }
+}

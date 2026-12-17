@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-arxivcv",
+  "interest": "视觉研究与基准:计算机视觉(CV/多模态)最新论文、模型算法与基准进展",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:44:23.174Z",
+  "done": true,
+  "sites": {
+    "arxivcv": {
+      "done": true,
+      "items": [
+        {
+          "title": "Agentic Geometric Perception",
+          "link": "https://arxiv.org/abs/2612.06322",
+          "label": "PASS",
+          "reason": "视觉感知新范式论文"
+        },
+        {
+          "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
+          "link": "https://arxiv.org/abs/2612.06320",
+          "label": "PASS",
+          "reason": "视觉人体动捕论文"
+        },
+        {
+          "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+          "link": "https://arxiv.org/abs/2612.06318",
+          "label": "PASS",
+          "reason": "扩散模型加速算法"
+        },
+        {
+          "title": "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers",
+          "link": "https://arxiv.org/abs/2612.06316",
+          "label": "PASS",
+          "reason": "端到端自动驾驶论文"
+        },
+        {
+          "title": "ControlEarth: Controllable Ultra-High-Resolution Image Generation for Earth Observation",
+          "link": "https://arxiv.org/abs/2612.06315",
+          "label": "PASS",
+          "reason": "遥感图像生成研究"
+        }
+      ]
+    }
+  }
+}

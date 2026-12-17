@@ -1,0 +1,21 @@
+{
+  "id": "lotsmv",
+  "url": "https://www.lotsmv.com/",
+  "interest": "光源与光学:机器视觉光源与照明产品、视觉系统行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:27.855Z",
+  "updatedAt": "2026-12-16T16:15:04.560Z",
+  "title": "LotsMV",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "缺陷检测"
+  },
+  "sessionId": "session-3a238135-6504-4e43-ae3e-8b4d4f7d8e64",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T12:35:00.265Z",
+    "agentResult": "ok: 分支B静态抓取行业资讯+技术文章3页,产出30条机器视觉光源/视觉系统行业条目,rss.xml已生成且XML合法"
+  }
+}

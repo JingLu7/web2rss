@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>circuitnet - web2rss</title>
+    <link>https://www.circuitnet.com/</link>
+    <description>电子制造与组装行业:AOI与SMT、光学检测、缺陷检测的产品发布、行业动态与教程</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 17:12:39 GMT</lastBuildDate>
+    <item>
+      <title>APE Flo-Master III PCB Rework System Engineered for Data Center and High-Density Copper PCBs</title>
+      <link>https://www.circuitnet.com/press-files/ape-flo-master-copper-core-pcb-rework-product-release.pdf</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/press-files/ape-flo-master-copper-core-pcb-rework-product-release.pdf</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0800</pubDate>
+      
+      <content:encoded><![CDATA[PRESS RE
+LEASE
+F
+o
+r
+R
+e
+l
+e
+a
+s
+e
+December 12, 2026
+Press Contact:
+Michael L. Martel
+,
+mmcmarketing@gmail.com
+APE
+Flo
+-
+Master III PCB Rework System Engineered for Data
+Center and High
+-
+Density Copper PCBs
+Key Largo, Florida, USA
+APE introduces the Flo
+-
+Master III PCB Rework System,
+engineered to address the demanding thermal requirements of modern data center
+electronics, including server, networking, storage, and management circuit boards.
+Data center circuit boards present some
+of the most challenging applications in
+the PCB rework industry. High copper
+density, multiple board layers, large IC
+packages, and substantial heat
+-
+dissipating characteristics make
+component removal particularly
+dif
+ficult with conventional rework
+equipment.
+Engineered specifically for these
+demanding applications, the APE Flo
+-
+Master III combines high thermal output with precision convection heating,
+controlled oven temperatures, and programmable reflow profiles to simplify the
+removal and replacement of large SMT and BGA components. The system delivers
+the thermal energy necess
+ary to overcome the heat
+-
+sinking characteristics of high
+-
+density copper PCBs without unnecessarily overheating the circuit board or
+surrounding components.
+Why Convection Heating Over Infrared?
+While inexpensive infrared (IR) rework systems may offer an attractive initial
+purchase price, their inherent limitations become increasingly apparent when
+processing complex, high
+-
+value circuit boards. Infrared heating relies on the
+absorption of radiant energy, which varies depending on surface materials,
+reflectivity, emissivity, and component geometry. Reflective metallic surfaces, dark
+component packages
+, and shadowing from adjacent components can result in
+uneven heating, localized hot spots, and inconsistent thermal profiles.
+These same limitations contributed to the electronics manufacturing industry's
+transition from infrared
+-
+dominant reflow ovens to forced
+-
+convection technology.
+Modern production reflow ovens predominantly utilize controlled convection heating
+because of its
+superior thermal uniformity and ability to maintain consistent,
+repeatable reflow profiles across a wide variety of PCB assemblies.
+APE applies these same proven thermal principles to component
+-
+level PCB rework.
+Rather than relying on radiant energy absorption, the Flo
+-
+Master III delivers
+controlled, heated air at programmable temperatures, substantially reducing the
+influence of surfa
+ce reflectivity and emissivity on the heating process.
+The objective is not simply to generate more heat, but to deliver the required thermal
+energy while maintaining controlled process temperatures.
+This distinction is
+particularly important when reworking expensive data center circuit boards, where
+excessive temperatures can compromise PCB integrity, solder joints, and surrounding
+components.
+Precise temperature profiling and timed process control allow operators to tailor
+rework parameters to specific board construction, component size, and solder alloy,
+including demanding lead
+-
+free solder applications.
+Component Placement and Installation
+The Flo
+-
+Master series incorporates camera
+-
+assisted technology to facilitate manual IC
+placement, an increasingly common approach in the electronics repair industry. For
+applications involving fine
+-
+pitch BGA, LGA, or other advanced semiconductor
+packages re
+quiring greater alignment precision, APE offers several dedicated vision
+-
+assisted component placement and rework systems.
+Optional Nitrogen Reflow
+The Flo
+-
+Master III is also available with an optional nitrogen configuration to help
+minimize oxidation, promote solder wettability, and support specialized lead
+-
+free PCB
+rework applications.
+The standard Flo
+-
+Master III platform accommodates small to medium
+-
+sized PCB
+assemblies, operates on 220 VAC, and is available under APE Part No. 5003
+-
+6002. The
+system is backed by a 12
+-
+month manufacturer's warranty.
+A
+b
+o
+u
+t
+A
+P
+E
+Manufacturing in the United States since 1969, Automated Production Equipment (APE.com) develops and
+manufactures industrial PCB rework, repair, soldering, desoldering, and component placement equipment.
+With more than five decades of manufacturing experience, APE continues to address the evolving
+requirements of the semiconductor, aerospace, defense, telecommunications, and data center industries.
+APE products are manufactured in the USA with reliability, durability, precision, and ease of operation as
+core design priorities.
+For more information, visit www.APE.com, email Sales@APE.com, or call (800) 822
+-
+8646.
+#
+#
+#
+#
+#]]></content:encoded>
+      <source>Circuitnet Press Releases</source>
+    </item>
+    <item>
+      <title>Specialty Coating Systems Adds Liquid Conformal Coating Services at Austin Facility</title>
+      <link>https://www.circuitnet.com/press-files/scs-liquid-conformal-coating-services-at-austin-facility-26-final.pdf</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/press-files/scs-liquid-conformal-coating-services-at-austin-facility-26-final.pdf</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0800</pubDate>
+            <source>Circuitnet Press Releases</source>
+    </item>
+    <item>
+      <title>Ovaga Outlines Electronic Component Supply Services</title>
+      <link>https://www.circuitnet.com/press-files/ovaga-press-release.pdf</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/press-files/ovaga-press-release.pdf</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
+      
+      <content:encoded><![CDATA[OVAGA Supports Electronics Manufacturers with Component Supply
+Chain Services
+Hong Kong, December 2026
+-
+Ovaga Technologies Limited, a Hong Kong
+-
+based electronic
+components and semiconductor supply chain company founded in 2014, provides
+component sourcing and supply services for electronics manufacturers.
+The company covers integrated circuits, discrete semiconductors, sensors, circuit
+protection, optoelectronics and power components, together with PCB and SMT solutions.
+For more information, visit https://www.ovaga.com or contact info@ovaga.com.]]></content:encoded>
+      <source>Circuitnet Press Releases</source>
+    </item>
+    <item>
+      <title>ASMPT adds AI-powered process optimization to its WORKS Optimization application</title>
+      <link>https://www.circuitnet.com/press-files/asmpt2pi1186-en-amcas.pdf</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/press-files/asmpt2pi1186-en-amcas.pdf</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+      
+      <content:encoded><![CDATA[ASMPT2PI1186_
+AMCAS
+1
+FOR
+THE MEDIA
+ASMPT
+adds
+AI
+-
+powered process optimization to
+its
+WORKS Optimization application
+With AI f
+rom error analysis to
+targeted corrective action
+Atlanta (USA),
+December
+8
+, 2026
+ASMPT SMT Solutions, the
+global market and technology leader in integrated hardware and
+software solutions for intelligent electronics production, is
+expanding its WORKS Optimization application from the WORKS
+Software Suite with new AI and data a
+nalytics functions for quality
+and process optimization. During solder paste printing, the
+application already optimizes the printing process automatically
+based on process and SPI data. With the new AI Assistant, ASMPT
+is now taking the next step by optim
+izing the placement process
+as well. The new AI
+-
+based function analyzes correlated data from
+the printing, placement and inspection processes, recognizes
+links between process deviations and faults, and recommends
+targeted corrective measures to process an
+d quality engineers.
+WORKS Optimization collects process and quality data from the DEK
+solder paste printer, the Process Lens SPI system, SIPLACE
+placement machines and AOI systems of an SMT line and correlates it
+across the individual process steps.
+In doing
+s
+o, it automatically
+connects
+detected errors
+to
+the relevant process data. If, for example,
+the AOI system detects an offset error,
+WORKS Optimization can
+instantly trace
+the associated data from the placement process.
+To do
+this,
+it
+provides the placement parameters and process data such as
+DX/DY deviations, rotation deviations, pickup information and vacuum
+values.
+Even in the case of printing
+faults
+such as solder paste bridg
+ing
+,
+it automatically looks at the corresponding SPI measurement values
+regarding paste volume, area, height, and X/Y deviations of the paste
+deposit. As a result, users no longer need to manually gather the
+relevant data from the various systems involved. Th
+is accelerates the
+root cause analysis significantly and simplifies the targeted elimination
+of quality problems. Third
+-
+party SPI and AOI systems can be integrated
+via the open IPC
+-
+2591
+-
+CFX interface.
+ASMPT2PI1186_
+AMCAS
+2
+The new AI
+a
+ssistant makes full use of this database. With the help of
+statistical analyses and AI
+-
+based pattern detection, it continuously
+looks for anomalies and correlations. If it recognizes a clear pattern, it
+can proactively identify potential root causes and pr
+ovide process and
+quality engineers with concrete recommendations for remedying the
+problem.
+By
+merging and correlating
+data across multiple processes, WORKS
+Optimization has already been able to significantly reduce the effort
+required to identify root causes of
+faults
+in the placement process. Our
+customers report time savings of up to 80 percent,
+says Claudiu
+Nechifor, Senior Product Manager Software Solutions at ASMPT SMT
+Solutions.
+With the new AI Assistant, we are now taking the next step.
+It performs an additional portion of the analytical work
+,
+which previously
+required extensive process expertise and manual evaluations
+,
+and
+makes it faster and easier for our customers to go from finding the
+cause of a
+fault
+to correcting it.
+During the placement process optimization, the AI Assistant initially
+operates in its advisory mode. It proposes corrective actions, which the
+operations staff can check and then implement. During the solder paste
+printing process, WORKS Optimization alrea
+dy makes automatic
+closed
+-
+loop optimizations
+possible
+on the basis of
+SPI data. In the
+future, it will also be able to automatically execute selected corrective
+measures during the placement process. By making these
+enhancements, ASMPT is consistently advancing its WORKS
+Optimization application, which is part of the WORKS
+Software Suite,
+from a system that analyzes data from multiple processes to an AI
+-
+based and increasingly automated quality and process optimization
+system along the SMT line.
+ASMPT2PI1186_
+AMCAS
+3
+Illustrations for downloading
+The following images are available for download in printable format at:
+https://kk.htcm.de/press
+-
+releases/asmpt/
+By collecting and correlating process and inspection data from the
+SMT line, WORKS Optimization creates the basis for targeted and
+increasingly automated process optimization.
+Source: ASMPT
+ASMPT2PI1186_
+AMCAS
+4
+ASMPT Limited is a leading global supplier of hardware and software solutions for the
+manufacture of semiconductors and electronics. Headquartered in Singapore,
+(surface mount tech
+nology) industries,
+providing
+various solutions that organi
+z
+e,
+assemble and package delicate electronic components into a vast range of end
+-
+user
+devices. ASMPT partners with customers very closely, with continuous investment in
+R&D helping to provide cost
+-
+effective, industry
+-
+shaping solutions that achieve higher
+pr
+oductivity, greater reliability, and enhanced quality.
+ASMPT is a founding member of
+the
+Semiconductor Climate Consortium
+.
+To learn more about ASMPT, please visit us at asmpt.com.
+The ASMPT SMT Solutions segment
+The mission of the SMT Solutions segment within ASMPT is to implement and support
+the Intelligent Factory at electronics manufacturers worldwide.
+ASMPT solutions support the networking, automation, and optimization of central
+workflows with hardware, software and services that enable electronics manufacturers
+to transition to the Intelligent Factory in stages and enjoy dramatic improvements in
+produ
+ctivity, flexibility, and quality. With its integrated open automation concept,
+ASMPT opens the door for its customers to economically feasible automation, entirely
+in accordance with their individual requirements
+modular, flexible, and vendor
+-
+independen
+t.
+The product range includes hardware and software such as SIPLACE placement
+solutions, DEK solder paste printing solutions, the SPI system Process Lens, and the
+WORKS Software Suite. With WORKS, ASMPT offers electronics manufacturers high
+-
+quality software f
+or planning, controlling, analyzing and o]]></content:encoded>
+      <source>Circuitnet Press Releases</source>
+    </item>
+    <item>
+      <title>W&amp;S Expands SMT Automation Offering in the Benelux with YJ Link Partnership</title>
+      <link>https://www.circuitnet.com/press-files/yj-link-appoints-ws-as-benelux-sales-and-service-partner-final.pdf</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/press-files/yj-link-appoints-ws-as-benelux-sales-and-service-partner-final.pdf</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+      
+      <content:encoded><![CDATA[DDJ Holdings Limited
+,
+Crescent Trade Park, Moons Moat Drive, Redditch, Worcestershire, B98 9DZ
+Tel:
++44 (0) 1386 791 074 www.altusgroup.co.uk
+Danutek Eastern Europe www.danutek.com
+Press Release
+W&S Expands SMT Automation Offering in the
+Benelux with YJ Link Partnership
+YJ Link, a manufacturer of surface mount technology (SMT) automation equipment, has
+appointed W&S, the Benelux
+-
+based electronics distributor and service partner, to sell and
+support its board handling, laser marking and PCB routing equipment across Belgium
+, the
+-
+line SMT assembly
+offering for manufacturers in the region.
+W&S
+YJ Link L to R
+Ralf Maas, Jochem Winkleman, Leon
+Kim, Juan
+Kim
+Lee
+For immediate release
+DDJ Holdings Limited
+,
+Unit
+D
+,
+Crescent Trade Park, Moons Moat Drive, Redditch, Worcestershire, B98 9DZ
+Tel:
++44 (0) 1386 791 074 www.altusgroup.co.uk
+Danutek Eastern Europe www.danutek.com
+electronics production equipment and technical support in the UK and Ireland, and Danutek,
+which serves manufacturers across Central and Eastern Europe. Both comp
+anies are part of
+DDJ Holdings, which recently formed a strategic partnership with W&S. Altus and Danutek
+equipment in more than 15 European countries. W&S will
+draw on their experience to help
+customers select, integrate and maintain the equipment.
+strengthen what we can offer customers as a full
+-
+f history
+from predominantly surface
+mount technology
+into through
+-
+hole assembly and back
+-
+end processes.
+Additionally, i
+ts
+laser marking systems apply identification codes directly to boards for traceability, while its
+PCB routers separate individual boards from assembled panels.
+heir
+The partnership is the first of several developments W&S has planned for 2027. Customers
+will have their first opportunity to try YJ Link equipment alongside other systems from the
+ENDS
+DDJ Holdings Limited
+,
+Unit
+D
+,
+Crescent Trade Park, Moons Moat Drive, Redditch, Worcestershire, B98 9DZ
+Tel:
++44 (0) 1386 791 074 www.altusgroup.co.uk
+Danutek Eastern Europe www.danutek.com
+For all media enquiries contact Sally Stone
+,
+Hart Marketing International Ltd
+,
+sally@hartmarketing.com
+,
+About DDJ Holdings Limited
+DDJ Holdings Limited was formed in 2016 and consists of several organisations focused on supporting
+electronics manufacturing across Europe. Notably with
+Altus Group
+in the UK and Ireland and
+Danutek across Central and Eastern Europe.
+These organisations follow the same model of supporting world class equipment and offering world
+class pre and post sales support alongside a range of production consumables and professional
+services.
+Offices in Redditch, Cork, Budapest, Timisoara and Sofia supporting local customer with local people.
+About W&S
+W&S is a Benelux
+-
+based distributor and service partner of capital equipment, automation solutions,
+and lifecycle services for the electronics manufacturing industry. Since its founding in 1984, W&S has
+built a strong reputation for technical expertise, ser
+vice quality, and customer focus.
+With its strengthened shareholder structure and strategic partnership with DDJ Holdings, W&S aims
+to further reinforce its position as a reliable and commercially effective partner in production
+continuity.
+For more information:
+Jochem Winkelman
+Managing Director
+W&S Benelux
++31 6 4817 8797
+jwinkelman@wsbenelux.nl
+www.wsbenelux.nl]]></content:encoded>
+      <source>Circuitnet Press Releases</source>
+    </item>
+    <item>
+      <title>Specialty Coating Systems Expands New Hampshire Operations with Move to New Facility</title>
+      <link>https://www.circuitnet.com/press-files/scs-nh-facility-relocation-26-final.pdf</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/press-files/scs-nh-facility-relocation-26-final.pdf</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+      
+      <content:encoded><![CDATA[Media Contact
+Carla Gillespie
+Director of Marketing Communications
+7645 Woodland Drive
+Indianapolis, Indiana 46278 USA
+T 317.472.1290
+M 317.701.8642
+E cgillespie@scscoatings.com
+FOR IMMEDIATE RELEASE
+Specialty Coating Systems Expands New Hampshire Operations with Move to New Facility
+December
+1
+0,
+2026 (Indianapolis, IN)
+Specialty
+Coating Systems (SCS), a global leader in conformal
+coating and protective solutions for electronics, has
+announced the relocation of its New Hampshire
+operations to a new, approximately 33,000
+sq
+ft facility
+at 33 Constitution Drive in Hudson, New Hampshire.
+The significantly expanded footprint represents a
+providing additional capacity and infrastructure to
+support growing customer demand and incr
+easingly
+complex projects across a range of high
+-
+reliability
+markets.
+production, with additional space for coating operations and process capabilities.
+The investment is
+designed to give SCS greater operational flexibility while enabling the company to accommodate new
+programs and increased production requirements as customers scale their products and manufacturing
+operations.
+Tim Bender, SCS President and CEO
+gives us greater capacity and flexibility while creating a strong foundation for future growth. As our
+customers develop new programs and expand existing ones, we are better positioned to provide the
+technical capabilities, capa
+The New Hampshire operation maintains
+its
+AS9100
+certification
+and
+Nadca
+p
+accreditation
+,
+highlighti
+ng
+standards. These
+credentials
+are particularly important for customers operating in aerospace, defense
+and other industries where product reliability, traceability and process consistency are critical.
+relocation also provides a platform for continued invest
+ment as SCS responds to market growth and the
+increasing demand for advanced protection of electronic assemblies.
+For more information about SCS and its
+coating
+solutions, please visit scscoatings.com.
+About Specialty Coating Systems
+Headquartered in Indianapolis, IN, SCS is a world leader in conformal coating services and technologies.
+As the direct descendant of the companies that originally developed Parylene, SCS has 55 years of
+experience and expertise that it leverages for its cu
+stomers through coating facilities throughout the
+Americas, Europe and Asia. The company also offers industry
+-
+leading liquid coating systems including
+spray, spin and dip coating systems and ionic contamination test systems. For more information on SCS,
+pl
+ease visit
+scscoatings.com
+.
+###]]></content:encoded>
+      <source>Circuitnet Press Releases</source>
+    </item>
+    <item>
+      <title>FLUX GmbH Launches Online Encoder Finder &amp; Configurator</title>
+      <link>https://flux.gmbh/flux-gmbh-launches-online-encoder-finder-configurator/</link>
+      <guid isPermaLink="true">https://flux.gmbh/flux-gmbh-launches-online-encoder-finder-configurator/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+            <source>Circuitnet Press Releases</source>
+    </item>
+    <item>
+      <title>NASA Low Outgassing Silver Filled Epoxy Provides 28–29 W/(m·K) Thermal Conductivity</title>
+      <link>https://www.masterbond.com/newsrelease/ep9stc</link>
+      <guid isPermaLink="true">https://www.masterbond.com/newsrelease/ep9stc</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+            <source>Circuitnet Press Releases</source>
+    </item>
+    <item>
+      <title>Common SMT Solder Defects and What Actually Causes Them</title>
+      <link>https://www.circuitnet.com/papers/168930.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168930.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0800</pubDate>
+      <description>The paper identifies root causes of SMT solder defects, linking paste volume, placement, thermal profiles and material conditions to failures and recommending targeted controls, detection and corrective actions. (by KGPCBA (Shenzhen Kaigong Information Technology Co., Ltd.))</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Solder Splatter in Dip Soldering of Toroidal Coils and Transformer Housings</title>
+      <link>https://www.circuitnet.com/papers/168929.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168929.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0800</pubDate>
+      <description>Dip solder splatter caused rejects due to excessive bath temperatures and poor control. ALPHA NR205 achieved zero rejects, while EF-6103 failed. A controlled NR205 process requires confirmation testing to verify 3σ capability. (by GPV LANKA PVT LTD)</description>
+      <content:encoded><![CDATA[Solder Splatter in Dip Soldering of Toroidal Coils and Transformer Housings
+circuitnet
+Electronics Manufacturing and Assembly News
+SUBSCRIBE
+SEARCH
+PAPERS
+NEWS
+EXPERTS
+HOME
+Sponsor
+Automation in Transition
+The world of automation is changing. What does this mean for customers? And what impact is the transformation having on providers? Find out more from a panel of experts.
+SCHUNK
+Industry Paper
+Solder Splatter in Dip Soldering of Toroidal Coils and Transformer Housings
+Dip solder splatter caused rejects due to excessive bath temperatures and poor control. ALPHA NR205 achieved zero rejects, while EF-6103 failed. A controlled NR205 process requires confirmation testing to verify 3σ capability.
+GPV LANKA PVT LTD
+Complete the form below to download this technical paper.
+Free Newsletter Subscription
+Circuitnet is built for professionals who bear the responsibility of looking ahead, imagining the future, and preparing for it.
+Insert Your Email Address
+Sponsor
+Low Thermal Resistance Epoxy
+Master Bond EP53TC is a thermally conductive, electrically insulating adhesive that combines good physical properties and the ability to transfer heat rapidly and effectively.
+Master Bond
+About Us |
+Advertising |
+Archives |
+Ask the Experts |
+Calendar |
+Contact Us |
+Custom Email Broadcast |
+Disclaimer |
+News |
+Press Releases |
+Press Release Submit |
+Privacy Policy |
+Search |
+Subscription |
+Technical Papers |
+Technical Paper Submit |
+Viewpoint
+Circuitnet
+58 Plaistow Road, Suite A15, #1013, Plaistow, NH 03865, USA
+Jeff Ferry, Publisher | Ken Cavallaro, Editor/Business Manager
+Copyright © Circuitnet Media LLC. All rights reserved.
+A Circuitnet Media Publication
+ISSN 2768-2668]]></content:encoded>
+      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Process-Integrated Monitoring of Flux Application</title>
+      <link>https://www.circuitnet.com/papers/168928.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168928.html</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0800</pubDate>
+      <description>This newly developed technology enables, for the first time, an automated, inline-capable inspection of the flux application for every single printed circuit board—directly within the manufacturing process. (by SEHO Systems GmbH)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Oxide Reduction for Reliable Electronics Manufacturing</title>
+      <link>https://www.circuitnet.com/papers/168926.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168926.html</guid>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 +0800</pubDate>
+      <description>As power densities increase and components become smaller, oxide layers and surface contamination become critical manufacturing risks. Discover practical approaches for oxide reduction, cleaning and activation in electronics production. Download the whitepaper. (by Plasmatreat GmbH)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>UHDI Fabrication for IC Substrates: SAP and mSAP Processes</title>
+      <link>https://www.circuitnet.com/papers/168925.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168925.html</guid>
+      <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate>
+      <description>Approach described includes adhesion promotion, direct plating, electroless copper, blind-via filling, trench filling, and solder-resist metallization technologies. Precise control of surface preparation, activation, and copper thickness uniformity improves. (by Uyemura International Corporation)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Flux-Free, Reliable, Efficient: Soldering with Formic Acid</title>
+      <link>https://www.circuitnet.com/papers/168924.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168924.html</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Whitepaper shows formic-acid-assisted, flux-free soldering enables reliable, nearly void-free joints for power semiconductors. The technology improves thermal performance and lifespan, offering strong potential for electromobility, renewable energy, and high-frequency electronics. (by Rehm Thermal Systems GmbH)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Viscosity Does Not Equal Rheology: What Solder Paste Measurements Really Tell You</title>
+      <link>https://www.circuitnet.com/papers/168641.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168641.html</guid>
+      <pubDate>Mon, 08 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Viscosity is a useful solder paste quality control measurement, but rheology provides a more complete understanding of how paste will roll, fill, release, recover, and remain stable during stencil printing. (by AIM Solder)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Salvaging Electronic Components: A Reliable Method for Reducing Electronic Waste and Ensuring Economic Reuse</title>
+      <link>https://www.circuitnet.com/papers/168490.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168490.html</guid>
+      <pubDate>Mon, 01 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Component salvaging provides a reliable and consistent method of harvesting electronic components, reducing electronic waste, minimizing fabrication of new components, and ensuring economic reuse for automated assembly. (by BEST Inc.)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Digital Warehouse Automation in High-Mix PCB Assembly</title>
+      <link>https://www.circuitnet.com/papers/168488.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168488.html</guid>
+      <pubDate>Tue, 26 May 2026 00:00:00 +0800</pubDate>
+      <description>High mix SMT production demands full material visibility. This white paper shows how ASTER improved traceability, inventory accuracy and FIFO control through integrated automation and reel-level tracking across warehouse operations. (by Essegi Automation S.r.l.)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Evaluation of Techniques for Intentional Contamination of PWB Substrates for Quantitative Cleanliness Analyses</title>
+      <link>https://www.circuitnet.com/papers/168302.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/168302.html</guid>
+      <pubDate>Thu, 07 May 2026 00:00:00 +0800</pubDate>
+      <description>Intentional contamination of PWBs offers a practical and controlled approach for evaluating cleanliness analysis techniques and for developing meaningful and effective cleanliness guidelines. (by Kyzen Corporation)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Scaling SMT Traceability</title>
+      <link>https://www.circuitnet.com/papers/167572.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/167572.html</guid>
+      <pubDate>Wed, 11 Mar 2026 00:00:00 +0800</pubDate>
+      <description>High-mix electronics manufacturing requires precise material control. This whitepaper explains how Tecnimaster improved traceability, inventory accuracy and picking efficiency through integrated automated storage and reel-level tracking. (by Essegi Automation S.r.l.)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>The Drawbacks of Internal Recycling Systems for Solder Dross</title>
+      <link>https://www.circuitnet.com/papers/167321.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/167321.html</guid>
+      <pubDate>Fri, 20 Feb 2026 00:00:00 +0800</pubDate>
+      <description>This paper examines the risks and hidden costs of in-house solder dross recycling, highlighting contamination, compliance, quality, safety, and economic challenges that often outweigh perceived savings. (by AIM Solder)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>Engineering ESD-Safe PCB Assembly for High-Reliability IoT and Industrial Electronics</title>
+      <link>https://www.circuitnet.com/papers/166489.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/166489.html</guid>
+      <pubDate>Wed, 10 Dec 2025 00:00:00 +0800</pubDate>
+      <description>Electrostatic discharge (ESD) threatens IoT and high-reliability electronics as components shrink and densify. This paper details design protections, assembly controls, and validation methods to help engineers and OEMs enhance device resilience and ensure long-term performance. (by Contract Production)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>PCB Rework Evolves, With X-ray a Constant Support</title>
+      <link>https://www.circuitnet.com/papers/165682.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/165682.html</guid>
+      <pubDate>Thu, 16 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Mini Micro Stencil, a contract manufacturer focused on PCB rework, has relied on real-time X-ray inspection to verify its precision rework as the industry has evolved over 30 years. (by Glenbrook Technologies Inc.)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+    <item>
+      <title>How pH Cleaning Agents Affect Production Performance</title>
+      <link>https://www.circuitnet.com/papers/164897.html</link>
+      <guid isPermaLink="true">https://www.circuitnet.com/papers/164897.html</guid>
+      <pubDate>Wed, 20 Aug 2025 00:00:00 +0800</pubDate>
+      <description>Establishing a reliable cleaning process requires a good understanding of all influencing factors, including pH, and defining the correct balance to meet final product reliability. (by Kyzen Corporation)</description>      <source>Circuitnet Technical Papers</source>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,21 @@
+{
+  "id": "cambricon",
+  "url": "https://www.cambricon.com/",
+  "interest": "AI芯片:寒武纪边缘AI/视觉AI芯片产品发布、边缘视觉部署动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:50:58.810Z",
+  "updatedAt": "2026-12-16T16:10:13.424Z",
+  "title": "寒武纪",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "AI芯片"
+  },
+  "sessionId": "session-de9e6489-32b9-490a-9df7-dd07f8dbda36",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T05:56:21.860Z",
+    "agentResult": "ok: entries=10 withContent=8(前 8 条全覆盖,正文复用候选循环已抓的详情页 HTML 零额外请求,XML 良构)"
+  }
+}

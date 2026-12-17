@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-lanxin",
+  "interest": "物流仓储/机器人视觉:机器人视觉导航与物流AGV行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:58:36.550Z",
+  "done": true,
+  "sites": {
+    "lanxin": {
+      "done": true,
+      "items": [
+        {
+          "title": "以3D空间感知驱动智能物流：蓝芯机器人CeMAT ASIA 2026回顾",
+          "link": "https://www.lanxincn.com/news_cont_612.html",
+          "label": "PASS",
+          "reason": "3D视觉物流机器人"
+        },
+        {
+          "title": "迈尔微视×普渡机器人： 从广域感知到近身洞察，助力清洁机器人自主运行",
+          "link": "https://www.lanxincn.com/news_cont_610.html",
+          "label": "PASS",
+          "reason": "3D相机机器人感知避障"
+        },
+        {
+          "title": "蓝芯机器人亮相LTT 2026：3D视觉驱动新一代工业物流",
+          "link": "https://www.lanxincn.com/news_cont_609.html",
+          "label": "PASS",
+          "reason": "3D视觉物流方案"
+        },
+        {
+          "title": "WRC 2026：蓝芯看见移动机器人产业的下一程",
+          "link": "https://www.lanxincn.com/news_cont_607.html",
+          "label": "PASS",
+          "reason": "机器人视觉行业会议"
+        },
+        {
+          "title": "从首创到500台下线｜威迈尔人形机器人底盘加速规模化交付",
+          "link": "https://www.lanxincn.com/news_cont_604.html",
+          "label": "BLOCK",
+          "reason": "人形底盘交付，非视觉导航"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "hairobotics",
+  "url": "https://www.hairobotics.com/",
+  "interest": "物流仓储自动化:海柔创新柔性仓储机器人视觉、AMR产品发布与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:42:33.418Z",
+  "updatedAt": "2026-12-16T16:10:07.569Z",
+  "title": "海柔创新",
+  "category": {
+    "l1": "物流仓储",
+    "l2": "仓储自动化"
+  },
+  "sessionId": "session-dd2e819e-548f-4b17-a5df-2f1c5e88fab8",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T01:22:35.427Z",
+    "agentResult": "ok: 生成 24 条仓储自动化相关条目(HaiPick Climb 产品发布/客户落地案例/里程碑),rss.xml 已生成且 XML 合法,运行期无需浏览器(node:vm 求解 acw_sc__v2 绕过 JS 挑战后解析服务端渲染列表前 3 页)。"
+  }
+}

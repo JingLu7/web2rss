@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-barcodewang",
+  "interest": "读码OCR:扫码模块/二维码读取设备与行业应用教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:48:06.614Z",
+  "done": true,
+  "sites": {
+    "barcodewang": {
+      "done": true,
+      "items": [
+        {
+          "title": "产线条码防错管控:兴通物联扫码纠错警示系统，助力工厂追溯防混料",
+          "link": "https://barcodewang.com/index.php?c=show&id=1286",
+          "label": "PASS",
+          "reason": "扫码模块工厂应用案例"
+        },
+        {
+          "title": "自助终端、闸机集成优选：XT2003C 扫码模组，适配多场景扫码需求",
+          "link": "https://barcodewang.com/index.php?c=show&id=1284",
+          "label": "PASS",
+          "reason": "扫码模组选型内容"
+        },
+        {
+          "title": "轻薄易集成扫码模组：兴通物联 XT206M2，适配各类智能终端开发",
+          "link": "https://barcodewang.com/index.php?c=show&id=1283",
+          "label": "PASS",
+          "reason": "嵌入式扫码模组产品"
+        },
+        {
+          "title": "能读护照、驾照和镭雕码的扫码枪：XT6201MRZ 选型笔记",
+          "link": "https://barcodewang.com/index.php?c=show&id=1282",
+          "label": "PASS",
+          "reason": "扫码枪选型与OCR应用"
+        },
+        {
+          "title": "多接口嵌入式扫码模组，适配闸机与自助终端集成需求",
+          "link": "https://barcodewang.com/index.php?c=show&id=1281",
+          "label": "PASS",
+          "reason": "嵌入式扫码模组集成"
+        }
+      ]
+    }
+  }
+}

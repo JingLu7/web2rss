@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-lotsmv",
+  "interest": "光源与光学:机器视觉光源与照明产品、视觉系统行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:01:02.460Z",
+  "done": true,
+  "sites": {
+    "lotsmv": {
+      "done": true,
+      "items": [
+        {
+          "title": "机器视觉检测设备相机的成像原理!",
+          "link": "https://www.lotsmv.com/newsview/3358.html",
+          "label": "PASS",
+          "reason": "机器视觉系统技术信息"
+        },
+        {
+          "title": "机器视觉尺寸外观缺陷检测​介绍",
+          "link": "https://www.lotsmv.com/newsview/3356.html",
+          "label": "PASS",
+          "reason": "机器视觉检测行业内容"
+        },
+        {
+          "title": "【案例】黑色橡胶圈外观缺陷检测",
+          "link": "https://www.lotsmv.com/newsview/3355.html",
+          "label": "PASS",
+          "reason": "机器视觉落地案例"
+        },
+        {
+          "title": "制造业厂商为什么要使用自动化视觉检测",
+          "link": "https://www.lotsmv.com/newsview/3354.html",
+          "label": "PASS",
+          "reason": "机器视觉行业信息"
+        },
+        {
+          "title": "自动化检测设备可应用于哪些行业",
+          "link": "https://www.lotsmv.com/newsview/3353.html",
+          "label": "PASS",
+          "reason": "机器视觉应用行业信息"
+        }
+      ]
+    }
+  }
+}

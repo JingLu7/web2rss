@@ -1,0 +1,732 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>cnblogs - web2rss</title>
+    <link>https://www.cnblogs.com/</link>
+    <description>开发者博客:机器视觉、OpenCV、视觉算法、缺陷检测的教程实践与技术文章</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:10:05 GMT</lastBuildDate>
+    <item>
+      <title>胸部 CT 肋骨骨折检测的工程实现</title>
+      <link>https://www.cnblogs.com/luofeel/p/23908648</link>
+      <guid isPermaLink="true">https://www.cnblogs.com/luofeel/p/23908648</guid>
+      <pubDate>Tue, 08 Dec 2026 17:39:00 +0800</pubDate>
+      <description>三维目标检测框能够定位 CT 影像中疑似骨折的位置，但临床阅片和业务系统还需要回答两个关键问题：病灶位于哪一侧、第几根肋骨？应该以何种骨折类型呈现？ 为解决这些问题，系统将任务拆分为多个协同模块：利用三维检测器在胸廓区域内搜寻骨折候选，通过逐根肋骨分割与中心线提取建立解剖坐标系，再由局部分类模型对特 ...</description>      <source>博客园·luofeel</source>
+    </item>
+    <item>
+      <title>随想，用于判断图像中图形是否为立体图形的猜想</title>
+      <link>https://www.cnblogs.com/reasa/p/23827726</link>
+      <guid isPermaLink="true">https://www.cnblogs.com/reasa/p/23827726</guid>
+      <pubDate>Mon, 30 Nov 2026 15:21:00 +0800</pubDate>
+      <description>这个东西是在大物课上随便想的，不知道对不对（ 基于二维凸包与渐进式采样的空间图形判定方法及其局限性研究 摘要 如何通过二维图像判断其所对应的物体是否具有三维空间结构，是计算几何与计算机视觉中的一个基本问题。本文提出一种基于二维凸包和渐进式采样的几何检测方法，通过在二维图像中选取适当的几何特征点，判断 ...</description>
+      <content:encoded><![CDATA[这个东西是在大物课上随便想的，不知道对不对（
+基于二维凸包与渐进式采样的空间图形判定方法及其局限性研究
+摘要
+如何通过二维图像判断其所对应的物体是否具有三维空间结构，是计算几何与计算机视觉中的一个基本问题。本文提出一种基于二维凸包和渐进式采样的几何检测方法，通过在二维图像中选取适当的几何特征点，判断所有采样点能否共同构成二维凸包的边界，并通过不断增加采样点，提高检测的完整性。本文进一步分析该方法的单调性、判定条件及其理论局限，讨论裸眼3D、空间遮挡和投影信息丢失等因素造成的不可判定问题，并提出引入拓扑关系、透视约束及多视角观测等补充方法。理论分析表明，该方法能够有效描述二维图像中的凸性及内部几何结构，但在缺乏额外信息的情况下，无法独立完成对原始物体空间共面性的充分判定。
+关键词： 二维凸包；渐进式采样；共面性判定；计算几何；空间投影；不可判定性
+一、研究背景与问题提出
+人类通常通过二维视觉信息感知三维空间中的物体。然而，在三维物体向二维平面投影的过程中，部分空间信息必然发生丢失。因此，仅根据二维图像判断其对应物体是否具有真实的三维结构，存在一定困难。
+本文尝试从凸几何的角度出发，提出一种基本构想：对于给定的二维图像，选取适当的几何特征点，并尝试将全部采样点连接成一个凸多边形。如果所有采样点均能够参与二维凸包边界的构成，则认为该图像满足一定的平面凸性特征；反之，则认为其可能存在内部几何结构或非凸结构。
+通过不断增加采样点，可以逐步检验这一性质是否仍然成立，从而形成一种渐进式的几何检测方法。
+二、基于二维凸包的判定方法
+2.1 采样点集的建立
+设待检测的二维图像为 I，从中选取 n 个具有几何意义的采样点，构成点集：
+Pₙ = {p₁, p₂, …, pₙ}，其中 pᵢ ∈ ℝ²。
+采样对象主要包括图像的轮廓、顶点、棱边及其他具有几何意义的特征，而非任意内部像素。
+定义该点集的二维凸包为：
+Hₙ = conv(Pₙ)。
+需要强调的是，任意非空有限二维点集均存在凸包，因此本文所研究的并非凸包是否存在，而是所有采样点是否均能够参与凸包边界的构成。
+2.2 凸包判据的建立
+定义凸包判定函数 C(Pₙ)：
+当 Pₙ ⊆ ∂conv(Pₙ) 时，C(Pₙ) = 1；
+当 Pₙ ⊈ ∂conv(Pₙ) 时，C(Pₙ) = 0。
+其中，∂conv(Pₙ) 表示点集凸包的边界。
+当判定函数取值为1时，意味着所有采样点均位于凸包边界上，可以在保留全部采样点的情况下构成凸多边形边界。
+当判定函数取值为0时，意味着至少存在一个位于凸包内部的采样点。此时，若强制所有采样点参与同一个简单多边形边界的构成，则无法保持其凸性。
+本文允许多个采样点位于凸多边形的同一条边上。
+三、渐进式采样及其数学性质
+3.1 渐进式采样过程
+由于有限数量的采样点可能无法完整反映图像的几何特征，因此本文采用不断增加采样点的方式进行检测。
+设采样点集满足：
+P₁ ⊆ P₂ ⊆ P₃ ⊆ … ⊆ Pₙ ⊆ Pₙ₊₁。
+在每次增加采样点后，重新计算二维凸包，并检验全部采样点是否仍然位于凸包边界上。
+具体检测过程如下：
+对二维图像进行初始几何特征采样；
+计算当前采样点集的二维凸包；
+判断是否存在位于凸包内部的采样点；
+若存在，则判定当前采样点集不满足凸包条件；
+若不存在，则继续增加采样点并重复上述过程。
+3.2 判定函数的单调性
+命题一：在渐进式采样过程中，一旦凸包判定函数取值为0，则继续增加采样点无法使其恢复为1。
+即：
+C(Pₙ) = 0 ⇒ C(Pₙ₊₁) = 0。
+证明：
+由于 Pₙ ⊆ Pₙ₊₁，根据凸包的包含性质，有：
+conv(Pₙ) ⊆ conv(Pₙ₊₁)。
+若存在采样点 p 位于 conv(Pₙ) 的内部，则随着凸包范围的扩大，p 仍然位于新凸包的内部。
+因此，新采样点的加入无法使原本位于凸包内部的采样点重新成为凸包边界点。
+命题得证。
+该性质表明，本文提出的检测方法具有单向收敛特征。随着采样数量的增加，判定结果可以由1转变为0，但无法由0转变为1。
+3.3 无限采样条件下的局限性
+在理想情况下，可以使采样数量不断增加，并考察判定函数的极限：
+C∞ = limₙ→∞ C(Pₙ)。
+若 C∞ = 0，则说明采样过程中发现了不满足凸包条件的几何特征。
+若 C∞ = 1，则说明全部已纳入检测的采样点始终满足凸包边界条件。
+然而，即使在充分采样的情况下，也不能由此直接证明原始物体共面。这是因为采样数量的增加只能补充二维图像中已有的几何信息，而无法恢复在空间投影过程中丢失的深度信息。
+四、判定条件的不充分性及其反例
+4.1 必要条件与充分条件分析
+在限定研究对象为凸平面图形、且仅对其边界进行采样的情况下，所有采样点均位于二维凸包边界上，可以作为该类图形应当满足的必要条件。
+但是，该条件并不是判断原始物体共面的充分条件。
+例如，一个正方形与一个正对观察方向的立方体，可以产生完全相同的二维轮廓。即使对轮廓进行无限次采样，两者仍然可能得到完全相同的凸包判定结果。
+此外，普通凹多边形以及具有内部线条的平面图形，也可能不满足本文提出的凸包条件。
+因此，在不限制研究对象类型及采样规则的情况下，该判据既不是原始物体共面的普遍必要条件，也不是充分条件。
+4.2 裸眼3D造成的视觉歧义
+裸眼3D技术以及透视绘画能够利用透视变化、光影分布及其他视觉机制，使二维显示介质产生三维空间的视觉效果。
+此时，图像中的几何结构可能呈现出类似真实立体物体的特征，但显示介质本身仍可能是平面的。
+因此，即使对图像中的几何特征进行充分采样，也无法仅根据凸包性质区分真实的空间结构与人为构造的立体视觉效果。
+4.3 大平面遮挡造成的信息缺失
+考虑一个具有较大正面面积的立体物体，其前方平面完全遮挡了后方的空间结构。
+由于观察者只能获取前方可见平面的信息，因此所有能够被采样的几何特征均可能来自同一个平面。
+在这种情况下，即使不断增加采样点，也无法获取被遮挡部分的信息。
+这表明，采样的充分性并不等价于观测信息的完整性。
+五、单视角空间判定的理论极限
+设三维空间中的物体为 S，定义正交投影映射：
+π(x, y, z) = (x, y)。
+构造两个不同的空间点集：
+S₁ = {(x, y, 0) | 0 ≤ x ≤ 1，0 ≤ y ≤ 1}；
+S₂ = {(x, y, z) | 0 ≤ x ≤ 1，0 ≤ y ≤ 1，0 ≤ z ≤ 1}。
+显然，S₁ 为一个平面正方形，而 S₂ 为一个具有三维体积的立方体。
+但在上述投影映射下，有：
+π(S₁) = π(S₂) = [0, 1] × [0, 1]。
+因此，两种不同空间结构可以对应完全相同的二维投影点集。
+命题二：在仅允许获取单一固定视角的二维投影，且不引入额外先验信息的情况下，不存在能够对任意物体准确判定其是否共面的通用算法。
+其原因在于，三维空间向二维平面的投影映射并非单射，不同的空间结构可以产生相同的二维观测结果。
+对于完整的二维图像，在不限制纹理、光照及成像方式的情况下，同样可以通过平面图像复现特定视角下的立体视觉效果。
+因此，算法所面临的问题不仅是采样数量不足，更是输入信息本身无法唯一确定原始空间结构。
+这一局限性并非单纯由凸包算法的设计缺陷造成，而是由空间投影的信息损失决定的。
+六、判定方法的改进与补充
+6.1 引入拓扑连接关系
+在原有凸包判据的基础上，可以进一步记录采样点之间的几何连接关系，包括顶点的连接度数、内部棱边、交点以及边的遮挡关系。
+例如，一个平面四边形与一个四面体可能具有相同的二维凸包，但其内部棱边及顶点连接关系可能存在差异。
+通过同时分析凸包性质和拓扑结构，可以缩小二维图像对应的可能空间结构范围。
+6.2 引入透视与遮挡约束
+可以进一步分析图像中的平行线消失点、透视缩放、轮廓遮挡以及光影变化等特征，建立潜在的空间深度约束。
+这些信息能够在一定程度上弥补单纯凸包判据的不足，但由于平面图像同样可以模拟上述视觉特征，因此仍然无法在无先验条件下彻底消除误判。
+6.3 引入多视角观测
+在允许改变观察位置的情况下，可以将原有的渐进式采样方法扩展至多个观测视角。
+对于同一个静止物体，通过比较不同视角下采样点的相对位置变化，可以获得一定的深度信息。
+进一步地，可以利用射影几何中的单应性关系，检验不同视角下的对应采样点是否满足统一的平面变换模型。
+若在相机具有适当平移、对应关系准确且排除退化情况的条件下，发现采样点不满足统一的平面单应性关系，则可以将其作为原始采样点不共面的证据。
+由此，可以形成两个相互补充的检测维度：
+空间采样维度： 不断增加同一二维图像中的几何特征采样点；
+观测视角维度： 不断增加不同位置下的二维观测图像。
+前者提高检测的完整性，后者补充单一投影所缺失的深度信息。
+七、结论
+本文提出了一种基于二维凸包和渐进式采样的空间图形检测方法。该方法通过判断全部采样点是否均位于二维凸包边界上，实现对图像凸性及内部几何结构的渐进式检测。
+通过数学分析可以发现，该方法具有单调性，即一旦发现不满足凸包条件的采样点，继续增加采样点便无法恢复原有的凸性判定结果。
+然而，该方法存在两种本质不同的局限性：
+第一，有限采样造成的几何特征遗漏，可以通过不断增加采样点得到缓解。
+第二，空间投影造成的深度信息丢失，即使通过无限采样也无法得到彻底解决。
+特别是在裸眼3D、空间遮挡及投影结果相同等情况下，二维凸包性质无法唯一确定原始物体的空间结构。
+因此，本文所提出的方法更适合作为一种基础几何检测判据，并可通过结合拓扑分析、透视约束和多视角几何，进一步发展为更加完整的空间结构检测方法。
+从更一般的角度来看，本文所讨论的问题揭示了一个重要的数学事实：
+采样数量的无限增加可以提高已有信息的完整程度，但无法弥补观测过程中本质性的信息丢失。]]></content:encoded>
+      <source>博客园·reasa</source>
+    </item>
+    <item>
+      <title>单卡训练为何误入 DDP：一次 Ultralytics Default process group has not been initialized 故障复盘</title>
+      <link>https://www.cnblogs.com/satsuki26681534/p/23707459</link>
+      <guid isPermaLink="true">https://www.cnblogs.com/satsuki26681534/p/23707459</guid>
+      <pubDate>Wed, 18 Nov 2026 15:36:00 +0800</pubDate>
+      <description>单卡训练为何误入 DDP：一次 Ultralytics Default process group has not been initialized 故障复盘 日期：2026-11-18 环境：Windows 11、PowerShell、Python 3.9、PyTorch 2.0.1 + CUDA ...</description>
+      <content:encoded><![CDATA[单卡训练为何误入 DDP：一次 Ultralytics Default process group has not been initialized 故障复盘
+日期：2026-11-18 环境：Windows 11、PowerShell、Python 3.9、PyTorch 2.0.1 + CUDA 11.8、Ultralytics 8.3.222、NVIDIA RTX 4060 8GB
+一、问题背景
+在一个无人机俯视车辆检测项目中，我们需要用自有数据集继续训练 YOLO26m。训练配置明确指定单张 GPU：
+train:
+device: 0
+batch: 4
+imgsz: 1280
+amp: false
+classes: [0, 4, 5]
+其中只训练原始标签中的 car、truck、bus 三类。由于当前 YOLO26m 权重对 FP16 较敏感，因此关闭了 AMP。
+训练启动后，模型、数据集和 GPU 都能被正常识别：
+Ultralytics 8.3.222
+Python-3.9.21 torch-2.0.1+cu118
+CUDA:0 (NVIDIA GeForce RTX 4060, 8188MiB)
+classes=[0, 4, 5], amp=False, device=0
+模型也完成了类别头调整和预训练权重迁移：
+Overriding model.yaml nc=80 with nc=6
+Transferred 756/768 items from pretrained weights
+数据集扫描同样成功：
+train: Scanning ... 3982 images, 0 backgrounds, 0 corrupt
+train: New cache created: ...\labels\train.cache
+但就在进入第一个 epoch 前，程序突然退出：
+RuntimeError: Default process group has not been initialized,
+please make sure to call init_process_group.
+这类错误很容易让人误以为是 YOLO26、显存、数据集缓存或 Windows 多进程导致的。实际上，它们都不是根因。
+二、从 traceback 还原真实调用链
+完整 traceback 的核心路径如下：
+model.train()
+-> trainer.train()
+-> trainer._do_train()
+-> trainer._setup_train()
+-> get_dataloader(..., rank=LOCAL_RANK)
+-> build_dataloader(...)
+-> torch.utils.data.distributed.DistributedSampler(...)
+-> dist.get_world_size()
+-> _get_default_group()
+-> RuntimeError: Default process group has not been initialized
+关键点是：一个明确配置为单 GPU 的训练任务，竟然创建了 DistributedSampler。
+Ultralytics 的数据加载器会根据 rank 决定使用哪种 sampler。逻辑可以简化为：
+sampler = (
+None
+if rank == -1
+else DistributedSampler(dataset, shuffle=shuffle)
+)
+单进程、单 GPU 模式下，rank 应当是 -1，此时使用普通的 RandomSampler。只有真正由 torchrun 启动的分布式训练，rank 才应当是 0、1、2...。
+继续检查 Ultralytics 的常量定义：
+RANK = int(os.getenv("RANK", -1))
+LOCAL_RANK = int(os.getenv("LOCAL_RANK", -1))
+于是问题变得非常清楚：Ultralytics 在导入时读取到了一个不该存在的 LOCAL_RANK。
+三、根因：残留的 LOCAL_RANK=0
+在出错的 PowerShell 环境中检查分布式相关变量：
+$names = "RANK", "LOCAL_RANK", "WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT"
+foreach ($name in $names) {
+Get-Item ("Env:" + $name) -ErrorAction SilentlyContinue
+}
+结果为：
+RANK=<unset>
+LOCAL_RANK=0
+WORLD_SIZE=<unset>
+MASTER_ADDR=<unset>
+MASTER_PORT=<unset>
+这是一组不完整且自相矛盾的分布式环境：
+LOCAL_RANK=0 告诉 Ultralytics：“当前是一个分布式训练子进程”；
+但程序并非由 torchrun 启动；
+RANK、WORLD_SIZE、MASTER_ADDR、MASTER_PORT 均未正确设置；
+PyTorch 没有执行 torch.distributed.init_process_group()。
+因此，Ultralytics 根据 LOCAL_RANK=0 创建了 DistributedSampler，而 DistributedSampler 初始化时会调用 dist.get_world_size()。此时默认进程组不存在，于是抛出异常。
+可以把整个问题概括为：
+残留 LOCAL_RANK=0
+↓
+Ultralytics 在 import 时误判为 DDP
+↓
+单卡 DataLoader 使用 DistributedSampler
+↓
+DistributedSampler 查询 world size
+↓
+默认分布式进程组未初始化
+↓
+训练在第一个 epoch 前失败
+四、为什么排查时容易走弯路
+1. 报错出现在数据扫描之后
+日志最后显示的是 train.cache 创建成功，很容易怀疑数据集缓存损坏。但 traceback 表明异常发生在 cache 之后的 sampler 构造阶段，缓存并不是根因。
+2. YOLO26m 的确有额外兼容性约束
+该权重需要匹配指定的 Ultralytics 版本，并使用 FP32。配置里已经正确设置 amp: false，模型也以 end-to-end 模式加载成功。这些要求与本次 DDP 异常没有直接关系。
+3. device: 0 不足以覆盖环境变量
+很多人认为设置 device=0 就一定会进入单卡模式，但 Ultralytics 还会在模块导入时读取 LOCAL_RANK。如果环境变量与命令参数冲突，残留的分布式变量仍可能改变内部数据加载逻辑。
+五、修复方案
+第一层：在 PowerShell 启动器中清理环境
+在启动 Python 前清理可能残留的 torchrun 变量：
+foreach ($DistributedVar in @(
+"RANK",
+"LOCAL_RANK",
+"WORLD_SIZE",
+"MASTER_ADDR",
+"MASTER_PORT"
+)) {
+Remove-Item ("Env:" + $DistributedVar) -ErrorAction SilentlyContinue
+}
+这样，子进程导入 Ultralytics 时会得到默认值：
+LOCAL_RANK == -1
+第二层：在 Python 入口中做防御性清理
+只依靠 PowerShell 脚本还不够，因为开发者可能绕过启动器，直接运行 python train.py。因此在导入 Ultralytics 前再做一次保护：
+DDP_ENV_VARS = (
+"RANK",
+"LOCAL_RANK",
+"WORLD_SIZE",
+"MASTER_ADDR",
+"MASTER_PORT",
+)
+def prepare_single_process_environment(device):
+if isinstance(device, (list, tuple)):
+single_device = len(device) <= 1
+else:
+single_device = "," not in str(device).strip()
+if not single_device:
+return []
+removed = [name for name in DDP_ENV_VARS if name in os.environ]
+for name in DDP_ENV_VARS:
+os.environ.pop(name, None)
+return removed
+调用位置必须在导入 Ultralytics 之前：
+removed = prepare_single_process_environment(train_config.get("device", 0))
+if removed:
+print(f"[ENV] cleared stale distributed variables: {removed}")
+from ultralytics import YOLO
+“导入之前”非常重要，因为 Ultralytics 的 LOCAL_RANK 是模块级常量，导入完成后再修改环境变量通常已经太晚。
+为什么要做两层保护
+PowerShell 层保证标准启动路径干净；
+Python 层保证直接调用也安全；
+两层都只针对单设备配置；
+如果配置为 device: 0,1 等多设备模式，则不清理变量，避免破坏合法 DDP。
+六、如何验证修复有效
+1. 防回归单元测试
+人为注入错误环境，再调用清理函数：
+stale = {"LOCAL_RANK": "0", "RANK": "0", "WORLD_SIZE": "1"}
+with mock.patch.dict(os.environ, stale, clear=False):
+removed = prepare_single_process_environment(0)
+assert set(stale).issubset(removed)
+assert all(name not in os.environ for name in stale)
+2. 验证 Ultralytics 的 sampler 选择
+清理后，用内存数据集构建 DataLoader，实际结果为：
+LOCAL_RANK -1
+SAMPLER RandomSampler
+DIST_INITIALIZED False
+DATALOADER_FIX_OK
+这个结果直接证明：
+Ultralytics 不再认为当前进程属于 DDP；
+单卡训练使用普通 RandomSampler；
+即使分布式进程组未初始化，也不会再触发原异常。
+3. 重新启动训练
+由于失败的运行目录会被保留用于审计，应使用新的 RunId：
+.\run_train.ps1 `
+-Config configs\train_yolo26m.yaml `
+-RunId yolo26m_exp02
+保留失败目录是个好习惯：原始配置、manifest 和 traceback 可以用于比较修复前后的行为，而不必覆盖证据。
+七、哪些日志不是错误
+本次日志里还有几条容易引起误解的信息：
+Creating new Ultralytics Settings
+New cache created: ...\labels\train.cache
+Overriding model.yaml nc=80 with nc=6
+Transferred 756/768 items from pretrained weights
+它们都属于正常行为：
+Creating new Ultralytics Settings：首次在指定配置目录启动；
+New cache created：建立标签索引以加速后续训练；
+nc=80 with nc=6：将 COCO 预训练模型的分类头适配到数据集声明的 6 个原始类别；
+Transferred 756/768：除分类头等形状不同的参数外，其余预训练参数成功迁移。
+虽然数据集声明了 6 类，但训练参数 classes=[0,4,5] 会过滤标签，只让 car、truck、bus 参与训练。这也不是本次异常的来源。
+八、如果确实要做多卡训练
+本文的修复针对“单卡任务被残留变量误判为 DDP”。真正的多卡训练不能简单清除环境变量后直接运行，而应由 Ultralytics 或 torchrun 正确创建多个进程并初始化进程组，例如：
+torchrun --nproc_per_node=2 train.py --device 0,1 ...
+合法的 DDP 环境应同时具备一致的 RANK、LOCAL_RANK、WORLD_SIZE、MASTER_ADDR、MASTER_PORT，并确保每个进程完成 init_process_group()。
+核心原则是：
+单卡训练：LOCAL_RANK=-1，不使用 DistributedSampler；
+多卡训练：由分布式启动器完整初始化，不能只手工设置一个 LOCAL_RANK。
+九、复盘与经验总结
+这次问题最有价值的经验，不是记住某一条报错，而是建立一套排查路径：
+不要只看日志最后一行，要沿 traceback 找到第一个“行为异常”的组件；
+配置参数正确不代表进程环境正确，环境变量也会改变框架行为；
+分布式错误优先检查 RANK、LOCAL_RANK、WORLD_SIZE、MASTER_*；
+对在 import 时读取的环境变量，修复必须发生在 import 之前；
+启动脚本负责清理环境，Python 入口负责防御性校验；
+修复后应验证真正的分支行为，例如确认 sampler 类型，而不只验证“异常没有出现”；
+失败运行目录应保留，新实验使用新 RunId，保证过程可追溯。
+最终，这个看起来像 PyTorch 分布式初始化失败的问题，本质上只是一个残留环境变量造成的模式误判。定位清楚调用链后，修复并不复杂；真正重要的是把修复放在正确的时机，并通]]></content:encoded>
+      <source>博客园·SaTsuki26681534</source>
+    </item>
+    <item>
+      <title>目标检测中的长尾类别问题：稀有类样本不足的完整处理方案</title>
+      <link>https://www.cnblogs.com/satsuki26681534/p/23551482</link>
+      <guid isPermaLink="true">https://www.cnblogs.com/satsuki26681534/p/23551482</guid>
+      <pubDate>Wed, 04 Nov 2026 20:15:00 +0800</pubDate>
+      <description>目标检测中的长尾类别问题：稀有类样本不足的完整处理方案 长尾类别 / 少样本类别问题是检测任务里最常见的痛点之一。以车辆检测为例，核心矛盾非常典型：轿车样本量大，视角、尺度、外观的覆盖足够多样；而卡车和公交车样本少、覆盖不全，模型学不到稳定的表征，甚至倾向于把稀有类预测成轿车——这就是典型的多数类偏 ...</description>
+      <content:encoded><![CDATA[目标检测中的长尾类别问题：稀有类样本不足的完整处理方案
+长尾类别 / 少样本类别问题是检测任务里最常见的痛点之一。以车辆检测为例，核心矛盾非常典型：轿车样本量大，视角、尺度、外观的覆盖足够多样；而卡车和公交车样本少、覆盖不全，模型学不到稳定的表征，甚至倾向于把稀有类预测成轿车——这就是典型的多数类偏差。
+本文按“性价比从高到低”的顺序，把处理方案从类别定义、数据、损失、训练策略到评估方法完整梳理一遍，作为一份可以照着执行的实战手册。
+一、先确认类别定义本身是否合理
+动手调模型之前，先问一个问题：卡车和公交车必须作为独立类别吗？
+如果下游任务只需要区分“小客车 vs 大车”，完全可以把卡车、公交车合并成 large_vehicle 超类，样本量立刻翻倍以上。
+如果必须细分，再考虑用属性字段（如 vehicle_type）在框内做二次分类，而不是让检测头直接硬分。
+合并类别是长尾问题里“零成本、最大收益”的手段，别忽略。
+二、数据层面（最有效，优先做）
+① 重复采样（Repeat Factor Sampling，RFS）
+LVIS 长尾检测的经典做法：根据每个类别的样本频率计算一个 repeat factor，让稀有类样本在训练时被重复采样的概率更高，相当于过采样与多数类欠采样的折中。MMDetection 等框架直接支持，改动极小，通常能带来几个点的稀有类 AP 提升。这是第一步就该做的。
+② 类别均衡的 batch 构造
+如果 RFS 不够，可以用 ClassAwareSampler：强制每个 batch 里稀有类至少出现 N 个样本，防止某些 batch 完全不含稀有类。
+③ Copy-Paste / 实例粘贴增强
+把稀有类目标的实例（连同掩码或框）抠出来，随机粘贴到其他图像的背景上。这能成倍扩充稀有类“位置 + 背景 + 尺度”的组合，同时提供更丰富的上下文多样性。Simple Copy-Paste、Cut-Paste 系列工作证明这对检测/分割的稀有类非常有效。即使没有分割掩码，用 bbox 抠图粘贴也有效。
+④ 主动补充真实数据
+从公开数据集中挖掘：KITTI、Cityscapes、BDD100K、UA-DETRAC 里有大量卡车/公交车。
+从视频抽帧：稀有类在视频里往往是连续出现的，抽帧可以低成本扩充。
+主动学习：用当前模型找“卡车/公交车被错检、漏检”的区域，定向补采。
+⑤ 合成/渲染数据（成本高，按需）
+用 3D 渲染或 GAN 生成稀有类，适合极端少样本（每类几十张）的情况，但需要验证 domain gap。
+三、训练/损失层面
+① 损失加权 / 类别平衡损失
+对稀有类加更大的 loss 权重（reweighting）。
+Class-Balanced Loss（Cui et al.）用有效样本数自动定权重，比手工调权重更稳。
+② Focal Loss 的适用范围
+注意：Focal Loss 主要解决前景/背景和难易样本不平衡，对类间不平衡作用有限。如果你的稀有类漏检主要是因为“被背景淹没”，focal loss 有帮助；如果是“被轿车抢走”，还得靠采样/加权。
+③ Seesaw Loss / Equalization Loss
+专门为长尾检测设计的损失。Seesaw Loss（LVIS）动态抑制多数类对稀有类的梯度压制，避免模型把稀有类“吞”成多数类。如果数据集长尾很严重（稀有类比多数类少 100 倍以上），值得一试。
+四、训练策略：两阶段微调
+Class-Aware Fine-Tuning：
+第一阶段用全量数据（含 RFS）正常训练到收敛；
+第二阶段冻结骨干/颈部，只在小样本类别样本（或均衡采样子集）上微调检测头和分类器。
+这能避免稀有类的梯度在长训练中被多数类“洗掉”，是很实用的一招。
+五、方法层面的借鉴（可选）
+如果卡车/公交车样本少到每类只有几十张，可以引入 few-shot detection 的思路：
+TFA（Two-stage Fine-tuning Approach）：冻结骨干，只在少数样本上微调。
+FSCE：加入对比学习，让稀有类特征在 embedding 空间更可分。
+分类器重平衡（decoupled training）：训练完检测器后，只用类别均衡的少量数据重新学习分类头权重（类似长尾分类里的 cRT / LWS），不动特征提取器。
+六、评估一定要分开看
+不要只看 mAP，按类报告 AP，卡车/公交车的 recall 和 AP 单独盯着。
+用混淆矩阵看稀有类是不是被误判成轿车（多数类偏差的典型症状）。
+如果任务对稀有类有硬性指标（如“卡车漏检率必须 < X%”），把这个指标写进训练目标，而不是事后补救。
+推荐执行顺序（性价比排序）
+优先级手段成本收益
+1重新审视类别定义（合并/属性化）极低高（可能直接解决）
+2Repeat Factor Sampling极低中高
+3Copy-Paste / 实例粘贴增强低中高
+4补充公开/视频/主动采集数据中高
+5Class-Balanced Loss / 类别加权低中
+6两阶段微调（冻结骨干重训头）中中高
+7Seesaw Loss / FSCE / 分类器重平衡中高视长尾程度
+小结
+先看能不能合并类别；不能就上“重复采样 + 复制粘贴增强”，这两个改动小、见效快；长尾特别严重再上专门的损失（Seesaw / Class-Balanced）和两阶段微调，同时务必按类报告指标，别被整体 mAP 骗了。
+参考资料
+LVIS: A Dataset for Large Vocabulary Instance Segmentation
+Class-Balanced Loss Based on Effective Number of Samples
+Seesaw Loss for Long-Tailed Instance Segmentation
+Equalization Loss for Long-Tailed Object Recognition
+Simple Copy-Paste is a Strong Data Augmentation Method for Instance Segmentation
+Frustratingly Simple Few-Shot Object Detection
+FSCE: Few-Shot Object Detection via Contrastive Proposal Encoding
+Decoupling Representation and Classifier for Long-Tailed Recognition]]></content:encoded>
+      <source>博客园·SaTsuki26681534</source>
+    </item>
+    <item>
+      <title>Ultralytics Platform 全解读：从标注、训练到部署的一站式云端视觉 AI 平台</title>
+      <link>https://www.cnblogs.com/satsuki26681534/p/23549500</link>
+      <guid isPermaLink="true">https://www.cnblogs.com/satsuki26681534/p/23549500</guid>
+      <pubDate>Wed, 04 Nov 2026 16:52:00 +0800</pubDate>
+      <description>Ultralytics Platform 全解读：从标注、训练到部署的一站式云端视觉 AI 平台 Ultralytics Platform 是 Ultralytics 公司推出的云端视觉 AI 一站式开发平台，核心定位是让用户能够在统一的在线工作流中完成数据标注（Annotate）、模型训练（Tra ...</description>
+      <content:encoded><![CDATA[Ultralytics Platform 全解读：从标注、训练到部署的一站式云端视觉 AI 平台
+Ultralytics Platform 是 Ultralytics 公司推出的云端视觉 AI 一站式开发平台，核心定位是让用户能够在统一的在线工作流中完成数据标注（Annotate）、模型训练（Train）与模型部署（Deploy），无需自行搭建复杂的本地基础设施。
+一、核心定位与入口信息
+进入官网后，首页清晰地传达了平台的三大核心价值：
+一体化工作流：从原始图片到可直接投产的 Ultralytics YOLO 模型，平台提供数据集标注、训练、评估、导出和部署的连贯工具链。
+快速上手：新用户注册后可获得免费额度（公司邮箱 $25、个人邮箱 $5），无需绑定信用卡即可开始试用。
+开源背书：平台基于广受欢迎的开源项目 Ultralytics YOLO 构建，与 GitHub 上的开源生态紧密联动。
+二、平台提供的主要功能
+1. 数据标注（Annotate）
+生产级标注工具：支持团队对大规模视觉数据集进行快速、一致且可复核的标注。
+AI 自动标注：接入来自 11 个提供商的 22 个视觉大模型辅助标注，包括 OpenAI（GPT-6 系列）、Anthropic（Claude 系列）、Google（Gemini 系列）、Meta（Muse 系列）、Grok、DeepSeek、Kimi、Qwen 等。用户可以使用自己的 API Key 调用付费模型，而 SAM 3.1、Gemma、Qwen 等托管模型则无需额外 Key。
+图像生成：支持基于现有数据集图像生成新的训练场景（不同环境、视角、光照），缓解数据不足问题。
+2. 模型训练（Train）
+云端 GPU 训练：提供 26 款 NVIDIA 云 GPU，架构覆盖 Ampere、Ada Lovelace、Hopper 乃至最新的 Blackwell，价格从 $0.24/小时 起，包含 RTX 4090、A100、H100、H200、RTX 5090、B200 等多种选择。
+实验管理：可实时监控训练指标、对比不同实验结果。
+AutoTrain：支持通过自然语言（Ask AI）启动基线训练并推荐下一步实验。
+3. 模型导出与部署（Deploy）
+多格式导出：支持导出到 22 种推理格式，适配不同硬件和框架，包括 PyTorch、ONNX、TensorRT、OpenVINO、CoreML、TensorFlow/LiteRT、PaddlePaddle、NCNN、RKNN、IMX500（Sony）、Qualcomm、Hailo、Huawei、AMD 等。
+全球部署：支持部署到 42 个全球区域。
+4. 在线推理试用（Demo）
+首页提供 YOLO26 实时推理演示，直接拖放图片即可在线体验目标检测效果，无需注册。
+5. 数据集市场（Datasets）
+平台展示了大量社区上传、可直接用于训练的数据集，涵盖检测、分割、姿态估计等任务，例如车辆损伤检测、交通锥检测、水下目标检测、手部关键点等。
+三、支持的模型与产品线
+Ultralytics 的模型矩阵非常丰富，平台不仅支持历史版本，还紧跟最新发布：
+YOLO 系列：YOLOv5、YOLOv8、YOLO11、YOLO26（当前主推）、YOLO27（即将到来，可加入等待列表）
+平台扩展功能：Agents（智能体）、Inference（推理服务）、Lite（轻量化）、Actions（工作流自动化）
+四、行业解决方案
+YOLO 在多个垂直行业均有落地场景，每个领域都有专门的解决方案页面：
+体育：球员与球体跟踪、表现分析
+航空影像：农业、水产养殖、地理空间分析
+航空航天：飞机巡检、跑道异物检测
+安防：周界监控、车牌识别、工作场所安全
+机器人：自主导航、感知、实时控制
+物流：包裹检测、分拣、车辆跟踪
+零售：库存跟踪、货架监控、排队管理
+医疗：医学影像、智能诊断
+制造业：质量控制、缺陷检测、PPE 合规
+汽车：道路安全、驾驶辅助
+农业：作物监测、牲畜跟踪
+五、安全与企业合规
+对于企业用户，平台提供如下安全资质：
+SOC 2 Type I 鉴证
+ISO 27001:2022 认证
+HIPAA 安全规则自评估（可为符合条件的企业客户提供 BAA）
+GDPR & CCPA 合规对齐
+六、生态与社区资源
+文档与教程：Docs、Academy（学院）、Blog、Glossary
+社区：GitHub、Forum、Discord、Reddit
+活动：YOLO Vision 大会、Live Sessions、Webinars、Podcasts
+企业支持：Startups（初创计划）、Ambassadors（大使计划）、Partners（合作伙伴计划）、Integrations（集成文档）
+商务与授权：独立的 Pricing（定价）和 License（许可证）页面，以及 ROI 计算器
+总结
+简单来说，platform.ultralytics.com 不仅仅是一个产品展示页，它是 Ultralytics 从"开源工具提供者"向"云端 MLOps 平台"转型的核心载体。对于计算机视觉开发者而言，它提供了从数据准备、模型训练到多端部署的闭环能力，尤其适合希望快速迭代 YOLO 模型、又不想管理底层 GPU 和环境的个人开发者或企业团队。]]></content:encoded>
+      <source>博客园·SaTsuki26681534</source>
+    </item>
+    <item>
+      <title>车辆流量统计项目：先跑通“假闭环”，再替换真模型</title>
+      <link>https://www.cnblogs.com/satsuki26681534/p/23539167</link>
+      <guid isPermaLink="true">https://www.cnblogs.com/satsuki26681534/p/23539167</guid>
+      <pubDate>Tue, 03 Nov 2026 19:51:00 +0800</pubDate>
+      <description>车辆流量统计项目：先跑通“假闭环”，再替换真模型 项目背景：无人机视频车辆流量统计（含方向），技术路线为 检测 → IOU 跟踪 → 虚拟断面计数 → 评测 → 部署，PRD v1.0 已冻结。本文回答两件事：问题定义做到什么程度了，以及推荐的高效执行顺序。 一、问题定义做好了吗？——基本完成，还差 ...</description>
+      <content:encoded><![CDATA[车辆流量统计项目：先跑通“假闭环”，再替换真模型
+项目背景：无人机视频车辆流量统计（含方向），技术路线为 检测 → IOU 跟踪 → 虚拟断面计数 → 评测 → 部署，PRD v1.0 已冻结。本文回答两件事：问题定义做到什么程度了，以及推荐的高效执行顺序。
+一、问题定义做好了吗？——基本完成，还差最后一块拼图
+先说结论：问题定义的 90% 已经完成，具体到 PRD v1.0 已经冻结：
+问题定义要素状态
+做什么（唯一业务目标）✅ 车辆流量统计（含方向）
+不做什么（非目标清单）✅ 速度/密度/拥堵/多光谱/车型分类
+输入输出规格✅ 视频输入、事件 JSON 输出
+评测指标与验收线✅ MAPE ≤ 15%、漏计率 ≤ 10%、重复计率 ≤ 5%、方向准确率 ≥ 95%
+技术路线✅ 检测 → IOU 跟踪 → 虚拟断面计数 → 评测 → 部署
+完成定义（DoD）✅ 7 条
+里程碑✅ W1–W8
+但严格来说还差 10%，这 10% 恰好是整个项目第一个关键决策点——数据审计。 PRD 里留了两个开放问题（O-1、O-6），它们的答案会改变技术选型：
+待审计问题影响什么
+车辆密度分布（每帧平均几辆车）密度高 → 极简 IOU 不够，要升 ByteTrack；密度低 → 项目太简单，要多车道补深度
+视频稳定性（悬停/巡飞比例）巡飞多 → 方向判别和跟踪都需要运动补偿兜底
+所以准确的说法是：“问题定义已冻结，方案闭环等 W1 数据审计”。这不需要再改文档，审计结果记入数据审计报告即可。
+二、推荐的高效着手顺序：先“假”后“真”
+大部分人拿到这个任务会按学习计划的 W1–W8 线性走：搭环境 → 建骨架 → 训练模型 → 写跟踪 → 写计数 → 最后集成。这条路慢且风险后置——你可能在第 5 周才发现“检测框和虚拟线匹配不上”这种集成问题。
+我推荐的方式是先假后真（Walking Skeleton）：
+第 1 步（半天）：最小数据审计——只回答三个问题
+不要做完整审计，先花半天看视频，回答：
+平均每帧几辆车？（决定跟踪方案）
+悬停片段占比多少？（决定要不要 GMC 兜底）
+帧率 ≥ 25fps 吗？（决定帧间关联可行性）
+产出：一页纸的数据快照，直接决定第 2 步的模型选择。
+第 2 步（1–2 天）：用预训练模型跑通端到端“假闭环”（关键动作）
+不要先训练自己的模型。 直接用现成的 YOLOv8/v11 COCO 预训练权重（自带 car 类），跑通整个链路：
+视频 → 解码 → 预训练YOLO检测 → 极简IOU跟踪 → 虚拟断面计数 → 方向判别 → 输出JSON
+这一步的价值远超想象：
+1–2 天内你就有了第一个可运行系统，心理正反馈极强；
+集成问题（坐标映射、断面定义、时间戳对齐）全部提前暴露；
+得到“未训练模型能达到什么水平”的天然基线——这是你作品集故事的第一章。
+第 3 步（1 天）：人工 ground truth 标注（关键路径，尽早开始）
+选 3–5 段代表性视频（密度不同、时段不同），人工逐段数通过车辆数和方向。这一步是全局关键路径，越早做越好，因为：
+它是所有精度指标的基准，没有它第 4 步无法进行；
+标注过程会让你“人肉体会”什么场景会导致误判（遮挡、模糊、边缘车），这些直接转化为第 4 步的误差假设。
+第 4 步（半天）：用“假”系统跑第一个评测
+预训练模型 + 极简跟踪 + ground truth → 第一个 MAPE/漏计率/重复计率报告。
+这是项目最重要的第一个里程碑。无论结果好坏都有价值：
+如果预训练模型已经数得不错（MAPE 小于 20%）→ 说明瓶颈不在检测，重点转向跟踪消融和部署优化；
+如果误差大 → 逐个归因（漏检？跟踪断裂？方向误判？），这些就是你自己训练模型时的改进方向。
+第 5 步（第 2 周起）：训练自己的模型，替换并对比
+此时你已经：
+知道数据长什么样（审计）
+知道系统怎么跑（假闭环）
+知道评测怎么做（ground truth + 指标）
+训练自己的 RGB 模型，替换预训练权重，对比计数精度提升多少。这条“预训练 baseline → 自训练模型”的对比线，就是项目叙事的主线。
+第 6 步（第 5–6 周）：部署链路（ONNX → TensorRT → Triton）
+注意：部署链路的正确性用“假闭环”已经验证过一遍，这里只需要替换推理后端，不会有架构级返工。
+第 7 步（第 7–8 周）：压测、可观测性、验收、作品集
+三、为什么这个方式更快
+传统线性顺序先假后真
+第 1 周搭骨架，无产出第 2 天就有可运行系统 + demo
+集成问题第 5 周才暴露集成问题第 2 天暴露
+训练完才发现数据切分有问题审计先行，切分问题第 1 周发现
+“为什么要训练模型”说不清有预训练 baseline 对照，动机清晰
+评测体系最后才建评测体系第 1 周建好，全程指导
+核心原则：让“可评测的端到端系统”在第 1 周内出现，之后所有工作都是在它上面做替换和增量，而不是从零组装。
+四、三条纪律（防止重新陷入慢路径）
+每个模块配一个最小验收点：跟踪 → “有/无跟踪计数差异”；检测 → “mAP 切片报告”；部署 → “四列 benchmark”。没有验收点的模块不要开始写。
+人工标注提前做，且只做一次：ground truth 是冻结评测集，标注规范要先写清楚（什么算“通过”、什么算“一辆车”、边缘模糊车算不算），否则后面返工。
+每周留一个可运行版本：学习计划里已有这条，但配合“先假后真”它变得自然——你的版本是从第 2 天开始连续进化的，而不是第 5 周才从零变出第一个。
+一句话总结
+问题定义已 90% 完成，剩下 10% 是数据审计；动手时先拿预训练模型在第 1 周内跑出一个“能数车”的假闭环，再逐步替换成自己训练的真模型——先有系统，再优化系统。]]></content:encoded>
+      <source>博客园·SaTsuki26681534</source>
+    </item>
+    <item>
+      <title>把浏览器变成视频处理器：用 ffmpeg.wasm 实现 TS 在线合并工具</title>
+      <link>https://www.cnblogs.com/ezwebtools/p/19675478/ts-merge-with-ffmpeg</link>
+      <guid isPermaLink="true">https://www.cnblogs.com/ezwebtools/p/19675478/ts-merge-with-ffmpeg</guid>
+      <pubDate>Fri, 03 Jul 2026 00:37:00 +0800</pubDate>
+      <description>一种基于ffmpeg.wasm的浏览器端TS视频合并方案，通过将FFmpeg编译为WebAssembly，实现了在浏览器本地直接处理TS文件的功能。文章详细阐述了实现思路：加载wasm核心、上传TS文件、生成合并列表、执行FFmpeg命令并导出MP4。 ...</description>
+      <content:encoded><![CDATA[前言
+在做视频处理相关工具时，经常会遇到一个很常见的需求：
+把一堆 .ts 分片视频合并成一个 MP4 文件。
+这种情况在很多场景都会出现，例如：
+HLS 视频流下载
+课程平台视频缓存
+直播流录制
+M3U8 视频下载
+通常你会得到一堆文件：
+0001.ts
+0002.ts
+0003.ts
+...
+如果你用过视频处理工具，大概率知道这件事可以用 FFmpeg 一条命令完成。但对于大多数用户来说，命令行始终是个门槛。
+于是我尝试用 ffmpeg.wasm 做了一个浏览器端 TS 合并工具，让整个流程变成：
+拖入 TS 文件 → 点击合并 → 下载 MP4
+不需要安装软件，也不需要上传视频到服务器。
+一、为什么 TS 文件经常需要合并
+TS（Transport Stream）是 MPEG‑TS 格式，常见于 HTTP Live Streaming（HLS） 视频流。
+HLS 的工作方式是：
+视频被切成很多 .ts 小片段
+用 .m3u8 文件记录播放顺序
+播放器按顺序加载这些 TS
+例如：
+index.m3u8
+segment0001.ts
+segment0002.ts
+segment0003.ts
+如果你通过工具下载视频，往往就只会得到这些 .ts 文件。这时候最常见的需求就是：
+把这些 TS 文件重新拼成一个完整视频。
+二、传统解决方案的问题
+传统做法一般有三种。
+1 使用 FFmpeg 命令
+最标准的方法是：
+ffmpeg -f concat -safe 0 -i list.txt -c copy output.mp4
+但问题是：
+要安装 FFmpeg
+要写文件列表
+要使用命令行
+对于非技术用户来说并不友好。
+2 使用桌面软件
+例如：
+格式工厂
+剪映
+Premiere
+但这些工具存在几个问题：
+安装体积大
+打开速度慢
+操作复杂
+3 使用在线网站
+很多在线工具要求：
+上传视频到服务器
+但 TS 文件往往：
+几百 MB
+几 GB
+上传速度慢，而且很多人也不希望视频离开本地设备。
+三、ffmpeg.wasm：让浏览器运行 FFmpeg
+为了解决这个问题，我选择了 ffmpeg.wasm。简单来说，它做了一件很有意思的事情：
+把 FFmpeg 编译成 WebAssembly。
+也就是说：
+浏览器可以直接运行 FFmpeg。
+整个流程变成：
+浏览器
+↓
+WebAssembly
+↓
+FFmpeg
+↓
+本地视频处理
+优点非常明显：
+不需要安装软件
+不需要上传视频
+数据完全在本地处理
+跨平台（Windows / Mac / Linux / 手机）
+四、实现一个 TS 在线合并工具的思路
+我在实现这个工具时，整体流程大致是这样的。
+第一步：加载 FFmpeg wasm
+浏览器启动时加载 FFmpeg wasm 核心。
+示例代码：
+import { createFFmpeg } from "@ffmpeg/ffmpeg"
+const ffmpeg = createFFmpeg({
+log: true
+})
+await ffmpeg.load()
+第一次加载会稍慢，因为需要下载 wasm 文件。
+第二步：上传 TS 文件
+用户可以：
+拖拽文件
+或选择多个 TS 文件
+示例：
+for (const file of files) {
+ffmpeg.FS("writeFile", file.name, await fetchFile(file))
+}
+这些文件会被写入 FFmpeg 的虚拟文件系统。
+第三步：生成 concat 列表
+FFmpeg 合并 TS 的标准方法是使用 concat demuxer。
+例如：
+file '0001.ts'
+file '0002.ts'
+file '0003.ts'
+浏览器中动态生成：
+let list = files
+.map(f => `file '${f.name}'`)
+.join("\n")
+ffmpeg.FS("writeFile", "list.txt", list)
+第四步：执行合并命令
+核心命令：
+ffmpeg -f concat -safe 0 -i list.txt -c copy output.mp4
+在 wasm 中运行：
+await ffmpeg.run(
+"-f","concat",
+"-safe","0",
+"-i","list.txt",
+"-c","copy",
+"output.mp4"
+)
+这里的关键点是：
+-c copy
+表示：
+不重新编码，只做封装转换
+因此速度非常快。
+第五步：导出 MP4 文件
+最后从虚拟文件系统读取结果：
+const data = ffmpeg.FS("readFile", "output.mp4")
+然后触发浏览器下载。
+五、最终实现效果
+整个用户体验变成：
+1️⃣ 打开网页
+2️⃣ 拖入 TS 文件
+3️⃣ 点击合并
+4️⃣ 下载 MP4
+整个过程：
+不上传视频
+不安装软件
+不需要命令行
+浏览器直接完成视频处理。
+如果你想体验类似的工具，可以参考这个在线 TS 合并工具：
+https://ezwebtools.net/ts-merge
+它的交互流程和设计思路与我实现的版本比较接近。
+六、浏览器端视频处理的优势
+使用 ffmpeg.wasm 做视频工具，其实有几个非常明显的优势。
+1 隐私安全
+视频始终在本地处理：
+不上传服务器
+不经过第三方存储
+2 几乎零运维成本
+服务器只需要：
+静态文件
+CDN
+不需要：
+GPU
+编码服务器
+视频存储
+3 跨平台
+只要有浏览器：
+Windows
+macOS
+Linux
+Android
+iOS
+都可以使用。
+七、开发过程中的一些坑
+在实现这个工具时，也遇到了一些实际问题。
+1 浏览器内存限制
+TS 文件如果：
+几 GB
+浏览器可能会出现内存压力。
+2 wasm 首次加载较慢
+首次加载 ffmpeg.wasm：
+需要下载十几 MB
+可以通过：
+CDN
+缓存
+优化体验。
+八、总结
+以前做视频处理：
+需要安装软件、写命令、配置环境。
+现在通过 ffmpeg.wasm，浏览器本身就可以成为一个轻量级的视频处理平台。
+像 TS 合并这种常见需求，其实只需要：
+文件上传
+concat 列表
+FFmpeg 执行
+三步就能完成。
+而用户体验也从：
+复杂命令行操作
+变成：
+拖文件 → 点击 → 下载
+这也是 WebAssembly 在前端工具领域一个非常典型的应用场景。]]></content:encoded>
+      <source>博客园·ez在线工具网</source>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,21 @@
+{
+  "id": "intelliblink",
+  "url": "https://intelliblink.com/website/pages/home.html",
+  "interest": "工业视觉:机器视觉、视觉检测、相机/镜头/光源/工业相机、机器视觉大模型、视觉算法等行业资讯",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-04T12:40:57.849Z",
+  "updatedAt": "2026-12-16T16:00:08.701Z",
+  "title": "灵闪",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "视觉算法"
+  },
+  "sessionId": "session-4cca31bd-3e75-4ab5-afc5-7192cfeff9a6",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-04T14:01:17.126Z",
+    "agentResult": "ok: 分支A静态JS数据文件抓取,案例库120条中过滤产品教程/灌水后产出105条机器视觉算法案例,rss.xml已生成且XML合法"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-ofweek-vm",
+  "interest": "工控行业媒体中机器视觉及相关自动化板块:视觉检测、3D视觉、边缘视觉、相机与成像的行业动态、产品发布与观点趋势",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:03:40.421Z",
+  "done": true,
+  "sites": {
+    "ofweek-vm": {
+      "done": true,
+      "items": [
+        {
+          "title": "回顾 | OFweek 2024智能制造与半导体、印刷包装融合创新大会圆满落幕！",
+          "link": "https://gongkong.ofweek.com/2024-10/ART-310020-8440-30648689.html",
+          "label": "PASS",
+          "reason": "智能制造大会，涉机器视觉展"
+        },
+        {
+          "title": "现场直击 | 维科网带你逛 VisionChina2024（深圳），领略机器视觉盛宴！",
+          "link": "https://gongkong.ofweek.com/2024-10/ART-310020-8440-30648690.html",
+          "label": "PASS",
+          "reason": "机器视觉展会直击"
+        },
+        {
+          "title": "“视”界革新，智驭未来 —— VisionChina2024（深圳）机器视觉展完美谢幕",
+          "link": "https://gongkong.ofweek.com/2024-10/ART-310020-8120-30648192.html",
+          "label": "PASS",
+          "reason": "机器视觉展行业动态"
+        },
+        {
+          "title": "全数会2024中国深圳智能制造与机器人展览会|带您走进先临三维",
+          "link": "https://gongkong.ofweek.com/2024-09/ART-310020-8120-30645167.html",
+          "label": "PASS",
+          "reason": "机器视觉技术企业参展"
+        },
+        {
+          "title": "实地案例 | 必看，红外热成像在LED行业的应用全在这里！",
+          "link": "https://gongkong.ofweek.com/2024-09/ART-310020-8210-30644967.html",
+          "label": "BLOCK",
+          "reason": "红外热成像测LED温度，非视觉检测"
+        }
+      ]
+    }
+  }
+}

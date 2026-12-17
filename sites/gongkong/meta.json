@@ -1,0 +1,27 @@
+{
+  "id": "gongkong",
+  "url": "https://www.gongkong.com/",
+  "interest": "工业自动化、智能制造、数字化相关的新闻资讯列表,优先业界动态频道的最新文章",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-04T08:26:22.648Z",
+  "updatedAt": "2026-12-16T21:25:11.770Z",
+  "title": "工控网",
+  "notes": "首个真实站点",
+  "category": {
+    "l1": "工业自动化",
+    "l2": "业界动态"
+  },
+  "tags": [
+    "中文",
+    "头部",
+    "新闻站"
+  ],
+  "sessionId": "session-bd565e27-0f4c-4ad5-a8e2-f0da95835c24",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T02:57:39.145Z",
+    "agentResult": "ok: 脚本实测可用且数据新鲜(exit 0,22 条与线上列表完全一致,browser-skill 复核站点结构未变,scraper→gen-rss 管道 XML 合法),无需修复"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "lanxin",
+  "url": "https://www.lanxincn.com/",
+  "interest": "物流仓储/机器人视觉:机器人视觉导航与物流AGV行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:36.993Z",
+  "updatedAt": "2026-12-16T17:45:06.096Z",
+  "title": "蓝芯机器人",
+  "category": {
+    "l1": "工业自动化",
+    "l2": "机器人"
+  },
+  "sessionId": "session-666f29db-a116-4eeb-9892-e9f2a426cf90",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T14:40:14.151Z",
+    "agentResult": "ok: 蓝芯官网公司新闻静态列表抓取成功,产出17条机器人视觉/物流AGV相关条目,RSS已生成且校验通过"
+  }
+}

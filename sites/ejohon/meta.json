@@ -1,0 +1,21 @@
+{
+  "id": "ejohon",
+  "url": "https://www.ejohon.com/",
+  "interest": "读码OCR:工业读码解决方案与机器视觉产品动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:32.921Z",
+  "updatedAt": "2026-12-16T17:45:08.000Z",
+  "title": "英聚恒",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "读码OCR"
+  },
+  "sessionId": "session-7a80d148-142b-48f7-9a4b-1dd174de8bb7",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T14:00:00.980Z",
+    "agentResult": "ok: 生成分支B静态HTML抓取脚本,从新闻中心/读码相关栏目抓到 32 条并生成合法 rss.xml"
+  }
+}

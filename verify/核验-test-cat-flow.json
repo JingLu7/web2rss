@@ -1,0 +1,39 @@
+{
+  "taskId": "核验-test-cat-flow",
+  "interest": "",
+  "exclude": "",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:09:37.451Z",
+  "done": true,
+  "sites": {
+    "test-cat-flow": {
+      "done": true,
+      "items": [
+        {
+          "title": "Example Domain",
+          "link": "https://example.com/",
+          "label": "UNKNOWN",
+          "reason": "interest为空无法判断"
+        },
+        {
+          "title": "Example Domain (www)",
+          "link": "https://www.example.com/",
+          "label": "UNKNOWN",
+          "reason": "interest为空无法判断"
+        },
+        {
+          "title": "多语言使用说明 · s.js",
+          "link": "https://example.com/s.js",
+          "label": "UNKNOWN",
+          "reason": "interest为空无法判断"
+        },
+        {
+          "title": "Learn more · Example Domain",
+          "link": "https://iana.org/help/example-domains",
+          "label": "UNKNOWN",
+          "reason": "interest为空无法判断"
+        }
+      ]
+    }
+  }
+}

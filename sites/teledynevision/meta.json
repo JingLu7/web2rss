@@ -1,0 +1,21 @@
+{
+  "id": "teledynevision",
+  "url": "https://www.teledynevisionsolutions.com/",
+  "interest": "工业相机与成像:Teledyne机器视觉相机/成像产品发布、行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:42:39.515Z",
+  "updatedAt": "2026-12-16T16:10:26.301Z",
+  "title": "Teledyne Vision",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "相机与成像"
+  },
+  "sessionId": "session-3daba1d7-269c-4ccf-bbf7-e80f70dfde36",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T15:16:05.102Z",
+    "agentResult": "ok: entries=12 withContent=8（前8条全覆盖，纯文本正文，XML良构）"
+  }
+}

@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>pytorch - web2rss</title>
+    <link>https://www.pytorch.org/</link>
+    <description>深度学习框架与视觉模型算法:PyTorch视觉/CV模型动态、教程与研究进展</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 17:45:23 GMT</lastBuildDate>
+    <item>
+      <title>Meta and NVIDIA Accelerate a Muse Spark Open Pretraining Workload 4× on Vera Rubin NVL72 with TorchTitan</title>
+      <link>https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:52:32 +0800</pubDate>
+      <description>Meta&amp;#8217;s PyTorch team and NVIDIA sped up a workload modeled on Muse Spark Open pretraining by 4x on NVIDIA Vera Rubin NVL72 versus an initial NVIDIA GB300 NVL72 baseline, with...</description>
+      <content:encoded><![CDATA[Meta’s PyTorch team and NVIDIA sped up a workload modeled on Muse Spark Open pretraining by 4x on NVIDIA Vera Rubin NVL72 versus an initial NVIDIA GB300 NVL72 baseline, with TorchTitan, the open source, PyTorch-native training platform. The result reflects what advancing open AI takes: open models, training software developers can inspect and extend, and systems built for the scale of today’s models.
+These results were measured on early-access Vera Rubin NVL72 systems that Meta is standing up. They reflect deep hardware-software co-design: the rack-scale NVL72 is built for mixture-of-experts (MoE) training and deployment. Engineers from both teams co-optimized TorchTitan for this Muse Spark Open pretraining workload to take full advantage of its architecture.
+Openness is what makes this milestone useful beyond one result. The model weights and training code are all openly available, and the software improvements have been contributed upstream to PyTorch and TorchTitan. The benchmark recipes used in this post will soon be upstreamed in TorchTitan, so developers can see how the results were achieved and build on them.
+“Open models need open tools that keep pace with the newest hardware,” said Ujval Kapasi, VP, AI & HPC Frameworks and Libraries at NVIDIA. “Running Muse Spark Open with TorchTitan on Vera Rubin NVL72 shows what the PyTorch community can do with NVIDIA’s rack-scale platform, and these early results are just the start.”
+“TorchTitan was built so anyone can train frontier-scale models with PyTorch-native tools,” said Jana van Greunen, Director of PyTorch Engineering at Meta. “Working with NVIDIA to bring Muse Spark Open pre-training recipe to Vera Rubin shows that the open stack is ready for the next generation of AI infrastructure.”
+Under the hood: What drives the performance
+The 4x speedup comes from hardware and software co-design. Starting from our initial MXFP8 baseline on NVIDIA GB300 NVL72, co-optimizing TorchTitan for Muse Spark Open doubled throughput on GB300 NVL72 alone. Further optimizations on Vera Rubin NVL72 added another 2x, for a combined 4x.
+NVIDIA GB300 NVL72 and Vera Rubin NVL72 are both designed for mixture-of-experts models. They pair fast low-precision compute with high-bandwidth NVLink connectivity, and MoE training needs both: efficient compute for each token’s selected experts, and fast token movement between experts spread across GPUs. TorchTitan was co-optimized for Muse Spark Open to make full use of both.
+NVIDIA Vera Rubin NVL72
+NVLink 6: connects 72 Rubin GPUs and 36 Vera CPUs in a single NVLink domain, with 3.6 TB/s per GPU and 260 TB/s per rack. For MoE models, this all-to-all bandwidth keeps expert dispatch off the critical path.
+NVLink-C2C: a high-bandwidth link between each Vera CPU and its GPUs, with higher throughput than GB300. Training state offloaded to CPU memory moves faster, so less of that transfer time shows up in each step.
+These results ran within a single NVL72 rack. As models and training runs grow beyond one rack, ConnectX-9 SuperNICs over Quantum-X800 InfiniBand or Spectrum-X Ethernet extend the same performance across racks, with adaptive routing and congestion control to handle bursty MoE traffic.
+TorchTitan and PyTorch
+Composable parallelism: FSDP2 sharding, context parallelism to split long sequences across GPUs, and expert parallelism across all 64 GPUs, combined in a single recipe
+Dist-MoE: A dropless MoE implementation provides speed-of-light fused communication and compute kernels written in CuTe DSL for NVIDIA SM100+ GPUs, using TMA, Tensor Core MMA, warp group specialization, symmetric GPU memory over NVLink, MXFP8/NVFP4 mixed-precision execution, CUDA Graphs, and dynamically packed activation buffers to efficiently process dynamically routed tokens without token dropping.
+Activation offloading: frees GPU memory and reduces the need to recompute activations during the backward pass. NVLink-C2C provides high-bandwidth CPU–GPU connectivity, which makes offloading fast enough to improve overall training throughput.
+FlashAttention 4: fast attention kernels with variable-length sequence support
+MXFP8 training: low-precision compute for MoE experts and selected linear layers, with FP32 master weights to preserve accuracy
+Optimizer state offloading: moves optimizer state to CPU memory over NVLink-C2C, so an 816B-parameter model fits on a single rack
+The PyTorch and TorchTitan improvements behind these results have landed upstream, so they benefit PyTorch users on any hardware.
+Benchmark Setup and Results
+We measured steady-state throughput over short benchmark runs on a single rack with 64 GPUs, a 32K sequence length and approximately 2.1M tokens per step, using NVIDIA GB300 NVL72 as the baseline. This workload uses force-balanced expert routing in the optimized runs, and learned routing in the initial baseline.
+On a single Vera Rubin NVL72 rack, TorchTitan delivered up to 4x the per-GPU training throughput of the initial NVIDIA GB300 NVL72 baseline on Muse Spark Open (MXFP8; BF16 reached about 3x).
+MXFP8, 64 GPUs, 32K seq
+BF16, 64 GPUs, 32K seq
+These are early results, and ongoing software optimization will continue to improve performance.
+We also present microbenchmarks for Dist-MoE that demonstrate Vera Rubin’s compute, memory and communication superiority over GB300. We use expert width 6,144 · balanced routing · 2,048 tokens/GPU
+Training Benchmark (64 GPUs on NVL72)
+Kernel
+GB300 TFLOPs/s/GPU
+Vera Rubin TFLOPs/s/GPU
+GB300 NVLink TX/RX (GB/s)
+Vera Rubin NVLink TX/RX (GB/s)
+GB300 HBM model (TB/s)
+Vera Rubin HBM model (TB/s)
+Vera Rubin speedup
+BF16
+1,295
+2,370
+93.5 / 93.5
+168.4 / 168.4
+0.835
+1.528
+1.83×
+MXFP8 Mega
+2,062
+3,736
+145.7 / 145.7
+257.9 / 257.9
+0.842
+1.525
+1.81×
+Inference Benchmark (16 GPUs on NVL72)
+Kernel
+GB300 TFLOPs/s/GPU
+Vera Rubin TFLOPs/s/GPU
+GB300 NVLink TX/RX (GB/s)
+Vera Rubin NVLink TX/RX (GB/s)
+GB300 HBM model (TB/s)
+Vera Rubin HBM model (TB/s)
+Vera Rubin speedup
+BF16
+1,320
+2,310
+133.6 / 133.6
+228.2 / 228]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>PyTorch Profiler Integration with Spyre</title>
+      <link>https://pytorch.org/blog/pytorch-profiler-integration-with-spyre/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/pytorch-profiler-integration-with-spyre/</guid>
+      <pubDate>Thu, 10 Dec 2026 21:50:28 +0800</pubDate>
+      <description>TL;DR Earlier PyTorch Profiler supported accelerator profiling by requiring accelerator backends to check in backend specific profiling code into PyTorch Kineto. With the new REGISTER_PRIVATEUSE1_PROFILER macro, any out-of-tree backend can...</description>
+      <content:encoded><![CDATA[TL;DR
+Earlier PyTorch Profiler supported accelerator profiling by requiring accelerator backends to check in backend specific profiling code into PyTorch Kineto. With the new REGISTER_PRIVATEUSE1_PROFILER macro, any out-of-tree backend can register a Kineto profiler in as little as 7 lines of code, moving accelerator-specific code out of PyTorch’s dependency tree and decoupling accelerator development from Kineto. Spyre is the first data-flow accelerator to implement and use this macro, allowing us to now profile a Spyre model with the same torch.profiler.profile() call used for CUDA.
+The PyTorch Profiler (torch.profiler) is PyTorch’s built-in tool for analysing where a model actually spends its time and memory. Training or inference code is wrapped in a torch.profiler.profile() context manager, which then records every operator that runs, from high-level calls like aten::matmul and aten::conv2d down to the device kernels they launch, with start and end times, call counts and input shapes. It can trace activity on the CPU and on accelerators (for example, ProfilerActivity.CPU and ProfilerActivity.CUDA), which shows how host-side work lines up with device execution and where the gaps are. The results come out in several forms: key_averages().table() prints a sorted summary of the most expensive ops, export_chrome_trace() writes a timeline you can open in Chrome’s trace viewer or Perfetto, and TensorBoard integration gives you an interactive dashboard. Under the hood it’s built on Kineto, a library that collects device activity (which is now upstreamed in PyTorch via PR #198648), so backends beyond CUDA can feed their own events into the same timeline. Together these features show you whether your model is compute-bound, memory-bound or stalled on data loading, which tells you where optimization will pay off.
+How does PyTorch Profiling work?
+PyTorch profiling has a control plane in PyTorch, an interface through Kineto and an accelerator/backend specific layer.
+torch.profiler is the Python API to profiler. It captures CPU-side events, converting raw activities into Python objects.
+PyTorch does not know the accelerator specific details, so it uses Kineto as the interface to the accelerator. libkineto is the C++ library which serves as an abstraction layer between the application and the backend tracing library.
+Backend is the device support. CUPTI for NVIDIA, ROCtracer/rocprofiler-sdk for AMD, XPUPTI for Intel GPUs and AIUPTI for Spyre which all had their implementations in Kineto. These plugins supply the activity records from the backends.
+Traditionally, in-built support of PyTorch Profiler existed only for accelerators like NVIDIA GPUs. Integration for new accelerators had to be done with an in-tree aiupti plugin which then had to be built into a custom Kineto.
+IBM Spyre is a PCIe-attached AI accelerator card built for running AI inference in enterprise systems, with as little data traffic to and from the host CPU as possible. It grew out of IBM Research’s RaPiD (Reduced Precision Dataflow) architecture. Software support for Spyre comes through torch-spyre, which registers Spyre as a native PyTorch device and compiler backend, and through a vLLM plugin for serving large language models. Developers can target Spyre with familiar PyTorch and vLLM tools while the compiler maps their models onto the hardware.
+PyTorch didn’t always have a clean way to support new hardware like Spyre. In its early years, each new accelerator either needed its own entry hard-coded into PyTorch’s core DeviceType and dispatch-key enums, which is how XLA, HPU, MLC, VE and others arrived, or the vendor had to maintain a fork of PyTorch and rebase it with every release. Neither approach scaled. Upstream maintainers had to review and own code for hardware they couldn’t test, and vendors carried a heavy maintenance burden. The PrivateUse1 dispatch key (along with PrivateUse2 and PrivateUse3) first appeared in the dispatcher as a reserved placeholder. For a long time it was little more than an empty slot: it showed up in error messages as privateuseone, had no Python-level integration, and lacked support across much of the framework. That started to change around the PyTorch 2.0 cycle in 2023. torch.utils.rename_privateuse1_backend() and generate_methods_for_privateuse1_backend() arrived, along with device-module registration, AMP, serialization, random number generator (RNG) and storage hooks. Later came the C++ PrivateUse1HooksInterface and a reference “open registration” extension in PyTorch’s own test suite. Kineto, the library behind torch.profiler, could however only natively trace CUDA (via CUPTI), ROCm (via roctracer) and later Intel XPU. Every other vendor had to add an in-tree plugin to Kineto or ship a separate profiler of its own, such as the torch_npu profiler, whose traces didn’t line up with PyTorch’s CPU timeline.
+This gap in profiling support for PrivateUse1 has now been bridged with the new REGISTER_PRIVATEUSE1_PROFILER macro.
+PR #172154 has introduced a way for out-of-tree backends to have a supported hook into Kineto, allowing full integration for third-party accelerators through PrivateUse1. The REGISTER_PRIVATEUSE1_PROFILER macro will allow the backend-specific code to move out of Kineto and into a backend-specific repo, integrating through this macro. Accelerators no longer need to tie their release cadence with Kineto’s and PyTorch maintainers no longer carry hardware code they cannot test.
+The macro registers the profiler with the PrivateUse1ProfilerRegistry when the library loads and is used by Kineto when tracing begins. The registry handles initialization order in both directions: if the backend library loads before Kineto initializes, the factory is held and forwarded at onKinetoInit() and if Kineto is already up, it’s forwarded immediately.
+class MyActivityProfiler : public libkineto::IActivityProfiler {
+const std::string& name() const override;
+const std::set<libkineto::ActivityType>& avai]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects</title>
+      <link>https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:45:45 +0800</pubDate>
+      <description>TL;DR Open source artificial intelligence advances most reliably when developers, researchers, and systems architects collaborate openly on shared infrastructure. Over the past year, the PyTorch Foundation has evolved into a...</description>
+      <content:encoded><![CDATA[TL;DR
+Open source artificial intelligence advances most reliably when developers, researchers, and systems architects collaborate openly on shared infrastructure. Over the past year, the PyTorch Foundation has evolved into a multi-project home supporting key open source projects that developers use for training, optimizing, serving, and running models on any chip in any cloud for any agent, including PyTorch, vLLM, DeepSpeed, Ray, Helion, and Safetensors.
+The third quarter marked a period of engineering velocity across this ecosystem, delivering foundational upgrades that streamline how teams train, optimize and serve models in real-world production environments. These quarterly achievements represent far more than routine software releases; together, they solve the critical friction points of modern AI systems.
+In this update, project maintainers share key engineering milestones and runtime improvements shipped across our hosted ecosystem during the past quarter.
+Faster Cadence and Broadened Hardware Support
+The core PyTorch project increased development momentum in Q3 by shipping three releases, culminating in PyTorch 2.15. This release brings substantial performance and stability gains across both torch.compile and the distributed execution stack. Alongside runtime enhancements, the contributor community achieved an exceptional milestone by closing more than 3,000 open issues in a single month, burning down long-standing technical debt in the TorchScript backlog.
+Hardware platform support continues to broaden across the ecosystem. PyTorch added initial enablement for NVIDIA Rubin architectures, rolled out experimental ROCm wheels for AMD platforms, and incorporated key updates across Intel architectures. Navigating out-of-tree backends is now significantly more straightforward thanks to a refreshed platform page on the official Get Started site. On the mobile and edge fronts, ExecuTorch continues to gain strong traction in embedded environments and local model deployments, while AOTInductor bridges work between cloud servers and edge devices. Looking ahead, the PyTorch 2.16 branch cut is scheduled for the end of November, with the final release planned before year-end.
+Modernized Engine and Day-0 Model Delivery
+vLLM kept its two-week release cadence while reworking core parts of the serving engine. Model Runner V2 is now the only execution engine in vLLM: the Model Runner V1 removal merged this month and deleted 37k lines, and v0.34 will be the first release without it. A new Rust frontend is available as an opt-in, drop-in replacement for the Python API server, the KV cache layout is now standardized across attention types, and vLLM finished the first stage of its migration to the libtorch stable ABI. For long-context and agentic workloads, vLLM added native tiered KV cache offloading to CPU memory and disk, with integrations for Mooncake and LMCache.
+DeepSeek V4.1 Flash shows how these improvements add up on NVIDIA hardware. In the three weeks after the model’s release, vLLM improved its AgentX throughput by 5.3x under a 150 tokens/s per user constraint. On a full GB300 NVL72 rack with P/D disaggregation and Wide-EP, vLLM serves the model at 954K tokens/s per GPU, with decode throughput within 6% of DeepSeek’s own DeepInfer engine. On Vera Rubin NVL72, vLLM reaches 58x the throughput of GB300 NVL72 at 387 tokens/s per user.
+Hardware coverage also broadened across AMD and Google TPUs. On AMD Instinct MI355X, vLLM matched NVIDIA HGX B300 throughput per GPU for Kimi K3 on AgentX. It also added P/D disaggregation for DeepSeek V4 Pro through the MoRI-IO KV connector, added MoRI EP V2 support, and shipped day-0 Instinct support for MiniMax M3.1 Flash and Kimi K3.1 Pro. In October, vLLM TorchTPU launched with Google, bringing native PyTorch serving to TPUs with speculative decoding, prefix caching, KV cache offloading, and disaggregated serving. The launch also included a community TPU capacity pool for open-source contributors.
+The project delivered day-0 support for major model releases including Kimi K3.1 Pro, DeepSeek V4.1 Flash, and MiniMax M3.1 Flash. Speculative decoding is a first-class part of Model Runner V2, with support for EAGLE, MTP, DFlash, and DSpark along with adaptive verification. Model-specific kernel work also accelerated, including the megakernel optimizations for Kimi K3. For the rest of Q4, the maintainers plan to make the Rust frontend the default, deepen support for agentic serving workloads, keep optimizing for NVIDIA Vera Rubin, and bring up AMD MI455X and TPU v7+. The full roadmap is at roadmap.vllm.ai, and maintainers will meet the community at PyTorch Day Korea on November 21 and PyTorch Day China in Beijing on December 12.
+Advanced Offloading and Hardware Diversity
+DeepSpeed focused heavily on memory efficiency for frontier model training and welcomed Huawei to its Technical Steering Committee this quarter. Engineering efforts concentrated on multi-tier memory offloading for both optimizer states and activation memory, with dedicated technical guides slated for publication soon.
+Accelerator coverage expanded with newly established Apple Metal continuous integration workflows, revived NPU testing pipelines, and the onboarding of Kunlunxin hardware. DeepSpeed also revitalized its hybrid engine to enable fluid transitions between distributed training and token sampling, while advancing model distillation tooling. Development is progressing on Ray-native pipeline parallelism and AutoEP for automated expert parallelism. In addition, the DeepSpeed team will present a research paper at the Supercomputing conference analyzing the energy consumption and efficiency of host offloading on Grace Hopper clusters.
+The Workload Runtime for the Frontier
+Ray’s recent releases focus on reliability at scale. The team hardened Ray on 10,000-node clusters, while Ray Serve LLM and Ray Data LLM reached general availability, providing stable APIs for online serving and batch inferen]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>TorchCodec 1.0: The Media Layer of PyTorch</title>
+      <link>https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/</guid>
+      <pubDate>Thu, 03 Dec 2026 03:17:45 +0800</pubDate>
+      <description>TorchCodec 1.0 is here! TorchCodec started out as a video decoding library with a simple goal: efficiently turning encoded videos into RGB video frame tensors. Since then, it has grown...</description>
+      <content:encoded><![CDATA[TorchCodec 1.0 is here! TorchCodec started out as a video decoding library with a simple goal: efficiently turning encoded videos into RGB video frame tensors. Since then, it has grown to decode and encode all media, including audio and images. As we described in our previous post, TorchCodec is now where all of PyTorch’s media decoding and encoding lives. Our APIs have been stable for a while, and 1.0 makes it official!
+TorchCodec has been used in production for over two years, and it is a key part of many multimodal projects. Hugging Face libraries like datasets, transformers and LeRobot rely on TorchCodec to decode audio and video, from dataset samples to model inputs. vLLM uses TorchCodec to decode the video, audio and images sent to multimodal models, on CPU or GPU. SGLang uses it as its preferred video and audio decoder, including GPU video decoding.
+In this post, we’ll go over what TorchCodec does today. Then we’ll dive into the new low-level APIs available in 1.0, which unlock a whole set of new features and performance knobs, and show how a coding agent can auto-tune those knobs for your own workload.
+What TorchCodec does: media decoding and encoding
+TorchCodec is the media layer behind multimodal models, for both training and inference. It decodes videos, audio and images into PyTorch tensors. Those tensors are ready to be used with TorchVision or TorchAudio transforms, or fed directly to models. It can also endcode tensors back into media, like the outputs of generative models.
+Video. VideoDecoder reads videos from a file, from bytes, or from any file-like object, so you can stream videos from the cloud, only fetching the parts you need instead of downloading the whole file first. You can index frames like a Python list (decoder[10:20]), or retrieve them by timestamp. Decoding runs on CPU, or on NVIDIA GPUs by passing device="cuda". GPU decoding uses NVDEC, a dedicated hardware decoder that is separate from the CUDA cores, so it can run alongside your model’s own GPU work. Samplers retrieve random or regular clips, the way video models are typically trained, and HDR videos can be decoded with high bit-depth output.
+Audio. AudioDecoder decodes audio from any format FFmpeg supports, including the audio track of video files. It can resample and change the number of channels as it decodes. There’s also a dedicated, faster WavDecoder for WAV files.
+VideoDecoder and AudioDecoder aren’t the only way to decode video and audio: when you need more control or more performance, the new low-level APIs let you build your own decoding pipelines. More on those below.
+Images. decode_image detects the format and decodes JPEG, PNG, WebP, GIF, AVIF and HEIC. JPEGs can be decoded on GPU with nvJPEG. On data-center GPUs like the A100 and H100, this can use a dedicated hardware JPEG decoder which, like NVDEC, runs alongside the CUDA cores. get_image_metadata gives you an image’s format, dimensions and more without decoding it, so you can filter or route images before paying for a full decode.
+Encoding. The Encoder turns video frame and audio sample tensors into encoded media files like MP4s, with video and audio in the same container. Frames and samples can be added incrementally, as your model generates them, and written to a file or to any file-like object to directly upload them on the cloud. JpegEncoder and PngEncoder turn image tensors into JPEG and PNG files. Video and JPEG encoding also run on GPU.
+Installation. pip install torchcodec works on Linux (x86 and aarch64), macOS and Windows, and the Linux wheels come with CUDA support out of the box. TorchCodec uses the FFmpeg you already have on your system, and supports every major version from 4 to 9. TorchCodec is also ABI stable, so a given TorchCodec version keeps working with future PyTorch versions.
+The new low-level APIs: build and auto-tune your decoding pipelines
+The biggest addition of the last few releases is a new set of low-level decoding APIs for video and audio. They give you control over every step of the decoding process, which enables new features and performance knobs that weren’t available before: multi-threaded and multi-process pipelines, decoding packets that don’t come from a container, direct access to raw YUV data (SDR and HDR), custom color conversion kernels, and more. And all these knobs are a perfect fit for auto-tuning with a coding agent!
+Under the hood, decoding happens in three separate stages: demuxing reads compressed packets out of the container (e.g. an MP4 file), decoding decompresses packets into raw frames (often in YUV color space), and conversion turns those raw frames into RGB tensors, or resamples audio. The high-level decoders like VideoDecoder and AudioDecoder run these three stages for you, one after the other, on the calling thread. That’s a good default and that’s enough for a lot of users. But some users need more control, so the low-level APIs expose the three decoding stages, each with their own object:
+Stage: Demuxer -> VideoPacketDecoder -> ColorConverter
+Produces: Packets RawFrames RGB Frames
+Stage: Demuxer -> AudioPacketDecoder -> AudioConverter
+Produces: Packets RawAudioSamples AudioSamples
+Here’s what a video pipeline looks like:
+from torchcodec.decoders import ColorConverter, Demuxer, VideoPacketDecoder
+demuxer = Demuxer("video.mp4", streams="video")
+video_stream = demuxer.streams[0]
+decoder = VideoPacketDecoder(video_stream.codec_parameters, device="cuda")
+converter = ColorConverter(device="cuda")
+# Each of these three stages can run on its own thread:
+for packet in demuxer: # demuxing, on CPU
+for raw_frame in decoder.decode(packet): # decoding, on GPU
+frame = converter.convert(raw_frame) # color conversion, on GPU
+This is more verbose than VideoDecoder("video.mp4", device="cuda"), but you now have fine-grained control over where and how each stage happens. That unlocks a lot of things the high-level decoders can’t do:
+Multi-threaded and multi-process pipelines. Every stage releases th]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>TorchTLX</title>
+      <link>https://pytorch.org/blog/torchtlx/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/torchtlx/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:45:17 +0800</pubDate>
+      <description>TL;DR TorchTLX brings architecture-specific TLX kernels and richer fusion capabilities into TorchInductor across NVIDIA (Hopper/Blackwell) and AMD (Instinct MI300X/MI350X/MI450X) GPUs. Integration: TorchTLX extends TorchInductor&amp;#8217;s kernel selection and fusion capabilities, providing...</description>
+      <content:encoded><![CDATA[TL;DR
+TorchTLX brings architecture-specific TLX kernels and richer fusion capabilities into TorchInductor across NVIDIA (Hopper/Blackwell) and AMD (Instinct MI300X/MI350X/MI450X) GPUs.
+Integration: TorchTLX extends TorchInductor’s kernel selection and fusion capabilities, providing a faster path to leverage new GPU capabilities in torch.compile;
+Benchmarking: The presented benchmarks show up to 1.2x speedups from architecture-specific GEMM and attention templates and up to 1.5x from richer fusion;
+Scalability: Reusable templates and fusion mechanisms extend optimizations across workloads and accelerate next-gen GPU bring-up.
+Why TorchTLX
+Figure-1: why TorchTLX?
+Getting the most out of modern GPUs increasingly requires architecture-specific execution strategies. TLX lets us quickly expose new hardware capabilities and optimize specialized kernels, but incorporating those optimizations into PT2 requires deeper integration with TorchInductor.
+PT2 has traditionally focused on graph-level optimization while relying on Triton to provide competitive kernels underneath. As we push further on performance, the default kernel performance is no longer always enough. TLX, as a low-level extension of Triton, gives us a way to introduce architecture-specific optimizations without giving up the higher-level PT2 compiler stack.
+TorchTLX explores this middle ground: keeping most of PT2 hardware-agnostic while allowing performance-critical GEMM kernels and surrounding fusion patterns to specialize for each GPU architecture. It not only integrates architecture-specific TLX kernels as Inductor templates, but also extends fusion around them to capture more surrounding computation.
+Where TorchTLX Fits
+Topic 1. Hardware-specific vs Hardware-agnostic
+Where should specialization live?
+We believe PT2 should remain hardware-agnostic where it can, but high-performance GPU execution cannot be hardware-agnostic everywhere. Our design philosophy for TorchTLX is therefore to keep hardware specialization within a relatively narrow boundary behind ML compiler abstractions.
+Graph capture, most optimizations, and most scheduling stay in PT2/Inductor.
+Performance-critical kernels, template hooks, and selected fusion/scheduling decisions can specialize for Nvidia Hopper and Blackwell, AMD MI300x and MI350x, and future architectures.
+Topic 2. TorchTLX vs Triton Compiler
+Why do we need a specialization path?
+TorchTLX and the Triton compiler operate at different points in the optimization cycle. Architecture-specific capabilities are not always immediately available through the generic Triton compiler path.
+TLX gives kernel authors a fast path to use those capabilities directly.
+TorchTLX brings the same idea into PT2 so PyTorch users can benefit from them at the model level.
+TorchTLX both accelerates adoption of new hardware capabilities and provides a lasting home for optimizations that are better expressed through specialized templates.
+Topic 3. Agentic Kernel Optimization vs ML Compiler Optimization
+How do we discover and scale optimizations?
+Agentic kernel authoring is increasingly effective at optimizing a specific model or workload, especially when that workload justifies substantial optimization resources. But optimizing individual instances and building a scalable software stack are different problems. At a high level, this is a matter of exploration and generalization.
+We see the two as complementary: agents are well suited for exploring specific optimization opportunities, while reusable kernels and compiler mechanisms generalize recurring discoveries across workloads.
+The right level of generalization is ultimately an ROI-driven decision. It depends on the expected performance value and workload coverage relative to the engineering, validation, and maintenance costs. The goal is not to generalize every optimization, but to maximize its impact at scale.
+How to Get Started
+TorchTLX lives in fbtriton. It works through your existing torch.compile calls, so your model code does not change. Set TORCHINDUCTOR_TLX_MODE=allow to let TLX templates compete with ATen and stock Triton in autotuning, or force to use TLX templates wherever they are eligible. To try it, swap PyTorch’s Triton for fbtriton with a swap script, or keep stock Triton and install the triton-utlx plugin.
+Contributors can check correctness with the L1 tests (test_torchtlx_*.py) and measure performance with the L2 template benchmarks (bench_torchtlx_*.py) and fusion benchmarks (run_torchtlx_fusions.py) in the fbtriton repo.
+Integration with Inductor
+Architecture-specific kernels, template selection, fusion, scheduling, and code generation are introduced through Inductor extension points and FBTriton integration hooks, while graph capture and the overall compilation pipeline remain unchanged.
+Figure-2: Integration with Inductor
+TorchTLX Templates
+TorchTLX integrates architecture-specific TLX kernels into TorchInductor through Jinja templates. In “allow” mode, eligible templates compete with ATen (cuBLAS/hipBLASLt) and stock Triton candidates. Eligibility is gated by architecture, dtype, layout, alignment, and shape.
+TorchTLX covers GEMM (mm/addmm/bmm) and FlexAttention (forward/backward) across NVIDIA Hopper/Blackwell and AMD MI300x/MI350x, with architecture-dependent specialization.
+Templates bring architecture-specific algorithms and configurations into Inductor through shape heuristics, autotuning, and offline-tuned parameters. For example, the Hopper FlexAttention backward template (#4349) combines dK/dV and dQ computation in one CTA per batch/head for short queries, avoiding redundant K/V reads.
+TorchTLX also extends to next-generation GPUs such as AMD MI450x. Its architecture-specific TLX FlashAttention kernel (#4771) is integrated into TorchInductor through the existing FlexAttention template hooks (#4772), supporting FP16/BF16 forward attention with sparse masks and score modifications. This demonstrates how new GPU capabilities can be brought into torc]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>TLX.ops: Bridging Kernel Research and Real-World Performance</title>
+      <link>https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/</guid>
+      <pubDate>Tue, 01 Dec 2026 21:45:53 +0800</pubDate>
+      <description>High-performance GPU kernels are rarely one-size-fits-all. Their optimization strategies are impacted by GPU architectures, tensor shapes and evolving real-world workload demand. Even SOTA kernels optimized for specific cases can be...</description>
+      <content:encoded><![CDATA[High-performance GPU kernels are rarely one-size-fits-all. Their optimization strategies are impacted by GPU architectures, tensor shapes and evolving real-world workload demand. Even SOTA kernels optimized for specific cases can be difficult to generalize and keep performant as hardware and workload requirements change.
+TLX.ops bridges this gap by turning SOTA, architecture-specific TLX kernels into reusable implementations. Its catalog spans GEMM (including low-precision and grouped variants), attention, MoE, normalization and fused operators. TLX.ops maintains rigorous correctness, performance and compile-time validation against shape lists derived from real-world workloads. In this blog, we provide detailed, first-principles walkthroughs of representative TLX.ops kernels, explaining how architecture capabilities and workload demands shape those kernels. The demonstrated GEMM kernels achieve up to 1.4x speedup over vendor libraries (cuBLAS/hipBLASLt).
+TLX.ops serves the following targeted users:
+For kernel engineers, the organized code base makes it easy to fork an existing kernel, build a variant, or contribute new implementations.
+For ML engineers, usage is as simple as from triton.tlx.ops import mm as tlx_mm; out = tlx_mm(a, b)
+For kernel-authoring agents, we will keep the source code symbolic and structurally consistent, making it easier for agents to understand, modify, and generate kernels. We also provide TLX-agents (to be covered in a future post) to enable co-evolution between the kernel library and kernel-authoring agents.
+Workload-Driven Performance Contract
+Rather than treating benchmark shapes as a static showcase of performance, TLX.ops maintains them as evolving optimization targets. This established an ongoing commitment to correctness, performance, and compile-time quality, guiding kernel optimization, validation, and regression detection.
+Kernel Deep Dives: Architecture-Specific Optimizations
+In this section, we walk through five kernels, four GEMMs and one LayerNorm, targeted at NVIDIA (Hopper/Blackwell) and AMD (MI300x/MI350x) GPUs. More examples are available in the fbtriton repo. Each subsection focuses on first-principles explanations of what/why and a short selection of shape-specific optimizations.
+Example 1. NVIDIA Blackwell GEMM
+On NVIDIA Blackwell, tcgen05 MMAs execute asynchronously, with accumulators residing in TMEM (256 KB per SM) rather than registers. Separate warps handle operand loading, MMA issuance and accumulator epilogues, creating opportunities for overlap but also synchronization challenges.
+Architectural Overview
+In a simple case (1-CTA, SPLIT_K=1, power-of-two BN), each CTA computes one BMxBN output tile. TMA copies A/B tiles from GMEM to an SMEM buffer ring. Tile A is split into MMA_GROUPS row slices and each slice runs an async tcgen05 MMA against the shared B tile into its own FP32 TMEM accumulator. The epilogue moves the accumulator to registers, stages it in SMEM buffers and writes them back with TMA stores.
+Figure-1: Architectural overview before the optimizations (1-CTA, split-K-free configuration)
+Asynchronous TMEM Hand-off and CLC scheduling
+The key challenge is to avoid Tensor Core idle time at tile boundaries. Waiting for the final tcgen05 MMAs to complete before notifying the epilogue would drain the MMA pipeline, even though the next tile can accumulate into a different TMEM buffer. Instead, tlx.tcgen05_commit asynchronously signals tmem_full upon MMA completion. With two or more TMEM buffers, the MMA warp then starts the next tile in another buffer. With one buffer, it waits on tmem_empty until the epilogue releases that buffer. Meanwhile, epilogue warps release each TMEM buffer once its last accumulator slice has been read into registers without waiting for the subsequent TMA stores. Cluster launch control (CLC) further reduces tile-boundary gaps by dynamically assigning pending tiles to available clusters. On 2-CTA FP16 1024×12800×1152, asynchronous commit reduced NCU-measured duration by 2.2% (#2008), with CLC scheduling contributing another 2.1% relative to its immediate baseline (#2251).
+Figure-2: Asynchronous TMEM hand-off and CLC scheduling
+Multi-CTA cooperation
+With NUM_CTAS=2, each CTA holds its own A rows, half of B, and its own accumulator, reducing B’s per-CTA SMEM footprint and TMA traffic. tlx.async_descriptor_load(..., two_ctas=True) routes both CTAs’ TMA completion to leader-side barriers. Only CTA 0 issues the cooperative cta_group::2 MMA through tlx.async_dot(..., two_ctas=True). Finally, tlx.tcgen05_commit(..., two_ctas=True) multicasts MMA completion notification to both CTAs, while both epilogues signal the leader’s tmem_empty barrier. The leader-only protocol eliminated per-K-step CTA synchronization, reducing dynamic instructions by 4.2% with approximately unchanged performance (#2291).
+Figure-3: Multi-CTA cooperation
+Deterministic Split-K for Under-Filled, Long-K Outputs
+In our workload, 38% of shapes have fewer 128×128 output tiles than SMs, most with K ≥ 100,000, leaving much of the GPU underutilized. Split-K partitions the K dimension into S ranges, creating S × num_mn_tiles independent work items that CLC schedules like ordinary output tiles. Each split writes its FP32 partial result to a separate workspace slab. A second kernel _reduce_k_kernel accumulates these partials in a fixed order and casts to the output dtype, ensuring run-to-run determinism without atomic reductions.
+# Simplified from _process_tile_epilogue_inner and _reduce_k_kernel
+split_id = tile_id // num_mn_tiles
+row_base = split_id * num_pid_m * BLOCK_SIZE_M
+# Store FP32 partial to the split's workspace slab
+# Reduction kernel: fixed accumulation order
+for s in range(SPLIT_K):
+acc += tl.load(workspace_ptr + base_offs + s * ROWS_PER_SPLIT * N, ...)
+tl.store(c_ptr + base_offs, acc.to(OUTPUT_DTYPE), ...)
+Configurations are heuristic picks from get_heuristic_config, computed on the CPU without launching kernels; the default space="full" a]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>ExecuTorch-TensorRT: PyTorch Robot Policies at NVIDIA TensorRT Speed</title>
+      <link>https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/</guid>
+      <pubDate>Tue, 24 Nov 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR With Torch-TensorRT 2.15 and ExecuTorch 1.6 you can compile a PyTorch model with TensorRT,&amp;hellip;</description>
+      <content:encoded><![CDATA[TL;DR
+With Torch-TensorRT 2.15 and ExecuTorch 1.6 you can compile a PyTorch model with TensorRT, save it as an ExecuTorch program, and run it from C++ or Python without loading torch. You stay in PyTorch the whole way, and whatever TensorRT can’t handle can still run on the GPU.
+On an NVIDIA Jetson Orin Nano it comes within 4% of the fastest TensorRT setup we measured, in both speed and memory. A 3.6-billion-parameter policy fits on the 8 GB board, where PyTorch eager mode runs out of memory.
+You compile with one pip install "torch_tensorrt[executorch]". To run, the robot needs only ExecuTorch and a small TensorRT backend, not PyTorch.
+We talked about this work at PyTorch Conference 2026: Deploying Robot Policies Across Many Targets with ExecuTorch.
+https://pytorch.org/wp-content/uploads/2026/11/et-trt.mp4
+GR00T 1.7 (3B) on a Jetson Orin Nano 8GB: about 200 ms per action chunk.
+Why is it hard to run a PyTorch model with TensorRT on a robot?
+A robot runs its models on its own computer, like NVIDIA Jetson AGX Thor or a custom board, and they have to finish on time. A policy, the model that decides what the robot does next, returns a short plan at a time, called an action chunk, say 50 actions. If the next chunk isn’t ready when the robot finishes the current one, the robot stops and waits. And everything shares the same memory: the CPU, the GPU, the cameras and every model. Offloading to a server adds a network round trip, which can easily take 100 ms, over a link the robot can’t always count on.
+On NVIDIA hardware the fastest way to run a model is TensorRT, NVIDIA’s inference compiler. Until now, getting a PyTorch model into TensorRT meant one of four things:
+Go through ONNX. We call this ONNX-TensorRT in the tables. Export the model to an ONNX file and build a TensorRT engine from it. It’s fast and well proven, but your model has to get through two converters you don’t own: PyTorch’s ONNX exporter and TensorRT’s ONNX parser. If either one doesn’t know an op, the build fails, and the usual way out is writing a TensorRT plugin in C++.
+Write it by hand. Rebuild the model layer by layer with TensorRT’s network definition API. tensorrtx does this for many popular models, and early TensorRT-LLM did it for language models. You get full control, but every new model is new work, and checking the result against PyTorch is on you.
+Use TensorRT Model Connect. NVIDIA’s TensorRT Model Connect, in public preview, builds TensorRT engines straight from supported Hugging Face checkpoints, with no ONNX step, and runs them from C++ without PyTorch. It covers the models on its supported list.
+Use Torch-TensorRT inside PyTorch. Torch-TensorRT converts PyTorch ops to TensorRT directly, no ONNX file involved. But what it normally produces, an ExportedProgram or an AOTInductor .pt2 package, needs libtorch to run. That’s more than 1 GB of libraries, and a process that loads it holds hundreds of MB that inference never uses.
+The ONNX route and the ExecuTorch route.
+Today we’re adding a new way: Torch-TensorRT 2.15 compiles the model with TensorRT and saves it as an ExecuTorch 1.6 program that runs without libtorch. It skips ONNX and captures the model with PyTorch’s own torch.export. If TensorRT can’t convert part of the model, preprocessing included, you can send that part to ExecuTorch’s CUDA backend, which runs it on the GPU in the same program on the same CUDA stream instead of failing the build. The TensorRT parts are ordinary TensorRT engines, so the model runs about as fast as it does when you call TensorRT directly.
+How it works
+ExecuTorch is PyTorch’s solution for running models on edge devices. You compile a model ahead of time into a program, and a small runtime runs it without libtorch, from C++ or Python. Hardware support comes from backends: besides TensorRT there are CUDA, Intel OpenVINO, Qualcomm QNN, Apple Core ML and MLX, Arm, Vulkan, and XNNPACK for CPUs. Torch-TensorRT could already save ExecuTorch programs with output_format="executorch". What’s new in Torch-TensorRT 2.15 and ExecuTorch 1.6 is that the workflow is production ready: one install, prebuilt C++ libraries, a Python runtime that doesn’t need PyTorch, and a few features for small boards. We call it ExecuTorch-TensorRT.
+Take a toy model that needs two backends:
+class Toy(torch.nn.Module):
+def forward(self, x):
+return torch.cos(torch.erfinv(torch.tanh(x)))
+The toy model, split across two backends.
+Capture and split. torch.export turns the model into a graph of PyTorch ops. TensorRT claims every part it can convert. It has no converter for erfinv, so the ExecuTorch CUDA backend takes that part instead. The compiler tells you which ops didn’t go to TensorRT, and why.
+Compile and pack. TensorRT builds an engine for each part it claimed, and the CUDA backend compiles its part with AOTInductor. The engines go into a .pte file, and the CUDA backend’s weights go into a .ptd data file next to it.
+Load and run. On the robot, the ExecuTorch runtime hands each part to its backend. Inputs, outputs and the tensors passed between the two backends can stay on the GPU, with no round trip through the CPU. If you set use_cuda_graphs=True, each engine’s GPU work is recorded once as a CUDA graph and replayed with a single launch, which makes every call cheaper.
+If your model has a custom op that neither TensorRT nor the CUDA backend can compile, you still don’t need a TensorRT plugin in C++. Write the op as a Triton kernel and register it with torch.library.triton_op. The CUDA backend compiles it into the program like any other part of the model, and the robot runs it without Triton or PyTorch installed. ExecuTorch’s own CUDA kernels for attention, mixture-of-experts layers and 4-bit matmuls are written this way.
+Getting started
+Install
+pip install "torch_tensorrt[executorch]"
+That gets you PyTorch, Torch-TensorRT, ExecuTorch and a small TensorRT backend for ExecuTorch. You need PyTorch only to compile. The compiled program runs without it; see Run, in Py]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Fast by Default: Compile-Time Heuristics for Helion Kernels</title>
+      <link>https://pytorch.org/blog/fast-by-default-compile-time-heuristics-for-helion-kernels/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/fast-by-default-compile-time-heuristics-for-helion-kernels/</guid>
+      <pubDate>Thu, 12 Nov 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR Helion now uses compile-time heuristics that analyze a kernel's IR and dataflow to pick&amp;hellip;</description>
+      <content:encoded><![CDATA[TL;DR
+Helion now uses compile-time heuristics that analyze a kernel’s IR and dataflow to pick fast settings without slow autotuning. It classifies the kernel as matmul, reduction, or pointwise and chooses block sizes, warps, and stages, giving near-autotuned speed for free.
+Introduction
+Helion, PyTorch’s domain-specific language (DSL) for performance portable machine learning kernels, relies heavily on autotuning for its performance. Autotuning time can be a major bottleneck: for example, a previous team tuning a single paged-attention kernel across 72 shapes spent 10 hours in Helion’s quick mode, and 25 at full effort. To address these issues, we’ve developed a set of heuristics that read a kernel’s IR and dataflow at compile time and emit a config directly, without any autotuning.
+We classify kernels into broad families based on the operations they contain – matmul, reduction, or pointwise – and apply a family-specific heuristic to each. These families are intentionally general: the matmul heuristic, for example, looks for any kernel containing a matmul operation such as hl.dot or torch.baddbmm, not just standard m-n-k matrix multiplications. These are designed to be generic and apply broadly to custom kernels that users may write.
+Highlights:
+Autotuner Heuristics. Our heuristics cover a large set of kernels, including GEMM, reductions, and even linear attention.
+Linear attention. Over 96 kernel-and-shape cells spanning nine linear-attention variants, the computed config beats the hand-written Triton in Flash Linear Attention (FLA) by 1.18x in the forward pass, and by 1.12x with backward included on H100. Overall the heuristic is 2.13x faster than Helion’s previous no-autotune default on H100.
+vLLM reduction kernels. Over 153 kernel-and-shape cells across six production kernels on H100, the computed config is 1.27x faster than vLLM’s own handwritten CUDA/C++ operators, and 2.2x faster than Helion’s previous default.
+The analysis itself is cheap. Compiling a kernel with the heuristics on versus off differs negligibly (tens of milliseconds), which is lost in the noise of Triton compilation.
+Our Approach: Decide the Config at Compile Time
+A single Helion kernel can lower into thousands of different Triton kernels. One definition covers block sizes, loop orders, indexing modes and pipelining strategies, but the autotuner has to choose which of those thousands to emit, by compiling and benchmarking many candidates. And this autotuning cost is per kernel and per shape, which multiplies the problem the more kernels, shapes, and hardware backends you want to support.
+We compute the config at compile time instead of searching for it at tuning time. We read the device IR and record structural facts about it: which axes are tiled, which block sizes are tunable, which tiles are live at which part of the kernel, etc. A heuristic reads those facts and emits a config.
+The point here is not to come up with a better config than the autotuner, which has the benefit of benchmarking potentially thousands of configs before selecting one. It is to add a point in the tradeoff space between performance and wait time.
+Our heuristics serve two purposes. A primary heuristic emits the default config used when autotuning is disabled. When autotuning is enabled, helper heuristics generate roughly 5–20 related or alternative configs that seed the autotuner. The goals are different: the default config should perform well on its own, while the seeds should give the autotuner several promising starting points to speed up autotuning. In this blog, we’ll touch on both, but focus on the primary heuristic that gets emitted with autotuning off.
+How the Heuristics Work
+A heuristic sets the values for various config knobs, which must be tuned carefully to achieve high performance and are normally picked by the autotuner. These include block sizes for each tiled axis, num_warps, num_stages, the L2 grouping, load eviction policies, and more.
+We pick a heuristic by scanning the device IR for the operations a kernel contains. Any matmul routes to the matmul heuristic regardless of what else is in the kernel; a reduction with no matmul routes to the reduction heuristic; everything else receives the pointwise heuristic. If a kernel’s extents are not all known at compile time, no heuristic fires and Helion falls back to the original default.
+Our heuristics all lean on the same underlying analysis, which estimates resource usage of the kernel. At any step of the kernel, the analysis determines: given a candidate set of block sizes, how many registers, shared memory, and — on Blackwell — how much tensor memory, one CTA needs at that moment.
+To do this, we run a liveness analysis on the compiler IR and walk each graph to find where every value is last used, and guess where it will be placed in memory. This is a hard problem: we are trying to predict what Triton will keep in registers, what it will stage through shared memory, what it will materialize at all rather than fuse away. Sometimes it is easier to predict (e.g., we assume the output of an hl.dot will be placed in TMEM on B200), but the estimate is approximate.
+Using this we can estimate things that matter for performance, such as:
+Occupancy: how many CTAs fit on an SM at once. Whichever space runs out first decides it, e.g., a CTA needing a tenth of the SM’s registers and a tenth of its shared memory, but six tenths of its tensor memory, gets one CTA per SM, since two CTAs would go over the tensor memory budget by 20% (0.6 x 2 = 1.2).
+Register pressure: Peak live registers spread over the threads we intend to launch tells us whether the assembler will be forced to spill.
+These considerations inform the selection of different config knobs. We’ll illustrate this for the matmul heuristic:
+block_size: If the launch produces fewer CTAs than the GPU has SMs, we shrink block size on a grid axis to produce more of them.
+num_stages: More stages hide more load latency, so we want as many]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Integrating SGLang into Spyre in Under a Week with AI</title>
+      <link>https://pytorch.org/blog/integrating-sglang-into-spyre-in-under-a-week-with-ai/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/integrating-sglang-into-spyre-in-under-a-week-with-ai/</guid>
+      <pubDate>Thu, 12 Nov 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR With help from AI coding agents, our two-person team integrated SGLang with IBM Spyre&amp;hellip;</description>      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Training a 1T-Parameter MoE on EU public infrastructure with PyTorch and TorchTitan</title>
+      <link>https://pytorch.org/blog/training-a-1t-parameter-moe-on-eu-public-infrastructure-with-pytorch-and-torchtitan/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/training-a-1t-parameter-moe-on-eu-public-infrastructure-with-pytorch-and-torchtitan/</guid>
+      <pubDate>Thu, 12 Nov 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR Scaling pretraining for a ~1-trillion-parameter Mixture-of-Experts (MoE) model on shared, public infrastructure was previously&amp;hellip;</description>      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>ExecuTorch WebGPU: PyTorch Models on the GPU, in the Browser</title>
+      <link>https://pytorch.org/blog/executorch-webgpu-pytorch-models-on-the-gpu-in-the-browser/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/executorch-webgpu-pytorch-models-on-the-gpu-in-the-browser/</guid>
+      <pubDate>Tue, 10 Nov 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR PyTorch models now run in the web browser on the GPU through ExecuTorch, with&amp;hellip;</description>      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Optimizing Muse Spark Open on TPU v7 with SGLang-TorchTPU</title>
+      <link>https://pytorch.org/blog/optimizing-muse-spark-open-on-tpu-v7-with-sglang-torchtpu/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/optimizing-muse-spark-open-on-tpu-v7-with-sglang-torchtpu/</guid>
+      <pubDate>Tue, 10 Nov 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR We serve Meta's Muse Spark Open, an 816B-parameter mixture-of-experts model, on a single TPU&amp;hellip;</description>      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>PyTorch 2.15 Release Blog</title>
+      <link>https://pytorch.org/blog/pytorch-2-15-release-blog/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/pytorch-2-15-release-blog/</guid>
+      <pubDate>Wed, 28 Oct 2026 08:00:00 +0800</pubDate>
+      <description>We are excited to announce the release of PyTorch® 2.15 (release notes)! The PyTorch 2.15&amp;hellip;</description>
+      <content:encoded><![CDATA[We are excited to announce the release of PyTorch® 2.15 (release notes)!
+The PyTorch 2.15 release features the following changes:
+Rewritten NCCL backend becomes the default, with a flight recorder that dumps on hangs and TORCH_DIST_USE_NCCL2=0 or nccl-legacy as rollback paths
+One-sided transports for torch.distributed, with a NIXL backend and CUDA-graph-capturable transfers
+FSDP2 and pipelining gain finer memory and communication control, with fp32 for precision-sensitive parameters, CUDA-graph-captured gradient accumulation, and gradient reduction overlapped with compute
+Faster 4-bit (NVFP4) LLM decoding on NVIDIA Blackwell GPUs through fewer, better-overlapped kernel launches in NVGEMM
+Apple Silicon gains FP8 and faster decode, with float8_e4m3fn and _scaled_mm, a new grouped_mm with a decode fast path (1.32–1.34x tokens/s on MoE decode), and public torch.mps.Stream APIs
+Broader platform support with FlyDSL kernels on AMD gfx950, Tensor Data Mover support for gfx1250 (MI450), ROCm 10.0 wheels, simpler SYCL kernel authoring and multi-GPU profiling on Intel GPUs, CUDA 13.2 as the default wheel with CUDA 13.4 alongside it, and torch.compile on Python 3.15
+This release is composed of 3,117 commits from 583 contributors since PyTorch 2.14. We want to sincerely thank our dedicated community for your contributions. As always, we encourage you to try these out and report any issues as we improve 2.15. More information about how to get started with the PyTorch 2-series can be found at our Getting Started page.
+Bring any questions you may have about PyTorch 2.15 to our Q&A webinar on Thursday, November 5, 2026, at 11 AM PT. Tristan Rice, Natalia Gimelshein, Huy Do, and Jane Xu (all Meta) will share an overview of the 2.15 release and answer community questions about PyTorch and the new capabilities in this release. Chris Gottbrath (Gottbrath Tech) will moderate. Register today.
+Throughout the 2.x series, PyTorch has been evolving from a research-first framework into a unified, hardware-agnostic platform for production training and inference at scale. PyTorch 2.13 landed FlexAttention on Apple Silicon, gave Inductor a CuTeDSL code path, and introduced torchcomms for large-cluster training. PyTorch 2.14 matured that path into NVGEMM, previewed the rewritten NCCL backend, and brought native linear algebra to Apple Silicon.
+PyTorch 2.15 builds on that work. The rewritten NCCL backend now backs every nccl process group, NVGEMM is tuned for low-precision decode, Apple Silicon adds FP8 and decode-specific kernels, AMD support extends to new compiler DSLs and (preview support) for next Instinct generation, and Intel GPUs gain a simpler kernel programming model and deeper profiling.
+Distributed Training
+The Rewritten NCCL Backend Becomes the Default
+When a model trains across many GPUs, those GPUs constantly exchange data through a communication backend, and on NVIDIA hardware that backend is NCCL. In PyTorch 2.15, every job that uses nccl runs on our rewritten backend by default.
+PyTorch 2.14 previewed our rewritten NCCL backend, ported from torchcomms, as the opt-in nccl2 backend. In 2.15 it is the default for every nccl process group, with TORCH_DIST_USE_NCCL2=0 and the nccl-legacy backend name as rollback paths. Communicators are now created eagerly with the process group, and reconfiguration can opt into a shrink/grow fast path (NCCL 2.29 or newer) so surviving ranks skip a full bootstrap. Reconfigure for fault tolerance is also enabled on ROCm with RCCL 2.30.7.
+To make the backend debuggable in production, a backend-agnostic flight recorder writes a post-mortem to disk when a collective hangs, and watchdog health is published to the debug server so a timeout on any rank triggers flight-recorder dumps from every rank. At cluster scale, a single stalled GPU can halt an entire training run, and finding the cause has often meant reproducing the failure by hand. The flight recorder captures what each rank was doing at the moment of the hang.
+API Unstable
+(PRs #192281, #192895, #199240, #198865 and #198339 by Tristan Rice, Meta; #194774 by Chinmay Kuchinad, AMD; #192233 and #199092 by Tushar Jain, Meta; #192075 by Atharva Kshirsagar, Red Hat)
+One-Sided Transports with a NIXL Backend
+torch.distributed gains a Python transport API for one-sided data movement, with NIXL as the first backend. Transports connect to a peer through a store, without needing a process group or collectives, and Transport.read_stream/write_stream enqueue transfers on a CUDA stream so they can be captured with torch.cuda.graph.
+API Unstable
+(PRs #195643, #197032, #198889 and #198918 by Tristan Rice, Meta)
+FSDP2 and Pipeline Parallelism: Memory and Communication Control
+FSDP2 now gives finer control over precision and capture. Precision-sensitive parameters, such as MoE router gates and norm weights, can stay in fp32 while the rest of the model trains in bf16, still with one all-gather per fully_shard (MixedPrecisionPolicy(param_dtype_override_fn=...)). A full gradient-accumulation step can now be captured in a single CUDA graph. Gradient precision can also be set per parameter. Gradients accumulate directly in .grad and follow each parameter’s grad_dtype, which changes the default behavior when reduce_dtype=None (see Deprecations and Backwards-Incompatible Changes).
+Pipeline parallelism now allocates receive buffers just before each receive instead of for every microbatch up front, and releases forward outputs once their sends complete. Schedules accept a max_outstanding_sends budget, and FSDP unshards are staggered across each rank’s startup bubble instead of all being issued at the start of a step. Each unique edge between pipeline-parallel ranks, as determined by the schedule, now gets a dedicated P2P communicator. FSDP reduce grads can now be overlapped with subsequent compute. These improvements make PyTorch pipelining cudagraphable, deterministic, with an optimized memory profile, and expose performance tuning knobs for minimi]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Optimizing Streaming Speech Recognition on Arm® Edge Devices with ExecuTorch</title>
+      <link>https://pytorch.org/blog/optimizing-streaming-speech-recognition-on-arm-edge-devices-with-executorch/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/optimizing-streaming-speech-recognition-on-arm-edge-devices-with-executorch/</guid>
+      <pubDate>Mon, 26 Oct 2026 08:00:00 +0800</pubDate>
+      <description>When you’re speaking to a device, you expect text to appear as you talk. That&amp;hellip;</description>
+      <content:encoded><![CDATA[When you’re speaking to a device, you expect text to appear as you talk. That makes streaming automatic speech recognition (ASR) a different challenge from batch transcription, where the model has the complete recording before it starts. Strong batch accuracy does not necessarily carry over into streaming. One cross-model ASR study illustrates this gap. Qwen3-ASR-1.7B achieved the best batch accuracy among the models tested, but its word error rate (WER) rose by 77% when evaluated with 2.4-second audio chunks.
+In that study’s cross-model streaming comparison (Table 5), NVIDIA® Nemotron™ Speech Streaming 0.6B had the lowest average streaming WER when operating over 560 ms audio chunks. The comparison makes a critical point: accuracy must be measured at the chunk cadence used in deployment.
+This case study takes the newer, multilingual Nemotron 3.5 from PyTorch to ExecuTorch and profiles its on-device execution on a Google Pixel 11. We ask how precision and chunk size change streaming quality, how much processing time the audio requires with one inference thread, where the workload spends its time, and which native kernels run. The goal is a practical way to evaluate accuracy and latency together.
+In this blog post, you will learn:
+How ExecuTorch connects PyTorch models to optimized Arm CPU kernels.
+Why streaming ASR needs its own quality evaluation, and how longer chunks improve final-transcript accuracy at the cost of higher latency.
+How Arm Scalable Matrix Extension 2 (SME2) reduces total ASR processing time with FP16 and INT8 quantization using per-channel weights (QC8W).
+How to combine model operator timings and native kernel samples to understand performance and identify remaining bottlenecks.
+How to choose chunk size and precision together to meet your accuracy and latency targets.
+From PyTorch model to CPU instructions
+ExecuTorch is PyTorch’s edge inference framework, with export tools and a lightweight runtime. The export process prepares the model for inference and produces a .pte file that the device runtime can load and execute.
+Supported operations are delegated to XNNPACK, a CPU inference library. On Android™, XNNPACK can select microkernels from Arm® KleidiAI™ software: small, optimized routines that perform the inner matrix calculations. Operators not delegated to XNNPACK run using ExecuTorch’s portable CPU kernels.
+Figure 1. From model export to CPU instructions.
+SME2 extends Arm’s instruction set to accelerate matrix calculations, including general matrix multiplication (GEMM). In the Arm C1 CPU cluster implementation with SME2, the matrix unit is shared by cores in the CPU cluster, and KleidiAI provides microkernels that use it for supported operations. Enabling SME2 in a build makes those paths available. However, native profiling is needed to show which kernels actually ran.
+What one streaming call contains
+Nemotron 3.5 is a multilingual streaming ASR model built around an RNN-T architecture with three parts:
+The encoder uses FastConformer attention and convolution layers to represent the audio.
+The predictor uses an LSTM to represent the history of emitted tokens.
+The joiner uses a small feedforward layer to combine the encoder’s audio representation with the predictor’s token-history representation and predict the next token. It can also produce a blank, which advances decoding to the next audio position.
+The frontend converts audio into log-mel feature vectors, producing one vector for every 10 ms. The encoder reduces the number of time positions by a factor of 8, so its output has one position for every 80 ms of audio. This creates a more compact sequence representing the same audio duration.
+Figure 2. From waveform windows to streaming encoder positions.
+Lookahead is the future context available within a chunk; chunk cadence is how often fresh audio is collected for a call. At lookahead 13, a call collects 1,120 ms of audio and produces 14 encoder positions. The predictor and joiner processes all 14 valid positions, accumulating their tokens into the transcript.
+Lookaheads 0, 3, and 6 give 80, 320, and 560 ms chunks. Longer chunks increase the wait for the first text and subsequent updates; preprocessing and inference add time after audio collection.
+Choose chunk size and precision together
+We measured transcription accuracy on the host using the ExecuTorch runtime with its XNNPACK CPU backend. We created a local streaming adapter that uses the Hugging Face Open ASR Leaderboard evaluation harness for dataset preparation, transcript normalization, and WER scoring.
+We evaluated FP32, FP16, and INT8 at four chunk sizes. The INT8 specification is QC8W which uses dynamic INT8 activations and per-channel INT8 weights for eligible linear operations, with FP32 outputs.
+Figure 3. Streaming WER versus chunk size across four corpora.
+Each point on the above figure covers 14,019 utterances from LibriSpeech Other (LS Other), AMI Cleaned, Earnings22, and VoxPopuli Cleaned AA datasets. WER divides total word errors by total reference words across all four corpora.
+Longer chunks improve final-transcript accuracy. From 80 to 1,120 ms, FP16 WER falls from 15.2% to 11.5%, and QC8W from 15.5% to 11.7%. FP16 essentially matches FP32, differing by less than 0.03 percentage points at every chunk size, so we exclude FP32 from further performance analysis. QC8W preserves strong accuracy, adding 0.21–0.31 percentage points of WER relative to FP32.
+These host WER results inform precision and lookahead choices. However, it does not measure how long it takes for text to appear on the device.
+Test the real-time budget on an edge device
+We processed a 24.9-second recording on a Google Pixel 11 smartphone device using 1,120 ms chunks and one inference thread pinned to a mid-core CPU. We chose the mid-core CPU as a representative target for a sustained streaming workload on the system. We tested two builds of ExecuTorch 1.3.1, toggling SME2 support on and off. Each build retained XNNPACK and Klei]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>TorchTitan Update: New SOTA Models, Performance at Scale, TitanRL</title>
+      <link>https://pytorch.org/blog/torchtitan-update-new-sota-models-performance-at-scale-titanrl/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/torchtitan-update-new-sota-models-performance-at-scale-titanrl/</guid>
+      <pubDate>Wed, 21 Oct 2026 08:00:00 +0800</pubDate>
+      <description>TorchTitan is a PyTorch-native platform for rapid experimentation and large-scale pre- and post-training of generative&amp;hellip;</description>
+      <content:encoded><![CDATA[TorchTitan is a PyTorch-native platform for rapid experimentation and large-scale pre- and post-training of generative AI models. It is designed as a minimal, clean-room implementation of PyTorch-native techniques, with flexible extension points for users’ needs. This has enabled TorchTitan to find widespread adoption across research and production in academia and industry.
+The TorchTitan team landed massive improvements in the past year, without losing its minimal, extensible ethos. Enhancements include support for SOTA models, dramatic improvements of out-the-box performance at scale, RL support and new communication features.
+TorchTitan is for everyone – easy to use, providing SOTA performance and allowing users to start small and scale up seamlessly. We will present all these new improvements in the following sections, and we look forward to your feedback!
+New model support
+SOTA model support is critical for the success of training frameworks, and TorchTitan aims to always provide the latest advancements when it comes to open-weights architecture. TorchTitan added PyTorch-native support for Muse Spark Open, Muse Glimmer, Qwen3-VL and Qwen3.5, Kimi K2.7, Kimi K3, and DeepSeek-V4. These were full training-stack integrations with support across TorchTitan’s 5D parallelism stack. This work also introduced a composable configuration system built around typed Python recipes, model-config transforms, and targeted component overrides. Users can change parallelization strategies, model components, or hardware-specific kernels without maintaining separate model forks. The same interfaces integrate optimized kernels from Attention Gym, including Gated DeltaNet, Kimi Delta Attention, and sparse-attention kernels, as well as opt-in Helion kernels such as fused RoPE, while remaining compatible with torch.compile.
+Each frontier model expands TorchTitan’s reusable toolkit, from multimodal data pipelines, sample packing, shared vision components, and Hugging Face checkpoint interoperability to composable 5D parallelism, declarative sharding, optimized Attention Gym and Helion kernels, and rigorous numerical validation. Developers can build on this foundation to bring newly released architectures to validated, scalable training faster, entirely in native PyTorch.
+TitanRL
+TorchTitan now does reinforcement learning! Many RL stacks keep separate training and inference implementations of the model. Architecture changes have to stay aligned across both, and when a run goes sideways it is hard to tell whether the culprit is your reward, your algorithm, or the two copies quietly disagreeing. TitanRL keeps the same model from pretraining, post-training to inside vLLM, so you can do your work in one codebase.
+Agentic RL at scale
+TitanRL supports what you need to train agentic workloads. Rollouts run asynchronously – training and generation each scale with multiple forms of parallelism.
+We tested it on several workloads, as seen below, demonstrating that it can perform stable training on MoEs and dense models, for hundreds of steps, on tasks that require long context, code execution, compaction, harness, self-play, etc.
+Figure 1: Train/Validation on SWE-Rebench easy, model Qwen3.5-35B-A3B base, 64K context, 40 GB300
+Figure 2: Train on Tmax 15k, Eval on terminal bench 2.1, model Qwen3.5-35B-A3B base, 128K context, 20 GB300
+Correctness and debugging
+TitanRL comes with strong correctness guarantees! Say you just enabled a new algorithm or kernel, launched a run, and the rewards differ from your baseline. Is that your change, or noise? Batch-invariant mode takes one source of noise off the table: in supported on-policy configurations, the trainer and generator produce bitwise identical log probabilities, so the gap between them is exactly zero at every step. A recent study with the TorchTitan team uses it to examine numerical mismatch in math and terminal-agent RL. This helps users focus on their research rather than infrastructure.
+Out-the-box Performance improvements
+TorchTitan shipped massive performance improvements for MoE models in the past year – around three focus areas: faster kernels for higher computer utilization, maximizing communication compute overlap, and fine grained control of memory.
+local_compile brings the benefits of native torch.compile without committing to full-graph or full-block tracing, allowing users to selectively optimize key regions while preserving numerics without maintaining custom kernels.
+For memory management, torch_remat offers a modern activation checkpointing API with fine-grained control over recomputed regions, avoiding CPU overhead and custom op wrapper requirements.
+For distributed compute and scaling, Dist-MoE provides fused communication-compute kernels for NVIDIA SM100+ GPUs with activation packing for dynamic tensors to remain fully CUDA-graphable. Meanwhile, a fully revamped pipeline parallel package provides CUDA-graphable, deterministic execution with user control knobs to maximize overlap when composing FSDP and pipeline parallelism.
+Finally, TorchTitan overrides enable clean integration of specialized model-specific kernels—such as fused MLA, fused SwiGLU, and fused Complex RoPE – without sacrificing the simplicity and maintainability of the code.
+DSV3 671B Results
+By composing all of the above performance features we evaluated the performance and numerics of Deepseek V3 671b+MTP1 module on the MLPerf training benchmark on our internal GB300 cluster scaling only the PP, DP and EP axes. The quantization scheme used is MXFP8.
+Results
+Run
+GPUs
+PP / VPP / DP / EP
+LBS / microbatches
+TPS/GPU
+Global TPS
+TFLOPs/GPU
+Peak HBM
+PP2-256
+256
+2 / 8 / 128 / 64
+120 / 120
+5,324.21
+1,362,998
+1,553.89
+243.86 GiB
+PP2-512
+512
+2 / 8 / 256 / 64
+60 / 60
+5,262.68
+2,694,493
+1,535.93
+224.65 GiB
+PP4-256
+256
+4 / 4 / 64 / 64
+240 / 240
+5,178.22
+1,325,624
+1,511.28
+238.08 GiB
+PP4-512
+512
+4 / 4 / 128 / 64
+120 / 120
+5,087.99
+2,605,049
+1,484.95
+221.14 GiB
+PP8-512
+512
+8 / 2 / 64 / 64
+240 / 240
+4,780]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Accelerating PyTorch on AMD GPUs with FlyDSL</title>
+      <link>https://pytorch.org/blog/accelerating-pytorch-on-amd-gpus-with-flydsl/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/accelerating-pytorch-on-amd-gpus-with-flydsl/</guid>
+      <pubDate>Wed, 21 Oct 2026 08:00:00 +0800</pubDate>
+      <description>PyTorch users on AMD MI350-series GPUs can now use FlyDSL through existing operator APIs for&amp;hellip;</description>
+      <content:encoded><![CDATA[PyTorch users on AMD MI350-series GPUs can now use FlyDSL through existing operator APIs for dense and grouped GEMM, fused multi-head attention (FMHA/Attention), MXFP8/MXFP4 scaled GEMM, RMSNorm, and TopK, without requiring applications to call custom kernels. The optional backend supports GEMMs through torch.compile, while eligible RMSNorm and TopK calls dispatch automatically in eager mode when it is available and enabled. Unsupported inputs retain existing PyTorch implementations. FlyDSL attention kernels ship as an additional backend in AOTriton, the library behind PyTorch’s ROCm F.scaled_dot_product_attention (SDPA), starting with the 0.14b series.
+Across the reported kernel-level operator suites, FlyDSL provides a 1.10x geometric-mean speedup for the 15-shape BF16 dense-GEMM suite over the faster of ATen and Triton at each shape, 1.58x and 1.68x geometric-mean speedups for MXFP8 and MXFP4, respectively, over ATen across 17 shapes per format, 1.20x geometric mean over Triton across all 24 grouped-GEMM cases, and 1.17x–3.66x over ATen across the 22 RMSNorm cases. For the 10 small-K TopK cases, the geometric mean is 4.82x over ATen with deterministic algorithms disabled. These gains are most relevant when the supported operations account for a significant share of model runtime. For attention, AOTriton 0.14.2b’s published gfx950 throughput ranges from 0.92x to 2.34x of 0.13b for forward and 0.93x to 2.47x for backward, across head dimensions and causal modes. In end-to-end vLLM A/B tests, whole-request speedup reaches 1.13x for BF16, 2.04x for MXFP8, and 3.01x for MXFP4, with the result depending on model and concurrency.
+Why FlyDSL as a PyTorch Backend
+GPU DSLs choose different abstraction levels. The block-tensor programming model in Triton lets authors describe program-level tiles while the compiler manages much of the thread, wave, and instruction mapping. FlyDSL makes those mappings explicit through layout algebra: kernel authors can partition tiles across blocks, waves, threads, and values; select tiled-copy and MFMA atoms; define LDS swizzles and staging; and place synchronization or compiler-scheduling boundaries. The two approaches are complementary. FlyDSL is useful for architecture-specific templates where data movement and instruction ownership are part of the algorithm.
+These controls appear directly in the kernels: HTI and staged LDS in Dense/MXFP GEMM, matched operand-scale lifetimes and scaled MFMA in MXFP, and persistent expert scheduling in Grouped GEMM. FlyDSL expresses them in Python and lowers them through MLIR while preserving explicit hardware mapping.
+Attention shows why this control matters. The FlyDSL attention kernels use a dual-wave software pipeline, which overlaps the softmax VALU work of one KV tile with the MFMA work of another. At the largest head dimensions, they also split the head dimension: in time through LDS, and across waves for the output accumulator. In FlyDSL, both schedules are written in the kernel itself, so they can be developed and tuned per architecture without changes to the compiler.
+PyTorch turns those specialized templates into an additive, measurable backend. Unsupported workloads retain existing implementations:
+Eager execution: eligible RMSNorm and TopK calls dispatch to FlyDSL when the optional runtime is installed and enabled; other calls retain ATen.
+torch.compile: TorchInductor filters eligible Dense, Grouped, and MXFP GEMM candidates, benchmarks FlyDSL beside ATen and Triton where supported, caches the winner for each workload, and runs the fastest measured kernel.
+Multi-head attention: PyTorch’s built-in operator F.scaled_dot_product_attention calls AOTriton, which now picks among FlyDSL, Triton, and AITER ASM kernels for each workload using its offline operator-tuning database.
+Figure 1. FlyDSL kernels reached through PyTorch APIs. Eager RMSNorm and TopK dispatch by input support; AOTriton selects a tuned SDPA implementation; and TorchInductor benchmarks eligible GEMM candidates.
+Supported Features
+Current support targets AMD MI350-series GPUs with the gfx950 architecture. The following features are available in PyTorch:
+Operation
+Mode
+PyTorch API
+Input dtype
+Layout / shape
+Output / options
+Dense GEMM
+Compile
+torch.mm
+FP16, BF16
+Static 2D; NN/NT/TN/TT
+Same dtype
+MXFP scaled GEMM
+Compile
+F.scaled_mm
+MXFP8, MXFP4
+Static 2D; A row-major, B column-major
+FP16/BF16; block scales
+Grouped GEMM
+Compile
+F.grouped_mm
+FP16, BF16
+Ragged 2D A; grouped 3D B
+Uneven/empty groups
+RMSNorm
+Eager
+F.rms_norm
+FP16, BF16, FP32
+Contiguous; 1-D norm shape
+Forward
+TopK
+Eager
+torch.topk
+FP32
+Contiguous; last dimension
+Largest, sorted; functional/out=
+Attention (via AOTriton)
+Eager, compile
+F.scaled_dot_product_attention
+FP16, BF16
+D innermost; head dim 32–512
+Forward and backward
+Dense GEMM’s four-layout support accepts row-major and column-major inputs, including eligible transpose views. In the layout names, the first letter describes A and the second describes B; N and T denote non-transposed and transposed input layouts. Grouped GEMM supports different row counts per group, allowing experts to process uneven token assignments. Its current input-layout requirements are separate from dense GEMM’s four-layout coverage. RMSNorm backward continues through PyTorch’s existing implementation.
+MXFP scaled GEMM accepts FP8 E4M3 or packed FP4 E2M1 operands, with one E8M0 scale per 32 values along the reduction dimension (BlockWise1x32). Applications supply the quantized operands and contiguous, unswizzled scale tensors. Both formats use FP32 accumulation and return FP16 or BF16; the current path requires K to be a multiple of 128. It supports an optional one-dimensional bias whose length is N and whose dtype matches the output; fast accumulation is not supported. Under torch.compile, Inductor’s layout constraint runs before backend selection and requires unit stride along K for A and B—row-major A and column-major B—while preserving compatible leading strid]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Introducing TorchTPU</title>
+      <link>https://pytorch.org/blog/introducing-torchtpu/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/introducing-torchtpu/</guid>
+      <pubDate>Tue, 20 Oct 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR TorchTPU is an open source collaboration between Google and Meta that introduces a native&amp;hellip;</description>
+      <content:encoded><![CDATA[TL;DR
+TorchTPU is an open source collaboration between Google and Meta that introduces a native and principled PyTorch backend for Google TPUs. It enables seamless out-of-the-box model execution and TPU migration while delivering industry-competitive inference and training performance through eager execution optimizations, torch.compile integration, and native hardware acceleration.
+Introducing TorchTPU
+Google TPUs have been used very successfully, both within and outside of Google, to train and deploy large ML models at massive scale. They are specifically designed for ML and, as such, they provide significant benefits in terms of performance, energy, and cost. While TPUs have been historically associated with the TensorFlow and the JAX ecosystems, we’re excited to introduce TorchTPU, a new effort started at Google in mid 2025, in collaboration with the PyTorch Team at Meta, to run PyTorch natively on TPUs.
+To program Google’s TPU at a level below the Python framework, developers utilize the XLA compiler stack. In 2020, Google introduced the first compiled version of PyTorch for TPU, PyTorch/XLA, based on Lazy Tensors. While foundational, this initial integration struggled to keep pace with the rapid, community-driven evolution of PyTorch. Crucially, PyTorch/XLA required intrusive source-code modifications to explicitly define compilable regions, suffered from severe compile-time latency, lacked support for PyTorch’s native imperative (“eager”) execution mode, and lagged in supporting emerging distributed computing primitives within the PyTorch ecosystem. In contrast with previous efforts such as PyTorch/XLA and TorchAX, which shoehorn PyTorch into JAX’s modus operandi, TorchTPU was built as a principled TPU backend for PyTorch: eager execution is a top priority, and existing PyTorch workloads run out of the box with trivial code changes (e.g., .to("cuda") → .to("tpu")).
+More specifically, as we started TorchTPU we deliberately formulated a set of principles to follow:
+PyTorch Citizenship:
+No JAX dependencies in the runtime;
+Solid eager mode;
+Torch.compile() based on Torch Dynamo (not Lazy Tensor) and with similar performance to JAX compile;
+Wide support for PyTorch distributed idioms (DDP, FSDP, DTensor, …) by providing TPU collectives at the lowest level in the PyTorch stack (e.g. Process Group API);
+Seamless integration into the PyTorch ecosystem;
+Community engagement.
+Focus on the User:
+Porting a workload to TPU should be as simple as changing model.to("cuda") to model.to("tpu"). (One cannot achieve peak TPU performance with that simple change, since a model’s shapes, sharding and ops may be skewed toward a GPU architecture; however, the model should run out of the box.)
+Provide user-friendly and actionable messages for runtime/compiler errors;
+Integrate with the tools and frameworks that the PyTorch community already uses (e.g., torch.profiler, DTensor, Ray).
+Improve the State of the Art:
+Build a solution that can compete with PyTorch on GPUs for large scale workloads;
+Introduce a JIT compilation approach for eager execution, with runtime optimizations that can bridge the performance gap between op-by-op execution and compiled execution;
+Improve the TPU programming stack by introducing bounded dynamism, by avoiding XLA recompilation due to shape changes, and by exploring dynamic TPU kernels that can be precompiled ahead of time.
+TorchTPU is in active development, it is used in production for both inference and training workloads for some of the largest Google Cloud customers, and can be found as an Open Source project in this GitHub repo. At the time of this writing, we have:
+Added support for both eager and compiled modes, including a new DeferAndFuse eager mode;
+Added support for ~450 Aten ops (skipping ops with structural or composite delegates), including forward and backward pass for all Core ATen ops required for the major deep learning architectures;
+Added ability to author custom kernels via JAX/Pallas and via Helion DSL;
+Validated built-in compatibility with Hugging Face’s Transformers v5, Diffusers, and Kernels libraries, with out-of-box execution on the 5,000 most downloaded Hugging Face models, including:
+LLMs: Qwen, DeepSeek, Gemma, LLama, Mistral, GPT, OPT, BLOOM, Falcon, StableML
+Audio/Speech: Whisper, Wav2Vec2, HuBERT, MMS
+Vision: DinoV2, SigLIP, CLIP, Swin Transformer, ConvNeXt, ViT, ResNet, DETR
+Text Encoders & Search: BERT, ALBERT & Electra, RoBERTa, DeBERTa, T5, MT5, Flan-T5
+Validated DTensor-based sharding;
+Validated multi-host inference (vLLM and SGLang) and fine-tuning / training workloads (TorchTitan), with Ray-based orchestration;
+Validated integration with vLLM, SGLang, TorchTitan, Ray, and TorchRec.
+In the remainder of this document we discuss key aspects of the TorchTPU architecture and some initial results.
+Architecture Deep Dive
+A TPU Primer
+Google TPUs are specialized ASICs designed specifically to perform the massive tensor operations that are the foundation of deep learning. From a HW architecture perspective, a TPU chip contains (depending on the generation):
+One or more TensorCores, each comprising one or more matrix-multiply units (MXUs), a vector unit (VPU), and a scalar unit (see this link). Based on the TPU generation, an MXU can include 256×256 multiply-accumulators, which are arranged as a systolic array.
+One or more SparseCores, which are specialized units for sparse operations (e.g., gather, scatter, embeddings) and for collectives. They can run in parallel with a TensorCore, enabling compute-compute and compute-communication overlaps.
+A large High Bandwidth Memory (HBM) – 288 GB at 8.6 TB/s in TPU 8i, which can be used to store ML data and share that with the CPU.
+Bidirectional Inter-Chip Interconnect (ICI) – 19.2 TBps in TPU 8t and 8i, allowing fast communication between TPU chips within user-configured TPU Slices, which are logical subgroups of a TPU Pod, comprising of a preconfigured number of TPU chips connected in a 3D torus (for TPU]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>From KTIR to SpyreCode: An MLIR Dataflow Backend for IBM Spyre</title>
+      <link>https://pytorch.org/blog/from-ktir-to-spyrecode-an-mlir-dataflow-backend-for-ibm-spyre/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/from-ktir-to-spyrecode-an-mlir-dataflow-backend-for-ibm-spyre/</guid>
+      <pubDate>Tue, 20 Oct 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR Torch-spyre’s Inductor decides how each kernel’s work is divided across Spyre’s cores and manages&amp;hellip;</description>
+      <content:encoded><![CDATA[TL;DR
+Torch-spyre’s Inductor decides how each kernel’s work is divided across Spyre’s cores and manages tensor residency between on-chip scratchpad and off-chip memory, and the backend compiler turns those decisions into something the hardware can actually run. The contract between them is represented using KTIR (Kernel Tile IR), an MLIR representation built on a data-parallel view of the accelerator, in which every compute tile can see every memory and a single logical tensor can live spread across several cores’ scratchpads. A new open-source Dataflow Scheduler consumes KTIR and turns each tile’s work into a dataflow pipeline: it splits the kernel into programs, starts from a simple load → compute → store pipeline, routes every transfer through the memory hierarchy given in an architecture description, and expands that pipeline into a nested, double-buffered, multi-instance schedule. The output of the scheduler is represented using DataflowIR, an MLIR intermediate representation that Spyre’s device-specific stages use to produce SpyreCode, a symbolic SpyreBinary plus a job plan that the Spyre runtime prepares once and launches many times, filling in tensor addresses and shapes at launch.
+This post is the middle chapter of three. Extending Inductor for the IBM Spyre Accelerator described how torch-spyre’s Inductor extensions settle layout, tiling, work division and scratchpad placement, and Building Spyre as a Native PyTorch Device described how the runtime launches a compiled artifact whose symbolic values are only filled in at the last moment. This post covers how the decisions Inductor makes actually become a program the runtime can launch.
+Where the backend compiler sits in the Spyre software stack
+Three ideas run through the design.
+The frontend decides the parallel decomposition, and the backend makes it run. KTIR is designed to carry the mapping Inductor has already chosen (which core computes what, over which data, out of which memory) so that the backend never has to rediscover it. The backend’s job is dataflow scheduling inside that mapping.
+Scheduling means building a pipeline. Spyre is a dataflow machine with decoupled access and execution, so loads, stores and compute run on separate engines communicating via FIFOs. The scheduler starts from the simplest legal pipeline and refines it one transformation at a time, and every one of those steps is a readable MLIR rewrite.
+The boundary is an IR, not a library call. KTIR, the scheduler’s ScheduleIR and DataflowIR are all ordinary MLIR built on upstream dialects (linalg, scf, arith, memref, tensor), and the scheduler and its dialects are open source under Apache-2.0. Device-specific lowering stages for code generation start at the DataflowIR boundary.
+KTIR: the contract between Inductor and the backend
+Why a new interface
+One of the key requirements for efficient backend scheduling is a contract between torch-spyre’s Inductor and the backend compiler with the capability and flexibility to capture the complete data-parallel view of the accelerator, in which every compute tile can see every memory and a single logical tensor can live spread across several cores’ scratchpads.
+KTIR (RFC 0682, implemented in torch-spyre/ktir-mlir-frontend) is a tile-based, block-structured IR built on open-source MLIR. Our goal was to make it expressive enough to capture data-parallel mappings from two quite different sources: Inductor on one side, and hand-written Spyre kernels in languages like Triton or Helion on the other.
+A data-parallel abstraction of the accelerator
+KTIR is written against a deliberately simple picture of the hardware: a set of cores, each with a compute engine and its own on-chip scratchpad, joined by an on-chip interconnect that also reaches one or more off-chip memories. The property that matters most is that every compute tile has a global view of every memory, which means its own scratchpad, every other core’s scratchpad, and device memory.
+Hardware abstraction of a multi-core accelerator embodied in KTIR (from RFC 0682)
+That picture matches Spyre’s shape closely: 32 cores on a ring, each with 2 MB of scratchpad, backed by off-chip device memory. Data moves between device memory and the scratchpads in sticks, fixed 128-byte chunks that hold 64 fp16 values. Intentionally, the picture leaves out details such as FIFOs, load/store units and decoupled execution engines. KTIR describes what each compute tile does and where its data lives, not how that data gets there, because working out how it gets there is exactly the scheduler’s job.
+KTIR is also compositional. Arithmetic, reductions and control flow come straight from upstream MLIR dialects (arith, math, linalg, scf, tensor, memref), and a dedicated dialect, ktdp, adds the two things those dialects can’t express: explicit memories and explicit accesses. A second, much smaller dialect, spyreop, covers Spyre’s own intrinsics. The core ktdp operations are:
+ktdp op
+What it expresses
+get_compute_tile_id
+Which compute tile this is; 1-D or multi-dimensional, over the grid attribute on the kernel
+construct_memory_view
+Interpret a region at some (possibly symbolic) address in a named memory space as a strided tensor; no allocation, no data movement
+construct_distributed_memory_view
+Compose several memory views, each covering part of a global coordinate space, into one logical tensor
+construct_access_tile
+A structured set of coordinates into a view: an integer set for the domain and an affine map for the traversal order, so tiles can be rectangular, strided, skewed or triangular
+construct_indirect_access_tile
+The same, with some dimensions indexed through another tensor, e.g. paged KV-cache gathers
+load / store
+The only data movement: consume an access tile and produce or write a data tile
+inter_tile_produce / inter_tile_reduce
+Communication between compute tiles, e.g. an all-reduce of partial sums
+Here is a complete kernel, an elementwise add over 96×64 fp16 tensors divided among 32]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>One Search, Two Layers: Compiler Controls Inside PyTorch Helion using NVIDIA CompileIQ</title>
+      <link>https://pytorch.org/blog/one-search-two-layers-compiler-controls-inside-pytorch-helion-using-nvidia-compileiq/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/one-search-two-layers-compiler-controls-inside-pytorch-helion-using-nvidia-compileiq/</guid>
+      <pubDate>Mon, 19 Oct 2026 08:00:00 +0800</pubDate>
+      <description>With Helion’s release last year, it aimed at enabling developers to write GPU kernels in&amp;hellip;</description>
+      <content:encoded><![CDATA[With Helion’s release last year, it aimed at enabling developers to write GPU kernels in PyTorch-native Python and let its powerful autotuner do the work that used to require hand-written Triton and abstract away hardware-specific implementation details. Helion’s autotuner explores thousands of kernel configurations and routinely lands within a few percent of expert-tuned code, and oftentimes exceeding it.
+The question that now needs to be answered is this: If a kernel has already been autotuned and optimized to the best of a developer’s ability, is there anything left?
+There is. It lives below the kernel, in the compiler.
+Every kernel autotuner in the ecosystem whether it is Helion’s, Triton’s, the one inside torch.compile, they all search the same thing: tile shapes, warp counts, pipeline stages, memory access strategy. All of those are decisions about what work each thread block does. Underneath them sits a second set of decisions about how that work becomes machine assembly instructions generated by ptxas, NVIDIA’s PTX assembler. Things like register allocation policy, fine-grained instruction scheduling, code-generation heuristics are left at their defaults for all kernels shipping today – not because the defaults are optimal, but because nothing was searching and optimizing them!
+Helion now enables this, and this post is about what that second compiler-specific space contains, why searching it jointly with the kernel configuration space shows further improvements on kernels that were already deemed to be optimal.
+The searching is done by NVIDIA’s CompileIQ, which optimizes ptxas controls the way an autotuner optimizes tile sizes and packages the result as a portable Advanced Control File (ACF). Most users won’t run that search themselves: CompileIQ publishes pre-tuned ACF catalogs that Helion’s autotuner can now evaluate alongside the kernel configurations it already explores.
+Starting off with highly-optimized kernels & optimizing the last-mile
+It matters a great deal what baseline one compares against. A “we made kernels faster” claim is easy if the starting point is a naive kernel, and close to meaningless for real-world workloads.
+The kernels we use here come from the pretuned_kernels/ in the Helion repository, roughly 27 kernels covering the shapes that show up in real model code: FP8 and NVFP4 quantization, RMSNorm variants, RoPE, grouped GEMM, causal depthwise convolution, Gated DeltaNet decode, and fused model regions like a Qwen3 decode layer.
+The important property to note here is that these are not autotuned on the fly. Each one ships with ahead-of-time heuristic files per architecture: _helion_aot_rms_norm_cuda_sm90.py for H100, _helion_aot_rms_norm_cuda_sm100.py for B200 etc. that Helion selects at runtime. The autotuning search already happened offline, and its result is baked in. When this program is run, the user gets tuned performance with no search cost.
+That is our baseline: a kernel whose configuration space has already been swept, on the hardware it’s running on, by the kernel authors and the Helion compiler developers. If there’s headroom below that, it’s real headroom and that’s the last-mile focus of this post.
+What Helion’s autotuner searches, and where it stops
+A Helion kernel is ordinary PyTorch with one new idea – tiles:
+import torch, helion, helion.language as hl
+@helion.kernel()
+def softmax(x: torch.Tensor) -> torch.Tensor:
+n, _m = x.size()
+out = torch.empty_like(x)
+for tile_n in hl.tile(n):
+out[tile_n, :] = torch.nn.functional.softmax(x[tile_n, :], dim=1)
+return out
+The user never says how big a tile is. That’s the point: hl.tile declares that the iteration space is tiled, and the autotuner decides the rest. A single kernel definition implicitly generates a search space of thousands of Triton configurations that span block_sizes, loop_orders, l2_grouping, num_warps, num_stages, indexing (pointer arithmetic vs. block pointers vs. TMA descriptors), pid_type, reduction_loops, and more. Helion lowers through TorchInductor to Triton, compiles each candidate, times it, and keeps the winner.
+Then the winning Triton kernel goes to ptxas, and everything from that point down happens at PTXAS’ default settings. The kernel autotuner’s search space is defined by what the kernel language can express, and no kernel language expresses “allocate registers differently”. This compiler control surface is a separate interface, exposed by ptxas itself starting from CUDA 13.3.
+It is imperative to mention that this exploration is genuinely hard. There are complex interactions between various compiler controls: a change to register allocation shifts occupancy, which changes whether a scheduling decision helps or hurts. The right setting is workload-specific, and there’s no universal answer to publish. And the payoff per unit of human effort is poor, which is exactly the profile of a problem one hands off to a search algorithm.
+The joint search: Helion Autotuner and PTXAS’ Advanced Controls
+Helion exposes the underlying compiler control space through two settings. Controls are packaged in an Advanced Control File (ACF, typically ending with .acf) which is a binary artifact applied at compile time, portable and versionable, that users can ship alongside their kernel.
+The first setting pins a known-good ACF as part of a config the user has already chosen:
+softmax_tuned = helion.kernel(
+config=helion.Config(
+advanced_controls_file="h100_example1.acf",
+block_sizes=[4],
+num_warps=8,
+num_stages=2,
+reduction_loops=[512],
+indexing=["pointer", "pointer", "tensor_descriptor",
+"tensor_descriptor", "pointer", "pointer"],
+),
+static_shapes=True,
+)(_softmax)
+The second is a more interesting case. It hands a list of ACFs to Helion’s own autotuner and lets them be searched as just another dimension, alongside tile sizes and warp counts:
+softmax_search = helion.kernel(
+autotune_search_acf=[
+"acfs/helion-booster-pack/candidate_03.acf",
+"acfs/helion-booster-pack/candidate_11.acf",
+"acfs/helion-bo]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Introducing TorchNeuron: Native PyTorch backend for AWS Trainium</title>
+      <link>https://pytorch.org/blog/introducing-torchneuron-native-pytorch-backend-for-aws-trainium/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/introducing-torchneuron-native-pytorch-backend-for-aws-trainium/</guid>
+      <pubDate>Mon, 19 Oct 2026 08:00:00 +0800</pubDate>
+      <description>Frontier models span language, video and audio, on architectures from dense and mixture-of-experts transformers to&amp;hellip;</description>
+      <content:encoded><![CDATA[Frontier models span language, video and audio, on architectures from dense and mixture-of-experts transformers to diffusion, state-space, world and structure-prediction models. PyTorch is where AI research happens, where the models are defined, and increasingly where production happens too. Researchers want to experiment and innovate, and customers want the performance AWS Trainium offers to enable them to achieve their performance and scale goals. The training and serving libraries are written against PyTorch’s own APIs, and new libraries and new versions ship continuously. Over the last several years, PyTorch made those APIs accelerator-agnostic, with official extension points for registering custom hardware.
+Today, to address the growing demand from the developers and research community on Trainium, we are excited to share an even simpler approach to program the chip as a standard PyTorch device, ahead of its open source launch at PyTorch Conference North America on Oct. 20. AWS Trainium is a portfolio of AI chips designed from the ground up for next generation cloud scale AI training and inference. We are announcing TorchNeuron, an open source native PyTorch backend for Trainium, so the model code, the libraries, and the tools you already use run on Trainium. This integration builds directly on the accelerator-agnostic extension points, including the PrivateUse1 device backend and torch.accelerator APIs, created by the PyTorch community.
+TorchNeuron supports eager execution for research and debugging including new adaptive eager mode with improved performance, torch.compile for production performance, and the Neuron Kernel Interface (NKI) for custom kernels, on Trainium2 and Trainium3. Also, with Neuron Explorer, performance engineers use the same torch.profiler to trace execution from framework to hardware, linking every event back to its source line to pinpoint bottlenecks and optimize efficiently. TorchNeuron will be released as open source under Apache 2.0 at github.com/aws-neuron/torch-neuronx, going live as public Beta on Oct. 20.
+“PyTorch’s vision is straightforward: developers should have a consistent experience across hardware platforms. Native support for AWS Trainium expands that choice, enabling researchers and engineers to experiment and iterate using the eager execution and distributed APIs they already know. Teams can take advantage of Trainium’s capabilities without reinventing their workflows or leaving the PyTorch ecosystem.” – Jana van Greunen, Director of PyTorch Engineering at Meta
+Getting started: Easy device switching
+Getting started is straightforward. Run your code on Trainium using the pointer: .to('neuron').
+# Run a training loop on Trainium
+model = MyModel().to('neuron') # the only change
+optimizer = torch.optim.AdamW(model.parameters())
+for batch in dataloader:
+optimizer.zero_grad()
+loss = criterion(model(batch), targets)
+loss.backward()
+optimizer.step()
+Modern code written against torch.accelerator, PyTorch’s recommended device-agnostic API, runs unmodified. A compiled model needs the Neuron backend named, once with torch.compiler.set_default_backend("neuron"), after which torch.compile(model) takes it, or per call as torch.compile(model, backend="neuron").
+# Run a compiled training loop on Trainium
+torch.compiler.set_default_backend("neuron") # call once, before any compile
+model = MyModel().to('neuron')
+model.compile() # no backend argument
+optimizer = torch.optim.AdamW(model.parameters())
+for batch in dataloader:
+optimizer.zero_grad()
+loss = criterion(model(batch), targets)
+loss.backward()
+optimizer.step()
+Capabilities
+TorchNeuron registers Trainium through PrivateUse1, PyTorch’s official extension point for custom hardware, so the standard APIs work as written: torch.nn, torch.tensor, torch.autocast, torch.distributed, and torch.profiler all operate on the neuron device. The two execution modes of PyTorch, eager and torch.compile work natively.
+High-level architecture diagram of TorchNeuron (details).
+Eager
+Eager runs operations immediately, so Python control flow, prints, and breakpoints all work with no compile or trace step. This is the mode for research and debugging. Eager mode dispatches operations individually. Executed directly, each operation compiles its own Neuron Executable File Format (NEFF) file, launches it on device, and moves its intermediates through HBM. We are also introducing adaptive eager mode (experimental), to reduce the launch cost and provide better opportunities to fuse operations to approach performance of compiled graph without a code change, while retaining the interactive experience.
+torch.compile
+torch.compile(model, backend="neuron") captures the model into a graph the Neuron compiler optimizes, and is the mode for stable, high-performance models moving to production. torch.compile can be used to optimize the whole or part of the model and works seamlessly with eager mode. FlexAttention is supported natively. TorchDynamo captures the model into an FX graph, AOTAutograd traces the backward graph ahead of time, the Neuron backend lowers the result, by way of Torch-MLIR, into StableHLO, and the Neuron compiler produces a NEFF file that executes on hardware.
+The Neuron inference stacks are built on the same torch.compile support in TorchNeuron. vLLM Neuron is a plugin to vLLM and serves LLMs; vLLM Omni Neuron is a plugin to vLLM Omni and serves diffusion models for image and video generation.
+Ops and dtypes
+Broad aten operator coverage for ops seen across text, multimodal and vision language, image and video generation and understanding, state space models, and world models. Models can use BF16, FP32, and FP16, with integer and boolean types, and torch.autocast and mixed precision code operate as written. TorchAO and FP8 are currently supported under private Beta and will be made generally available in the next release.
+Distributed APIs
+Distributed inference and training can use the standard PyTorch APIs and the high-le]]></content:encoded>
+      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Bringing Elastically Deterministic Data Loading to TorchTitan with Zephon</title>
+      <link>https://pytorch.org/blog/bringing-elastically-deterministic-data-loading-to-torchtitan-with-zephon/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/bringing-elastically-deterministic-data-loading-to-torchtitan-with-zephon/</guid>
+      <pubDate>Fri, 16 Oct 2026 08:00:00 +0800</pubDate>
+      <description>Why Zephon? The data that a model sees during training is one of the most&amp;hellip;</description>      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Muse Spark Is Now an Open-Weights Model</title>
+      <link>https://pytorch.org/blog/muse-spark-open/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/muse-spark-open/</guid>
+      <pubDate>Thu, 15 Oct 2026 08:00:00 +0800</pubDate>
+      <description>Today, Meta is releasing the weights for Muse Spark Open, the most capable US open-weights&amp;hellip;</description>      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Bringing ExecuTorch to Arm Cortex-M CPUs</title>
+      <link>https://pytorch.org/blog/bringing-executorch-to-arm-cortex-m-cpus/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/bringing-executorch-to-arm-cortex-m-cpus/</guid>
+      <pubDate>Thu, 15 Oct 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR Deploying PyTorch models on microcontrollers has historically required converting to other framework formats, maintaining&amp;hellip;</description>      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+    <item>
+      <title>Extending Inductor for the IBM Spyre Accelerator</title>
+      <link>https://pytorch.org/blog/extending-inductor-for-the-ibm-spyre-accelerator/</link>
+      <guid isPermaLink="true">https://pytorch.org/blog/extending-inductor-for-the-ibm-spyre-accelerator/</guid>
+      <pubDate>Tue, 13 Oct 2026 08:00:00 +0800</pubDate>
+      <description>TL;DR The PyTorch-based software stack for IBM's Spyre accelerator recently moved its torch.compile backend from&amp;hellip;</description>      <source>PyTorch 官网 Blog (pytorch.org)</source>
+    </item>
+  </channel>
+</rss>

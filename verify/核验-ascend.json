@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-ascend",
+  "interest": "华为昇腾社区:边缘AI/视觉AI芯片部署、智能视觉行业案例与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:44:23.174Z",
+  "done": true,
+  "sites": {
+    "ascend": {
+      "done": true,
+      "items": [
+        {
+          "title": "TransData消除算子性能优化案例总结",
+          "link": "https://www.hiascend.com/zh/developer/techArticles/20261203-2",
+          "label": "PASS",
+          "reason": "昇腾算子优化实践"
+        },
+        {
+          "title": "ms-swift+InternVL3-8B模型FA适配性能优化案例",
+          "link": "https://www.hiascend.com/zh/developer/techArticles/20261203-1",
+          "label": "PASS",
+          "reason": "昇腾多模态模型部署"
+        },
+        {
+          "title": "智能客服微调openPangu-7B提升意图识别精度",
+          "link": "https://www.hiascend.com/zh/developer/techArticles/20261127-20",
+          "label": "BLOCK",
+          "reason": "客服NLP场景，非视觉AI"
+        },
+        {
+          "title": "Qwen3.5-35B多模态场景 RL训练 reward精度优化实践",
+          "link": "https://www.hiascend.com/zh/developer/techArticles/20261127-17",
+          "label": "PASS",
+          "reason": "昇腾多模态训练实践"
+        },
+        {
+          "title": "openPangu基于昇腾950超节点低精推理实践",
+          "link": "https://www.hiascend.com/zh/activities/dynamic-news/20261126-1",
+          "label": "UNKNOWN",
+          "reason": "摘要为空，标题信息不足"
+        }
+      ]
+    }
+  }
+}

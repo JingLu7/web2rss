@@ -1,0 +1,34 @@
+{
+  "taskId": "测试-工业视觉",
+  "interest": "工业视觉:机器人视觉引导、3D视觉、缺陷检测、读码OCR的行业动态、落地案例与产品发布",
+  "exclude": "企业招聘、广告软文",
+  "model": "subagent",
+  "createdAt": "2026-12-08T02:47:04.563Z",
+  "done": true,
+  "sites": {
+    "hikrobotics": {
+      "done": true,
+      "items": [
+        { "title": "全阵容登陆德国VISION 2026！海康机器人以视觉创新连接全球智造", "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=91", "label": "PASS", "reason": "机器视觉展会新品，2D/3D视觉相关" },
+        { "title": "“眼脚手”全栈出征，海康机器人亮相2026东京国际物流综合展", "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=94", "label": "PASS", "reason": "机器视觉产品展示，行业展会动态" },
+        { "title": "具身智造，自有节拍丨海康机器人全链路回应汽车行业双重命题", "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=85", "label": "PASS", "reason": "机器视觉产品线汽车行业方案" }
+      ]
+    },
+    "siemens": {
+      "done": true,
+      "items": [
+        { "title": "Siemens’ Eigen Engineering Agent reaches next milestone with strong growth and expansion into new industries", "link": "https://press.siemens.com/global/en/pressrelease/siemens-eigen-engineering-agent-reaches-next-milestone-strong-growth-and-expansion-new", "label": "BLOCK", "reason": "AI工程代理商业化进展，非视觉主题" },
+        { "title": "Siemens brings agentic AI to process industry engineering", "link": "https://press.siemens.com/global/en/pressrelease/siemens-brings-agentic-ai-process-industry-engineering", "label": "BLOCK", "reason": "流程工业工程AI代理，与视觉无关" },
+        { "title": "Siemens advances its automation portfolio toward AI-powered, autonomous production", "link": "https://press.siemens.com/global/en/pressrelease/siemens-advances-its-automation-portfolio-toward-ai-powered-autonomous-production", "label": "BLOCK", "reason": "自主生产与工业AI，无视觉内容" }
+      ]
+    },
+    "ejohon": {
+      "done": true,
+      "items": [
+        { "title": "2026广东大视野多码同读设备哪家靠谱？专业方案解析", "link": "https://www.ejohon.com/news/html/?3454.html", "label": "PASS", "reason": "工业读码多码同读设备，读码相关" },
+        { "title": "【深度解析】工业读码设备自动化设备：核心原理与工业应用", "link": "https://www.ejohon.com/news/html/?3453.html", "label": "PASS", "reason": "工业读码设备原理与应用，读码相关" },
+        { "title": "2026年广东大视野多码同读设备供应商：英聚恒助力产线降本增效", "link": "https://www.ejohon.com/news/html/?3452.html", "label": "PASS", "reason": "读码设备供应商助力产线，读码相关" }
+      ]
+    }
+  }
+}

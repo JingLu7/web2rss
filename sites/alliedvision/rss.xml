@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>alliedvision - web2rss</title>
+    <link>https://www.alliedvision.com/</link>
+    <description>相机与成像:工业相机与成像传感器产品、视觉行业技术动态</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Sun, 06 Dec 2026 15:23:00 GMT</lastBuildDate>
+    <item>
+      <title>Now available: Allied Vision’s eVision Machine Vision Software Release 26.10.</title>
+      <link>https://www.alliedvision.com/en/company/news/view/now-available-allied-visions-evision-machine-vision-software-release-26-10</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/now-available-allied-visions-evision-machine-vision-software-release-26-10</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0800</pubDate>
+      <description>First Allied Vision branded release marks another step toward full integration of Euresys under the Allied Vision brand.</description>
+      <source>Allied Vision</source>
+    
+      <content:encoded><![CDATA[Company
+//
+News
+< All News
+Logo Allied Vision eVision Image Analysis Software Tools
+Screenshot eVision Studio
+Screenshot eVision Libraries
+Now available: Allied Vision’s eVision Machine Vision Software Release 26.10.
+11/18/2026 | Product News
+First Allied Vision branded release marks another step toward full integration of Euresys under the Allied Vision brand.
+With eVision 26.10 Allied Vision now releases the latest version of its machine vision software, including eVision Libraries, eVision Studio, and eVision Deep Learning Studio. Being part of the Allied Vision Ecosystem the software now comes in an Allied Vision branded design for the first time and thus marks a further step towards the full integration of Euresys under the Allied Vision brand.
+Formerly known as Euresys Open eVision, the software becomes an integral part of the Allied Vision portfolio, featuring a redesigned user interface, updated technical IDs, and new installation folder structures. The release strengthens Allied Vision’s commitment to providing a comprehensive machine vision ecosystem with a single point of contact for customers’ vision-related needs, from hardware to software.
+Enhanced libraries and improved usability
+eVision 26.10 introduces several improvements designed to simplify machine vision development and address specific customer requirements. EasyQRCode receives enhancements to improve QR code reading, while EasyBarCode adds support for additional barcode symbologies, including GS1 DataBar Stacked. The EasyImage library introduces line detection for applications such as surface inspection and scratch detection, as well as a hole-filling function for image processing and mask generation. Updated user and reference guides provide additional support for developers.
+More capabilities in eVision Studio
+The eVision Studio development environment gains new tools, including EasyOCR2 for optical character recognition, RTSP for accessing live video streams, Shape to Frame, and line detection. Improved tool and sample catalogs make it easier to explore available functions, test algorithms, and accelerate application development. All new features are accessible through eVision Studio, which is available free of charge, allowing users to evaluate the software’s capabilities in practical workflows.
+Technical overview: eVision 26.10
+Product: Allied Vision eVision 26.10
+New image-processing functions: Line detection and hole filling
+Code-reading improvements: Enhanced QR code reading and additional barcode symbologies
+New eVision Studio tools: EasyOCR2, RTSP, Shape to Frame, line detection, and more
+Evaluation and prototyping tool: eVision Studio, available free of charge
+Documentation: Updated user guide and reference guide
+Availability: Download from www.alliedvision.com
+eVision 26.10 installation packages are available for download from the Allied Vision website on www.alliedvision.com. Existing support services remain unchanged, with the additional benefit of access to the wider Allied Vision ecosystem.
+eVision – an innovative Machine Vision Software for your inspection application
+eVision is a set of hardware-independent image processing and analysis libraries for machine vision inspection applications. Our Machine Vision Software is compatible with any image source, including frame grabbers, GigE Vision, and USB3 Vision cameras.
+The general-purpose libraries cover applications such as image filtering and enhancement. The matching and measurement tools contain blob analysis, pattern matching, alignment and sub-pixel measurement functions. The text and code reading libraries include functions for optical character recognition and 1D / 2D barcode reading and grading. The 3D libraries include laser line extraction and calibration functions, point cloud processing and management functions, and 3D object extraction, alignment and inspection functions. The Deep Learning libraries are Convolutional Neural Network-based inspection libraries for image classification and segmentation.
+eVision contains a set of 64-bit libraries for C++, Python and .NET (C#, VB.NET, C++/CLI) under Windows (x86-64) and Linux (x86-64 and ARMv8-A). They are designed to be easy to learn and use, facilitating quick integration into your projects.
+Related Links
+eVision Libraries
+eVision Studio and eVision Deep Learning Studio
+Download eVision
+Downloads
+PR Allied Vision e Vision Release EN
+PR Allied Vision eVision Release DE]]></content:encoded></item>
+    <item>
+      <title>Allied Vision’s Alecs VSWIR Smart Camera receives inspect award 2026</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-visions-alecs-vswir-smart-camera-receives-inspect-award-2026</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-visions-alecs-vswir-smart-camera-receives-inspect-award-2026</guid>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0800</pubDate>
+      <description>Allied Vision’s Alecs VSWIR Smart Camera receives inspect award 2026</description>
+      <source>Allied Vision</source>
+    
+      <content:encoded><![CDATA[Company
+//
+News
+< All News
+Alecs VSWIR Smart Camera Brings Edge AI to Infrared Inspection
+Allied Vision’s Alecs VSWIR Smart Camera receives inspect award 2026
+10/20/2026 | Product News
+Stuttgart/Stadtroda, October 20, 2026 – Allied Vision’s Alecs VSWIR smart camera was honored with the inspect award 2026 in the “Artificial Intelligence” category at VISION Stuttgart. The award ceremony took place on Tuesday, October 6, at the Wiley-VCH GmbH booth in Hall 10, Booth A02. The trophy was personally presented by David Löh, editor-in-chief of the trade journals inspect and PhotonicsViews. Thanh Luu, Business Development Manager at Allied Vision, accepted the award for third place on behalf of the company.
+Award for Innovative Image Processing
+Each year, the editorial team of the inspect magazine presents the inspect award to recognize innovative products and solutions in the fields of industrial image processing and optical metrology. The award thus underscores the technological innovation of the Alecs VSWIR and their practical added value for industrial image processing applications.
+The winners of the inspect award were selected through a two-stage selection process. First, an independent panel of experts nominated outstanding products and solutions. Readers and users then had the opportunity to vote for their favorites in an online poll. In the “Artificial Intelligence” category, Alecs VSWIR ranked 3rd out of a total of ten nominated products.
+“We are very pleased to receive this award. It confirms that our combination of SWIR imaging, edge processing, and an open smart camera platform delivers tangible added value for industrial machine vision applications,” says Thanh Luu, Business Development Manager at Allied Vision.
+Alecs VSWIR Smart Camera Brings Edge AI to Infrared Inspection
+With the release of Alecs VSWIR, the smart camera is available with Sony’s SenSWIR Sensor technology with a spectral range of 400 – 1700 nm. By integrating Sony’s full SenSWIR sensor family with NVIDIA Jetson Orin processing in a rugged IP67 housing, Allied Vision delivers edge-based VSWIR intelligence in a single industrial device for the first time.
+The Alecs VSWIR Smart Camera eliminates system complexity and removes the traditional need for a separate VSWIR camera and an external industrial PC with a costly GPU. The smart VSWIR camera is built to meet demanding requirements for space constraints, ruggedness, real-time decision-making, and reliable VSWIR performance across variable lighting and environmental conditions.
+Together with the cameras Allied Vision is offering a comprehensive set of compatible accessories, such as Allied Vision SWIR C-Mount lenses, a lens tube with an advanced coating for improved transmission of the entire wavelength range of IMX99X sensors, I/O and power cables. Moreover, Alecs includes a 30-day trial license for all eVision Libraries, including deep learning functionality. Customers can test and design their application for free in eVision Studio. They can then copy the code into Alecs and run the application free of charge for one month before purchasing only the specific eVision library licences they need.
+Related Links
+Alecs VSWIR Smart Camera
+Downloads
+Alecs VSWIR Smart Camera
+PM_AlliedVision_inspectAward2026-DE
+PM_AlliedVision_inspectAward2026-EN]]></content:encoded></item>
+    <item>
+      <title>Allied Vision extends its 100GigE Machine Vision Ecosystem</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-extends-its-100gige-machine-vision-ecosystem</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-extends-its-100gige-machine-vision-ecosystem</guid>
+      <pubDate>Tue, 06 Oct 2026 00:00:00 +0800</pubDate>
+      <description>New high-resolution HR 100GigE cameras with RDMA and a compact housing</description>
+      <source>Allied Vision</source>
+    
+      <content:encoded><![CDATA[Company
+//
+News
+< All News
+HR 100 GigE Camera
+Allied Vision extends its 100GigE Machine Vision Ecosystem
+10/06/2026 | Product News
+New high-resolution HR 100GigE cameras with RDMA and a compact housing
+Allied Vision is extending its 100GigE product portfolio with the HR 100GigE Series, a new generation of high-resolution, high-speed cameras designed for demanding machine vision applications. The cameras will be showcased to the public at VISION Stuttgart, from October 6 -8, 2026, at Allied Vision’s booth in hall 10 booth 10F30.
+Combining Sony Pregius S global-shutter CMOS sensors with 100GigE connectivity and RDMA streaming, the cameras deliver high-resolution images at frame rates of up to 225 fps. The series is engineered to help manufacturers increase inspection throughput while maintaining image detail, accuracy and reliable data transfer.
+High resolution meets extreme speed
+The HR 100GigE Series addresses the growing demand for faster inspection without sacrificing image quality. Depending on the model, the cameras provide resolutions up to 104.9 megapixels and frame rates up to 225 fps. Reliable RDMA streaming transfers image data directly into application memory, reducing CPU load and latency while supporting consistent throughput for data-intensive vision and AI processing.
+An advanced thermal design supports operation from -10°C to +60°C while maintaining full 100GigE data streams. The compact 93 × 62 × 62 mm housing combines high-performance imaging with flexible system integration and a small form factor.
+The QSFP28 interface provides high-bandwidth fiber connectivity and supports cable runs of up to 10 km, enabling flexible camera placement and system architectures. Allied Vision also offers a compatible 100GigE network interface card for an integrated camera-to-host solution.
+Built for data-intensive vision applications
+The HR 100GigE Series is suited to semiconductor and electronics inspection, medical imaging, automotive inspection, metrology, and sports and entertainment applications. In 2D and 3D AOI, high resolution combined with high frame rates can support faster inspection cycles while retaining fine detail. For laser triangulation, the combination of resolution, speed and stable data transfer supports precise 3D measurement. Particle Image Velocimetry benefits from rapid image acquisition for analyzing fast-moving flows, while slow-motion capture applications can exploit high frame rates to record rapid events in detail.
+Models at a glance
+Model
+HR927
+HR928
+HR929
+Sensor
+Sony IMX927
+Sony IMX928
+Sony IMX929
+Shutter type
+Global shutter
+Global shutter
+Global shutter
+Resolution
+10,240 × 10,240 pixels 104.9 MP
+8,256 × 8,256 pixels
+68.2 MP
+8,200 × 6,152 pixels
+50.4 MP
+Frame Rates
+Up to 112 fps
+Up to 138 fps
+Up to 225 fps
+Interface
+100GigE via QSFP28
+100GigE via QSFP28
+100GigE via QSFP28
+Size
+93 × 62 × 62 mm closed housing
+93 × 62 × 62 mm closed housing
+93 × 62 × 62 mm closed housing
+Allied Vision's 100GigE Ecosystem – the power of high bandwidth
+100GigE Vision is rapidly becoming the new standard for high-end machine vision driven by higher sensor resolutions, faster frame rates, and multi-camera systems that push beyond 10/25GigE limits. No trade-off between high speed with smaller ROI, lower resolution, or compromises in exposure and high resolution providing high image quality anymore. Allied Vision is responding to developments in the sensor market and the trend toward ever-increasing bandwidth by continuing to expand a wide-ranging ecosystem of image processing technologies. As one of the first image processing experts, Allied Vision has developed a comprehensive, compatible 100 GigE product portfolio: ranging from high-resolution cameras with a 100 GigE interface (FXO 100GigE and HR 100GigE) to accessories such as transceivers and cables, all the way to the corresponding network interface card.
+Related Links
+HR 100 GigE Cameras
+Downloads
+HR 100 GigE Cameras
+PR Allied Vision extends 100GigE Ecosystem
+PR Allied Vision erweitert 100GigE Ökosystem]]></content:encoded></item>
+    <item>
+      <title>Allied Vision unveils Camtastic G1 at VISION Stuttgart 2026</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-unveils-camtastic-g1-at-vision-stuttgart-2026</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-unveils-camtastic-g1-at-vision-stuttgart-2026</guid>
+      <pubDate>Tue, 06 Oct 2026 00:00:00 +0800</pubDate>
+      <description>New sugarcube-format GigE cameras combining uncompromised image quality, advanced cooling and integration simplicity</description>
+      <source>Allied Vision</source>
+    
+      <content:encoded><![CDATA[Company
+//
+News
+< All News
+GigE Vision Camera Camtastic G1
+Allied Vision unveils Camtastic G1 at VISION Stuttgart 2026
+10/06/2026 | Product News
+New sugarcube-format GigE cameras combining uncompromised image quality, advanced cooling and integration simplicity
+At VISION Stuttgart from October 6 – 8, 2026, Allied Vision introduces the new Camtastic G1 camera series, a future-proof camera platform for more precision and reliability in image acquisition and processing. Available as a compact GigE solution, the new cameras combine high-resolution image acquisition, reliable performance and simplified integration, designed for customers seeking more performance, lower heat output and reduced system complexity.
+Reliability and precision in sugarcube format
+The Camtastic G1 cameras are built on a completely new, state-of-the-art GigE Vision platform, which enables seamless integration into established GigE ecosystems. They deliver higher resolution at high frame rates to support precise and reliable image analysis. The cameras utilize a new FPGA platform that has been designed for supply-chain resilience and cost efficiency. Advanced electronics and a specialized housing are carefully designed for temperature management to ensure uncompromised image quality at low noise.
+As part of a complete Allied Vision ecosystem, the cameras are fully compatible with Allied Visions newly released C-Mount lenses and GigE interface cards. This comprehensive support reduces integration effort, accelerates prototyping, and shortens the path from first image to production.
+Designed for automation, logistics, robotics and medical vision
+The Camtastic G1 Camera is designed to deliver reliable results in demanding applications, helping manufacturers accelerate integration, improve inspection quality and reduce system downtime:
+In factory automation, the Camtastic G1 supports continuous processes and helps reduce downtime through its vibration-resistant construction, reliable image analysis, and precise inspection capabilities.
+In logistics, the camera enables fast-moving inspection and identification tasks by utilizing its high-resolution imaging, frame buffering technology, and flexible triggering options.
+For robotics, the Camtastic G1's compact dimensions, low thermal output, and multiple I/O options allow for easy integration into space-constrained systems and reliable connections to peripheral devices.
+In various other applications, the camera meets the requirements of demanding imaging environments by providing precise image acquisition, reliable operation, and controlled thermal behavior.
+Models at a glance
+Model
+Camtastic G1-i565
+Camtastic G1-i566
+Camtastic G1-i568
+Sensor
+Sony IMX565
+Sony IMX566
+Sony IMX568
+Shutter type
+Global shutter
+Global shutter
+Global shutter
+Resolution
+4096 × 3000;
+12.28 MP
+2840 × 2840;
+8.06 MP
+2448 × 2048;
+5.01 MP
+Frame Rates
+9 fps
+14 fps
+23 fps
+Interface
+1 GigE
+1 GigE
+1 GigE
+Chroma
+Mono/Color
+Mono/Color
+Mono/Color
+Camtastic - The foundation for what comes next
+Camtastic G1 is more than a new camera. It is the starting point for a complete new camera platform. The new platform will cover all relevant and new sensors that are coming to market. The next step will be a CXP-12 interface allowing higher bandwidth transmission and complex imaging systems.
+Downloads
+Flyer Camtastic Camera Platform
+Camtastic G1 Camera
+PR Allied Vision unveils Camtatsic at Vision 2026
+PR Allied Vision präsentiert Camtastic auf der Vision 2026]]></content:encoded></item>
+    <item>
+      <title>Allied Vision at VISION Stuttgart: One Partner. One Ecosystem.</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-at-vision-stuttgart-one-partner-one-ecosystem</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-at-vision-stuttgart-one-partner-one-ecosystem</guid>
+      <pubDate>Tue, 29 Sep 2026 00:00:00 +0800</pubDate>
+      <description>Allied Vision presents Machine Vision Technologies for Seamless Integration</description>
+      <source>Allied Vision</source>
+    
+      <content:encoded><![CDATA[Company
+//
+News
+< All News
+One Partner. One Ecosystem.
+Visit us at VISION Stuttgart Oct. 6 - 8, 2026, Booth 10F30
+Allied Vision at VISION Stuttgart: One Partner. One Ecosystem.
+09/29/2026 | Corporate News
+Allied Vision presents Machine Vision Technologies for Seamless Integration
+Stadtroda, Germany — September 29, 2026 – Allied Vision will showcase its unified machine vision ecosystem at VISION Stuttgart from October 6 to 8, 2026, in Hall 10, Booth 10F30. The shown product portfolio ranges from line scan, area scan, and smart cameras to lenses and frame grabbers, and from image processing libraries to IP cores – designed to work together from the start across the entire machine vision workflow.
+“Building a robust machine vision solution is becoming more and more complex because multiple technologies must work together flawlessly. We address this by unifying machine vision technologies into one seamlessly integrated system designed to work together,” said Robert Franz. “Our integrated ecosystem powers real-world applications and adapts to diverse industrial needs without sacrificing connectivity.”
+To make the visitor experience the seamless integration Allied Vision has structured the booth into dedicated experience zones featuring cutting-edge demos.
+Experience Seamless Integration
+In the Semicon and Electronics zone, two demos show a combination of Allied Vision FXO cameras and Coaxlink frame grabbers. For example, an AOI PCB inspection demo highlights the most compact and efficient four-channel CXP-12 camera setup using the high-resolution fxo cameras alongside a Coaxlink Octo CXP-12 framegrabber and eVision software. This setup delivers large data rates in tight spaces. Additionally, a wafer inspection line scan demo compares the allPIXA evo 32k and 16k line scan cameras featuring Corona II Combined tube light.
+The Drone Zone showcases the broad sensor portfolio suitable for various drone applications. SAM-DIMENSION’s SAM-CAM AI on board a drone uses Allied Vision’s Alvium CSI-2 cameras to save processing power through pre-processed images via the CSI-2 interface. A battery-powered FPV drone with a SWIR camera featuring quantum dot sensor technology demonstrates the advantages of SWIR sensitivity: seeing through fog.
+Allied Vision is also showcasing a custom-designed autonomous surface vessel setup featuring a multi-camera system that delivers a 360° panoramic view. Engineered for critical maritime missions, the solution integrates hardware components (Alvium CSI-2 cameras) with software components (Multi MIPI to GigE Vision 3.0 Converter) from Allied Vision. This configuration allows to realize surround view with a single application.
+With the new Alecs VSWIR Allied Vision delivers edge-based VSWIR intelligence in a single industrial device for the first time. In the Smart Cam Experience Zone the camera is used for a code reading application. A packaging inspection demo is showing two different software approaches enabling AI with a smart camera: Alecs integrates image acquisition, edge processing, and open vision software in one smart camera. Gocator 2D combines 2D sensing with integrated GoPxL vision tools for AI-based inspection.
+Product Highlights
+At VISION 2026 Allied Vision is launching a new camera platform. Engineered for reliability and precision in a sugarcube format housing with advanced heat cooling, the cameras provide exceptional image quality, delivering increased resolution at higher frame rates. The first GigE Vision models ensure seamless integration and rapid design-in within Allied Vision’s comprehensive GigE ecosystem, including compatible lenses and NICs (Network Interface Cards). And this is just the first step of a new era -there is more to come.
+100GigE Vision is rapidly becoming the new standard for high-end machine vision driven by higher sensor resolutions, faster frame rates, and multi-camera systems. As one of the first image processing experts, Allied Vision has developed a comprehensive, compatible 100 GigE product portfolio: ranging from high-resolution cameras with a 100 GigE interface (FXO 100GigE and HR 100GigE) to accessories such as transceivers and cables, all the way to the corresponding network interface card - on display at the booth in an high-resolution wafer inspection demo.
+Industrial VISION Days
+Allied Vision experts will present key topics at the Industrial VISION Days in hall 8, booth C70. These sessions provide deep technical insights into the latest advancements in camera and processor technologies.
+Tuesday, Oct. 6, 2026, 9:20 am:
+From Photons to Decisions in Milliseconds: The High-Speed Vision Pipeline
+Tobias Barl, Product Manager Industrial Cameras
+Wednesday , Oct. 7, 2026, 12:20 pm:
+Open Smart Cameras: Software Openness and Integration with Alecs
+Vincent Krull, Product Manager Smart Cameras
+Thursday, Oct. 8, 2026, 1:20 pm:
+32k Line Scan Imaging for High-throughput Semiconductor Inspection
+Maximilian Klammer, Director R&D
+Allied Vision @ VISION Stuttgart
+The Allied Vision Team looks forward to welcoming visitors and answering questions at the Allied Vision booth Hall 10, Booth# 10F30.
+Downloads
+Allied Vision Ecosystem
+Vision Show Logo
+PR Allied Vision - VISION Show Stuttgart_EN.docx
+PR Allied Vision - VISION Show Stuttgart_DE.docx]]></content:encoded></item>
+    <item>
+      <title>Allied Vision Smart Cam Alecs now with VSWIR sensitivity</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-smart-cam-alecs-now-with-vswir-sensitivity</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-smart-cam-alecs-now-with-vswir-sensitivity</guid>
+      <pubDate>Tue, 15 Sep 2026 00:00:00 +0800</pubDate>
+      <description>Alecs VSWIR Smart Camera Brings Edge AI to Infrared Inspection</description>
+      <source>Allied Vision</source>
+    
+      <content:encoded><![CDATA[Company
+//
+News
+< All News
+Open Smart Camera Alecs VSWIR
+Allied Vision Smart Cam Alecs now with VSWIR sensitivity
+09/15/2026 | Product News
+Alecs VSWIR Smart Camera Brings Edge AI to Infrared Inspection
+Allied Vision adds VSWIR imaging capabilities to the Alecs smart camera series. With the release of Alecs VSWIR, the smart camera is available with Sony’s SenSWIR Sensor technology with a spectral range of 400 – 1700 nm. By integrating Sony’s full SenSWIR sensor family with NVIDIA Jetson Orin processing in a rugged IP67 housing, Allied Vision delivers edge-based VSWIR intelligence in a single industrial device for the first time.
+Flexible Resolution, Real-Time Edge AI
+The Alecs VSWIR Smart Camera eliminates system complexity and removes the traditional need for a separate VSWIR camera and an external industrial PC with a costly GPU. The smart VSWIR camera is built to meet demanding requirements for space constraints, ruggedness, real-time decision-making, and reliable VSWIR performance across variable lighting and environmental conditions. Alecs VSWIR supports the full Sony SenSWIR suite, offering four sensor options (IMX990, IMX991, IMX992, IMX993) spanning 0.3MP to 5.3MP for scalable performance and cost optimization.
+Onboard NVIDIA Jetson Orin NX 16GB delivers real-time inference and deterministic processing without an external PC, helping teams reduce total system cost and simplify validation. The rugged IP67-rated enclosure is vibration-resistant and supports extended operating temperatures from -20°C to +55°C (housing), enabling dependable deployment directly on machinery in dusty, wet, or washdown-adjacent environments.
+Spectral insights and harsh environments
+The Alecs VSWIR Smart Camera is designed to deliver reliable results in demanding, high-throughput environments, where both spectral insight and real-time decision-making matter:
+Inline quality control and sorting, including plastics recycling material sorting, where VSWIR sensitivity helps reveal hidden defects or sub-surface features and on-device AI enables autonomous decisions at line speed.
+Precision agriculture and food processing, such as detecting moisture levels, fruit bruising, or crop disease signals, where the camera’s IP67 ruggedness, extended temperature range, and embedded computer support reliable operation on automated sorting lines or harvesting machinery in harsh, dusty, or wet conditions.
+At a glance: Alecs VSWIR
+Model
+Alecs G1-030-VSWIR NX16
+Alecs G1-130-VSWIR NX16
+Alecs G1-320-VSWIR NX16
+Alecs G1-530-VSWIR NX16
+Sensor
+Sony IMX991
+Sony IMX990
+Sony IMX993
+Sony IMX992
+Shutter type
+Global shutter
+Global shutter
+Global shutter
+Global shutter
+Resolution
+0.3 MP
+1.3 MP
+3.2 MP
+5.3 MP
+Frame Rates
+249 fps
+130 fps
+131 fps
+84 fps
+NVIDIA Jetson Orin SoM
+NX 16GB
+NX 16GB
+NX 16GB
+NX 16GB
+Operating temperature (housing)
+-20 °C to 55 °C
+-20 °C to 55 °C
+-20 °C to 55 °C
+-20 °C to 55 °C
+More than just a camera
+Together with the cameras Allied Vision is offering a comprehensive set of compatible accessories, such as Allied Vision SWIR C-Mount lenses, a lens tube with an advanced coating for improved transmission of the entire wavelength range of IMX99X sensors, I/O and power cables. Moreover, Alecs includes a 30-day trial license for all eVision Libraries, including deep learning functionality. Customers can test and design their application for free in eVision Studio. They can then copy the code into Alecs and run the application free of charge for one month before purchasing only the specific eVision library licences they need.
+From Imaging Technology to Solutions
+Allied Vision’s extensive product portfolio is designed to meet the diverse needs of industry professionals across sectors such as automation, robotics, electronics inspection, and more.
+“We aim to provide tailored, integrated solutions that empower our customers with the best technology for their specific applications,” said Robert Franz. “Whether they need a single component or a complete system, Allied Vision is the trusted partner to address their challenges with innovative and reliable imaging technologies.”
+Related Links
+Open Smart Camera Alecs
+Downloads
+Alecs VSWIR
+PR Allied Vision Alecs VSWIR Release (EN)
+PR Allied Vision Alecs VSWIR Release (DE)]]></content:encoded></item>
+    <item>
+      <title>New: Allied Vision’s 10GigE high-speed-video recording camera in a new design</title>
+      <link>https://www.alliedvision.com/en/company/news/view/new-allied-visions-10gige-high-speed-video-recording-camera-in-a-new-design</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/new-allied-visions-10gige-high-speed-video-recording-camera-in-a-new-design</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 +0800</pubDate>
+      <description>SMR 10GigE camera with Full HD up to 2517 fps, 32 GB onboard storage, and fast 10GigE interface</description>
+      <source>Allied Vision</source>
+    
+      <content:encoded><![CDATA[Company
+//
+News
+< All News
+High-speed-video recording camera SMR 10GigE
+New: Allied Vision’s 10GigE high-speed-video recording camera in a new design
+07/21/2026 | Product News
+SMR 10GigE camera with Full HD up to 2517 fps, 32 GB onboard storage, and fast 10GigE interface
+Allied Vision has released the SMR 10GigE, a completely newly designed camera for high-speed-video recording, imaging and process visualization. Developed on a new hardware platform, the SMR 10GigE delivers higher frame rates, higher resolution, and increased onboard storage of 32 GB compared to former recording camera models. The integrated 10GigE interface enables faster downloads, helping users accelerate troubleshooting, quality inspection, and process optimization.
+Designed for industrial setups
+The SMR 10GigE records up to 2517 frames per second at 1920 × 1080 pixel (Full HD). The frame rate even increases further with reducing the resolution, enabling clear visualization of fast physical processes and short-duration events. The 10GigE connection is designed to provide high download speed. With 32 GB of internal storage, users can record longer sequences before offloading data.
+A closed housing supports operation in industrial settings by reducing dust contamination risk. Long cable length support helps position the camera where it delivers the best view without forcing nearby PC placement. The camera is delivered with VisualMARC3, a ready-to-use recording software designed to be intuitive even for users without prior high-speed camera experience. It allowes to reduce the resolution, adjust the shutter time, program an external stop trigger and provides a lot of data formats to store the high-speed-videos. In addition, the software provides simple video processing options.
+Fast processes and short-duration events
+The SMR 10GigE is a high-speed-video recording solution, designed to help users capture, review, and act on fast-moving events with reliable control and efficient workflows across a wide range of industries. Typical process optimization and trouble shooting applications are:
+Electronics & semiconductor production:
+Visualizes rapid processes for optimization and inspection, helping engineers identify issues and improve yield.
+Medical applications:
+Supports use cases that depend on reliable capture and controlled operation for consistent, repeatable results.
+Defense applications:
+Provides dependable recording with controlled operation, suited to environments where predictability and robustness matter.
+Food & beverage production:
+Simplifies deployment on busy lines with easy installation and flexible cabling, minimizing disruption and easing integration.
+Sports analysis:
+Delivers high-speed capture with intuitive software, supporting repeatable studies and clearer performance review.
+At a glance: SMR 10GigE
+Interface: 10GigE
+Shutter type: Global Shutter
+Resolution: 1,920 × 1,080 (2 MP)
+Frame Rates:
+@ 1,920 × 1,080: 2,517 fps
+@ 1,024 × 768: 3,531 fps
+@ 512 × 512: 5,275 fps
+Maximum speed: 225,000 fps
+Pixel Size: 10 µm
+Memory: 32 GB
+From Imaging Technology to Solutions
+Allied Vision’s extensive product portfolio is designed to meet the diverse needs of industry professionals across sectors such as automation, robotics, electronics inspection, and more.
+“We aim to provide tailored, integrated solutions that empower our customers with the best technology for their specific applications,” said Robert Franz. “Whether they need a single component or a complete system, Allied Vision is the trusted partner to address their challenges with innovative and reliable imaging technologies.”
+Related Links
+High-speed-video recording camera SMR 10GigE
+Downloads
+Product images SMR 10GigE
+PR Allied Vision 10GigE SMR Release
+PR Allied Vision 10GigE SMR Kamera Release]]></content:encoded></item>
+    <item>
+      <title>Allied Vision Among First to Launch 100GigE Machine Vision Cameras</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-among-first-to-launch-100gige-machine-vision-cameras</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-among-first-to-launch-100gige-machine-vision-cameras</guid>
+      <pubDate>Mon, 06 Jul 2026 00:00:00 +0800</pubDate>
+      <description>fxo925x100GigE and fxo926x100GigE: 100GigE design-ins with Sony Pregius S IMX925/IMX926 and RDMA</description>
+      <source>Allied Vision</source>
+    
+      <content:encoded><![CDATA[Company
+//
+News
+< All News
+FXO 100GigE Cameras
+Allied Vision Among First to Launch 100GigE Machine Vision Cameras
+07/06/2026
+fxo925x100GigE and fxo926x100GigE: 100GigE design-ins with Sony Pregius S IMX925/IMX926 and RDMA
+Allied Vision is releasing its new FXO 100GigE camera lineup built around Sony’s latest Pregius S global shutter sensors. The 24.5 MP fxo925x 100GigE camera is equipped with the IMX925 sensor and the 12.3 MP fxo926x100GigE camera contains the IMX926 sensor. With the most compact housing in the market for this sensor class paired with 100GigE, the cameras are made for easy integration, high precision, and increased inspection throughput (4x increase in frame rates versus previous 24 MP models).
+Speed in a compact housing
+The FXO 100GigE series is designed to eliminate the traditional trade-off between image quality and speed by enabling advanced resolutions and high image quality at extreme frame rates. The cameras use a 100GigE QSFP28 fiber interface that supports cable lengths of up to 10 kilometers, which allows flexible machine layouts and centralized compute without sacrificing bandwidth.
+With a closed housing design (C-Mount, RF-Mount, Flat Front options available) intended to reduce dust contamination in production environments, the cameras are perfectly suited for demanding applications. Long-run stability is supported by a thermally optimized design with dynamic fan control, including an on/off option to balance cooling performance with system-level requirements.
+Stable data for high-throughput metrology, semiconductor and industrial inspection
+In semiconductor and electronics manufacturing, the FXO 100GigE cameras are suited for high-throughput 2D and 3D automated optical inspection because the global shutter supports fast motion without distortion and RDMA-based transport keeps data movement consistent under heavy loads.
+The combination of high resolution, stable streaming, and low latency supports repeatable, precise acquisition in continuous operation, making the camera a perfect fit for metrology and industrial measurement. Reducing the risk of missing data during rapid scanning sequences the cameras are also best suited for laser triangulation, 3D scanning and high-speed acquisition.
+Models at a glance
+Model
+FXO925
+FXO926
+Interface
+100GigE (QSFP28, fiber)
++ RDMA
+100GigE (QSFP28, fiber)
++ RDMA
+Sensor
+Sony Pregius S IMX925
+Sony Pregius S IMX926
+Shutter type
+Global shutter
+Global shutter
+Resolution
+24.5 MP
+12.3 MP
+Frame Rates
+442.7 fps @ 8Bit
+660.8 fps @ 8Bit
+Maximum cable length
+Up to 10 km
+Up to 10 km
+Dimensions
+58 × 58 × 101 mm
+58 × 58 × 101 mm
+From Imaging Technology to Solutions
+Allied Vision’s extensive product portfolio is designed to meet the diverse needs of industry professionals across sectors such as automation, robotics, electronics inspection, and more.
+“We aim to provide tailored, integrated solutions that empower our customers with the best technology for their specific applications,” said Robert Franz. “Whether they need a single component or a complete system, Allied Vision is the trusted partner to address their challenges with innovative and reliable imaging technologies.”
+Related Links
+FXO 100GigE
+Downloads
+fxo 100gige
+PR AlliedVision 100 GigE FXO EN
+PR AlliedVision 100 GigE FXO DE]]></content:encoded></item>
+    <item>
+      <title>Allied Vision shows its One-Stop-Shop Machine Vision Portfolio at Automate 2026</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-shows-its-one-stop-shop-machine-vision-portfolio-at-automate-2026</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-shows-its-one-stop-shop-machine-vision-portfolio-at-automate-2026</guid>
+      <pubDate>Tue, 16 Jun 2026 00:00:00 +0800</pubDate>
+      <description>Highlighting at central stage the Smart Camera Alecs</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>Allied Vision Launches FPGA IP Core Implementing GigE Vision 3.0 Unlocking Data Rates Beyond 10 Gbps</title>
+      <link>https://www.alliedvision.com/en/company/news/view/release-gige-vision-3-0-device-ip-core</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/release-gige-vision-3-0-device-ip-core</guid>
+      <pubDate>Wed, 10 Jun 2026 00:00:00 +0800</pubDate>
+      <description>The release coincides with the official release of the GigE Vision 3.0 standard</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>Allied Vision Launches 4-Channel CoaXPress-12 Camera Series for High-Speed Imaging</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-launches-worlds-smallest-4-channel-coaxpress-12-camera-series-for-high-speed-imaging</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-launches-worlds-smallest-4-channel-coaxpress-12-camera-series-for-high-speed-imaging</guid>
+      <pubDate>Thu, 07 May 2026 00:00:00 +0800</pubDate>
+      <description>New FXO CXP (4 Connections) cameras fxo935xCX12-4C and fxo936xCX12-4C combine Sony Pregius S™ Sensors and High Throughput in a Compact Passively Cooled Housing.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>Allied Vision and QDI Systems Partner on QD-Based SWIR Sensors</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-and-qdi-systems-partner</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-and-qdi-systems-partner</guid>
+      <pubDate>Thu, 23 Apr 2026 00:00:00 +0800</pubDate>
+      <description>Allied Vision and QDI Systems announced a strategic partnership to advance next-generation SWIR (Short-Wave Infrared) imaging based on QD (Quantum Dot) sensors.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>Allied Vision United Under One Brand At SPIE Photonics West 2026 Exhibition</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-united-under-one-brand-at-spie-photonics-west-2026-exhibition</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-united-under-one-brand-at-spie-photonics-west-2026-exhibition</guid>
+      <pubDate>Mon, 19 Jan 2026 00:00:00 +0800</pubDate>
+      <description>At booth #6201 in Moscone Center, West, Level 1, the unified Allied Vision will present its versatile portfolio of components and integrated solutions, ranging from line and area scan cameras to smart cameras and image processing libraries.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>One Stop Shop Experience for 2D Machine Vision</title>
+      <link>https://www.alliedvision.com/en/company/news/view/one-stop-shop-experience-for-2d-machine-vision</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/one-stop-shop-experience-for-2d-machine-vision</guid>
+      <pubDate>Thu, 15 Jan 2026 00:00:00 +0800</pubDate>
+      <description>Allied Vision Unites 2D Machine Vision Brands Under One Brand</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>Interview: United under one brand</title>
+      <link>https://www.alliedvision.com/en/company/news/view/united-under-one-brand</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/united-under-one-brand</guid>
+      <pubDate>Thu, 15 Jan 2026 00:00:00 +0800</pubDate>
+      <description>In January 2026 Allied Vision unites the Machine Vision brands Allied Vision, Chromasens, Mikrotron, NET, and SVS-Vistek under one brand. In an interview, Robert Franz, CEO of Allied Vision, explains the importance of customer-centricity and other motivations for this new approach.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>Allied Vision Launches Alecs: The Open Smart Camera for Next-Generation Vision Applications</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allied-vision-launches-alecs-the-open-smart-camera-for-next-generation-vision-applications</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allied-vision-launches-alecs-the-open-smart-camera-for-next-generation-vision-applications</guid>
+      <pubDate>Tue, 18 Nov 2025 00:00:00 +0800</pubDate>
+      <description>Combining the Alvium camera platform with a NVIDIA® Jetson Orin™ SoM and Euresys Open eVision libraries to enable customized AI vision</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>Introducing the allPIXA evo 32k Line Scan Camera</title>
+      <link>https://www.alliedvision.com/en/company/news/view/introducing-the-allpixa-evo-32k-line-scan-camera</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/introducing-the-allpixa-evo-32k-line-scan-camera</guid>
+      <pubDate>Wed, 22 Oct 2025 00:00:00 +0800</pubDate>
+      <description>Chromasens is excited to introduce the allPIXA evo 32k, its most advanced monochrome line scan camera.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>Advanced SWIR Imaging: Allied Vision releases 5GigE Goldeye Pro Camera Series</title>
+      <link>https://www.alliedvision.com/en/company/news/view/advanced-swir-imaging-allied-vision-releases-5gige-goldeye-pro-camera-series</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/advanced-swir-imaging-allied-vision-releases-5gige-goldeye-pro-camera-series</guid>
+      <pubDate>Mon, 14 Jul 2025 00:00:00 +0800</pubDate>
+      <description>New camera series features Sony's IMX992/993 SenSWIR sensors with thermo-electric cooling (TEC1)</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>allPIXA neo - The New Multispectral Camera With 4k And 6k Resolution</title>
+      <link>https://www.alliedvision.com/en/company/news/view/allpixa-neo-the-new-multispectral-camera-with-4k-and-6k-resolution</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/allpixa-neo-the-new-multispectral-camera-with-4k-and-6k-resolution</guid>
+      <pubDate>Thu, 24 Apr 2025 00:00:00 +0800</pubDate>
+      <description>allPIXA neo is the new multispectral camera series in the allPIXA family.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>151 megapixel camera with active cooling</title>
+      <link>https://www.alliedvision.com/en/company/news/view/151-megapixel-camera-with-active-cooling</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/151-megapixel-camera-with-active-cooling</guid>
+      <pubDate>Tue, 08 Apr 2025 00:00:00 +0800</pubDate>
+      <description>SVS-Vistek has expanded its high-resolution SHR camera family with the introduction of the shr411xXGE-T models.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>245.8 megapixels for high-precision inspections</title>
+      <link>https://www.alliedvision.com/en/company/news/view/245-8-megapixels-for-high-precision-inspections</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/245-8-megapixels-for-high-precision-inspections</guid>
+      <pubDate>Mon, 07 Apr 2025 00:00:00 +0800</pubDate>
+      <description>The new shr811 industrial camera from SVS-Vistek is the ideal solution for scenarios requiring extremely high levels of accuracy.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>High-Speed Camera with high resolution</title>
+      <link>https://www.alliedvision.com/en/company/news/view/high-speed-camera-with-high-resolution</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/high-speed-camera-with-high-resolution</guid>
+      <pubDate>Mon, 07 Apr 2025 00:00:00 +0800</pubDate>
+      <description>SVS-Vistek is expanding its Mikrotron EoSens High-Speed camera series with a new model that can record over 200,000 images/s.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>New release of Allied Vision’s VIMBA X SDK, now supporting SVS-Vistek cameras</title>
+      <link>https://www.alliedvision.com/en/company/news/view/new-release-of-allied-visions-vimba-x-sdk</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/new-release-of-allied-visions-vimba-x-sdk</guid>
+      <pubDate>Thu, 12 Sep 2024 00:00:00 +0800</pubDate>
+      <description>Allied Vision has released a new version of the comprehensive and fully GenICam-compliant Software Development Kit Vimba X.</description>
+      <source>Allied Vision</source>
+    </item>
+    <item>
+      <title>New: Software bridge for Euresys Open eVision and Allied Vision’s Vimba X SDK</title>
+      <link>https://www.alliedvision.com/en/company/news/view/new-software-bridge-for-euresys-open-evision-and-allied-visions-vimba-x-sdk</link>
+      <guid isPermaLink="true">https://www.alliedvision.com/en/company/news/view/new-software-bridge-for-euresys-open-evision-and-allied-visions-vimba-x-sdk</guid>
+      <pubDate>Wed, 28 Aug 2024 00:00:00 +0800</pubDate>
+      <description>Allied Vision and Euresys have teamed up to create a software bridge</description>
+      <source>Allied Vision</source>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,21 @@
+{
+  "id": "lusterinc",
+  "url": "https://www.lusterinc.com/",
+  "interest": "工业视觉:3D视觉、定位与测量、光源与光学的行业动态、落地案例与产品发布",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:42:46.391Z",
+  "updatedAt": "2026-12-16T16:00:09.246Z",
+  "title": "凌云光",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "缺陷检测"
+  },
+  "sessionId": "session-a64c6b1b-8e7a-42eb-8271-a78b4d29491c",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T05:56:52.897Z",
+    "agentResult": "ok: 47 条工业视觉行业/案例/产品发布条目(WP REST API 前 2 页过滤所得),rss.xml 已生成且 XML 校验通过"
+  }
+}

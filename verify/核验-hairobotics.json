@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-hairobotics",
+  "interest": "物流仓储自动化:海柔创新柔性仓储机器人视觉、AMR产品发布与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:55:13.881Z",
+  "done": true,
+  "sites": {
+    "hairobotics": {
+      "done": true,
+      "items": [
+        {
+          "title": "HaiPick Climb Reaches 10,000-Robot Milestone Across Global Customer Projects",
+          "link": "https://www.hairobotics.com/news/haipick-climb-reaches-10000-robot-milestone-across-global-customer-projects",
+          "label": "PASS",
+          "reason": "仓储机器人里程碑动态"
+        },
+        {
+          "title": "Hai Robotics secures its 100th warehouse automation project in EMEA",
+          "link": "https://www.hairobotics.com/news/hai-robotics-secures-its-100th-warehouse-automation-project-emea",
+          "label": "PASS",
+          "reason": "仓储自动化落地案例"
+        },
+        {
+          "title": "Hai Robotics and Hy-Tek Intralogistics Selected to Deliver Advanced Warehouse Automation for NAPA Auto Parts",
+          "link": "https://www.hairobotics.com/news/hai-robotics-and-hy-tek-intralogistics-selected-deliver-advanced-warehouse-automation-napa-auto-parts",
+          "label": "PASS",
+          "reason": "仓储自动化落地案例"
+        },
+        {
+          "title": "Hai Robotics and Ferag Solutions expand collaboration following successful warehouse automation projects across EMEA",
+          "link": "https://www.hairobotics.com/news/hai-robotics-and-ferag-solutions-expand-collaboration-following-successful-warehouse-automation-projects-across-emea",
+          "label": "PASS",
+          "reason": "仓储自动化合作动态"
+        },
+        {
+          "title": "Hai Robotics selected to deliver the world's largest deployment of rack-climbing warehouse robots",
+          "link": "https://www.hairobotics.com/news/hai-robotics-selected-deliver-worlds-largest-deployment-rack-climbing-warehouse-robots",
+          "label": "PASS",
+          "reason": "仓储机器人部署案例"
+        }
+      ]
+    }
+  }
+}

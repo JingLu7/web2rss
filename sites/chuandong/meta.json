@@ -1,0 +1,21 @@
+{
+  "id": "chuandong",
+  "url": "https://www.chuandong.com/",
+  "interest": "工业自动化与机器视觉行业资讯:机器视觉、视觉检测、机器人视觉引导的产品发布、行业动态与观点趋势",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:42:48.414Z",
+  "updatedAt": "2026-12-16T16:00:09.576Z",
+  "title": "传导网",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "综合资讯"
+  },
+  "sessionId": "session-1b43e0b6-38bb-4993-9bb8-b875d766cc2a",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T09:31:28.876Z",
+    "agentResult": "ok: 机器视觉频道新闻/技术两个列表页静态解析,过滤后 47 条,rss.xml 合法"
+  }
+}

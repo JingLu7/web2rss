@@ -1,0 +1,21 @@
+{
+  "id": "xamv",
+  "url": "https://www.xamv.com/",
+  "interest": "视觉大模型/缺陷检测:维视智造AI工业视觉产品发布与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:27:11.197Z",
+  "updatedAt": "2026-12-16T17:45:15.171Z",
+  "title": "维视智造",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "缺陷检测"
+  },
+  "sessionId": "session-7a6955b1-c9f4-406d-b156-e7f1ac5cc771",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T01:09:43.717Z",
+    "agentResult": "ok: entries=20 withContent=8"
+  }
+}

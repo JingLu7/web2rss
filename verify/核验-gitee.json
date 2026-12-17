@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-gitee",
+  "interest": "开源代码社区:机器视觉开源项目、视觉算法库的开源动态与教程",
+  "exclude": "广告软文、商城、招聘、灌水、非视觉热点",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:55:13.881Z",
+  "done": true,
+  "sites": {
+    "gitee": {
+      "done": true,
+      "items": [
+        {
+          "title": "oakchina/depthai-core",
+          "link": "https://gitee.com/oakchina/depthai-core",
+          "label": "PASS",
+          "reason": "视觉深度相机开源库"
+        },
+        {
+          "title": "openvinotoolkit-prc/cvat",
+          "link": "https://gitee.com/openvinotoolkit-prc/cvat",
+          "label": "PASS",
+          "reason": "视觉标注工具开源"
+        },
+        {
+          "title": "HxiaoStudio/Color_Card",
+          "link": "https://gitee.com/HxiaoStudio/Color_Card",
+          "label": "BLOCK",
+          "reason": "配色设计工具，非视觉算法"
+        },
+        {
+          "title": "greatv/oar-ocr",
+          "link": "https://gitee.com/greatv/oar-ocr",
+          "label": "PASS",
+          "reason": "OCR视觉算法开源库"
+        },
+        {
+          "title": "bozoyan/Comfyui_bozopose",
+          "link": "https://gitee.com/bozoyan/Comfyui_bozopose",
+          "label": "PASS",
+          "reason": "OpenPose姿态编辑插件"
+        }
+      ]
+    }
+  }
+}

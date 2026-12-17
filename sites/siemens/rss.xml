@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>siemens - web2rss</title>
+    <link>https://www.siemens.com.cn/</link>
+    <description>工业自动化:西门子机器视觉、机器视觉传感器、智能制造行业动态、产品发布与落地案例</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:10:39 GMT</lastBuildDate>
+    <item>
+      <title>Fischer Sports cuts ski variant design time by up to 80 percent with Siemens technology</title>
+      <link>https://press.siemens.com/global/en/pressrelease/fischer-sports-cuts-ski-variant-design-time-80-percent-siemens-technology</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/fischer-sports-cuts-ski-variant-design-time-80-percent-siemens-technology</guid>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 +0800</pubDate>
+      <description>Fischer Sports brings ski design, manufacturing and product data together using Siemens technology for development, production and lifecycle management Integrated engineering approach helps Fischer Sports reuse data and knowledge to accelerate ski development in a managed, centralized digital thread</description>
+      <content:encoded><![CDATA[Fischer Sports cuts ski variant design time by up to 80 percent with Siemens technology
+
+Fischer Sports brings ski design, manufacturing and product data together using Siemens technology for development, production and lifecycle management
+
+Integrated engineering approach helps Fischer Sports reuse data and knowledge to accelerate ski development in a managed, centralized digital thread
+
+Fischer Sports is advancing the digitalization of its ski development and production processes using software from the Siemens Xcelerator portfolio, cutting the time required to create different ski length variants by up to 80 percent. The Austrian winter sports equipment manufacturer has moved from wireframe-based design to consistent, associative 3D modeling and is connecting product design, manufacturing preparation and product data. The result is a continuous digital thread that enables Fischer Sports to reuse engineering data and knowledge rather than recreate it for each new product variant.
+
+"A Fischer ski is not a monolithic body. From the design stage onward, it is created as a complex structure comprising multiple layers. The individual components made from wood, fiberglass, carbon fabric, metal and plastic are manually placed into aluminum or steel molds and then bonded into a composite material under temperature and pressure," said Luis Gr nvogel, CAD/CAM Team Lead at Fischer Sports GmbH. "Previously, our designs consisted of layered wireframe models with 2D contours, somewhat similar to the frame structure of a ship which was hugely time consuming when creating the length variants for each model. Now, using associative 3D modeling from Siemens and our move to the parametric ski method, we have reduced the time required to create subsequent ski lengths by up to 80 percent."
+
+With continued support from ACAM Systemautomation GmbH, a Siemens partner in Austria, Fischer Sports has also implemented Siemens' product lifecycle management (PLM) software as its digital product data backbone to manage its CAD and CAM data and associated manufacturing documentation, providing its 30 users with a single source of truth for product-related data. This connected approach gives designers and production planners access to information about product status, processing status and responsibilities.
+
+"Fischer Sports is a perfect example of how manufacturers can build intelligence into their engineering processes by making product data reusable from design through tooling and manufacturing," said Christopher-Alexander Unkauf, managing director for Austria & Switzerland, and vice president DACH Strategic Markets, Software, Siemens. "An integrated digital thread connects engineering knowledge across the product lifecycle, helping teams spend less time recreating information and more time applying what they already know to develop better products faster."
+
+Fischer Sports is also using Siemens' simulation software to build a digital twin of the complete ski. Because simulation works directly from the 3D design models, Fischer Sports can quickly simulate multiple design variants and validate the mechanical properties and behavior of the optimal design of its skis earlier in their development process. This reduces the number of physical prototypes and maximizes the impact of on-snow testing, which remains an essential part of the final validation process.
+
+For this press release
+
+PDF Download]]></content:encoded>
+      <source>10 Dec 2026 | Siemens AG, Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens and Manitoba Hydro take the electrical digital twin to the next level</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-and-manitoba-hydro-take-electrical-digital-twin-next-level</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-and-manitoba-hydro-take-electrical-digital-twin-next-level</guid>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+      <description>Siemens acquires the operations and team behind Manitoba Hydro International’s PSCAD software to further develop and commercialize the technology Combining PSCAD with Gridscale X PSS E expands Siemens’ electrical digital twin capabilities to microsecond-level precision in grid planning and simulatio</description>
+      <content:encoded><![CDATA[Siemens and Manitoba Hydro take the electrical digital twin to the next level
+
+Siemens acquires the operations and team behind Manitoba Hydro International's PSCAD software to further develop and commercialize the technology
+
+Combining PSCAD with Gridscale X PSS E expands Siemens' electrical digital twin capabilities to microsecond-level precision in grid planning and simulation
+
+Siemens and Manitoba Hydro International, a wholly owned subsidiary of Manitoba Hydro, have signed an agreement under which Siemens will acquire the operations and talent behind PSCAD, a globally recognized software product for grid simulation, for CAD 665 million. Siemens will integrate PSCAD into its grid software portfolio and accelerate its development and global expansion, supported by exclusive, long-term rights to the underlying technology. Siemens already offers a comprehensive portfolio for creating a digital twin of the power grid, also known as an electrical digital twin, enabling utilities to plan and simulate complex power systems with Gridscale X PSS E. PSCAD will add another level of simulation depth: it captures fast electromagnetic phenomena at microsecond resolution and enables detailed modeling of individual grid components such as transformers. This increased precision is becoming essential as power systems grow more complex, driven by the rapid expansion of renewable energy and energy intensive loads such as AI data centers.
+
+"Electricity is becoming the limiting factor for growth for AI, for industry, for the energy transition. If the grid can't keep pace, nothing else can. With PSCAD, we are adding the deepest layer of simulation to our electrical digital twin, so utilities can connect more, faster and with confidence," said Peter Koerte, Member of the Managing Board of Siemens AG and President Smart Infrastructure.
+
+With its presence in more than 190 countries, Siemens provides global reach, customer access and complementary capabilities to accelerate PSCAD's next phase of growth, while maintaining its interoperability with third-party tools and systems in an open ecosystem, supporting open customer workflows, and preserving the specialist culture that has made PSCAD successful.
+
+"By adding complementary detailed electromagnetic transient simulation to our portfolio, we are strengthening our planning and simulation capabilities helping customers understand complex grid interactions and build the power systems of tomorrow," said Sabine Erlinghagen, Managing Director Siemens Grid Software. "By combining our portfolio with the PSCAD team's expertise, we will help customers analyze and simulate their power grids seamlessly and in greater detail. Winnipeg will remain the home of PSCAD and a hub for this innovation."
+
+Siemens and Manitoba Hydro have formed a long-term partnership that brings tangible benefits to the Canadian Province of Manitoba. Its capital, Winnipeg, will become Siemens' global R&D hub for EMT simulation, fostering local engineering talent and innovation.
+
+"For decades, Manitoba Hydro International employees have built PSCAD into one of Manitoba's most successful technological innovations and it is a tool trusted by power system experts worldwide. We are immensely proud of the team whose talent and dedication made this success possible," said Hal Turner, Interim CEO of Manitoba Hydro. "In Siemens, we have found the ideal partner to build on this legacy, create exciting new opportunities for our team, and take PSCAD to the next level."
+
+The transaction is subject to customary closing conditions and is expected to be completed in the first half of calendar year 2027.
+
+For this press release
+
+PDF Download]]></content:encoded>
+      <source>09 Dec 2026 | Siemens AG</source>
+    </item>
+    <item>
+      <title>Subaru chooses Siemens Digital Product Passport to support EU market access ahead of new regulations</title>
+      <link>https://press.siemens.com/global/en/pressrelease/subaru-chooses-siemens-digital-product-passport-support-eu-market-access-ahead-new</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/subaru-chooses-siemens-digital-product-passport-support-eu-market-access-ahead-new</guid>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
+      <description>Japanese automaker Subaru commits to a multi-year collaboration with Siemens to deploy the Digital Product Passport solution across all vehicles it sells in the EU One solution addresses two requirements: the battery passport under the EU Battery Regulation and the Environmental Vehicle Passport und</description>
+      <content:encoded><![CDATA[Subaru chooses Siemens Digital Product Passport to support EU market access ahead of new regulations
+
+Japanese automaker Subaru commits to a multi-year collaboration with Siemens to deploy the Digital Product Passport solution across all vehicles it sells in the EU
+
+One solution addresses two requirements: the battery passport under the EU Battery Regulation and the Environmental Vehicle Passport under Euro 7
+
+Siemens Digital Product Passport provides a scalable digital foundation for regulatory readiness, transparency and future use cases
+
+Subaru Corporation has signed a multi-year agreement with Siemens to deploy the Siemens Digital Product Passport (DPP) solution across its European vehicle portfolio. This solution will help Subaru address two upcoming EU requirements before they fully take effect in 2027: the battery passport under the EU Battery Regulation and the Environmental Vehicle Passport (EVP) under Euro 7. Non-compliance with these requirements could affect automakers' ability to sell vehicles in the European Union.
+
+Subaru will use the Siemens Digital Product Passport for all vehicles it sells in the EU, including the all-electric Subaru SOLTERRA. (Image courtesy of Subaru Corporation)
+
+Subaru will use the
+
+Siemens Digital Product Passport for all vehicles it sells in the European Union. The battery passport as one component of the DPP additionally applies to every electric vehicle in its European lineup. For Subaru, the solution serves as the digital foundation for continued market access in the EU. Siemens will support the deployment beyond go-live, monitoring regulatory changes and adapting the software so that Subaru can maintain compliance as requirements evolve. "At Subaru, we see sustainability and transparency as increasingly important to building a sustainable business in Europe. We are taking action early to prepare for new European requirements and establish a strong digital foundation for the information and traceability required. We chose to work with Siemens because of its digital expertise and deep understanding of the automotive industry, helping us strengthen our regulatory readiness and further enhance transparency," said Mr. Tomohiro Hamatani, Senior Staff of Customer First Innovation Division, General Management Department at Subaru Corporation.
+
+"Global automotive manufacturers face a complex regulatory landscape in Europe. Subaru's decision to adopt the Siemens Digital Product Passport well ahead of the regulatory deadlines demonstrates real strategic foresight. We are committed to supporting our international customers with scalable digital solutions that help to secure access to the EU market and turn regulatory requirements into a foundation for long-term sustainability and transparency," said Uday Senapati, Global Head of Automotive at Siemens.
+
+The Siemens Digital Product Passport consolidates product data across the lifecycle from production and materials to recycling into a single standardized digital record
+
+Serving automotive original equipment manufacturers (OEMs), battery manufacturers and other companies with vehicles and batteries above 2 kilowatt-hours (kWh) on the European market - Siemens DPP integrates battery and vehicle data from existing IT and operational systems through open application programming interfaces (APIs) and standardized data exchange mechanisms.
+
+This allows Subaru to consolidate compliance-critical data that is typically distributed across multiple internal systems, suppliers and partners into a single interoperable environment that scales to supply chain transparency, sustainability reporting and future circular economy requirements.
+
+From February 2027, the EU Battery Regulation requires a battery passport. The regulation defines specific requirements for product data at least 100 data points including material composition, carbon footprint, performance and lifecycle information all linked to a unique identifier accessible via a data carrier such as a QR code. Since November 2026, the Euro 7 regulation has additionally required an Environmental Vehicle Passport for all newly type-approved passenger cars and vans, extending to all new vehicles in November 2027. It contains information on the environmental performance of a vehicle at the time of registration, including the level of pollutant emission limits, CO2 emissions, fuel consumption, energy consumption, electric range and engine power, and battery durability and other related values.
+
+The collaboration reflects a broader industry trend as global automakers prepare for the European Ecodesign for Sustainable Products Regulation (ESPR), which is driving the adoption of Digital Product Passports across sectors. As regulatory requirements expand, the Siemens Digital Product Passport provides a foundation for responsible sourcing, battery lifecycle transparency and future regulatory frameworks.
+
+For this press release
+
+PDF Download Links
+
+Siemens Digital Product Passport Siemens Blog Siemens Industry LinkedIn]]></content:encoded>
+      <source>08 Dec 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens’ Eigen Engineering Agent reaches next milestone with strong growth and expansion into new industries</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-eigen-engineering-agent-reaches-next-milestone-strong-growth-and-expansion-new</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-eigen-engineering-agent-reaches-next-milestone-strong-growth-and-expansion-new</guid>
+      <pubDate>Tue, 24 Nov 2026 08:00:00 +0800</pubDate>
+      <description>AI agent expanded to process industries Number of paid licenses more than tripled between July and October 2026 Time-saving potential of up to 60 percent for selected engineering tasks Seven months after its launch, Siemens is expanding its Eigen Engineering Agent into the process industries, bringi</description>
+      <content:encoded><![CDATA[Siemens' Eigen Engineering Agent triples paid licenses moves into chemicals and pharma
+
+AI agent expanded to process industries
+
+Number of paid licenses more than tripled between July and October 2026
+
+Time-saving potential of up to 60 percent for selected engineering tasks
+
+Seven months after its launch, Siemens is expanding its Eigen Engineering Agent into the process industries, bringing agentic AI to engineering in sectors such as chemicals, pharmaceuticals, water treatment and energy. Eigen can now plan, carry out and validate engineering tasks in SIMATIC PCS 7, Siemens' process control system used at tens of thousands of sites worldwide.
+
+The move comes as customer adoption of Eigen accelerates. The number of paid licenses worldwide more than tripled between July and October 2026, with customers now using the technology in more than 30 countries. Siemens also launched Eigen in China in July and in India this month.
+
+"We see the biggest opportunity for AI agents in the handovers between teams and disciplines," said Vasi Philomin, Executive Vice President, Data and AI at Siemens. "Eigen Engineering Agent already helps engineers automate machines. Now we're bringing this new class of AI to process industries such as chemicals and pharmaceuticals. Engineers direct the work, and Eigen translates plant designs into configured, validated automation projects. We'll keep evolving Eigen at the pace of AI to compress the time from design to production."
+
+The agent addresses a growing problem for industry: companies around the world struggle to find enough automation engineers. Eigen Engineering Agent helps to address this challenge by automating time-intensive programming and configuration work. Instead of manual coding, engineers using the SIMATIC PCS 7 can simply ask Eigen in natural language to explain complex control logic or translate plant designs into configured, validated automation projects using approved templates.
+
+Based on initial estimates for selected engineering use cases, Siemens sees time-saving potential of up to 60 percent for specific tasks. Actual savings depend on factors such as project complexity, engineering scope, existing expertise and the degree of standardization. The agent supports engineering only and does not intervene in the operation of running plants.
+
+Siemens is also adding further capabilities for engineers using TIA Portal. Eigen reduces the manual work needed to modernize operator interfaces from SIMATIC HMI Comfort Panels to Unified Panels and can verify whether control code behaves as intended, helping engineers identify errors that compilation alone may not detect.
+
+The code verification capability is currently available to Eigen customers at no additional charge during an introductory period, with a paid offering planned in the coming months. Eigen will also support safety engineering, creating fail-safe control logic based on engineers' safety requirements while engineers remain accountable for safety functions.
+
+Customers of the Eigen Engineering Agent include ANDRITZ Metals in Austria, CASMT in China, and Prism Systems in the United States. ANDRITZ Metals reports completing engineering tasks twice as fast with Eigen. Siemens plans to add further capabilities to the agent in both factory automation and the process industries, helping engineering teams reuse existing work, reduce manual configuration, and deliver new projects and plant modifications more efficiently.
+
+For this press release
+
+PDF Download Links
+
+Eigen Engineering Agent]]></content:encoded>
+      <source>24 Nov 2026 | Siemens AG, Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens advances its automation portfolio toward AI-powered, autonomous production</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-advances-its-automation-portfolio-toward-ai-powered-autonomous-production</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-advances-its-automation-portfolio-toward-ai-powered-autonomous-production</guid>
+      <pubDate>Tue, 24 Nov 2026 08:00:00 +0800</pubDate>
+      <description>Goal-based automation: Physical AI enables autonomous unpacking of incoming goods in Electronics Factory Erlangen New Industrial AI solutions: Autonomous Production Planner in Intelligence Center X, Eigen Engineering Agent for Process Industries, closed-loop AI Connected Automation: New drive system</description>
+      <content:encoded><![CDATA[Siemens advances its automation portfolio toward AI-powered, autonomous production
+
+Goal-based automation: Physical AI enables autonomous unpacking of incoming goods in Electronics Factory Erlangen
+
+New Industrial AI solutions: Autonomous Production Planner in Intelligence Center X, Eigen Engineering Agent for Process Industries, closed-loop AI
+
+Connected Automation: New drive systems and DC switching technology
+
+Cybersecurity as the foundation: supporting customers in preparing for the EU Cyber Resilience Act
+
+Siemens is bringing Industrial AI into every phase of automation, from AI agents in planning and engineering to Physical AI on the shop floor. At SPS 2026, the company shows how this enables goal-based automation: manufacturers define what they want to achieve, and Industrial AI determines how to get there or carries out the task through AI agents. One example is Siemens' own Electronics Factory Erlangen, where an AI-based robot application for autonomously unpacking incoming goods is under development. Standardized device data and cybersecurity underpin all of it.
+
+"The next productivity leap will come from automating tasks that were impossible to automate before," said Rainer Brehm, President of Automation at Siemens. "That's why we're taking decisive steps toward AI-powered, autonomous production, with agentic and Physical AI enhancing our leading automation portfolio. With more Industrial AI in production, also cybersecurity becomes even more important. Our customers can rely on our continued commitment to cybersecurity and regulatory compliance, backed by almost 40 years of experience in industrial cybersecurity."
+
+Physical AI: Siemens is developing an AI-based robot application that autonomously unpacks incoming goods in its Electronics Factory Erlangen
+
+Physical AI in practice: autonomous unpacking of incoming goods
+
+In electronics manufacturing, incoming deliveries vary so much in packaging type and size that fixed robot programs cannot handle them, and unpacking is still largely done by hand. At the Electronics Factory in Erlangen, Siemens is developing an AI-based solution in which cameras capture the environment in real time, allowing AI-based robot foundation models to interpret the situation and autonomously determine the required steps. The robot opens cartons and removes component reels for further processing. Siemens provides automation, control systems, industrial PCs, software orchestration, and the domain expertise gained from its own manufacturing facilities.
+
+Planning: AI agents create the production schedule
+
+In production planning, Siemens is introducing the Autonomous Production Planner as part of Intelligence Center X, its industrial AI orchestration software. Several AI agents work together to create production schedules and optimize them automatically against defined key performance indicators. Each schedule is validated in a physics-based digital twin before it is released to production. Siemens expects this to reduce manual planning effort by 70 percent and lower costs by up to 20 percent.
+
+Engineering: Eigen Engineering Agent with new capabilities
+
+The AI-powered Eigen Engineering Agent is connected to the engineering software TIA Portal and now supports engineers by adapting automation code: The agent can verify code through simulation and will be able to create safety configurations, among other new functions. The Eigen Engineering Agent is now also available for process industries. The agent connects to SIMATIC PCS 7, Siemens' distributed control system. It analyzes existing control logic and checks or creates Continuous Function Charts (CFCs) and creates control modules automatically from engineering data. This helps companies speed up engineering and scale their engineering know-how across projects.
+
+For automation engineering, Siemens continues to enhance its existing automation software: With the
+
+new TIA Portal V21.1 , customers can now buy features instead of versions, which means time-consuming project updates are no longer necessary with the V21 version line. Functional enhancements include multicore support in the PLC program for SIMATIC S7-1500 and extended SIMATIC Source Documents that now also cover hardware configuration and can be processed by AI systems. For customers, this means higher performance and simplified engineering. With
+
+SIMATIC AX Motion Control Engineering , engineers can now manage automation projects that include motion control in one text-based environment, supported by PLCopen and direct Git integration. This lowers complexity and accelerates development times. An important step for a software-defined automation. Operations: bringing AI into the control loop
+
+During production, the Industrial AI Suite brings AI directly into automation. AI models running on Industrial Edge can be connected to SIMATIC S7 controllers via PROFINET, enabling real-time AI inference as part of machine automation. This opens up new use cases such as AI-based motion control. Production data can also be used to retrain, validate, and redeploy AI models on-premises, creating a closed AI loop from deployment and operation to continuous improvement.
+
+Connected Automation: Controllers, drive systems, and switching technology
+
+The SIMATIC S7-1200 G2 basic controller strengthens motion and performance with​ up to 32-axis motion control​, while the advanced SIMATIC S7-1500 controller offers higher system performance and extended connectivity. In drive technology, Siemens is extending the next generation of
+
+Sinamics G frequency converters with four new drives based on a common, scalable platform with standardized device data and Security by Design. The new Sinamics E210 converter and Simotics E-1EE1 servo motors form an integrated 24V and 48V drive system for battery-powered applications such as autonomous mobile robots (AMRs), reducing integration effort through coordinated hardware and software. With SIRIUS 3QC1, Siemens is presenting the world's]]></content:encoded>
+      <source>24 Nov 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens brings agentic AI to process industry engineering</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-brings-agentic-ai-process-industry-engineering</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-brings-agentic-ai-process-industry-engineering</guid>
+      <pubDate>Tue, 24 Nov 2026 08:00:00 +0800</pubDate>
+      <description>Eigen Engineering Agent for Process Industries launched for Siemens’ distributed control system SIMATIC PCS 7 New AI capabilities help engineers understand, check, and create control logic in plant engineering projects To be presented at SPS 2026 trade show Siemens is extending its Eigen Engineering</description>
+      <content:encoded><![CDATA[Siemens brings agentic AI to process industry engineering
+
+Eigen Engineering Agent for Process Industries launched for Siemens' distributed control system SIMATIC PCS 7
+
+New AI capabilities help engineers understand, check, and create control logic in plant engineering projects
+
+To be presented at SPS 2026 trade show
+
+Siemens is extending its Eigen Engineering Agent to the process industries. The Eigen Engineering Agent for Process Industries works with SIMATIC PCS 7, the distributed control system used in industries such as chemicals, pharmaceuticals, and oil & gas. It explains and checks existing control logic and builds new control modules from engineering data. Based on initial estimates for selected engineering use cases, Siemens sees time-saving potential of around 20 percent to 60 percent for specific tasks. Actual savings depend on factors such as project complexity, engineering scope, existing SIMATIC PCS 7 expertise and the degree of standardization. Engineers review and approve all results. Siemens presents the new engineering agent at the SPS 2026 trade fair in Nuremberg. It is available for plants running SIMATIC PCS 7 starting at version 10.
+
+Eigen Engineering Agent first launched in April 2026, supporting factory automation projects built with the TIA Portal software. Eigen's global paid license base more than tripled between July and October 2026, and customers of all sizes now use the technology in more than 30 countries.
+
+"Many process plants have been operating and evolving for decades. Much of the underpinning engineering knowledge is embedded in the projects themselves and with the experienced engineers who built and maintained them," said Rebecca Vangenechten, senior vice president Supervisory & Control Systems at Siemens. "Eigen makes this knowledge accessible to every engineer on the team, helping PCS 7 users to extend and adapt their plants faster, preserve critical know-how, and retain full control over their intellectual property."
+
+Engineering a process plant starts with extensive lists: spreadsheets describing thousands of sensors, valves, and pumps, each with its own settings and alarm limits. Automation engineers currently transfer this data into the plant's control system largely by hand and then check the result against the project's specifications and standards. This manual configuration can take weeks or months. When modifying an existing plant, engineers first need to understand its control logic. If documentation is incomplete, tracing how a single interlock works can take hours of manual review.
+
+At launch, Eigen supports two time-intensive PCS 7 engineering activities: understanding and developing plant control logic and creating control modules from engineering lists. For CFC engineering, Eigen helps engineers work with Continuous Function Charts, the diagrams that hold a plant's control logic. Engineers can ask plain-language questions about an existing project, such as which signals connect to a pump or how a temperature signal reaches the shutdown logic, and receive explanations grounded in the project's configuration. Eigen also helps engineers navigate large project structures, identifies configuration errors such as missing connections or inconsistent settings, and supports the creation of new charts.
+
+For control module creation, the second capability, Eigen turns engineering lists into control modules using templates in the project library, known as Control Module Types (CMTs). For each sensor, valve, or pump, it selects a template, creates a CFC from it, names it to match the plant's tag structure, and fills in parameters such as alarm limits and measurement units. Before engineers apply any changes, the agent checks the result against the engineering data and customer standards, verifies signal addresses, and flags missing connections with recommendations for fixing them. This reduces repetitive data entry and the risk of configuration errors. When engineers upload updated lists, Eigen proposes changes only where the data differs.
+
+Chemical company BASF is among the first users to test the agent. "Siemens' latest milestone represents another important step towards unlocking the potential of AI for the process industry. Industrial AI solutions will be a key enabler of future competitiveness, transforming the way we engineer, operate and maintain our plants. Our ambition is to operate production systems that are leaner, easier to maintain and more agile, allowing us to adapt faster to changing technologies, processes and market needs," said Dr. Tobias Gerber, Vice President Technical Expertise Europe at BASF SE.
+
+"We see the biggest opportunity for AI agents in the handovers between teams and disciplines," said Vasi Philomin, Executive Vice President, Data and AI at Siemens. "Eigen Engineering Agent already helps engineers automate machines. Now we're bringing this new class of AI to process industries such as chemicals and pharmaceuticals. Engineers direct the work, and Eigen translates plant designs into configured, validated automation projects. We'll keep evolving Eigen at the pace of AI to compress the time from design to production."
+
+Eigen works in the PCS 7 engineering environment, separate from the running plant. Engineers review proposed changes and decide what moves to production through established testing and approval procedures. Customers retain ownership of their data.
+
+Eigen Engineering Agent for Process Industries is offered as a separate subscription alongside customers' existing SIMATIC PCS 7 licenses, allowing them to add AI capabilities to their current engineering environment. Siemens continues to help PCS 7 customers protect their investment and prepare for SIMATIC PCS neo, its next-generation distributed control system.
+
+Siemens is extending its Eigen Engineering Agent to the process industries
+
+For this press release
+
+PDF Download Links
+
+Eigen Engineering Agent for Process Industries]]></content:encoded>
+      <source>24 Nov 2026 | Siemens AG, Digital Industries</source>
+    </item>
+    <item>
+      <title>Continuous access to new software: Siemens ends project upgrades in TIA Portal within the V21 line</title>
+      <link>https://press.siemens.com/global/en/pressrelease/continuous-access-new-software-siemens-ends-project-upgrades-tia-portal-within-v21</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/continuous-access-new-software-siemens-ends-project-upgrades-tia-portal-within-v21</guid>
+      <pubDate>Thu, 19 Nov 2026 08:00:00 +0800</pubDate>
+      <description>TIA Portal version V21.1 available New modern software is delivered giving customers continuous access to the latest version by decoupling installation from licensing Expanded Simatic source documents simplify engineering and enable AI integration Multicore programming for S7-1500 controllers improv</description>
+      <content:encoded><![CDATA[Continuous access to new software: Siemens ends project upgrades in TIA Portal within the V21 line
+
+TIA Portal version V21.1 available
+
+New modern software is delivered giving customers continuous access to the latest version by decoupling installation from licensing
+
+Expanded Simatic source documents simplify engineering and enable AI integration
+
+Multicore programming for S7-1500 controllers improves runtime performance
+
+Siemens introduces TIA Portal V21.1, a major update to its engineering software.Engineers no longer have to upgrade and revalidate their projects when a new TIA Portal release comes out. Now, installed software is separated from licensing: within the V21 line, users get continuous access to the latest version. For customers, this means less engineering effort, simplified lifecycle management, and an easier way to keep automation systems up to date. In addition, TIA Portal V21.1 increases efficiency through new functions, including expanded Simatic source documents and multicore programming for S7-1500 controllers.
+
+Siemens introduces TIA Portal V21.1, a major update to its engineering software
+
+"Engineering tools need to be easy to maintain if we want automation technology to scale," says Annemarie Gro e Frie, Head of Automation Systems at Siemens. "With TIA Portal V21.1, we're reducing repetitive upgrade work and making engineering more efficient, giving users more time to solve real automation challenges and innovate. At the same time, we're making TIA Portal increasingly AI-ready, laying the foundation for AI to become a natural part of engineering workflows."
+
+Structural shift in software delivery
+
+The new version marks a structural shift in the delivery of the engineering software.With TIA Portal V21.1, Siemens separates installed software from licensing across every TIA Portal engineering product and option, including STEP 7, WinCC Unified and Sinamics Startdrive. Instead of buying versions, customers now buy features. This gives users continuous access to the latest software version within the V21 version line, including performance improvements and security updates, which are particularly important for cybersecurity.
+
+TIA Portal V21.1 is a continuation of version 21 and introduces a new version-line concept. Previously, each new TIA Portal version required all installed engineering products and licenses to be updated simultaneously, and projects had to be upgraded and revalidated a process that demanded significant effort and carried operational risks. The new approach drastically simplifies these steps, reducing the number of TIA Portal versions that need to be installed side-by-side and freeing engineers from managing multiple parallel installations.
+
+New features for more efficient engineering
+
+In addition, TIA Portal V21.1 delivers functional enhancements for day-to-day engineering. Extended Simatic Source Documents, which make engineering content available as text-based sources, now also cover hardware configuration. This simplifies integration with external tools such as Git and code generators as well as versioning. The text-based sources can also be processed by AI systems. This is another step toward making TIA Portal increasingly AI-ready: By making engineering information more accessible, structured and machine-readable, Siemens is creating the foundation for AI-supported engineering workflows and deeper integration of AI into automation engineering.
+
+For high-end applications, a major new feature is multicore programming of S7-1500 controllers. This allows, for example, motion control and safety programs to run independently, improving determinism and runtime performance.
+
+Enhanced Simatic Motion Interpreter capabilities simplify the integration and execution of generated motion programs, reducing engineering effort and accelerating commissioning.
+
+Just like previous versions, the new version of TIA Portal is also connected to the AI-powered
+
+Eigen Engineering Agent . The agent was presented at Hannover Messe in April 2026 and can plan and execute automation tasks independently. Siemens is continuously increasing the agent's capabilities. TIA Portal V21.1 will be available for download at the end of November 2026 and for package delivery in December 2026.
+
+For this press release
+
+PDF Download More about TIA Portal
+
+TIA Portal Follow us
+
+Siemens Blog linkedin.com/siemens-industry]]></content:encoded>
+      <source>19 Nov 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Software-Defined Automation: Siemens announces major milestone for Simatic AX engineering</title>
+      <link>https://press.siemens.com/global/en/pressrelease/software-defined-automation-siemens-announces-major-milestone-simatic-ax-engineering</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/software-defined-automation-siemens-announces-major-milestone-simatic-ax-engineering</guid>
+      <pubDate>Tue, 17 Nov 2026 08:00:00 +0800</pubDate>
+      <description>New: Simatic AX Motion Control Engineering enables IT-oriented configuration of technology objects with PLCopen support and Git integration Simatic AX Logic Control Engineering now generally available worldwide DevOps principles reduce complexity and accelerate development in automation engineering </description>
+      <content:encoded><![CDATA[Software-Defined Automation: Siemens announces major milestone for Simatic AX engineering
+
+New: Simatic AX Motion Control Engineering enables IT-oriented configuration of technology objects with PLCopen support and Git integration
+
+Simatic AX Logic Control Engineering now generally available worldwide
+
+DevOps principles reduce complexity and accelerate development in automation engineering
+
+Addresses the growing number of IT-skilled engineers
+
+Siemens is expanding its Simatic AX engineering portfolio with the launch of Simatic AX Motion Control Engineering (MCE). Engineers can now manage automation projects that include Motion Control in one text-based environment. This reduces complexity, accelerates development and supports the growing number of automation engineers with an IT background. At the same time, Simatic AX Logic Control Engineering (LCE) is now generally available worldwide.
+
+Simatic AX Motion Control Engineering brings IT-oriented, document-based configuration of technology objects to Simatic AX.
+
+Both updates are major steps toward an increasingly Software-Defined automation portfolio. Unlike traditional automation engineering tools, Simatic AX is built from the ground up on modern software development methods, bringing them to PLC and Motion Control Engineering as an integrated engineering experience.
+
+"More and more engineers with IT skills are entering the world of automation. With Simatic AX, we give them an engineering environment that fits the way they work. After the successful release of Logic Control Engineering in the US market, we are now launching it globally. Adding Motion Control Engineering is an important next step in building out our Software-Defined Automation offering," said Annemarie Gro e Frie, Head of Automation Systems at Siemens.
+
+Motion Control Engineering in Simatic AX for the first time
+
+Simatic AX MCE will be shown in public for the first time at the SPS trade fair in Nuremberg. With this addition, the Simatic AX system grows beyond Logic Control. Automation engineers can configure technology objects in an IT-oriented, document-based way with PLCopen support and direct Git integration for version control. Motion Control tasks can be managed within the same text-based environment used for Logic Control, without switching to a separate engineering tool.
+
+"Our engineering team works the way software developers do: with Git, automated builds and text-based code. With Simatic AX Motion Control Engineering, we can handle Motion Control in exactly the same workflow as our PLC logic. That makes our projects more consistent and will help us bring new machine functions to market faster," said Paul Slaats, Manager Engineering, Contiweb.
+
+With Simatic AX, engineers program Simatic controllers the way software developers work: text-based and with familiar IT tools.
+
+Logic Control Engineering now generally available worldwide
+
+Simatic AX Logic Control Engineering enables IT-like hardware configuration for PLCs and input/output (I/O) devices. Engineers who prefer to work with IT software development mechanisms can use Simatic AX LCE to program Simatic S7 PLCs with text-based code, command-line interfaces (CLI) and scripting. Since June 2026, Simatic AX LCE has also supported ladder programming with XLad and the Simatic S7-1200 G2 controller. The consistent use of standard formats, plain text, CLI and scripting creates structured, transparent project data a strong foundation for the use of Industrial AI in automation engineering.
+
+Both Simatic AX LCE and MCE are available via Siemens Digital Exchange.
+
+For this press release
+
+PDF Download Links
+
+Simatic AX Follow us at
+
+blog.siemens.com linkedin.com/siemens-industry]]></content:encoded>
+      <source>17 Nov 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens combines Industrial AI and additive manufacturing for adaptive product development and production</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-combines-industrial-ai-and-additive-manufacturing-adaptive-product-development</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-combines-industrial-ai-and-additive-manufacturing-adaptive-product-development</guid>
+      <pubDate>Mon, 16 Nov 2026 08:00:00 +0800</pubDate>
+      <description>Agentic AI workflow enables prompt-based engineering for task-specific, additively manufactured robotic grippers Adaptive production cell combines additive manufacturing, automation and software for flexible production AM I Navigator helps companies get started with Industrial AI for additive manufa</description>      <source>16 Nov 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens recognized as a Leader in IDC MarketScape for Life Sciences R&amp;D Lab of the Future</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-recognized-leader-idc-marketscape-life-sciences-rd-lab-future</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-recognized-leader-idc-marketscape-life-sciences-rd-lab-future</guid>
+      <pubDate>Wed, 04 Nov 2026 08:00:00 +0800</pubDate>
+      <description>Siemens' end-to-end, AI-enabled digital twin portfolio connect development, production, infrastructure and operations, from molecule to market In a vaccine development engagement, Siemens and Atos helped GSK cut physical experiments by 25 percent using digital twin technology Following its 2025 acqu</description>      <source>04 Nov 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens launches new ELV drive solution for AGVs and mobile robotics</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-launches-new-elv-drive-solution-agvs-and-mobile-robotics</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-launches-new-elv-drive-solution-agvs-and-mobile-robotics</guid>
+      <pubDate>Mon, 02 Nov 2026 08:00:00 +0800</pubDate>
+      <description>Integrated extra-low-voltage (ELV) drive solution for 24 V and 48 V applications Reduced integration effort for mobile systems Seamless integration into TIA Portal and the Simove modular system Siemens is expanding its drive portfolio for extra-low-voltage (ELV) applications with the introduction of</description>      <source>02 Nov 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens introduces next generation of Sinamics G drives</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-introduces-next-generation-sinamics-g-drives</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-introduces-next-generation-sinamics-g-drives</guid>
+      <pubDate>Wed, 28 Oct 2026 08:00:00 +0800</pubDate>
+      <description>New Sinamics G series creates a seamless platform for continuous-motion applications Security by Design helps machine builders address increasing cybersecurity requirements Integrated safety concept up to Safety Integrity Level 3 (SIL3) provides a high level of functional safety Digitally integrated</description>      <source>28 Oct 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens partners with NVIDIA to advance AI-driven, autonomous factories</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-partners-nvidia-advance-ai-driven-autonomous-factories</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-partners-nvidia-advance-ai-driven-autonomous-factories</guid>
+      <pubDate>Mon, 19 Oct 2026 08:00:00 +0800</pubDate>
+      <description>New AI solutions showcased at Siemens’ Erlangen factory advance its role as a global blueprint for AI-driven, autonomous manufacturing Fully virtual production ramp-up reduces engineering effort by up to 85 percent Agent-based production planning enables more adaptive manufacturing and cost savings </description>      <source>19 Oct 2026 | Siemens AG, Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens will digitalize the 100 MW hydrogen plant in Sines, Portugal</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-will-digitalize-100-mw-hydrogen-plant-sines-portugal</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-will-digitalize-100-mw-hydrogen-plant-sines-portugal</guid>
+      <pubDate>Thu, 08 Oct 2026 08:00:00 +0800</pubDate>
+      <description>Siemens deploys its software portfolio for hydrogen at industrial scale, shaping the future of digitally optimized renewable hydrogen production Physics-based digital twin and real-time optimization 100 MW facility to produce up to 15,000 tons of renewable hydrogen per year, targeting 110,000 tons o</description>      <source>08 Oct 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens Factory Erlangen: Where Industrial AI Becomes Reality</title>
+      <link>https://press.siemens.com/global/en/feature/siemens-factory-erlangen-where-industrial-ai-becomes-reality</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/feature/siemens-factory-erlangen-where-industrial-ai-becomes-reality</guid>
+      <pubDate>Mon, 05 Oct 2026 08:00:00 +0800</pubDate>
+      <description>Press visit with Siemens and NVIDIA | Erlangen, October 19, 2026</description>      <source>05 Oct 2026 | Siemens AG</source>
+    </item>
+    <item>
+      <title>Siemens and Procter &amp; Gamble roll out AI-based quality inspection worldwide</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-and-procter-gamble-roll-out-ai-based-quality-inspection-worldwide</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-and-procter-gamble-roll-out-ai-based-quality-inspection-worldwide</guid>
+      <pubDate>Wed, 16 Sep 2026 08:00:00 +0800</pubDate>
+      <description>P&amp;G expands the use of an AI-based inspection system across manufacturing operations worldwide Siemens provides the industrial AI and edge computing platform that enables the solution to scale across plants and production lines The solution helps improve product quality while reducing scrap by 10 to</description>      <source>16 Sep 2026 | Siemens AG, Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens and Salesforce Deepen AI Partnership to Redefine Industrial Sales and Service</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-and-salesforce-deepen-ai-partnership-redefine-industrial-sales-and-service</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-and-salesforce-deepen-ai-partnership-redefine-industrial-sales-and-service</guid>
+      <pubDate>Tue, 15 Sep 2026 08:00:00 +0800</pubDate>
+      <description>Expansion of partnership to create “agentic enterprises” by integrating industrial digital twins with autonomous AI Collaboration accelerates complex industrial processes from weeks to hours Siemens and Salesforce are expanding their partnership to create “agentic enterprises” by integrating industr</description>      <source>15 Sep 2026 | Siemens AG, Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens launches Meet at the Machine initiative for next-level CNC productivity</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-launches-meet-machine-initiative-next-level-cnc-productivity</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-launches-meet-machine-initiative-next-level-cnc-productivity</guid>
+      <pubDate>Tue, 15 Sep 2026 08:00:00 +0800</pubDate>
+      <description>New initiative brings together machine builders, software and automation technologies to address manufacturing challenges through integrated solutions TRAK Machine Tools is the first partner helping bring the framework to life First phase of this initiative is focused on enabling part manufacturers </description>      <source>15 Sep 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens and Procter &amp; Gamble scale AI-based quality inspection across global production</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-and-procter-gamble-scale-ai-based-quality-inspection-across-global-production</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-and-procter-gamble-scale-ai-based-quality-inspection-across-global-production</guid>
+      <pubDate>Tue, 15 Sep 2026 08:00:00 +0800</pubDate>
+      <description>P&amp;G expands the use of an AI-based inspection system across manufacturing operations worldwide Siemens provides the industrial AI and edge computing platform that enables the solution to scale across plants and production lines The solution helps improve product quality while reducing scrap by 10 to</description>      <source>15 Sep 2026 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens and HD Hyundai sign multi-million-dollar deal to pioneer AI-powered shipbuilding</title>
+      <link>https://press.siemens.com/global/en/pressrelease/siemens-and-hd-hyundai-sign-multi-million-dollar-deal-pioneer-ai-powered-shipbuilding</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/pressrelease/siemens-and-hd-hyundai-sign-multi-million-dollar-deal-pioneer-ai-powered-shipbuilding</guid>
+      <pubDate>Fri, 24 Jul 2026 08:00:00 +0800</pubDate>
+      <description>Strategic partnership expanded to create a “digital shipyard” blueprint, addressing the global demand for increased and modernized shipbuilding. Includes a low-triple-digit million USD agreement for HD Hyundai to adopt the Siemens Xcelerator portfolio of industrial software and automation. Siemens a</description>      <source>24 Jul 2026 | Siemens AG, Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens at the SPS fair 2025</title>
+      <link>https://press.siemens.com/global/en/feature/siemens-sps-fair-2025</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/feature/siemens-sps-fair-2025</guid>
+      <pubDate>Mon, 27 Oct 2025 08:00:00 +0800</pubDate>
+      <description>Nuremberg, November 25 – 27, 2025</description>      <source>27 Oct 2025 | Digital Industries</source>
+    </item>
+    <item>
+      <title>Siemens at SPS 2024</title>
+      <link>https://press.siemens.com/global/en/feature/siemens-sps-2024</link>
+      <guid isPermaLink="true">https://press.siemens.com/global/en/feature/siemens-sps-2024</guid>
+      <pubDate>Wed, 23 Oct 2024 08:00:00 +0800</pubDate>
+      <description>Nuremberg, November 12 – 14, 2024</description>      <source>23 Oct 2024 | Digital Industries</source>
+    </item>
+  </channel>
+</rss>

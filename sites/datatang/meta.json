@@ -1,0 +1,21 @@
+{
+  "id": "datatang",
+  "url": "https://www.datatang.com/",
+  "interest": "AI训练数据服务:数据标注、视觉数据标注行业的产品发布、行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:46.839Z",
+  "updatedAt": "2026-12-16T16:00:18.366Z",
+  "title": "数据堂",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "AI开发者"
+  },
+  "sessionId": "session-1a2e9eb3-6ff6-4ff8-a6a5-cd65d2a64476",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T22:50:53.743Z",
+    "agentResult": "ok: 数据堂新闻中心(SSR 分支 B) 产出 9 条有效数据标注/AI训练数据新闻, rss.xml 合法"
+  }
+}

@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>opendatalab - web2rss</title>
+    <link>https://opendatalab.com/</link>
+    <description>上海AI实验室:视觉基础模型、多模态大模型、图像数据集与开源动态</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 17:45:04 GMT</lastBuildDate>
+    <item>
+      <title>OpenLane-V2</title>
+      <link>https://opendatalab.com/datasets/OpenDriveLab/OpenLane-V2</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDriveLab/OpenLane-V2</guid>
+      <pubDate>Wed, 08 Apr 2026 19:13:37 +0800</pubDate>
+      <description>全球首个自动驾驶道路结构感知和推理基准。数据集的首要任务是场景结构感知和推理，这需要模型能够识别周围环境中车道的可行驶状态。 该数据集的任务不仅包括车道中心线和交通要素检测，还包括检测到的对象的拓扑关系识别。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>OpenLane</title>
+      <link>https://opendatalab.com/datasets/OpenDriveLab/OpenLane</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDriveLab/OpenLane</guid>
+      <pubDate>Wed, 08 Apr 2026 19:13:36 +0800</pubDate>
+      <description>OpenLane 是迄今为止第一个真实世界和规模最大的 3D 车道数据集。我们的数据集从公共感知数据集 Waymo Open Dataset 中收集有价值的内容，并为 1000 个路段提供车道和最近路径对象（CIPO）注释。简而言之，OpenLane 拥有 200K 帧和超过 880K 仔细注释的车道。我们公开发布了 OpenLane 数据集，以帮助研究界在 3D 感知和自动驾驶技术方面取得进步。</description>
+      <content:encoded><![CDATA[OpenLane 是迄今为止第一个真实世界和规模最大的 3D 车道数据集。我们的数据集从公共感知数据集 Waymo Open Dataset 中收集有价值的内容，并为 1000 个路段提供车道和最近路径对象（CIPO）注释。简而言之，OpenLane 拥有 200K 帧和超过 880K 仔细注释的车道。我们公开发布了 OpenLane 数据集，以帮助研究界在 3D 感知和自动驾驶技术方面取得进步。]]></content:encoded>
+      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>AgiBot World</title>
+      <link>https://opendatalab.com/datasets/OpenDriveLab/AgiBot-World</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDriveLab/AgiBot-World</guid>
+      <pubDate>Wed, 08 Apr 2026 19:13:12 +0800</pubDate>
+      <description>AgiBot World 包含百万级真机数据，覆盖五大核心场景；数据集采集依托于配备8个摄像头和6个自由度的灵巧手的机器人平台；智元机器人计划开源千万仿真数据，并发布具身基座大模型。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>COIG</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/COIG</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/COIG</guid>
+      <pubDate>Wed, 08 Apr 2026 19:13:03 +0800</pubDate>
+      <description>我们提出了中文开放教学通才 (COIG) 项目，以维护一套无害，有用和多样化的中文教学语料库。我们欢迎社区中的所有研究人员为语料库集做出贡献并与我们合作。我们仅发布了COIG的第一个芯片，以帮助中国llms在探索阶段的发展，并呼吁更多的研究人员加入我们的行列。我们引入了手动验证的翻译通用指令语料库，手动注释的考试指令语料库，人类价值对齐指令语料库，多轮反事实纠正聊天语料库和leetcode指令语料库。我们提供这些新的教学语料库，以协助社区对中文llm进行教学调整。这些指令语料库也是如何有效构建和扩展新中文指令语料库的模板工作流。</description>
+      <content:encoded><![CDATA[我们提出了中文开放教学通才 (COIG) 项目，以维护一套无害，有用和多样化的中文教学语料库。我们欢迎社区中的所有研究人员为语料库集做出贡献并与我们合作。我们仅发布了COIG的第一个芯片，以帮助中国llms在探索阶段的发展，并呼吁更多的研究人员加入我们的行列。我们引入了手动验证的翻译通用指令语料库，手动注释的考试指令语料库，人类价值对齐指令语料库，多轮反事实纠正聊天语料库和leetcode指令语料库。我们提供这些新的教学语料库，以协助社区对中文llm进行教学调整。这些指令语料库也是如何有效构建和扩展新中文指令语料库的模板工作流。]]></content:encoded>
+      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>OmniObject3D</title>
+      <link>https://opendatalab.com/datasets/omniobject3d/OmniObject3D-New</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/omniobject3d/OmniObject3D-New</guid>
+      <pubDate>Wed, 08 Apr 2026 19:12:52 +0800</pubDate>
+      <description>OmniObject3D是一个大词汇量的 3D 物体数据集，包含大量高质量真实扫描的 3D 物体，旨在促进现实世界中 3D 感知、重建和生成技术的发展。每个物体都通过 2D 和 3D 传感器捕获，提供纹理网格、点云、多视角渲染图像以及多个环绕实拍的视频。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>SA-RxnDiagram-15k（U-RxnDiagram-15k Data）</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/SA-RxnDiagram-15k</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/SA-RxnDiagram-15k</guid>
+      <pubDate>Wed, 08 Apr 2026 19:11:40 +0800</pubDate>
+      <description>U-RxnDiagram-15k Dataset is a large-scale dataset specifically designed for chemical reaction diagram parsing, containing chemical reaction images extracted from scientific literature PDFs along with detailed annotations. This dataset aims to support research in cheminformatics, document analysis, a</description>
+      <content:encoded><![CDATA[U-RxnDiagram-15k Dataset is a large-scale dataset specifically designed for chemical reaction diagram parsing, containing chemical reaction images extracted from scientific literature PDFs along with detailed annotations. This dataset aims to support research in cheminformatics, document analysis, and computer vision fields.]]></content:encoded>
+      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>Sci-Base</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/Sci-Base</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/Sci-Base</guid>
+      <pubDate>Wed, 08 Apr 2026 19:11:07 +0800</pubDate>
+      <description>Sciverse is a comprehensive, multi-layered scientific data foundation designed to provide the ultimate data infrastructure for the AI for Science (AI4S) community. As scientific research becomes increasingly data-driven, Sciverse supplies the essential, high-quality data resources required to build </description>
+      <content:encoded><![CDATA[Sciverse is a comprehensive, multi-layered scientific data foundation designed to provide the ultimate data infrastructure for the AI for Science (AI4S) community. As scientific research becomes increasingly data-driven, Sciverse supplies the essential, high-quality data resources required to build robust scientific knowledge systems and accelerate research.]]></content:encoded>
+      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>SA-Prot-annot</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/SA-Prot-annot</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/SA-Prot-annot</guid>
+      <pubDate>Wed, 08 Apr 2026 19:11:05 +0800</pubDate>
+      <description>SA-Prot-Annot releases annotations for a UniProtKB-scale slice: about 1.2 million proteins spanning manually reviewed Swiss-Prot and computationally analyzed TrEMBL, in a single Parquet file at the repository root (seqstudio_uniprot_1.2m.parquet).</description>
+      <content:encoded><![CDATA[SA-Prot-Annot releases annotations for a UniProtKB-scale slice: about 1.2 million proteins spanning manually reviewed Swiss-Prot and computationally analyzed TrEMBL, in a single Parquet file at the repository root (seqstudio_uniprot_1.2m.parquet).]]></content:encoded>
+      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>万卷丝路-多模态 5个语种（阿语、俄语、韩语、越南语、泰语）</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/WanJuanSiLu2O</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/WanJuanSiLu2O</guid>
+      <pubDate>Wed, 08 Apr 2026 18:58:23 +0800</pubDate>
+      <description>全新升级的“万卷·丝路2.0”，带来以下三大核心提升：
+语种数量显著扩充、数据模态全面升级，为 8 个语种均提供了丰富的图片-文本、音频-文本、视频-文本、特色指令微调SFT四大模态数据，覆盖多模态研究全链路；整体数据总量超过1150万条，音视频时长超过2.6万小时，极大地满足了多种研究任务的需求。
+超精细数据，多场景适用：经成熟数据生产管线及安全加固，结合机器与当地专家人工精细化地标注质检，“万卷·丝路2.0”达工业级数据质量标准，含20余种细粒度多维分类标签及详细的文本描述，适配文化旅游、商业贸易、科技教育等不同场景，开“箱”即用，助开发者减负，专注价值创造。</description>
+      <content:encoded><![CDATA[全新升级的“万卷·丝路2.0”，带来以下三大核心提升：
+语种数量显著扩充、数据模态全面升级，为 8 个语种均提供了丰富的图片-文本、音频-文本、视频-文本、特色指令微调SFT四大模态数据，覆盖多模态研究全链路；整体数据总量超过1150万条，音视频时长超过2.6万小时，极大地满足了多种研究任务的需求。
+超精细数据，多场景适用：经成熟数据生产管线及安全加固，结合机器与当地专家人工精细化地标注质检，“万卷·丝路2.0”达工业级数据质量标准，含20余种细粒度多维分类标签及详细的文本描述，适配文化旅游、商业贸易、科技教育等不同场景，开“箱”即用，助开发者减负，专注价值创造。]]></content:encoded>
+      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>ImageNet-1K</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/ImageNet-1K</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/ImageNet-1K</guid>
+      <pubDate>Wed, 08 Apr 2026 18:58:19 +0800</pubDate>
+      <description>该数据集提供对 ImageNet (ILSVRC) 2012 的访问，这是 ImageNet 最常用的子集。该数据集跨越 1000 个对象类，包含 1,281,167 个训练图像、50,000 个验证图像和 100,000 个测试图像。该版本还具有修复一些已应用的损坏测试集图像的补丁。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>ForgeryNet</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/ForgeryNet</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/ForgeryNet</guid>
+      <pubDate>Wed, 18 Jun 2025 11:10:48 +0800</pubDate>
+      <description>真实感合成技术的快速发展已经达到了一个临界点，真实图像和操纵图像之间的边界开始模糊。因此，基准测试和推进数字伪造分析已成为一个紧迫的问题。然而，现有的人脸伪造数据集要么多样性有限，要么只支持粗粒度分析。为了应对这种新出现的威胁，我们构建了 ForgeryNet 数据集，这是一个非常大的人脸伪造数据集，在图像和视频级数据中具有统一的注释，跨越四个任务：1）图像伪造分类，包括双向（真/假）、三个-way（真/假，带有身份替换的伪造方法/带有身份保留的伪造方法的假）和 n-way（真实和 15 种各自的伪造方法）分类。 2）空间伪造定位，将伪造图像的操纵区域与其相应的源真实图像进行分割。 3）视频伪</description>
+      <content:encoded><![CDATA[真实感合成技术的快速发展已经达到了一个临界点，真实图像和操纵图像之间的边界开始模糊。因此，基准测试和推进数字伪造分析已成为一个紧迫的问题。然而，现有的人脸伪造数据集要么多样性有限，要么只支持粗粒度分析。为了应对这种新出现的威胁，我们构建了 ForgeryNet 数据集，这是一个非常大的人脸伪造数据集，在图像和视频级数据中具有统一的注释，跨越四个任务：1）图像伪造分类，包括双向（真/假）、三个-way（真/假，带有身份替换的伪造方法/带有身份保留的伪造方法的假）和 n-way（真实和 15 种各自的伪造方法）分类。 2）空间伪造定位，将伪造图像的操纵区域与其相应的源真实图像进行分割。 3）视频伪造分类，它重新定义了视频级别的伪造分类，其中操纵帧位于随机位置。这项任务很重要，因为现实世界中的攻击者可以自由地操纵任何目标帧。 4) Temporal Forgery Localization，对被操作的时间段进行定位。 ForgeryNet 在数据规模（290 万张图像，221,247 个视频）、操作（7 个图像级方法、8 个视频级方法）、扰动（36 个独立和更多混合扰动）方面是迄今为止最大的公开可用的深度人脸伪造数据集) 和注释（630 万个分类标签、290 万个操作区域注释和 221,247 个临时伪造片段标签）。我们对现有的人脸取证方法进行了广泛的基准测试和研究，并获得了一些有价值的观察结果。]]></content:encoded>
+      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>OmniCorpus-CW</title>
+      <link>https://opendatalab.com/datasets/Li-Qingyun/OmniCorpus-CW</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/Li-Qingyun/OmniCorpus-CW</guid>
+      <pubDate>Thu, 20 Mar 2025 20:43:19 +0800</pubDate>
+            <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>玉米幼苗与杂草数据集</title>
+      <link>https://opendatalab.com/datasets/cvnet/CornWeed9</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/cvnet/CornWeed9</guid>
+      <pubDate>Wed, 19 Mar 2025 10:33:42 +0800</pubDate>
+      <description>该数据集是在新疆昌吉华兴农场玉米试验田采集，共有4130张图片、10521个边界框，用于玉米田真实场景杂草检测算法研究。反枝苋1304个实例、灰黎717个实例、龙葵290个实例、骆驼刺328个实例、马齿苋1390个实例、田旋花1227个实例、狗尾草891个实例、合被苋859个实例和玉米幼苗3515个实例。yolo类别标签如下：Amaranthus': 0, 'Chenopodium': 1, 'Solanum nigrum': 2, 'Alhagi sparsifolia': 3, 'Purslane': 4, 'Convolvulus': 5, 'Setaria': 6, 'Amaranth</description>
+      <content:encoded><![CDATA[该数据集是在新疆昌吉华兴农场玉米试验田采集，共有4130张图片、10521个边界框，用于玉米田真实场景杂草检测算法研究。反枝苋1304个实例、灰黎717个实例、龙葵290个实例、骆驼刺328个实例、马齿苋1390个实例、田旋花1227个实例、狗尾草891个实例、合被苋859个实例和玉米幼苗3515个实例。yolo类别标签如下：Amaranthus': 0, 'Chenopodium': 1, 'Solanum nigrum': 2, 'Alhagi sparsifolia': 3, 'Purslane': 4, 'Convolvulus': 5, 'Setaria': 6, 'Amaranthus polygonoides': 7, 'Corn': 8。现有的数据集多为单目标的图片，本次的数据集以多目标为主，弥补了杂草检测领域的数据集短缺的不足。]]></content:encoded>
+      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>OpenFly</title>
+      <link>https://opendatalab.com/datasets/liujunli_1/OpenFly</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/liujunli_1/OpenFly</guid>
+      <pubDate>Tue, 18 Mar 2025 16:57:17 +0800</pubDate>
+      <description>无人机视觉语言导航数据集</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>OpenRobotLab/GRSCENE</title>
+      <link>https://opendatalab.com/datasets/OpenRobotLab/GRScenes</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenRobotLab/GRScenes</guid>
+      <pubDate>Fri, 28 Feb 2025 21:20:44 +0800</pubDate>
+            <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>LAION-5B</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/LAION-5B</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/LAION-5B</guid>
+      <pubDate>Thu, 09 Jan 2025 18:26:39 +0800</pubDate>
+      <description>LAION 5B 是一个用于研究目的的大规模图文数据集。由58.5亿个CLIP过滤的图像-文本对组成，其中包含23.2亿的英语，22.6亿的样本来自100多种其他语言，及12.7亿的未知样本。此外，发布方提供了几个最近邻索引、用于探索和子集创建的改进Web界面以及水印和NSFW的检测分数。
+OpenDataLab 网站提供了处理好的parquet文件，研究者可以下载，根据这份元数据下载对应的图片文件。
+现在，我们也开源了LAION-5B图片下载代码，github开源地址如下：https://github.com/opendatalab/laion5b-downloader</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>SA-1B(segment anything)</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/SA-1B</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/SA-1B</guid>
+      <pubDate>Thu, 09 Jan 2025 18:26:32 +0800</pubDate>
+      <description>分割任何10亿 (SA-1B) 是一个数据集，旨在训练来自开放世界图像的通用对象分割模型。
+
+SA-1B 由 1100 万张多样化、高分辨率、隐私保护图像和使用我们的数据引擎收集的 1.1B 高质量分割掩码组成。它旨在用于我们的数据许可允许的计算机视觉研究。
+
+这些图像是从一家大型图片公司获得许可的。1.1B 掩码是使用我们的数据引擎生成的，所有这些都是由 Segment Anything Model (SAM) 完全自动生成的。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>semantic scholar ORC</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/semantic_scholar_ORC</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/semantic_scholar_ORC</guid>
+      <pubDate>Fri, 23 Aug 2024 14:45:10 +0800</pubDate>
+      <description>我们介绍了S2ORC，这是一个涵盖许多学科的81.1m英语学术论文的大型语料库。语料库由丰富的元数据，论文摘要，已解析的书目参考以及8.1M开放获取论文的结构化全文组成。全文使用自动检测到的引文，图形和表格的内联引用进行注释，每个引用都链接到其相应的纸质对象。在S2ORC中，我们将来自数百家学术出版商和数字档案馆的论文汇总到一个统一的来源中，并创建迄今为止最大的可公开获取的机器可读学术文本集合。我们希望此资源将促进对学术文本进行文本挖掘的工具和任务的研究和开发。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>Kinetics-TPS</title>
+      <link>https://opendatalab.com/datasets/AndyLi/Kinetics-TPS</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/AndyLi/Kinetics-TPS</guid>
+      <pubDate>Fri, 23 Aug 2024 14:40:01 +0800</pubDate>
+      <description>We develop a large-scale Kinetics-Temporal Part State (Kinetics-TPS) benchmark for this study. Different from existing video action datasets, our Kinetics-TPS provides 7.9M annotations of 10 body parts, 7.9M part state (i.e., how a body part moves) and 0.5M interactive objects in the video frames of</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>Objects365 v1</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/Objects365_v1</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/Objects365_v1</guid>
+      <pubDate>Fri, 23 Aug 2024 13:39:35 +0800</pubDate>
+      <description>Objects365 Dataset V1 是一个全新的数据集，旨在促进目标检测研究，重点关注野外的各种物体。 它有超过 600K 训练图像的 365 个对象类别。 超过 1000 万个高质量的边界框是通过精心设计的三步注释管道手动标记的。 它是迄今为止最大的对象检测数据集（具有完整注释），并为社区建立了更具挑战性的基准。 Objects365 可以作为更好的特征学习数据集，用于对象检测和语义分割等本地化敏感任务。
+Objects365 Consortium 不拥有图像的版权。 图片的使用必须遵守 Flickr 使用条款。 图像的用户对数据集的使用承担全部责任，包括但不限于使用他们可能从数据集</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>Waymo</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/Waymo</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/Waymo</guid>
+      <pubDate>Fri, 23 Aug 2024 13:06:17 +0800</pubDate>
+      <description>我们已经公开发布了Waymo Open数据集，以帮助研究界研究机器感知和自动驾驶技术的广泛有趣方面。
+
+Waymo Open数据集由两个数据集组成-具有高分辨率传感器数据和用于2,030片段的标签的感知数据集，以及具有对象轨迹和用于103,354片段的相应3D地图的运动数据集。
+
+2022年4月，我们扩展了感知数据集，以包括关键点标签，2d到3D关联标签，3D语义分割标签以及针对3D摄像机检测挑战的新测试集。
+
+2022年6月，我们扩展了感知数据集，以包括2D视频全景分割标签。本数据集包含Motion的V1.1版本，Perception v1.4.0版本。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>Hypersim</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/Hypersim</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/Hypersim</guid>
+      <pubDate>Fri, 23 Aug 2024 12:58:47 +0800</pubDate>
+      <description>对于许多基本的场景理解任务，很难或不可能从真实图像中获得每像素的地面真相标签。我们通过引入Hypersim来解决这一挑战，Hypersim是用于整体室内场景理解的真实感合成数据集。为了创建我们的数据集，我们利用专业艺术家创建的合成场景的大型存储库，我们生成461室内场景的77,400图像，并带有详细的每像素标签和相应的地面真相几何形状。我们的数据集 :( 1) 完全依赖于公开可用的3D资产; (2) 包括每个场景的完整场景几何、材料信息和照明信息; (3) 包括每个像素的密集语义实例分割和每个图像的完整相机信息；(4) 将每张图像分为漫反射，漫射照明和非漫射剩余项，该项可捕获与视图相关的照明效</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>ONCE (One Million Scenes)</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/ONCE</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/ONCE</guid>
+      <pubDate>Fri, 23 Aug 2024 12:26:21 +0800</pubDate>
+      <description>ONCE（One millioN sCenEs）是自动驾驶场景下的3D物体检测数据集。 ONCE 数据集由 100 万个 LiDAR 场景和 700 万个对应的相机图像组成。这些数据选自 144 个驾驶小时，比 nuScenes 和 Waymo 等其他可用的 3D 自动驾驶数据集长 20 倍，并且是在一系列不同的地区、时期和天气条件下收集的。
+由组成：
+100 万个 LiDAR 帧，700 万个相机图像
+200 平方公里的驾驶区域，144 个驾驶小时
+15k 个完全注释的场景，分为 5 个类别（汽车、公共汽车、卡车、行人、骑自行车的人）
+多样化的环境（白天/夜晚、晴天/雨天、城市/郊区）</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>GraspNet-1Billion</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/GraspNet-1Billion</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/GraspNet-1Billion</guid>
+      <pubDate>Fri, 23 Aug 2024 12:21:49 +0800</pubDate>
+      <description>GraspNet-1Billion 为通用机器人抓取任务提供大规模训练数据和标准评估平台。该数据集包含 97,280 张 RGB-D 图像，具有超过 10 亿个抓握姿势。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>LIDC-IDRI</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/LIDC-IDRI</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/LIDC-IDRI</guid>
+      <pubDate>Fri, 23 Aug 2024 12:10:55 +0800</pubDate>
+      <description>LIDC-IDRI 数据集包含来自四位经验丰富的胸部放射科医师的病变注释。 LIDC-IDRI 包含来自 1010 名肺部患者的 1018 份低剂量肺部 CT。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>SUN RGB-D</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/SUN_RGB-D</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/SUN_RGB-D</guid>
+      <pubDate>Fri, 23 Aug 2024 12:10:47 +0800</pubDate>
+      <description>SUN RGBD 数据集包含 10335 个房间场景的真实 RGB-D 图像。每个 RGB 图像都有对应的深度和分割图。标记了多达 700 个对象类别。训练集和测试集分别包含 5285 和 5050 张图像。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>FFHQ</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/FFHQ</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/FFHQ</guid>
+      <pubDate>Fri, 23 Aug 2024 11:54:32 +0800</pubDate>
+      <description>Flickr-Faces-HQ (FFHQ) 是一个高质量的人脸图像数据集，该数据集由 70,000 张 1024×1024 分辨率的高质量 PNG 图像组成，在年龄、种族和图像背景方面包含相当大的变化。它还对眼镜、太阳镜、帽子等配件有很好的覆盖。图像是从 Flickr 抓取的，因此继承了该网站的所有偏见，并使用 dlib 自动对齐和裁剪。仅收集许可许可下的图像。使用了各种自动过滤器来修剪套装，最后使用 Amazon Mechanical Turk 去除偶尔出现的雕像、绘画或照片的照片。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>ScanNet v2</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/ScanNet_v2</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/ScanNet_v2</guid>
+      <pubDate>Fri, 23 Aug 2024 11:51:37 +0800</pubDate>
+      <description>ScanNet 是一个 RGB-D 视频数据集，包含 1500 多次扫描中的 250 万个视图，并使用 3D 相机姿势、表面重建和实例级语义分割进行注释。为了收集这些数据，我们设计了一个易于使用且可扩展的 RGB-D 捕获系统，其中包括自动表面重建和众包语义注释。我们表明，使用这些数据有助于在几个 3D 场景理解任务上实现最先进的性能，包括 3D 对象分类、语义体素标记和 CAD 模型检索。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>LFW (Labeled Faces in the Wild)</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/LFW</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/LFW</guid>
+      <pubDate>Fri, 23 Aug 2024 11:51:03 +0800</pubDate>
+      <description>Labeled Faces in the Wild，是一个人脸照片数据库，旨在研究无约束的人脸识别问题。该数据集包含从网络收集的超过 13,000 张人脸图像。每张脸都标有图中人物的名字。照片中的 1680 人在数据集中有两张或更多张不同的照片。这些人脸的唯一限制是它们是由 Viola-Jones 人脸检测器检测到的。更多细节可以在下面的技术报告中找到。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>CityScapes</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/CityScapes</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/CityScapes</guid>
+      <pubDate>Fri, 23 Aug 2024 11:50:27 +0800</pubDate>
+      <description>Cityscapes是一个大型数据库，专注于对城市街道场景的语义理解。它为分为8个类别 (平面，人类，车辆，构造，对象，自然，天空和虚空) 的30个类提供语义，实例和密集的像素注释。数据集由大约5000个精细注释图像和20000个粗糙注释图像组成。在几个月，白天和良好的天气条件下，在50个城市中捕获了数据。它最初被记录为视频，因此手动选择帧以具有以下功能: 大量动态对象，不同的场景布局和不同的背景。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>COCO 2017</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/COCO_2017</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/COCO_2017</guid>
+      <pubDate>Fri, 23 Aug 2024 11:50:24 +0800</pubDate>
+      <description>COCO 是一个大规模的对象检测、分割和字幕数据集。 COCO有几个特点：
+对象分割
+上下文中的识别
+超像素东西分割
+330K 图像（&gt;200K 标记）
+150 万个对象实例
+80 个对象类别
+91个东西类别
+每张图片 5 个字幕
+250,000 人拥有关键点</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>ADE20K</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/ADE20K_2016</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/ADE20K_2016</guid>
+      <pubDate>Fri, 23 Aug 2024 11:50:24 +0800</pubDate>
+      <description>ADE20K 数据集包含 Scene Parsing Benchmark 场景数据和部分分割数据。图像和注释：每个文件夹包含按场景类别分类的图像，对象和部分分割分别存储在两个不同的 png 文件中。所有对象和零件实例均已单独注释。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>Kinetics 400</title>
+      <link>https://opendatalab.com/datasets/OpenMMLab/Kinetics-400</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenMMLab/Kinetics-400</guid>
+      <pubDate>Fri, 23 Aug 2024 11:50:23 +0800</pubDate>
+      <description>Kinetics 数据集是用于视频中人体动作识别的大规模、高质量数据集。 该数据集由大约 500,000 个视频片段组成，涵盖 600 个人类动作类别，每个动作类别至少有 600 个视频片段。 每个视频剪辑持续约 10 秒，并标有单个动作类。 这些视频是从 YouTube 收集的。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>KITTI Object</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/KITTI_Object</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/KITTI_Object</guid>
+      <pubDate>Fri, 23 Aug 2024 11:50:10 +0800</pubDate>
+      <description>KITTI-object 由 7481 个训练点云（和图像）和 7518 个测试点云（和图像）组成。2D 对象检测和方向估计基准，3D 对象检测基准，使用 3D 边界框重叠来计算精确召回曲线。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>PASCAL VOC2012</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/PASCAL_VOC2012</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/PASCAL_VOC2012</guid>
+      <pubDate>Fri, 23 Aug 2024 11:50:00 +0800</pubDate>
+      <description>这个挑战的目标是从现实场景中的许多视觉对象类别中识别对象（即不是预先分割的对象）。它基本上是一个监督学习问题，因为它提供了一组标记图像的训练集。已选择的 20 个对象类别是： 人：人 动物：鸟、猫、牛、狗、马、羊 交通工具：飞机、自行车、船、公共汽车、汽车、摩托车、火车 室内：瓶子、椅子、餐桌、盆栽、沙发、电视/显示器 将有两个主要比赛和两个较小规模的“品尝者”比赛。内容：提供的训练数据由一组图像组成；每个图像都有一个注释文件，为图像中存在的 20 个类别之一中的每个对象提供一个边界框和对象类别标签。请注意，来自多个类的多个对象可能出现在同一图像中。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>nuScenes</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/nuScenes</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/nuScenes</guid>
+      <pubDate>Fri, 23 Aug 2024 11:49:45 +0800</pubDate>
+      <description>nuScenes数据集是一个大规模的自动驾驶数据集。该数据集具有用于在波士顿和新加坡收集的1000场景的3D边界框。每个场景长20秒，注释为2Hz。这导致总共28130个用于训练的样本，6019个用于验证的样本和6008个用于测试的样本。该数据集具有完整的自动驾驶车辆数据套件: 32光束激光雷达，6个摄像头和具有完整360 ° 覆盖的雷达。3D对象检测挑战评估10个类别的性能: 汽车，卡车，公共汽车，拖车，建筑车辆，行人，摩托车，自行车，交通锥和障碍物。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>CIFAR-10</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/CIFAR-10</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/CIFAR-10</guid>
+      <pubDate>Fri, 23 Aug 2024 11:49:43 +0800</pubDate>
+      <description>CIFAR-10 数据集由 10 个类别的 60000 个 32x32 彩色图像组成，每个类别包含 6000 个图像。有 50000 个训练图像和 10000 个测试图像。
+数据集分为五个训练批次和一个测试批次，每个批次有 10000 张图像。测试批次恰好包含来自每个类别的 1000 个随机选择的图像。训练批次包含随机顺序的剩余图像，但一些训练批次可能包含来自一个类的图像多于另一个。在它们之间，训练批次恰好包含来自每个类别的 5000 张图像。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>MovieNet</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/MovieNet</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/MovieNet</guid>
+      <pubDate>Fri, 23 Aug 2024 11:47:33 +0800</pubDate>
+      <description>用于电影理解的整体数据集 近年来，视觉理解取得了显着进展。然而，如何理解具有艺术风格的基于故事的长视频，例如电影，仍然具有挑战性。在本文中，我们介绍了 MovieNet——一个用于电影理解的整体数据集。 MovieNet 包含 1,100 部电影，包含大量多模态数据，例如预告片、照片、情节描述等。此外，MovieNet 提供了不同方面的手动标注，包括 110 万个带有边界框和身份的字符、42K 场景边界、 2.5K 对齐的描述句子，65K 地点和动作标签，以及 92K 电影风格标签。据我们所知，MovieNet 是最大的数据集，具有最丰富的注释，可用于全面的电影理解。基于 MovieNet，我</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>MNIST</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/MNIST</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/MNIST</guid>
+      <pubDate>Fri, 23 Aug 2024 11:47:26 +0800</pubDate>
+      <description>可从此页面获得的 MNIST 手写数字数据库具有 60,000 个示例的训练集和 10,000 个示例的测试集。它是 NIST 提供的更大集合的子集。数字已经过尺寸标准化，并在固定尺寸的图像中居中。
+对于想要在现实世界数据上尝试学习技术和模式识别方法，同时在预处理和格式化方面花费最少的人来说，它是一个很好的数据库。</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>WAIC上官宣！大模型语料提取工具MinerU正式发布，开源免费“敲”好用</title>
+      <link>https://opendatalab.com/news/details/article/97</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/97</guid>
+      <pubDate>Fri, 05 Jul 2024 00:00:00 +0800</pubDate>
+      <description>WAIC上官宣！大模型语料提取工具MinerU正式发布，开源免费“敲”好用</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>ModelScope联手OpenDataLab：直接调用7000+开源数据集，赋能AI模型加速研发</title>
+      <link>https://opendatalab.com/news/details/article/96</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/96</guid>
+      <pubDate>Thu, 20 Jun 2024 00:00:00 +0800</pubDate>
+      <description>ModelScope联手OpenDataLab：直接调用7000+开源数据集，赋能AI模型加速研发</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>ACL2024|上海AI Lab, 武汉大学，同济大学联合发布并开源第一个面向大语言模型的中文常识推理测评基准 CHARM !</title>
+      <link>https://opendatalab.com/news/details/article/95</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/95</guid>
+      <pubDate>Fri, 14 Jun 2024 00:00:00 +0800</pubDate>
+      <description>ACL2024|上海AI Lab, 武汉大学，同济大学联合发布并开源第一个面向大语言模型的中文常识推理测评基准 CHARM !</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>InternVid：用于多模态视频理解与生成的大规模视频-文本数据集 | ICLR Spotlight</title>
+      <link>https://opendatalab.com/news/details/article/92</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/92</guid>
+      <pubDate>Mon, 08 Apr 2024 00:00:00 +0800</pubDate>
+      <description>InternVid：用于多模态视频理解与生成的大规模视频-文本数据集 | ICLR Spotlight</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>小小视频-文本标注，LabelU轻松拿下！</title>
+      <link>https://opendatalab.com/news/details/article/91</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/91</guid>
+      <pubDate>Tue, 02 Apr 2024 00:00:00 +0800</pubDate>
+      <description>小小视频-文本标注，LabelU轻松拿下！</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>百里挑一“萃取”数据精华，上海AI实验室开源发布高质量语料“万卷CC”</title>
+      <link>https://opendatalab.com/news/details/article/89</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/89</guid>
+      <pubDate>Thu, 07 Mar 2024 00:00:00 +0800</pubDate>
+      <description>百里挑一“萃取”数据精华，上海AI实验室开源发布高质量语料“万卷CC”</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>SD7K</title>
+      <link>https://opendatalab.com/datasets/lkljty/ShadowDocument7K</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/lkljty/ShadowDocument7K</guid>
+      <pubDate>Sun, 04 Feb 2024 09:03:36 +0800</pubDate>
+      <description>SD7K is the only large-scale high-resolution dataset that satisfies all important data features about document shadow currently, which covers a large number of document shadow images.
+
+We use over 30 types of occluders along with more than 350 documents to contribute to the dataset. These occluders </description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>城市级别神经渲染数据集 MatrixCity | ICCV2023 精选</title>
+      <link>https://opendatalab.com/news/details/article/87</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/87</guid>
+      <pubDate>Mon, 08 Jan 2024 00:00:00 +0800</pubDate>
+      <description>城市级别神经渲染数据集 MatrixCity | ICCV2023 精选</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>上海AI实验室升级发布“浦医2.0”，实现医疗大模型群一站式开源</title>
+      <link>https://opendatalab.com/news/details/article/85</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/85</guid>
+      <pubDate>Tue, 26 Dec 2023 00:00:00 +0800</pubDate>
+      <description>上海AI实验室升级发布“浦医2.0”，实现医疗大模型群一站式开源</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>SAM-Med2D数据开源！超大规模医学分割数据集SA-Med2D-20M可下载</title>
+      <link>https://opendatalab.com/news/details/article/82</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/82</guid>
+      <pubDate>Wed, 29 Nov 2023 00:00:00 +0800</pubDate>
+      <description>SAM-Med2D数据开源！超大规模医学分割数据集SA-Med2D-20M可下载</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>SA-Med2D-20M</title>
+      <link>https://opendatalab.com/datasets/GMAI/SA-Med2D-20M</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/GMAI/SA-Med2D-20M</guid>
+      <pubDate>Thu, 23 Nov 2023 21:31:05 +0800</pubDate>
+            <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>A-Eval：大规模腹部多器官分割跨数据集评测 Benchmark</title>
+      <link>https://opendatalab.com/news/details/article/79</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/79</guid>
+      <pubDate>Tue, 14 Nov 2023 00:00:00 +0800</pubDate>
+      <description>A-Eval：大规模腹部多器官分割跨数据集评测 Benchmark</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>总结七十余种开源数据集，一览大模型背景下，自动驾驶开源数据体系的现状与未来</title>
+      <link>https://opendatalab.com/news/details/article/48</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/48</guid>
+      <pubDate>Thu, 09 Nov 2023 00:00:00 +0800</pubDate>
+      <description>总结七十余种开源数据集，一览大模型背景下，自动驾驶开源数据体系的现状与未来</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>SAM-Med3D：三维医学图像上的通用分割模型，医疗版三维SAM开源了！</title>
+      <link>https://opendatalab.com/news/details/article/77</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/77</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 +0800</pubDate>
+      <description>SAM-Med3D：三维医学图像上的通用分割模型，医疗版三维SAM开源了！</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>WanJuan1.0（书生·万卷）</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/WanJuan1_dot_0</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/WanJuan1_dot_0</guid>
+      <pubDate>Sun, 22 Oct 2023 10:00:25 +0800</pubDate>
+      <description>书生·万卷1.0为书生·万卷多模态语料库的首个开源版本，包含文本数据集、图文数据集、视频数据集三部分，数据总量超过2TB。
+
+目前，书生·万卷1.0已被应用于书生·多模态、书生·浦语的训练。通过对高质量语料的“消化”，书生系列模型在语义理解、知识问答、视觉理解、视觉问答等各类生成式任务表现出的优异性能。
+
+（邮箱联系：OpenDataLab@pjlab.org.cn）</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>VIGC：自问自答，高质量视觉指令微调数据获取新思路</title>
+      <link>https://opendatalab.com/news/details/article/75</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/75</guid>
+      <pubDate>Wed, 13 Sep 2023 00:00:00 +0800</pubDate>
+      <description>VIGC：自问自答，高质量视觉指令微调数据获取新思路</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>SAM-Med2D：打破自然图像与医学图像的领域鸿沟，医疗版 SAM 开源了！</title>
+      <link>https://opendatalab.com/news/details/article/73</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/73</guid>
+      <pubDate>Thu, 07 Sep 2023 00:00:00 +0800</pubDate>
+      <description>SAM-Med2D：打破自然图像与医学图像的领域鸿沟，医疗版 SAM 开源了！</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>MatrixCity</title>
+      <link>https://opendatalab.com/datasets/bdaibdai/MatrixCity</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/bdaibdai/MatrixCity</guid>
+      <pubDate>Fri, 25 Aug 2023 12:54:06 +0800</pubDate>
+      <description>MatrixCity is a large-scale, comprehensive, and high-quality synthetic dataset for city-scale neural rendering researches.</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>多模态语料库 “书生·万卷” 1.0 详细解读 | 附下载地址</title>
+      <link>https://opendatalab.com/news/details/article/70</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/70</guid>
+      <pubDate>Wed, 23 Aug 2023 00:00:00 +0800</pubDate>
+      <description>多模态语料库 “书生·万卷” 1.0 详细解读 | 附下载地址</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>书生·浦语升级，开源模型首次实现代码解释</title>
+      <link>https://opendatalab.com/news/details/article/69</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/69</guid>
+      <pubDate>Tue, 22 Aug 2023 00:00:00 +0800</pubDate>
+      <description>书生·浦语升级，开源模型首次实现代码解释</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>ImageNet-22K</title>
+      <link>https://opendatalab.com/datasets/OpenDataLab/ImageNet-21k</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDataLab/ImageNet-21k</guid>
+      <pubDate>Mon, 14 Aug 2023 10:14:53 +0800</pubDate>
+      <description>ImageNet-21K数据集包含更多的图片和类，用于预训练的频率较低，这主要是由于其复杂性以及与标准ImageNet-1K预训练相比低估了其附加值。本文旨在缩小这一差距，并为每个人提供高质量的有效ImageNet-21K预培训。通过专用的预处理阶段，利用WordNet层次结构和称为语义softmax的新颖训练方案，我们展示了不同的模型，包括面向移动的小型模型，显著受益于对众多数据集和任务的ImageNet-21K预训练。我们还表明，对于ViT等著名的新模型，我们的表现优于以前的ImageNet-21K预训练方案。注意，ImageNet-21K数据集和ImageNet-22K是同一个数据集，由</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>大模型语料数据联盟开源发布高质量多模态语料“书生·万卷”</title>
+      <link>https://opendatalab.com/news/details/article/68</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/68</guid>
+      <pubDate>Mon, 14 Aug 2023 00:00:00 +0800</pubDate>
+      <description>大模型语料数据联盟开源发布高质量多模态语料“书生·万卷”</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>OpenScene：超大规模自动驾驶3D Occupancy数据集</title>
+      <link>https://opendatalab.com/news/details/article/66</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/66</guid>
+      <pubDate>Tue, 08 Aug 2023 00:00:00 +0800</pubDate>
+      <description>OpenScene：超大规模自动驾驶3D Occupancy数据集</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>OpenScene</title>
+      <link>https://opendatalab.com/datasets/OpenDriveLab/OpenScene</link>
+      <guid isPermaLink="true">https://opendatalab.com/datasets/OpenDriveLab/OpenScene</guid>
+      <pubDate>Fri, 04 Aug 2023 16:30:24 +0800</pubDate>
+      <description>The Largest Up-to-Date 3D Occupancy Prediction Benchmark in Autonomous Driving</description>      <source>OpenDataLab 数据集</source>
+    </item>
+    <item>
+      <title>真正的包罗“万”象！上海AI实验室、港中文等提出V3Det目标检测数据集，含有13029个类别！</title>
+      <link>https://opendatalab.com/news/details/article/65</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/65</guid>
+      <pubDate>Thu, 03 Aug 2023 00:00:00 +0800</pubDate>
+      <description>真正的包罗“万”象！上海AI实验室、港中文等提出V3Det目标检测数据集，含有13029个类别！</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>上海AI实验室与商汤科技联合多家高校发布书生通用大模型体系｜WAIC 2023</title>
+      <link>https://opendatalab.com/news/details/article/62</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/62</guid>
+      <pubDate>Thu, 06 Jul 2023 00:00:00 +0800</pubDate>
+      <description>上海AI实验室与商汤科技联合多家高校发布书生通用大模型体系｜WAIC 2023</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>论文解读：高质量三维物体大型数据集OmniObject3D｜CVPR 2023</title>
+      <link>https://opendatalab.com/news/details/article/61</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/61</guid>
+      <pubDate>Wed, 28 Jun 2023 00:00:00 +0800</pubDate>
+      <description>论文解读：高质量三维物体大型数据集OmniObject3D｜CVPR 2023</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>CVPR 2023 演讲分享 | 上海人工智能实验室青年科学家 何聪辉 博士解密最新 OpenDataLab</title>
+      <link>https://opendatalab.com/news/details/article/60</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/60</guid>
+      <pubDate>Mon, 26 Jun 2023 00:00:00 +0800</pubDate>
+      <description>CVPR 2023 演讲分享 | 上海人工智能实验室青年科学家 何聪辉 博士解密最新 OpenDataLab</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>收藏丨43个自动驾驶经典、热门数据集资源汇总</title>
+      <link>https://opendatalab.com/news/details/article/59</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/59</guid>
+      <pubDate>Fri, 16 Jun 2023 00:00:00 +0800</pubDate>
+      <description>收藏丨43个自动驾驶经典、热门数据集资源汇总</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>人工标注或成过去式？SSA语义分割框架、SSA-engine自动类别标注引擎，大幅提升细粒度语义标注效率</title>
+      <link>https://opendatalab.com/news/details/article/56</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/56</guid>
+      <pubDate>Wed, 19 Apr 2023 00:00:00 +0800</pubDate>
+      <description>人工标注或成过去式？SSA语义分割框架、SSA-engine自动类别标注引擎，大幅提升细粒度语义标注效率</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>建议收藏！入门超分辨率必须了解的数据集！</title>
+      <link>https://opendatalab.com/news/details/article/54</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/54</guid>
+      <pubDate>Tue, 04 Apr 2023 00:00:00 +0800</pubDate>
+      <description>建议收藏！入门超分辨率必须了解的数据集！</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>资源盘点丨9个经典视觉-语言多模态预训练数据集</title>
+      <link>https://opendatalab.com/news/details/article/53</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/53</guid>
+      <pubDate>Tue, 28 Mar 2023 00:00:00 +0800</pubDate>
+      <description>资源盘点丨9个经典视觉-语言多模态预训练数据集</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>3DTrans: 首个支持自动驾驶室外点云迁移学习的代码库</title>
+      <link>https://opendatalab.com/news/details/article/47</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/47</guid>
+      <pubDate>Wed, 22 Mar 2023 00:00:00 +0800</pubDate>
+      <description>3DTrans: 首个支持自动驾驶室外点云迁移学习的代码库</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>首个开源室外点云分割工具箱，提供多篇论文算法的强基线复现模型！（已开源）</title>
+      <link>https://opendatalab.com/news/details/article/46</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/46</guid>
+      <pubDate>Thu, 16 Mar 2023 00:00:00 +0800</pubDate>
+      <description>首个开源室外点云分割工具箱，提供多篇论文算法的强基线复现模型！（已开源）</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>超详细 BEV 感知技术研究综述、BEV 感知实用工具箱Toolbox 及相关数据集分享</title>
+      <link>https://opendatalab.com/news/details/article/43</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/43</guid>
+      <pubDate>Thu, 16 Feb 2023 00:00:00 +0800</pubDate>
+      <description>超详细 BEV 感知技术研究综述、BEV 感知实用工具箱Toolbox 及相关数据集分享</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>收藏丨OpenDataLab 8个新上架的超大数据集资源分享，涵盖高保真3D人体重建、3D车道线数据集等</title>
+      <link>https://opendatalab.com/news/details/article/41</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/41</guid>
+      <pubDate>Wed, 11 Jan 2023 00:00:00 +0800</pubDate>
+      <description>收藏丨OpenDataLab 8个新上架的超大数据集资源分享，涵盖高保真3D人体重建、3D车道线数据集等</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>neuralsim概念预览:「现实级」街景三维重建/编辑/仿真渲染，迈向自动驾驶数据闭环</title>
+      <link>https://opendatalab.com/news/details/article/40</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/40</guid>
+      <pubDate>Tue, 10 Jan 2023 00:00:00 +0800</pubDate>
+      <description>neuralsim概念预览:「现实级」街景三维重建/编辑/仿真渲染，迈向自动驾驶数据闭环</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>64个热门图像分类数据集免费、高速资源分享，涵盖通用视觉、食物、艺术、医疗等多种场景</title>
+      <link>https://opendatalab.com/news/details/article/39</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/39</guid>
+      <pubDate>Thu, 01 Dec 2022 00:00:00 +0800</pubDate>
+      <description>64个热门图像分类数据集免费、高速资源分享，涵盖通用视觉、食物、艺术、医疗等多种场景</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>经典、常用的视频对象分割数据集——DAVIS 2016解读</title>
+      <link>https://opendatalab.com/news/details/article/38</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/38</guid>
+      <pubDate>Thu, 24 Nov 2022 00:00:00 +0800</pubDate>
+      <description>经典、常用的视频对象分割数据集——DAVIS 2016解读</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>50个热门语义分割数据集免费、高速下载资源分享，涵盖通用视觉、遥感、自动驾驶、医疗等多种场景</title>
+      <link>https://opendatalab.com/news/details/article/37</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/37</guid>
+      <pubDate>Thu, 17 Nov 2022 00:00:00 +0800</pubDate>
+      <description>50个热门语义分割数据集免费、高速下载资源分享，涵盖通用视觉、遥感、自动驾驶、医疗等多种场景</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>如何一个模型走天下？集成训练多数据集，打造通用目标检测模型方法详解</title>
+      <link>https://opendatalab.com/news/details/article/35</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/35</guid>
+      <pubDate>Thu, 03 Nov 2022 00:00:00 +0800</pubDate>
+      <description>如何一个模型走天下？集成训练多数据集，打造通用目标检测模型方法详解</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>图像分割竟能如此丝滑、高清？大规模二分图像分割数据集DIS5K解读</title>
+      <link>https://opendatalab.com/news/details/article/34</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/34</guid>
+      <pubDate>Thu, 27 Oct 2022 00:00:00 +0800</pubDate>
+      <description>图像分割竟能如此丝滑、高清？大规模二分图像分割数据集DIS5K解读</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>新鲜出炉！ECCV2022 107个开源数据集合辑，全球 AI 研究热点一网打尽</title>
+      <link>https://opendatalab.com/news/details/article/33</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/33</guid>
+      <pubDate>Wed, 26 Oct 2022 00:00:00 +0800</pubDate>
+      <description>新鲜出炉！ECCV2022 107个开源数据集合辑，全球 AI 研究热点一网打尽</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>80TB！58.5亿！世界第一大规模公开图文数据集LAION-5B 解读</title>
+      <link>https://opendatalab.com/news/details/article/27</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/27</guid>
+      <pubDate>Sat, 08 Oct 2022 00:00:00 +0800</pubDate>
+      <description>80TB！58.5亿！世界第一大规模公开图文数据集LAION-5B 解读</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>图像识别 so easy 丨经典图像分类数据集数据集CIFAR-10解读</title>
+      <link>https://opendatalab.com/news/details/article/26</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/26</guid>
+      <pubDate>Thu, 08 Sep 2022 00:00:00 +0800</pubDate>
+      <description>图像识别 so easy 丨经典图像分类数据集数据集CIFAR-10解读</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>手部数据太难找？最全手部开源数据集分享</title>
+      <link>https://opendatalab.com/news/details/article/25</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/25</guid>
+      <pubDate>Mon, 29 Aug 2022 00:00:00 +0800</pubDate>
+      <description>手部数据太难找？最全手部开源数据集分享</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>硬核！自动驾驶如何做数据标注？特斯拉EP3 Auto Labeling深度分析</title>
+      <link>https://opendatalab.com/news/details/article/23</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/23</guid>
+      <pubDate>Thu, 11 Aug 2022 00:00:00 +0800</pubDate>
+      <description>硬核！自动驾驶如何做数据标注？特斯拉EP3 Auto Labeling深度分析</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>如何用数据集发顶会？CVPR 2022 “数据集贡献”论文盘点，附下载链接</title>
+      <link>https://opendatalab.com/news/details/article/18</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/18</guid>
+      <pubDate>Tue, 05 Jul 2022 00:00:00 +0800</pubDate>
+      <description>如何用数据集发顶会？CVPR 2022 “数据集贡献”论文盘点，附下载链接</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>最全遥感样本数据集分享（1）：场景识别数据集</title>
+      <link>https://opendatalab.com/news/details/article/15</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/15</guid>
+      <pubDate>Wed, 22 Jun 2022 00:00:00 +0800</pubDate>
+      <description>最全遥感样本数据集分享（1）：场景识别数据集</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>每个种类都整整齐齐？图片分类 STL-10 数据集使用指南</title>
+      <link>https://opendatalab.com/news/details/article/14</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/14</guid>
+      <pubDate>Fri, 17 Jun 2022 00:00:00 +0800</pubDate>
+      <description>每个种类都整整齐齐？图片分类 STL-10 数据集使用指南</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>无人驾驶环境下的图像语义分割 CityScapes 数据集使用方法分享</title>
+      <link>https://opendatalab.com/news/details/article/13</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/13</guid>
+      <pubDate>Tue, 14 Jun 2022 00:00:00 +0800</pubDate>
+      <description>无人驾驶环境下的图像语义分割 CityScapes 数据集使用方法分享</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>多目标跟踪 TAO 数据集使用方法分享</title>
+      <link>https://opendatalab.com/news/details/article/12</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/12</guid>
+      <pubDate>Thu, 09 Jun 2022 00:00:00 +0800</pubDate>
+      <description>多目标跟踪 TAO 数据集使用方法分享</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>收藏丨8个常用中文OCR数据集，附下载链接</title>
+      <link>https://opendatalab.com/news/details/article/11</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/11</guid>
+      <pubDate>Tue, 07 Jun 2022 00:00:00 +0800</pubDate>
+      <description>收藏丨8个常用中文OCR数据集，附下载链接</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>挑战更高难度的多目标跟踪，MOT20数据集使用指南</title>
+      <link>https://opendatalab.com/news/details/article/6</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/6</guid>
+      <pubDate>Thu, 12 May 2022 00:00:00 +0800</pubDate>
+      <description>挑战更高难度的多目标跟踪，MOT20数据集使用指南</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>多目标跟踪（MOT）数据集资源整理分享</title>
+      <link>https://opendatalab.com/news/details/article/5</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/5</guid>
+      <pubDate>Tue, 10 May 2022 00:00:00 +0800</pubDate>
+      <description>多目标跟踪（MOT）数据集资源整理分享</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>详细解读：MIT经典的语义分割数据集ADE20K，附下载链接</title>
+      <link>https://opendatalab.com/news/details/article/4</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/4</guid>
+      <pubDate>Thu, 05 May 2022 00:00:00 +0800</pubDate>
+      <description>详细解读：MIT经典的语义分割数据集ADE20K，附下载链接</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>涨知识丨一看就懂的遥感数据科普，附5个数据集下载资源</title>
+      <link>https://opendatalab.com/news/details/article/3</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/3</guid>
+      <pubDate>Tue, 26 Apr 2022 00:00:00 +0800</pubDate>
+      <description>涨知识丨一看就懂的遥感数据科普，附5个数据集下载资源</description>      <source>OpenDataLab 动态</source>
+    </item>
+    <item>
+      <title>激光雷达（LiDAR）点云数据知多少？</title>
+      <link>https://opendatalab.com/news/details/article/2</link>
+      <guid isPermaLink="true">https://opendatalab.com/news/details/article/2</guid>
+      <pubDate>Tue, 19 Apr 2022 00:00:00 +0800</pubDate>
+      <description>激光雷达（LiDAR）点云数据知多少？</description>      <source>OpenDataLab 动态</source>
+    </item>
+  </channel>
+</rss>

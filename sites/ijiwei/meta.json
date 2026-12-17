@@ -1,0 +1,21 @@
+{
+  "id": "ijiwei",
+  "url": "https://www.ijiwei.com/",
+  "interest": "半导体与ICT:晶圆视觉检测、AOI、半导体制造行业的产品发布与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:44.812Z",
+  "updatedAt": "2026-12-16T17:45:10.540Z",
+  "title": "集微半导体",
+  "category": {
+    "l1": "半导体",
+    "l2": "制造与封测"
+  },
+  "sessionId": "session-5859dc81-411b-44b4-903e-44fe83627eca",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T05:22:40.734Z",
+    "agentResult": "ok: entries=13 withContent=8(前 8 条全覆盖;feedstream API 无全文字段,改抓静态详情页 media-article-content 容器提取纯文本;另修复了 gen-rss stdin 分块解码导致的汉字损坏,改为纯 ASCII 转义 JSON 输出)"
+  }
+}

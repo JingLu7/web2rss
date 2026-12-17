@@ -1,0 +1,21 @@
+{
+  "id": "quicktron",
+  "url": "https://www.quicktron.com/",
+  "interest": "物流仓储自动化:仓储物流机器人视觉、AMR视觉导航、机器视觉引导的产品发布与落地案例",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:42.187Z",
+  "updatedAt": "2026-12-16T16:00:30.164Z",
+  "title": "快仓智能",
+  "category": {
+    "l1": "物流仓储",
+    "l2": "仓储自动化"
+  },
+  "sessionId": "session-02d05399-26dc-45bd-8efe-127c0ff54a69",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T17:16:22.871Z",
+    "agentResult": "ok: 抓取 quicktron.com /news 与 /blogs 列表+详情(分支B静态HTML),产出 10 条仓储物流机器人产品发布与落地案例,日期/绝对URL/摘要齐全,rss.xml 合法。"
+  }
+}

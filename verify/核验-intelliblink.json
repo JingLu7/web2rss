@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-intelliblink",
+  "interest": "工业视觉:机器视觉、视觉检测、相机/镜头/光源/工业相机、机器视觉大模型、视觉算法等行业资讯",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:56:59.080Z",
+  "done": true,
+  "sites": {
+    "intelliblink": {
+      "done": true,
+      "items": [
+        {
+          "title": "为什么自然图像的频谱图中经常在中心出现亮十字_",
+          "link": "https://intelliblink.com/docs/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%87%AA%E7%84%B6%E5%9B%BE%E5%83%8F%E7%9A%84%E9%A2%91%E8%B0%B1%E5%9B%BE%E4%B8%AD%E7%BB%8F%E5%B8%B8%E5%9C%A8%E4%B8%AD%E5%BF%83%E5%87%BA%E7%8E%B0%E4%BA%AE%E5%8D%81%E5%AD%97_/index.html",
+          "label": "PASS",
+          "reason": "图像处理算法技术内容"
+        },
+        {
+          "title": "低对比度白纸提取",
+          "link": "https://intelliblink.com/docs/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/%E4%BD%8E%E5%AF%B9%E6%AF%94%E5%BA%A6%E7%99%BD%E7%BA%B8%E6%8F%90%E5%8F%96/index.html",
+          "label": "PASS",
+          "reason": "图像处理保边去噪技术"
+        },
+        {
+          "title": "光照变化频繁场景的NG和OK检测",
+          "link": "https://intelliblink.com/docs/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/%E5%85%89%E7%85%A7%E5%8F%98%E5%8C%96%E9%A2%91%E7%B9%81%E5%9C%BA%E6%99%AF%E7%9A%84NG%E5%92%8COK%E6%A3%80%E6%B5%8B/index.html",
+          "label": "PASS",
+          "reason": "视觉检测NG/OK判定"
+        },
+        {
+          "title": "去掉杂色和杂线",
+          "link": "https://intelliblink.com/docs/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/%E5%8E%BB%E6%8E%89%E6%9D%82%E8%89%B2%E5%92%8C%E6%9D%82%E7%BA%BF/index.html",
+          "label": "PASS",
+          "reason": "自适应阈值图像处理"
+        },
+        {
+          "title": "去掉照片上的阴影",
+          "link": "https://intelliblink.com/docs/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/%E5%8E%BB%E6%8E%89%E7%85%A7%E7%89%87%E4%B8%8A%E7%9A%84%E9%98%B4%E5%BD%B1/index.html",
+          "label": "PASS",
+          "reason": "低帽算法图像处理技术"
+        }
+      ]
+    }
+  }
+}

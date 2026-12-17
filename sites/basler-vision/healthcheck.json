@@ -1,0 +1,8 @@
+{
+  "id": "basler-vision",
+  "at": "2026-12-11T16:23:19.314Z",
+  "status": "failed",
+  "items": 0,
+  "error": "scraper exit 1: fatal: CDP 调试端口未就绪(chromium 可能启动失败)",
+  "durationMs": 40743
+}

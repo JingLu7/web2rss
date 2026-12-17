@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>orbbec - web2rss</title>
+    <link>https://www.orbbec.com/</link>
+    <description>3D视觉:奥比中光深度相机/3D传感器产品发布、行业动态与落地案例</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 17:45:10 GMT</lastBuildDate>
+    <item>
+      <title>Orbbec Showcases Data Collection Solutions at Bengaluru Tech Summit 2026, Supporting India's Physical AI Ecosystem</title>
+      <link>https://www.orbbec.com/news/orbbec-showcases-data-collection-solutions-at-bengaluru-tech-summit-2026-supporting-indias-physical-ai-ecosystem/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-showcases-data-collection-solutions-at-bengaluru-tech-summit-2026-supporting-indias-physical-ai-ecosystem/</guid>
+      <pubDate>Tue, 17 Nov 2026 09:33:32 +0800</pubDate>
+      <description>Orbbec is marking the first full showcase of its Robot-Free Data Collection Hardware Platform in India, aiming to further strengthen ties with local partners across the physical AI ecosystem.</description>
+      <content:encoded><![CDATA[Bengaluru, India, November 17, 2026 – Orbbec, a leading provider of robotics and AI vision, is exhibiting alongside its partner ThinkRobotics at Bengaluru Tech Summit (BTS) 2026, marking the first full showcase of its Robot-Free Data Collection Hardware Platform in India.
+Built on Orbbec’s existing engagement with India’s robotics industry, the showcase represents a further step in strengthening ties with local foundation model developers, data collection service providers, and other partners across the physical AI ecosystem.
+Multimodal Portfolio for Real-World Data Collection
+Orbbec’s Robot-Free Data Collection Hardware Platform brings together EGO, WristCam, UMI, and Hub for a range of data collection needs.
+EGO features three configurations for egocentric vision data collection:
+EGO Dual: Provides 63 mm and 120 mm stereo baseline options for capturing first-person task demonstrations, human motion, and real-world interaction data.
+EGO Quad: Features four 2 MP fisheye RGB cameras, providing a wide horizontal field of view for more comprehensive capture of surrounding environments and human interactions.
+EGO Depth: Integrates the Gemini 335L stereo depth camera, combining RGB, depth, and IMU data with unified timestamps and spatial alignment for high-quality, temporally consistent data collection.
+WristCam complements head-mounted perspectives with close-range views from both wrists, capturing hand movements, hand-object interactions, and other fine details.
+UMI combines close-range RGB imaging with high-precision tactile sensing to collect synchronized visual, contact, and force data from real-world demonstrations.
+Hub serves as the central connection device, enabling EGO, WristCam, and UMI configurations to achieve global time synchronization with an accuracy of less than 1 ms.
+Core Capabilities Aligned with Local Priorities
+In India, the physical AI data collection sector is evolving beyond simply scaling data volumes. At BTS 2026, prospective customers highlighted the need for high-resolution image capture, multi-device synchronization, lightweight wearable designs, and cost-effective solutions.
+Orbbec’s comprehensive hardware portfolio offers the capabilities to meet these requirements:
+Flexible configurations enable high-resolution, multi-view, and multimodal data collection, with options for applications requiring 1080p or higher resolution.
+Hardware-level multi-device synchronization achieves sub-millisecond accuracy, ensuring precise spatio-temporal consistency across RGB, depth, IMU, contact, and force data streams from multiple devices.
+Lightweight, ergonomic designs across head-mounted, handheld, and wrist-worn form factors support continuous-capture wearability, enabling stable data collection over extended periods while minimizing user fatigue and interference with natural movements.
+In addition to standardized products, Orbbec provides CM, JDM, and brand customization services, backed by its manufacturing capabilities and supply chain to ensure consistent production quality and reliable delivery at scale. These services allow customers to customize solutions according to their specific data collection tasks, budgets, and operational requirements.
+Depth Cameras with Proven Market Presence
+Orbbec is also presenting its depth camera portfolio, spanning multiple product series for a wide range of robotic applications. The Gemini 330 series combines active and passive stereo vision with on-chip depth processing for reliable indoor and outdoor 3D perception, while the compact Gemini 305/305g cameras, designed for wrist mounting on robotic arms, provide close-range depth and color imaging for object recognition and accurate grasping.
+Market adoption provides strong validation of Orbbec’s depth camera capabilities. One representative example is Addverb, one of India’s leading warehouse automation and robotics companies, which integrates Orbbec’s Femto Bolt depth cameras into its FlowT autonomous mobile robots (AMRs). On FlowT AMRs, the cameras support more precise pallet handling and more reliable autonomous navigation, while at parcel-picking workstations, they improve picking accuracy, operational stability and continuity.
+Orbbec’s presence in the Indian market is part of its broader global position. According to Frost & Sullivan, Orbbec ranked first worldwide by revenue in the robotic 3D vision perception market in 2025, with a 29% market share. In Asia, Orbbec held over 70% market share in both China’s service robot vision market (Source: GGII) and South Korea’s mobile robot vision market (Source: Interact Analysis). To date, the company has served more than 1,600 robotics companies worldwide, including AGIBOT, Gausium, Pudu Robotics, and UBTECH.
+Visit the Orbbec–ThinkRobotics booth (H1A189) at the Bangalore International Exhibition Centre from November 17–19 to explore Orbbec’s latest innovations in data collection and robotic vision.]]></content:encoded>
+      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Featured at ROBOTWORLD 2026, Supporting Robotics Innovation in South Korea</title>
+      <link>https://www.orbbec.com/news/orbbec-featured-at-robotworld-2026-supporting-robotics-innovation-in-south-korea/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-featured-at-robotworld-2026-supporting-robotics-innovation-in-south-korea/</guid>
+      <pubDate>Wed, 04 Nov 2026 13:14:27 +0800</pubDate>
+      <description>The products on display attracted strong interest from opening-day visitors, highlighting Orbbec's capabilities in robotics and Physical AI.</description>
+      <content:encoded><![CDATA[GOYANG, South Korea, November 4, 2026 – Orbbec , a leading robotics and AI vision technology company listed on the Shanghai Stock Exchange, is featured at ROBOTWORLD 2026 in Goyang, South Korea. Its 3D perception and real-world data collection solutions are on display through its Korean partner. The products on display attracted strong interest from opening-day visitors, highlighting Orbbec’s capabilities in robotics and Physical AI.
+Orbbec Featured at ROBOTWORLD 2026
+Advancing Robotic Perception and Real-World Data Collection
+Robots operating in logistics, service and industrial environments require reliable 3D perception for navigation, obstacle avoidance and manipulation. Orbbec’s Gemini 330 series integrates proprietary on-chip depth processing with active and passive stereo vision, enabling reliable indoor and outdoor 3D perception for navigation and obstacle avoidance in mobile and service robots. The compact Gemini 305 delivers close-range depth and color imaging for object recognition and precise grasping, with a design optimized for wrist-mounted applications on robotic arms and humanoids.
+For Physical AI, Orbbec’s independently developed Robot-Free Data Collection Hardware Platform enables scalable collection of high-quality, synchronized, multimodal real-world interaction data without dedicated robots. It integrates standardized sensing devices, calibration and synchronization capabilities, and Ego Viewer software for visualization and data management, backed by Contract Manufacturing (CM) and Joint Design Manufacturing (JDM) services.
+Featured devices include EGO , designed for first-person human demonstration capture, and WristCam , providing complementary wrist-level views of hand-object interactions. Together, they support data collection for imitation learning, dexterous manipulation and embodied AI model training.
+Dual Manufacturing Bases Strengthen Global Supply Reliability
+Orbbec’s manufacturing footprint in Asia supports scalable production and long-term supply. Its self-operated intelligent manufacturing base in China , provides precision assembly, calibration, quality control and mass production for robotics applications.
+Orbbec is also developing its RVMC manufacturing base in Vietnam , covering over 100,000 square meters and scheduled to begin operations in 2027. It will produce 3D vision sensors and smart hardware for overseas markets.
+Together, these dual Asian manufacturing bases are designed to strengthen supply chain resilience, production flexibility and global delivery capabilities.
+Proven Market Presence and Local Support
+According to Frost & Sullivan, Orbbec ranked first worldwide by revenue in the robotic 3D vision perception market in 2025, with a 29% market share . Interact Analysis reported Orbbec’s 72% share of South Korea’s commercial and industrial mobile robot 3D vision market in 2024 .
+Orbbec has served over 1,600 robotics companies worldwide , including Chinese humanoid robotics companies and projects such as UBTECH, AgiBot and X-Humanoid . In South Korea, Twinny equips its NarGo logistics robots with two Gemini 335 cameras for navigation and obstacle avoidance, while RoboCare uses Gemini 335L in its SILBOT cognitive-training system to track users’ movements.
+As an NVIDIA Partner Network (NPN) partner , Orbbec has integrated more than ten camera products with the NVIDIA Jetson platform. Its Gemini 330 series has also achieved full compatibility with NVIDIA Jetson Thor , enabling robotics developers to combine advanced 3D perception with edge AI computing.
+Combining proven commercial deployment experience with local sales and technical support, Orbbec helps Korean manufacturers integrate 3D vision solutions and bring robotic products to market.]]></content:encoded>
+      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and ACE Robotics Forge Comprehensive Strategic Partnership to Advance Scalable Physical AI Data Collection</title>
+      <link>https://www.orbbec.com/news/orbbec-and-ace-robotics-forge-comprehensive-strategic-partnership-to-advance-scalable-physical-ai-data-collection/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-ace-robotics-forge-comprehensive-strategic-partnership-to-advance-scalable-physical-ai-data-collection/</guid>
+      <pubDate>Thu, 29 Oct 2026 09:23:47 +0800</pubDate>
+      <description>The partnership will focus on robotic vision and high-quality real-world data collection, supporting the large-scale deployment of robot-free data collection hardware.</description>
+      <content:encoded><![CDATA[October 29, 2026 – Orbbec, a leading provider of robotics and AI vision, recently signed a strategic procurement agreement with ACE Robotics, a leading embodied AI company, and its partners, covering 10,000 units of robotic vision products and robot-free data collection hardware. Orbbec and ACE Robotics also established a comprehensive strategic partnership. The signing ceremony was witnessed by Howard Huang, Founder, Chairman and CEO of O rbbec, and Wang Xiaogang, Chairman of ACE Robotics and Co-founder of SenseTime.
+The partnership will focus on robotic vision and high-quality real-world data collection, supporting the large-scale deployment of robot-free data collection hardware. The companies also aim to align visual perception between data collection systems and robotic platforms, supporting the continuous evolution of world models.
+Orbbec and ACE Robotics establish a comprehensive strategic partnership
+ACE Robotics is a robotics company accelerating the intelligent leap in embodied AI. Its technology is built on spatiotemporal, multi-view ambient data collection, Kairos 3.1—China’s first open-source and commercially deployed world model—and an embodied AI brain module. Together, these technologies address key challenges in data scarcity, common-sense reasoning, generalization, and versatility. The company has also introduced three industry solutions—XiaoXin, XiaoMan, and XiaoTu—to accelerate the commercial deployment of embodied AI in hospitality, retail, inspection, and other applications.
+To support real-world data collection for physical AI, Orbbec has developed its Robot-Free Data Collection Hardware Platform , featuring EGO for egocentric vision capture, UMI for handheld manipulation capture, WristCam for wrist-level near-field interaction capture, and Hub for multi-device synchronization.The platform offers standardized products, private-label customization, Contract Manufacturing (CM), and Joint Design Manufacturing (JDM) services to meet diverse data collection needs.
+Under the agreement, Orbbec will supply ACE Robotics with depth cameras, RGB cameras, and robot-free data collection hardware , along with software integration, customization, and scalable manufacturing and delivery services tailored to application needs.
+These devices will support ACE Robotics’ robotic platforms and ambient data collection systems, enabling multi-view real-world interaction data collection for embodied AI model training and refinement. Product deliveries are already underway, with further shipments ramping up.
+The two companies have previously collaborated on robotic visual perception, with Orbbec’s depth cameras supporting environmental perception in ACE Robotics projects. The new agreement extends their collaboration into embodied AI data collection.
+Wang Xiaogang, Chairman of ACE Robotics, said: “World models need continuous access to high-quality data across diverse tasks, environments, and interactions to generalize effectively in real-world settings. With Orbbec’s expertise in robotic vision, data collection hardware, and scalable manufacturing, we look forward to expanding the scale and scope of real-world data collection to support the continued evolution of world models.”
+Howard Huang, Founder, Chairman and CEO of Orbbec, said: “As physical AI advances, real-world data collection is moving toward greater scale and standardization, raising demands for sensing accuracy, reliability, and high-volume delivery. Through this partnership, Orbbec will leverage its strengths in robotics and AI vision technologies and scalable manufacturing to support high-quality data collection and embodied AI development with reliable products and delivery capabilities.”
+Looking ahead, the two companies will deepen their collaboration in robotic vision and embodied AI data collection, focusing on product applications, technology integration, and large-scale deployment to advance the development and commercialization of physical AI.
+About Orbbec
+Orbbec Inc. is a leading provider of robotics and AI vision. We are passionately dedicated to democratize 3D vision technology, crafting the “eyes” that empower robots intelligent machines to perceive and interact with the world.
+Using in-house chips and comprehensive system technologies, Orbbec provides high-performance robotics and AI vision solutions for industry clients across robotics, physical AI data collection, 3D scanning, biometrics, and industrial measurement, as well as for developers worldwide. With our own manufacturing base, Orbbec has the capacity for mass production in the millions and offers flexible and reliable CM/JDM services.
+Orbbec offers a comprehensive suite of “R&D and manufacturing” solutions to over 7,000 customers across nearly 100 countries and regions.
+Established in 2013, Orbbec is a publicly listed company headquartered in Shenzhen, with branch offices in Foshan, Shanghai, and Xi’an, as well as in the United States and Vietnam.
+About ACE Robotics
+ACE Robotics is a robotics company dedicated to advancing embodied AI. Chaired by Wang Xiaogang, Co-founder and Executive Director of SenseTime, with world-renowned AI scientist and academician Dacheng Tao serving as Chief Scientist, the company brings together leading young AI researchers and industry experts. Through breakthrough innovations and deep insights into real-world applications, ACE Robotics aims to enable robots to autonomously understand and explore the physical world, accelerating the commercialization of embodied AI.
+ACE Robotics pioneered the ACE R&D paradigm, establishing an end-to-end technology framework spanning ambient data collection, the Kairos World Model, and generalizable embodied AI modules . Powered by spatiotemporal, multi-view ambient data collection, the company’s technology foundation includes Kairos 3.1, China’s first open-source and commercially deployed world model, and a generalizable embodied AI brain module. Together, these technologies address key indus]]></content:encoded>
+      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Unveils the New Pulsar MH24 3D LiDAR at the 140th Canton Fair</title>
+      <link>https://www.orbbec.com/news/orbbec-unveils-the-new-pulsar-mh24-3d-lidar-at-the-140th-canton-fair/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-unveils-the-new-pulsar-mh24-3d-lidar-at-the-140th-canton-fair/</guid>
+      <pubDate>Thu, 15 Oct 2026 14:39:52 +0800</pubDate>
+      <description>Debuting at the 140th China Import and Export Fair (Canton Fair), the Pulsar MH24 addresses the integration, sensing performance, and reliability requirements of robotic lawnmowers, autonomous mobile robots (AMRs), delivery robots, and other mobile robotic platforms.</description>
+      <content:encoded><![CDATA[GUANGZHOU, October 15, 2026 – Orbbec, a leading provider of robotics and AI vision, today unveiled the Pulsar MH24, a compact, high-performance 24-channel 3D LiDAR designed for reliable robotic perception across indoor and outdoor environments.
+Debuting at the 140th China Import and Export Fair (Canton Fair), the Pulsar MH24 addresses the integration, sensing performance, and reliability requirements of robotic lawnmowers, autonomous mobile robots (AMRs), delivery robots, and other mobile robotic platforms. Orbbec also showcased its depth cameras and RGB cameras, and presented its contract manufacturing (CM) services for complete robots and components.
+Pulsar MH24: A Compact 3D LiDAR for Large-Scale Robot Deployment
+As mobile robots take on more demanding tasks across diverse environments, sensing systems must deliver consistent spatial data while meeting increasingly stringent size, power, and integration requirements. To tackle these challenges, the Pulsar MH24 combines 24-channel 3D sensing with a compact mechanical design, making it well-suited for robot deployment at scale.
+Compact Design, Detailed Point Clouds
+The Pulsar MH24 measures 66.6 × 62.1 × 66 mm, weighs approximately 210 g, and features a 21 mm-high optical window, allowing integration into space-constrained robotic platforms. It delivers 24-channel scanning with 360° horizontal coverage. In applications such as robotic lawn mowing and delivery, a mobile robot equipped with the Pulsar MH24 can cover an operating area of approximately 15,000 m².
+In structured indoor environments, its point clouds capture well-defined edges and geometric features, including walls, shelving, and equipment, supporting mapping, localization, and obstacle avoidance. A minimum effective detection range of 0.1 m allows point cloud capture close to the robot, helping reduce near-field sensing gaps.
+Reliable Perception in Challenging Environments
+For outdoor applications , the Pulsar MH24 supports operation under ambient light levels of ≥100,000 lux, with an IP6K6 ingress protection rating, a vibration-resistant design, and an operating temperature range of -20°C to +60°C. Together, these features address exposure to intense sunlight, dust, water jets, and temperature fluctuations.
+An anti-crosstalk design reduces interference when multiple LiDAR units or robots operate nearby. The Pulsar MH24 supports a 9–28 V DC input range for varied robotic power architectures, while typical power consumption below 4 W helps meet the power constraints of battery-powered robotic platforms.
+Complementary LiDAR and Vision Perception
+The Pulsar MH24 can be integrated with Orbbec vision sensors through Orbbec SDK v2, enabling unified sensor access and coordinated development. This integration combines LiDAR’s strengths in wide-area ranging and spatial mapping with visual and depth data for object recognition, scene understanding, and close-range detail capture, creating an integrated perception architecture that leverages the complementary capabilities of LiDAR and vision.
+At the Canton Fair, Orbbec also showcased its product portfolio for embodied robot multimodal perception, including Gemini 338Le and Gemini 338Lg depth cameras and Physis 257g and Physis 157g RGB cameras.
+CM Services: From NPI to Volume Production and Global Delivery
+Beyond sensors, Orbbec provides flexible and reliable CM services for complete robots and key components, drawing on its manufacturing experience across humanoid, industrial, and service robots, as well as robotic arms and dexterous hands.
+With more than a decade of industry experience, Orbbec’s NPI engineering team supports design for manufacturability (DFM), process optimization, pilot builds, customized production testing, and multi-sensor and robot-level calibration. Orbbec also coordinates with suppliers and uses a manufacturing execution system (MES) to enable traceability of incoming materials, production processes, and finished units, supporting quality control throughout production.
+Orbbec currently operates its intelligent manufacturing base in Foshan, China, and is developing the RVMC Factory in Bac Ninh, Vietnam, scheduled to begin operations in 2027. With unified manufacturing systems and quality standards, Orbbec aims to replicate NPI processes and testing across multiple sites, enabling single-site NPI and global production and delivery with consistent quality. Together, the two manufacturing sites are planned to have a combined annual production capacity of over six million robots , providing greater manufacturing flexibility and regional delivery options for global customers.
+To date, Orbbec has served over 7,000 customers across nearly 100 countries and regions, including more than 1,600 robotics companies. Looking ahead, Orbbec will continue to leverage its expanding portfolio of robotics and AI vision technologies and its global manufacturing footprint to help customers worldwide bring reliable robotic systems from development to production.
+Learn more: https://www.orbbec.com/
+Contact us: business@orbbec.com]]></content:encoded>
+      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Showcases Advanced Robotic Perception and Data Collection Solutions at Logis-Tech Tokyo 2026</title>
+      <link>https://www.orbbec.com/news/orbbec-showcases-advanced-robotic-perception-and-data-collection-solutions-at-logis-tech-tokyo-2026/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-showcases-advanced-robotic-perception-and-data-collection-solutions-at-logis-tech-tokyo-2026/</guid>
+      <pubDate>Tue, 08 Sep 2026 10:20:08 +0800</pubDate>
+      <description>Orbbec is demonstrating solutions for reliable 3D perception, scalable real-world data collection, and coordinated wide-area and close-range sensing for robotic manipulation.</description>
+      <content:encoded><![CDATA[TOKYO, September. 8, 2026 — Orbbec, a leading provider of robotics and AI vision , is showcasing its latest robotic perception and data collection solutions at Logis-Tech Tokyo 2026 , addressing practical challenges in logistics, warehousing and industrial automation.
+Under the theme “Building the Eyes and Brain of Physical AI,” Orbbec is demonstrating solutions for reliable 3D perception, scalable real-world data collection, and coordinated wide-area and close-range sensing for robotic manipulation.
+Reliable Robotic Perception for Picking and Inspection
+Transparent, reflective and low-texture objects can cause missing or noisy depth data in robotic applications. Orbbec is highlighting the LingBot Enhanced Depth Filter , which combines chip-level native depth data from the Gemini 330 series cameras with Robbyant’s LingBot-Depth model. Delivered through Orbbec SDK, it reduces missing depth and noise while refining object boundaries, supporting transparent-object picking, box and shelf recognition, pose estimation and component localization.
+Orbbec is also showcasing Nova S1 , a customizable 3D DLP camera designed for high-accuracy assembly and inspection .
+Scalable Data Collection Without Dedicated Robots
+Training robotic and embodied AI models requires large volumes of synchronized, multimodal real-world data. Orbbec is presenting the full lineup of its Robot-Free Data Collection Hardware Platform in Japan for the first time .
+The platform includes EGO, UMI, WristCam, and Hub , supporting first-person observation, handheld manipulation, wrist-level interaction and multi-device synchronization. It is available as standardized products, private-label customization, CM, and JDM services, while supporting hardware customization and secondary software development. Under specified validation conditions, the system has demonstrated over 37 hours of continuous recording , more than 100 million captured frames , synchronization error below 1 ms , and factory calibration error below 0.3 pixels .
+Coordinated Perception for Robot Manipulation
+Together with Advantech , a global leader in IoT intelligent systems and embedded platforms, Orbbec is demonstrating an integrated “eye-brain-hand” solution combining Gemini 335Lg for wide-area environmental perception, Gemini 305g for close-range manipulation sensing, and Advantech’s AFE-R750 robotics-ready control system for edge AI processing.
+Orbbec’s 3D vision technologies are already deployed in Japan, including Femto Mega in Hitachi Group’s CO-URIBA unmanned retail solution and Gemini 2 in a hospital logistics robot developed by a major Japanese automotive manufacturer.
+Felix Zheng, Managing Director, APAC Region at Orbbec , said, “Japan sets a high bar for robotic vision in performance, reliability and long-term supply. Through Logis-Tech Tokyo 2026, we aim to deepen collaboration with customers and partners and bring our technologies into more real-world robotics applications.”
+Learn more: https://www.orbbec.com/
+Contact us: business@orbbec.com]]></content:encoded>
+      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and PsiBot Form Strategic Partnership to Advance Physical AI Data Collection with Hardware-Software Collaboration</title>
+      <link>https://www.orbbec.com/news/orbbec-and-psibot-form-strategic-partnership-to-advance-physical-ai-data-collection-with-hardware-software-collaboration/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-psibot-form-strategic-partnership-to-advance-physical-ai-data-collection-with-hardware-software-collaboration/</guid>
+      <pubDate>Wed, 02 Sep 2026 02:41:03 +0800</pubDate>
+      <description>Orbbec and PsiBot form a strategic partnership to promote deeper integration between Orbbec’s Robot-Free Data Collection Hardware Platform and PsiBot’s intelligent data collection platform, strengthening hardware-software collaboration.</description>
+      <content:encoded><![CDATA[Recently, Orbbec and PsiBot, a leading embodied intelligence company, announced a strategic partnership. Focusing on real-world data acquisition needs, the two companies will jointly develop an integrated hardware-software data collection solution to help accelerate the deployment of physical AI applications.
+As an innovative technology company focused on embodied intelligence models and dexterous manipulation challenges, PsiBot continues to strengthen its high-quality data foundation to support model training and iteration. Its self-developed Psi-SynEngine embodied data collection engine enables the cost-effective acquisition of large-scale, high-quality real-world scenario data, and has completed small-scale validation in real-world logistics warehouse scenarios, achieving significant improvements in sorting efficiency. Previously, Orbbec and PsiBot had already collaborated in areas including camera modules and manufacturing services.
+Under this strategic partnership, the two companies will further integrate Orbbec’s Robot-Free Data Collection Hardware Platform with PsiBot’s intelligent data collection platform, strengthening hardware-software collaboration and covering the full workflow from front-end data collection to back-end data management and applications. Together, they aim to provide customers with comprehensive and efficient data collection solutions.
+Meanwhile, both parties will jointly advance global market expansion and ecosystem development, promoting the large-scale adoption of the data collection solution across the global physical AI industry. Further, the two companies will explore co-development of data collection hardware and Contract Manufacturing (CM) collaborations, while deepening collaboration in advanced technology development and data collection standards. Through coordinated efforts across technology, products, and standards, the partnership aims to support the development of physical AI data infrastructure.
+Qibin Wang, Founder and CEO of PsiBot, said: “To improve the generalization capabilities of embodied robots in real-world environments, low-cost and large-scale data collection is a critical foundation. Orbbec has built strong capabilities in robotics vision technologies, robot-free data collection hardware, and large-scale manufacturing. By combining our strengths, we aim to connect the hardware-to-software workflow, supporting the continuous iteration and real-world application of embodied dexterous manipulation models.”
+Howard Huang, Founder, Chairman and CEO of Orbbec, said: “Building the data infrastructure for physical AI requires both high-quality hardware foundations for reliable data generation and software capabilities to enable an efficient ‘data flywheel’. PsiBot has developed leading capabilities in embodied data collection engines, algorithms, and real-world application validation. Through hardware-software collaboration, we look forward to developing a one-stop data collection solution and supporting the high-quality growth of the physical AI industry.”]]></content:encoded>
+      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and Tashan Technology Form Strategic Partnership to Advance Vision-Tactile Data Collection Solutions</title>
+      <link>https://www.orbbec.com/news/orbbec-and-tashan-technology-form-strategic-partnership-to-advance-vision-tactile-data-collection-solutions/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-tashan-technology-form-strategic-partnership-to-advance-vision-tactile-data-collection-solutions/</guid>
+      <pubDate>Wed, 02 Sep 2026 02:41:14 +0800</pubDate>
+      <description>Orbbec and Tashan Technology form a strategic partnership to jointly develop a vision-tactile fusion solution for robot-free data collection and real-world applications, providing richer data dimensions for physical AI model training.</description>
+      <content:encoded><![CDATA[Recently, Orbbec and Tashan Technology, a leading company in the tactile sensor industry, announced a strategic partnership. Focusing on multimodal data collection for physical AI, the two companies will jointly develop a vision-tactile fusion solution for robot-free data collection and real-world applications, providing richer data dimensions for physical AI model training.
+The agreement was signed by Kevin Li, General Manager of Scanning and Innovation Business Unit at Orbbec, and Yihui Fu, Vice President of Marketing and Ecosystem at Tashan Technology, and witnessed by Howard Huang, Founder, Chairman and CEO of Orbbec, and Yang Ma, CEO of Tashan Technology.
+Orbbec and Tashan Technology form strategic partnership
+Tashan Technology focuses on the development of tactile sensors, tactile sensing chips, and algorithm models. Its self-developed tactile sensors enable three-dimensional force sensing, material recognition, and proximity sensing, supporting robotic dexterous manipulation, human-machine interaction, and tactile data collection. Leveraging its full-stack 3D vision technologies and mature manufacturing capabilities, Orbbec aims to build the hardware foundation for physical AI data collection—providing a high-efficiency, high-precision, hardware-customizable, and software-extensible multimodal Robot-Free Data Collection Hardware Platform. This partnership will further advance the collaboration between vision and tactile data collection capabilities.
+According to the agreement, the two companies will focus on robot-free data collection and application solutions, with deep collaboration across joint product development, market expansion, product delivery, and customer support. Centered on multimodal data collection applications for physical AI, both parties will establish an end-to-end collaboration framework spanning technology development, product adaptation, and application scenarios. Together, they will develop a vision-tactile fusion solution integrating Orbbec’s robot-free data collection hardware products and Tashan Technology’s TS-ECHO data sensing finger cot, and jointly promote applications across robotics, industrial manufacturing, and other related fields.
+Tashan Technology’s CEO Yang Ma said: “Large-scale, high-quality real-world interaction data is fundamental for enabling AI to understand the physical world. Orbbec has established strong capabilities in 3D vision perception technologies, physical AI data collection hardware, and large-scale commercialization. Through this strategic partnership, we will continue exploring more physical AI data collection solutions, helping enhance the generalization capabilities of embodied intelligent robots in real-world environments.”
+Orbbec’s CEO Howard Huang said: “As a critical channel for real-world feedback, tactile data provides essential information for robotic dexterous interaction and manipulation capabilities. Tashan Technology has accumulated deep expertise in tactile sensors, tactile sensing chips, and algorithm models. Looking ahead, we aim to strengthen technological collaboration between vision and tactile data collection, and further advance the development of a multimodal data foundation for physical AI.”]]></content:encoded>
+      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and Litchi Lab Form Strategic Partnership to Enhance World Model Data Quality</title>
+      <link>https://www.orbbec.com/news/orbbec-and-litchi-lab-form-strategic-partnership-to-enhance-world-model-data-quality/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-litchi-lab-form-strategic-partnership-to-enhance-world-model-data-quality/</guid>
+      <pubDate>Mon, 31 Aug 2026 01:34:35 +0800</pubDate>
+      <description>Orbbec and Litchi Lab form a strategic partnership to advance the implementation of “3D visual perception + physical world model” solutions, improving the quality of training data for world models.</description>
+      <content:encoded><![CDATA[During the World Robot Conference 2026, Orbbec and Litchi Lab, a physical AI infrastructure provider, announced a strategic partnership. The two companies will collaborate on world model data collection and training, focusing on the provision of high-quality 3D depth data, as well as the bidirectional alignment and unification of visual sensors and simulated worlds. Together, they aim to advance the implementation of “3D visual perception + physical world model” solutions and improve the quality of training data for world models.
+The agreement was signed by Kevin Li, General Manager of Scanning and Innovation Business Unit at Orbbec, and Wei Qin, Chief Marketing Officer at Litchi Lab, and witnessed by Howard Huang, Founder, Chairman and CEO of Orbbec, Yiming Li, Founder of Litchi Lab, and Haozhe Lou, Co-founder of Litchi Lab.
+Yiming Li, Founder of Litchi Lab (left), and Howard Huang, Founder, Chairman and CEO of Orbbec (right)
+Litchi Lab is committed to building intelligent infrastructure for the Physical AI era. By breaking down the barriers between data, models, and hardware, the company enables the same intelligent capabilities to flow across different robot platforms, supporting reuse, evolution, and expansion into real-world applications including industrial, agricultural, and public service scenarios.
+Under this strategic partnership, Orbbec will provide Litchi Lab with chip-level depth camera-based data collection hardware devices required for world model training. Litchi Lab will provide the algorithm foundation for the joint solution and open its self-developed physical world model and data pipeline capabilities to the industry.
+The two companies will carry out technical collaboration to promote the bidirectional alignment and unification of visual sensors and simulated worlds, achieving consistency between real-world data and simulation environments at the perception level. Together, they will develop an integrated “3D visual perception + physical world model” solution.
+Litchi Lab’s Founder Yiming Li stated that the potential of physical world models to understand physical laws depends on the physical information embedded in training data. Orbbec brings extensive experience in chip-level 3D depth cameras, while Litchi Lab contributes its expertise in physical AI algorithm foundations. Through collaboration, the two companies will enhance world model training quality, enabling AI to not only “see” the physical world, but also “understand” physical laws and ultimately “transform” the physical world. In the future, both parties aim to connect with more robot platforms to serve more industries.
+Orbbec’s Founder Howard Huang stated that high-quality, standardized visual hardware is essential for the large-scale collection of multimodal data from the physical world and serves as a foundation for accelerating the deployment of physical AI and embodied AI. Litchi Lab is building an open and unified foundation for world model intelligence, while Orbbec continues to build an open hardware foundation for embodied data collection. The collaborative innovation between the two infrastructure providers will further accelerate the integration and evolution of visual perception and physical world models, empowering more applications including embodied AI scenarios.]]></content:encoded>
+      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and SmartSens Deepen Strategic Partnership to Build the Vision Foundation for Physical AI</title>
+      <link>https://www.orbbec.com/news/orbbec-and-smartsens-deepen-strategic-partnership-to-build-the-vision-foundation-for-physical-ai/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-smartsens-deepen-strategic-partnership-to-build-the-vision-foundation-for-physical-ai/</guid>
+      <pubDate>Thu, 20 Aug 2026 08:44:54 +0800</pubDate>
+      <description>Orbbec and SmartSens deepen strategic partnership to combine Orbbec’s proprietary depth engine chips and full-stack 3D vision technologies with SmartSens’ machine vision CIS technologies to advance products and solutions for physical AI</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Unveils Two New Product Lines at WRC 2026, Advancing Scalable Physical AI Data Collection and Human-Like Robotics Vision</title>
+      <link>https://www.orbbec.com/news/orbbec-unveils-two-new-product-lines-at-wrc-2026-advancing-scalable-physical-ai-data-collection-and-human-like-robotics-vision/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-unveils-two-new-product-lines-at-wrc-2026-advancing-scalable-physical-ai-data-collection-and-human-like-robotics-vision/</guid>
+      <pubDate>Wed, 19 Aug 2026 13:50:32 +0800</pubDate>
+      <description>Orbbec held its &quot;Multi-Dimensional Perception&quot; new product launch event, marking the first full showcase of its Robot-Free Data Collection Hardware Platform and the official debut of the new Physis series robotics vision cameras.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and Linkerbot Forge Strategic Partnership to Develop “Eye-Hand Coordination” Solutions for Embodied AI</title>
+      <link>https://www.orbbec.com/news/orbbec-and-linkerbot-forge-strategic-partnership-to-develop-eye-hand-coordination-solutions-for-embodied-ai/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-linkerbot-forge-strategic-partnership-to-develop-eye-hand-coordination-solutions-for-embodied-ai/</guid>
+      <pubDate>Fri, 21 Aug 2026 08:22:45 +0800</pubDate>
+      <description>Orbbec and Linkerbot form a strategic partnership to co-develop benchmark &quot;eye-hand coordination&quot; products and solutions, accelerating the real-world deployment of embodied AI.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Scaling Real-World Data for Physical AI: Orbbec Showcases Robot-Free Data Collection Hardware Platform at ROSCon JP 2026</title>
+      <link>https://www.orbbec.com/news/scaling-real-world-data-for-physical-ai-orbbec-showcases-robot-free-data-collection-hardware-platform-at-roscon-jp-2026/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/scaling-real-world-data-for-physical-ai-orbbec-showcases-robot-free-data-collection-hardware-platform-at-roscon-jp-2026/</guid>
+      <pubDate>Wed, 05 Aug 2026 12:39:42 +0800</pubDate>
+      <description>Orbbec is among the few data collection platform providers combining multi-sensor fusion, calibration and synchronization, a full-stack vision portfolio, and global mass-production and delivery capabilities.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Hankook Ilbo Spotlights Orbbec: Enabling Robots and Physical AI to Perceive the Real World</title>
+      <link>https://www.orbbec.com/news/hankook-ilbo-spotlights-orbbec-enabling-robots-and-physical-ai-to-perceive-the-real-world/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/hankook-ilbo-spotlights-orbbec-enabling-robots-and-physical-ai-to-perceive-the-real-world/</guid>
+      <pubDate>Wed, 20 Nov 2024 09:58:34 +0800</pubDate>
+      <description>One of the reports focused on Orbbec, exploring the company from the perspective of the “eyes of robots.” The article examined how 3D vision is helping robots move from concept validation to real-world deployment.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>WAIC 2026 | Leading in 12 of 16 Evaluations, Orbbec and Robbyant Advance Physical AI Data Collection</title>
+      <link>https://www.orbbec.com/news/waic-2026-leading-in-12-of-16-evaluations-orbbec-and-robbyant-advance-physical-ai-data-collection/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/waic-2026-leading-in-12-of-16-evaluations-orbbec-and-robbyant-advance-physical-ai-data-collection/</guid>
+      <pubDate>Fri, 17 Jul 2026 11:55:00 +0800</pubDate>
+      <description>Developed in collaboration with Robbyant, Ant Group’s embodied AI company, the solution combines chip-level native depth output from Orbbec’s 3D vision hardware with model-based depth enhancement powered by LingBot-Depth.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Launches Robot-Free Data Collection Hardware Platform, Partners with Robbyant’s Latest Model to Accelerate Robotics Deployment</title>
+      <link>https://www.orbbec.com/news/orbbec-launches-robot-free-data-collection-hardware-platform-partners-with-robbyants-latest-model-to-accelerate-robotics-deployment/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-launches-robot-free-data-collection-hardware-platform-partners-with-robbyants-latest-model-to-accelerate-robotics-deployment/</guid>
+      <pubDate>Wed, 08 Jul 2026 02:03:01 +0800</pubDate>
+      <description>Within the product matrix of Orbbec's newly released Robot-Free Data Collection Hardware Platform, the RGB-D EGO device is being adapted to a customized LingBot-Depth 2.0 version for physical AI data collection scenarios.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Industrial Powerhouse Meets 3D Vision Innovation: Orbbec and Freudenberg to Co-Shape the Future of Embodied Intelligence and Industrial Automation</title>
+      <link>https://www.orbbec.com/news/industrial-powerhouse-meets-3d-vision-innovation-orbbec-and-freudenberg-to-co-shape-the-future-of-embodied-intelligence-and-industrial-automation/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/industrial-powerhouse-meets-3d-vision-innovation-orbbec-and-freudenberg-to-co-shape-the-future-of-embodied-intelligence-and-industrial-automation/</guid>
+      <pubDate>Thu, 25 Jun 2026 08:30:39 +0800</pubDate>
+      <description>The two sides held in-depth discussions on embodied intelligence, smart manufacturing, and industrial automation, reaching preliminary cooperation intentions across several key directions.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Automate 2026: Orbbec Brings AI-Powered Vision Solutions to Address Industrial Automation Challenges</title>
+      <link>https://www.orbbec.com/news/automate-2026-orbbec-brings-ai-powered-vision-solutions-to-address-industrial-automation-challenges/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/automate-2026-orbbec-brings-ai-powered-vision-solutions-to-address-industrial-automation-challenges/</guid>
+      <pubDate>Tue, 23 Jun 2026 08:36:35 +0800</pubDate>
+      <description>Orbbec presents an advanced portfolio of industrial-grade 3D vision cameras tailored for challenging scenarios, alongside integrated AI solutions designed to enhance robotic perception capabilities.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>spoga+gafa 2026｜Orbbec Unveils Four Vision Solutions for Robotic Lawnmowers</title>
+      <link>https://www.orbbec.com/news/spogagafa-2026%ef%bd%9corbbec-unveils-four-vision-solutions-for-robotic-lawnmowers/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/spogagafa-2026%ef%bd%9corbbec-unveils-four-vision-solutions-for-robotic-lawnmowers/</guid>
+      <pubDate>Mon, 22 Jun 2026 10:58:28 +0800</pubDate>
+      <description>Echoing the trade fair's theme &quot;Growing Forward,&quot; Orbbec showcases four robotics vision solutions to meet the growing demands of the lawn care industry for smarter, more reliable, and rapidly deployable robotic lawnmowers.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Japanese Industry Delegation Visits Orbbec to Explore Collaboration Opportunities in 3D Vision and Robotics</title>
+      <link>https://www.orbbec.com/news/japanese-industry-delegation-visits-orbbec-to-explore-collaboration-opportunities-in-3d-vision-and-robotics/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/japanese-industry-delegation-visits-orbbec-to-explore-collaboration-opportunities-in-3d-vision-and-robotics/</guid>
+      <pubDate>Thu, 04 Jun 2026 06:20:36 +0800</pubDate>
+      <description>The visit centered on emerging trends in robotics and intelligent systems, with both sides exchanging views on AI vision technologies, robotics perception, developer ecosystems, and future collaboration opportunities between Chinese and Japanese industries.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and Creality Deepen Strategic Partnership to Advance Next-Generation 3D Scanning and AI-Powered 3D Printing</title>
+      <link>https://www.orbbec.com/news/orbbec-and-creality-deepen-strategic-partnership-to-advance-next-generation-3d-scanning-and-ai-powered-3d-printing/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-creality-deepen-strategic-partnership-to-advance-next-generation-3d-scanning-and-ai-powered-3d-printing/</guid>
+      <pubDate>Mon, 01 Jun 2026 10:58:03 +0800</pubDate>
+      <description>Built upon technological innovation and ecosystem collaboration, the partnership aims to accelerate the high-quality development of the 3D printing industry, empowering creators and digital manufacturing enterprises worldwide.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and Creality Launch Pika, Bringing 3D Scanning into the Pocket Era</title>
+      <link>https://www.orbbec.com/news/orbbec-and-creality-launch-pika-bringing-3d-scanning-into-the-pocket-era/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-creality-launch-pika-bringing-3d-scanning-into-the-pocket-era/</guid>
+      <pubDate>Mon, 01 Jun 2026 10:50:54 +0800</pubDate>
+      <description>Powered by Orbbec’s core underlying technologies, Pika breaks the mold of traditional 3D scanners by combining high-precision scanning, intelligent AI computing, and an ultra-portable design into one compact device.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Breaks Ground on New Overseas Manufacturing Base RVMC to Strengthen Global Delivery and Supply Chain Capability</title>
+      <link>https://www.orbbec.com/news/orbbec-breaks-ground-on-new-overseas-manufacturing-base-rvmc-to-strengthen-global-delivery-and-supply-chain-capability/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-breaks-ground-on-new-overseas-manufacturing-base-rvmc-to-strengthen-global-delivery-and-supply-chain-capability/</guid>
+      <pubDate>Wed, 20 May 2026 11:40:05 +0800</pubDate>
+      <description>The RVMC Factory will serve as a key manufacturing hub within Orbbec’s global production network. The facility is planned to cover more than 100,000 square meters, with completion and operations scheduled for 2027.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Thoro Unveils New Autonomous Solution Powered by Orbbec, Driving Scalable Material Handling Innovation</title>
+      <link>https://www.orbbec.com/news/thoro-unveils-new-autonomous-solution-powered-by-orbbec-driving-scalable-material-handling-innovation/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/thoro-unveils-new-autonomous-solution-powered-by-orbbec-driving-scalable-material-handling-innovation/</guid>
+      <pubDate>Wed, 15 Apr 2026 10:02:25 +0800</pubDate>
+      <description>Equipped with Orbbec’s 3D cameras, CoreFlex delivers significantly enhanced autonomous navigation, pallet handling, and obstacle detection, bringing new levels of efficiency and reliability to industrial automation.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Showcases 3D Vision Solutions for Logistics and Industrial Automation at MODEX 2026</title>
+      <link>https://www.orbbec.com/news/orbbec-showcases-3d-vision-solutions-for-logistics-and-industrial-automation-at-modex-2026/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-showcases-3d-vision-solutions-for-logistics-and-industrial-automation-at-modex-2026/</guid>
+      <pubDate>Tue, 14 Apr 2026 09:26:00 +0800</pubDate>
+      <description>Orbbec presents its latest 3D vision products and solutions, highlighting real-world applications across warehouse automation and industrial environments.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Brings Chip-Level 3D Vision to European Logistics at LogiMAT 2026</title>
+      <link>https://www.orbbec.com/news/orbbec-brings-chip-level-3d-vision-to-european-logistics-at-logimat-2026/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-brings-chip-level-3d-vision-to-european-logistics-at-logimat-2026/</guid>
+      <pubDate>Fri, 27 Mar 2026 02:56:32 +0800</pubDate>
+      <description>Orbbec makes its European trade show debut at LogiMAT 2026 in Messe Stuttgart, presenting chip-level 3D vision solutions for warehouse automation including forklift perception, near-field depth sensing, multi-camera GMSL2 deployments, and parcel dimensioning.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and Basler Announce Industrial 3D Vision Partnership at LogiMAT 2026</title>
+      <link>https://www.orbbec.com/news/orbbec-and-basler-announce-industrial-3d-vision-partnership-at-logimat-2026/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-basler-announce-industrial-3d-vision-partnership-at-logimat-2026/</guid>
+      <pubDate>Wed, 25 Mar 2026 15:20:26 +0800</pubDate>
+      <description>At LogiMAT 2026, the international trade show for intralogistics solutions and process management, Orbbec announced a technology collaboration with Basler, a leading international manufacturer of high-quality industrial cameras and a long-standing reference in machine vision.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and LionsBot Partner to Advance Real-World Robotics Deployment</title>
+      <link>https://www.orbbec.com/news/orbbec-and-lionsbot-partner-to-advance-real-world-robotics-deployment/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-lionsbot-partner-to-advance-real-world-robotics-deployment/</guid>
+      <pubDate>Tue, 24 Mar 2026 15:48:48 +0800</pubDate>
+      <description>Orbbec, a leading provider of robotics and AI vision, and LionsBot, Singapore’s most internationally recognized autonomous cleaning robotics company, today announced a strategic partnership to advance intelligent cleaning robotics deployment globally.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>HONOR Debuts Its First Humanoid Robot Featuring Orbbec’s Stereo Vision 3D Camera</title>
+      <link>https://www.orbbec.com/news/honor-debuts-its-first-humanoid-robot-featuring-orbbecs-stereo-vision-3d-camera/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/honor-debuts-its-first-humanoid-robot-featuring-orbbecs-stereo-vision-3d-camera/</guid>
+      <pubDate>Mon, 09 Mar 2026 13:05:32 +0800</pubDate>
+      <description>Equipped with an Orbbec Gemini 330 Series stereo vision 3D camera, the robot made its debut with a live dance performance at HONOR’s global launch event, demonstrating movements including the moonwalk and a backflip.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and Robbyant Partner to Launch Spatial Perception AI Model LingBot-Depth</title>
+      <link>https://www.orbbec.com/news/orbbec-and-robbyant-partner-to-launch-spatial-perception-ai-model-lingbot-depth/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-robbyant-partner-to-launch-spatial-perception-ai-model-lingbot-depth/</guid>
+      <pubDate>Mon, 02 Feb 2026 09:09:45 +0800</pubDate>
+      <description>Orbbec's Gemini 330 cameras provided the chip-level depth data foundation that enabled LingBot-Depth, Robbyant's latest spatial perception AI model to reduce depth estimation errors by 70%+ and achieve 50% grasp success on transparent surfaces.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>The &amp;#8220;Eyes&amp;#8221; of Physical AI: Orbbec Ranks as Sole Robotics Vision Leader in 2025 Hurun AI Top 20</title>
+      <link>https://www.orbbec.com/news/the-eyes-of-physical-ai-orbbec-ranks-as-sole-robotics-vision-leader-in-2025-hurun-ai-top-20/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/the-eyes-of-physical-ai-orbbec-ranks-as-sole-robotics-vision-leader-in-2025-hurun-ai-top-20/</guid>
+      <pubDate>Tue, 20 Jan 2026 09:21:28 +0800</pubDate>
+      <description>As the only robotics vision company to break into the top 20, Orbbec rose from 25th to the top tier of the 2025 Hurun China AI Top 50 in its second consecutive year of recognition.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Unveils Gemini 305 and Gemini 345Lg at CES 2026, Advancing 3D Vision Synergy with NVIDIA Jetson Thor</title>
+      <link>https://www.orbbec.com/news/orbbec-unveils-gemini-305-and-gemini-345lg-at-ces-2026-advancing-3d-vision-synergy-with-nvidia-jetson-thor/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-unveils-gemini-305-and-gemini-345lg-at-ces-2026-advancing-3d-vision-synergy-with-nvidia-jetson-thor/</guid>
+      <pubDate>Wed, 07 Jan 2026 08:36:29 +0800</pubDate>
+      <description>At CES 2026, Orbbec launched the ultra-compact Gemini 305 3D camera for robotic arms, announced full NVIDIA Jetson Thor compatibility for its Gemini series, and unveiled its China-Vietnam dual manufacturing hub.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>20% Faster Assembly: How Orbbec's OEM Services Are Scaling Rehabilitation Robot Production</title>
+      <link>https://www.orbbec.com/news/20-faster-assembly-how-orbbecs-oem-services-are-scaling-rehabilitation-robot-production/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/20-faster-assembly-how-orbbecs-oem-services-are-scaling-rehabilitation-robot-production/</guid>
+      <pubDate>Thu, 11 Dec 2025 11:47:29 +0800</pubDate>
+      <description>Orbbec’s OEM services delivered a recent new batch of rehabilitation robots, achieving 20% faster assembly through modular, parallel production, accelerating scalable manufacturing and market deployment.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and Advantech Showcase NVIDIA Accelerated Physical AI Platform for Next-Generation Robotics at iREX 2025</title>
+      <link>https://www.orbbec.com/news/orbbec-and-advantech-showcase-nvidia-accelerated-physical-ai-platform-for-next-generation-robotics-at-irex-2025/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-advantech-showcase-nvidia-accelerated-physical-ai-platform-for-next-generation-robotics-at-irex-2025/</guid>
+      <pubDate>Wed, 03 Dec 2025 09:02:02 +0800</pubDate>
+      <description>Orbbec and Advantech today debut their collaborative platform powered by NVIDIA Jetson Thor at the International Robot Exhibition (iREX) in Tokyo, marking their first joint exhibition at one of the world's largest robotics trade show.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Bringing Vision to Embodied AI: How Orbbec’s Gemini 336 Powers Reachy 2’s Real-World Perception Across Top Global Research Labs</title>
+      <link>https://www.orbbec.com/news/bringing-vision-to-embodied-ai-how-orbbecs-gemini-336-powers-reachy-2s-real-world-perception-across-top-global-research-labs/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/bringing-vision-to-embodied-ai-how-orbbecs-gemini-336-powers-reachy-2s-real-world-perception-across-top-global-research-labs/</guid>
+      <pubDate>Thu, 02 Oct 2025 07:41:26 +0800</pubDate>
+      <description>Watch it pick apart fresh apples from wilted lettuce—not because someone programmed every detail, but because it actually sees and understands what it's looking at, thanks to Orbbec's Gemini 336 stereo vision camera.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>From Interaction Understanding to Multi-Camera Consistency: Orbbec 3D Vision Technology Featured at IROS 2025</title>
+      <link>https://www.orbbec.com/news/from-interaction-understanding-to-multi-camera-consistency-orbbec-3d-vision-technology-featured-at-iros-2025/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/from-interaction-understanding-to-multi-camera-consistency-orbbec-3d-vision-technology-featured-at-iros-2025/</guid>
+      <pubDate>Tue, 21 Oct 2025 09:18:17 +0800</pubDate>
+      <description>Multiple accepted papers this year leverage Orbbec’s 3D vision technology across research frontiers including automated scanning, spatial modeling, and...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Captures 72% of Korea's Mobile Robot 3D Vision Market, New Report Shows</title>
+      <link>https://www.orbbec.com/news/orbbec-captures-72-of-koreas-mobile-robot-3d-vision-market-new-report-shows/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-captures-72-of-koreas-mobile-robot-3d-vision-market-new-report-shows/</guid>
+      <pubDate>Mon, 20 Oct 2025 10:41:25 +0800</pubDate>
+      <description>Global market research firm Interact Analysis has released its 3D Vision for South Korean Mobile Robots report, revealing that Orbbec holds the No.1 position in Korea's mobile robot 3D vision market with 72% market share in 2024.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Axiomtek and Orbbec Partner to Deliver Ready-to-Use Robotics Development Solutions for AMR and Robotic Arm Applications</title>
+      <link>https://www.orbbec.com/news/axiomtek-and-orbbec-partner-to-deliver-ready-to-use-robotics-development-solutions-for-amr-and-robotic-arm-applications/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/axiomtek-and-orbbec-partner-to-deliver-ready-to-use-robotics-development-solutions-for-amr-and-robotic-arm-applications/</guid>
+      <pubDate>Wed, 03 Sep 2025 10:38:57 +0800</pubDate>
+      <description>Axiomtek and Orbbec deliver a ready-to-use AMR solution: AIE510-ONX edge AI plus Gemini 335Lg via GMSL2. Industrial-grade and out of the box.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Humanoid Robots See Smarter: Orbbec 3D Cameras Are Integrated with NVIDIA Jetson Thor</title>
+      <link>https://www.orbbec.com/news/humanoid-robots-see-smarter-orbbec-3d-cameras-are-integrated-with-nvidia-jetson-thor/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/humanoid-robots-see-smarter-orbbec-3d-cameras-are-integrated-with-nvidia-jetson-thor/</guid>
+      <pubDate>Thu, 28 Aug 2025 10:37:38 +0800</pubDate>
+      <description>Following adaptation, Orbbec's stereo vision cameras will be able to send sensor data to Jetson Thor enabling the rich sensor data streams essential for real-time physical AI applications including humanoid robotics.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>One of Japan’s Top-3 Automakers Ventures into Robotics with Orbbec 3D Vision</title>
+      <link>https://www.orbbec.com/news/one-of-japans-top-3-automakers-ventures-into-robotics-with-orbbec-3d-vision/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/one-of-japans-top-3-automakers-ventures-into-robotics-with-orbbec-3d-vision/</guid>
+      <pubDate>Wed, 27 Aug 2025 11:32:24 +0800</pubDate>
+      <description>To address the widespread challenges of medical staff shortages and low in-hospital logistics efficiency, one of Japan’s top three automakers has ventured into robotics and developed an autonomous hospital logistics robot equipped with Orbbec’s Gemini 2 stereo 3D camera.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Wing Chun Meets 3D Vision: Orbbec Brings Tech Edge to International Wing Chun Championship</title>
+      <link>https://www.orbbec.com/news/wing-chun-meets-3d-vision-orbbec-brings-tech-edge-to-international-wing-chun-championship/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/wing-chun-meets-3d-vision-orbbec-brings-tech-edge-to-international-wing-chun-championship/</guid>
+      <pubDate>Thu, 14 Aug 2025 09:56:29 +0800</pubDate>
+      <description>The event adopted the “Intelligent Kung Fu Stake” power assessment system equipped with the Orbbec Femto Bolt 3D camera, which accurately captures athletes’ movements with scientific accuracy to provide impartial scoring for judges.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Debuts Industry-First Multi-Pattern 3D LiDAR at World Robot Conference 2025</title>
+      <link>https://www.orbbec.com/news/orbbec-debuts-industry-first-multi-pattern-3d-lidar-at-world-robot-conference-2025/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-debuts-industry-first-multi-pattern-3d-lidar-at-world-robot-conference-2025/</guid>
+      <pubDate>Fri, 08 Aug 2025 10:28:13 +0800</pubDate>
+      <description>At the World Robot Conference 2025, Orbbec unveiled the Pulsar ME450, the industry's first dToF 3D LiDAR using a combination of a MEMS mirror and a motor to offer configurable scanning patterns and adjustable vertical field of view.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Contributes to China's First National Standard for Optical 3D Measurement Systems</title>
+      <link>https://www.orbbec.com/news/orbbec-contributes-to-chinas-first-national-standard-for-optical-3d-measurement-systems/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-contributes-to-chinas-first-national-standard-for-optical-3d-measurement-systems/</guid>
+      <pubDate>Thu, 10 Jul 2025 02:01:05 +0800</pubDate>
+      <description>This marks China's first national standard specifically designed for optical 3D coordinate measurement system testing, addressing a significant gap in technical specifications for the field.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Expands Global Distribution Network with Five New Distribution Partners</title>
+      <link>https://www.orbbec.com/news/orbbec-expands-global-distribution-network-with-five-new-distribution-partners/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-expands-global-distribution-network-with-five-new-distribution-partners/</guid>
+      <pubDate>Fri, 30 May 2025 10:05:36 +0800</pubDate>
+      <description>These collaborations with WDL Systems, Tecnodrive, Image S, STEMMER IMAGING, and Phase 1 will significantly enhance accessibility to Orbbec's industry-leading 3D vision products, including the recently launched Gemini 435Le.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Automate 2025: Orbbec Partners with Connect Tech to Integrate Support for its Gemini 335Lg GMSL/FAKRA Depth Camera</title>
+      <link>https://www.orbbec.com/news/automate-2025-orbbec-partners-with-connect-tech-to-integrate-support-for-its-gemini-335lg-gmsl-fakra-depth-camera/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/automate-2025-orbbec-partners-with-connect-tech-to-integrate-support-for-its-gemini-335lg-gmsl-fakra-depth-camera/</guid>
+      <pubDate>Sun, 11 May 2025 06:28:09 +0800</pubDate>
+      <description>The collaboration broadens both the choice of compute platforms and sensor selection for engineers and solution architects integrating stereo-vision systems into their applications</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Automate 2025: Orbbec Launches Gemini 435Le, Empowering Robots to See Farther and Navigate Smarter</title>
+      <link>https://www.orbbec.com/news/automate-2025-orbbec-launches-gemini-435le-empowering-robots-to-see-farther-and-navigate-smarter/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/automate-2025-orbbec-launches-gemini-435le-empowering-robots-to-see-farther-and-navigate-smarter/</guid>
+      <pubDate>Tue, 27 May 2025 09:25:06 +0800</pubDate>
+      <description>Orbbec also accelerates global reach with 5 new distributor partnerships to expand 3D vision technology and support worldwide.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>ProMat 2025: Orbbec Unveils Gemini 335Le with Ethernet, Marking First Suite of Stereo Vision Cameras Across Three Interfaces</title>
+      <link>https://www.orbbec.com/news/promat-2025-orbbec-unveils-gemini-335le-with-ethernet-marking-first-suite-of-stereo-vision-cameras-across-three-interfaces/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/promat-2025-orbbec-unveils-gemini-335le-with-ethernet-marking-first-suite-of-stereo-vision-cameras-across-three-interfaces/</guid>
+      <pubDate>Tue, 18 Mar 2025 10:00:25 +0800</pubDate>
+      <description>Orbbec also makes its debut into LiDAR, with Pulsar SL450 product release</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Unveils Latest 3D Vision Solutions at CES 2025</title>
+      <link>https://www.orbbec.com/news/orbbec-unveils-latest-3d-vision-solutions-at-ces-2025/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-unveils-latest-3d-vision-solutions-at-ces-2025/</guid>
+      <pubDate>Fri, 27 Jun 2025 09:21:04 +0800</pubDate>
+      <description>Orbbec unveiled its latest innovations at the International Consumer Electronics Show (CES) 2025, showcasing the highly anticipated Gemini 215 Stereo 3D Camera.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Depth+RGB cameras are now available for AMD Kria KR260 Robotics Starter Kits</title>
+      <link>https://www.orbbec.com/news/orbbec-depthrgb-cameras-are-now-available-for-amd-kria-kr260-robotics-starter-kits/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-depthrgb-cameras-are-now-available-for-amd-kria-kr260-robotics-starter-kits/</guid>
+      <pubDate>Tue, 22 Oct 2024 08:50:02 +0800</pubDate>
+      <description>Orbbec announced the availability of the Orbbec 3D cameras with the AMD Kria™ KR260 Robotic Starter Kits, the development platform for production AMD Kria K26 SOMs.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec launches out-of-the-box AMR solution with NVIDIA Isaac Perceptor at ROSCon 2024</title>
+      <link>https://www.orbbec.com/news/orbbec-launches-out-of-the-box-amr-solution-with-nvidia-isaac-perceptor-at-roscon-2024/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-launches-out-of-the-box-amr-solution-with-nvidia-isaac-perceptor-at-roscon-2024/</guid>
+      <pubDate>Tue, 22 Oct 2024 09:08:48 +0800</pubDate>
+      <description>The Orbbec Perceptor Developer Kit (OPDK), an out-of-the-box autonomous mobile robot (AMR) solution preloaded with NVIDIA Isaac Perceptor.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>ROSCon 2024: Orbbec Unveils GMSL2/FAKRA Stereo Vision 3D Camera Gemini 335Lg for AMRs and Robotic Arms</title>
+      <link>https://www.orbbec.com/news/roscon-2024-orbbec-unveils-gmsl2-fakra-stereo-vision-3d-camera-gemini-335lg-for-amrs-and-robotic-arms/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/roscon-2024-orbbec-unveils-gmsl2-fakra-stereo-vision-3d-camera-gemini-335lg-for-amrs-and-robotic-arms/</guid>
+      <pubDate>Mon, 21 Oct 2024 09:56:00 +0800</pubDate>
+      <description>Featuring GMSL2 serializer and FAKRA connector, the Gemini 335Lg offers secure and reliable connectivity, designed to enhance the performance of autonomous mobile robots (AMRs) and robotic arms in challenging environments.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Partners with Advantech to Bring Out-of-the-Box AI Vision Solutions to AMR Developers</title>
+      <link>https://www.orbbec.com/news/orbbec-partners-with-advantech-to-bring-out-of-the-box-ai-vision-solutions-to-amr-developers/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-partners-with-advantech-to-bring-out-of-the-box-ai-vision-solutions-to-amr-developers/</guid>
+      <pubDate>Mon, 21 Oct 2024 08:44:01 +0800</pubDate>
+      <description>This partnership offers innovative capabilities, including synchronized operation of up to four 3D cameras, enhancing AMR performance with improved efficiency, stability, and mobility.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Breakthrough in Spatial Intelligence! Fei-Fei Li's Team Uses Orbbec Cameras to Enable Robots for &amp;#8220;Precision Tasks&amp;#8221;</title>
+      <link>https://www.orbbec.com/news/breakthrough-in-spatial-intelligence-fei-fei-lis-team-uses-orbbec-cameras-to-enable-robots-for-precision-tasks/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/breakthrough-in-spatial-intelligence-fei-fei-lis-team-uses-orbbec-cameras-to-enable-robots-for-precision-tasks/</guid>
+      <pubDate>Thu, 19 Sep 2024 09:26:05 +0800</pubDate>
+      <description>In this study, the team employed the Orbbec RGB-D camera, the Femto Bolt, to accurately capture both color images and depth data from experimental settings.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Announces Open Source Release of SDK and Wrapper APIs to Accelerate 3D Vision Development</title>
+      <link>https://www.orbbec.com/news/orbbec-announces-open-source-release-of-sdk-and-wrapper-apis-to-accelerate-3d-vision-development/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-announces-open-source-release-of-sdk-and-wrapper-apis-to-accelerate-3d-vision-development/</guid>
+      <pubDate>Fri, 19 Jul 2024 01:31:24 +0800</pubDate>
+      <description>Orbbec will officially release the open-source Orbbec SDK and its various wrapper APIs on GitHub by September 30, 2024. Developers will have the freedom to download, use, and modify these codes.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and OLogic Partner to Accelerate Robotics Development</title>
+      <link>https://www.orbbec.com/news/orbbec-and-ologic-partner-to-accelerate-robotics-development/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-ologic-partner-to-accelerate-robotics-development/</guid>
+      <pubDate>Wed, 17 Jul 2024 06:09:01 +0800</pubDate>
+      <description>The combination of OLogic’s design services and Orbbec’s 3D vision solutions will accelerate concept to production of robotics projects</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Successfully Delivers First Batch of AMR Robots for OEM Project</title>
+      <link>https://www.orbbec.com/news/orbbec-successfully-delivers-first-batch-of-amr-robots-for-oem-project/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-successfully-delivers-first-batch-of-amr-robots-for-oem-project/</guid>
+      <pubDate>Fri, 12 Jul 2024 09:05:03 +0800</pubDate>
+      <description>Orbbec recently celebrated the delivery of its first batch of Autonomous Mobile Robots (AMR) to Mita Robotics at its factory in Dongguan. This event marks a significant milestone in Orbbec's OEM robot production capabilities.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Gemini 330 Series Stereo Vision Cameras Integrated with NVIDIA Isaac Robotics Platform</title>
+      <link>https://www.orbbec.com/news/orbbec-gemini-330-series-stereo-vision-cameras-integrated-with-nvidia-isaac-robotics-platform/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-gemini-330-series-stereo-vision-cameras-integrated-with-nvidia-isaac-robotics-platform/</guid>
+      <pubDate>Mon, 03 Jun 2024 17:22:40 +0800</pubDate>
+      <description>Gemini 330 cameras with built-in depth processing deliver high-precision Depth+RGB vision for NVIDIA Isaac Perceptor AI-based perception workflow for AMR in indoor and outdoor environments.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Partners with DigiKey and Computech to Expand Availability of 3D Vision Technology</title>
+      <link>https://www.orbbec.com/news/orbbec-partners-with-digikey-and-computech-to-expand-availability-of-3d-vision-technology/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-partners-with-digikey-and-computech-to-expand-availability-of-3d-vision-technology/</guid>
+      <pubDate>Thu, 16 May 2024 06:33:46 +0800</pubDate>
+      <description>This initiative is driven by new Orbbec management team members, previously from Intel RealSense and Microsoft</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Unveils Gemini 330 Series of Stereo Vision 3D Cameras Powered by Latest ASIC for Outdoor and Indoor Performance</title>
+      <link>https://www.orbbec.com/news/orbbec-unveils-gemini-330-series-of-stereo-vision-3d-cameras-powered-by-latest-asic-for-outdoor-and-indoor-performance/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-unveils-gemini-330-series-of-stereo-vision-3d-cameras-powered-by-latest-asic-for-outdoor-and-indoor-performance/</guid>
+      <pubDate>Tue, 30 Apr 2024 17:20:39 +0800</pubDate>
+      <description>Next-Generation Stereo Vision 3D Cameras with MX6800 Depth Engine Chip ensures stable output of high-quality depth data and accurately reconstructs 3D information of scenes and objects.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Expands Global Management Team with Industry Experts from Intel and Microsoft</title>
+      <link>https://www.orbbec.com/news/orbbec-expands-global-management-team-with-industry-experts-from-intel-and-microsoft/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-expands-global-management-team-with-industry-experts-from-intel-and-microsoft/</guid>
+      <pubDate>Tue, 02 Apr 2024 11:40:26 +0800</pubDate>
+      <description>New hires bring 40+ years of collective industry experience to further accelerate Orbbec’s vision technology for AI applications</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>CES 2024: Orbbec Incorporates Deeplearning with Stereo Vision &amp;#8211; A Leap Forward in Robotic Vision</title>
+      <link>https://www.orbbec.com/news/ces-2024-orbbec-incorporates-deeplearning-with-stereo-vision-a-leap-forward-in-robotic-vision/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/ces-2024-orbbec-incorporates-deeplearning-with-stereo-vision-a-leap-forward-in-robotic-vision/</guid>
+      <pubDate>Thu, 04 Jan 2024 11:46:37 +0800</pubDate>
+      <description>The Gemini 2 XL is made for AI-based vision developers looking for an affordable, wide FOV RGB-D PoE camera with high-performance over a long range and varied lighting condition</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec releases Persee N1 camera-computer kit for 3D vision enthusiasts, powered by the NVIDIA Jetson platform</title>
+      <link>https://www.orbbec.com/news/orbbec-releases-persee-n1-camera-computer-kit-for-3d-vision-enthusiasts-powered-by-the-nvidia-jetson-platform/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-releases-persee-n1-camera-computer-kit-for-3d-vision-enthusiasts-powered-by-the-nvidia-jetson-platform/</guid>
+      <pubDate>Wed, 13 Dec 2023 06:31:31 +0800</pubDate>
+      <description>Orbbec’s feature-rich RGB-D camera-computer is a ready-to-use out-of-the box solution for 3D vision application developers and experimenters</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec announces family of products based on Microsoft iToF Depth Technology</title>
+      <link>https://www.orbbec.com/news/orbbec-announces-family-of-products-based-on-microsoft-itof-depth-technology/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-announces-family-of-products-based-on-microsoft-itof-depth-technology/</guid>
+      <pubDate>Tue, 22 Aug 2023 11:52:59 +0800</pubDate>
+      <description>Orbbec and Microsoft’s collaboration marks a new era of accessibility for AI developers to tap the power of 3D vision for their applications.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec 3D Cameras Hold Over 70% Market Share in the Chinese Service Robot Industry</title>
+      <link>https://www.orbbec.com/news/industry-leader-orbbec-3d-camera-taking-the-1st-market-share-over-70-in-service-robot-industry/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/industry-leader-orbbec-3d-camera-taking-the-1st-market-share-over-70-in-service-robot-industry/</guid>
+      <pubDate>Thu, 20 Jul 2023 07:55:06 +0800</pubDate>
+      <description>According to a recent industry report by GGII, Orbbec has attained over 70% market share ...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Introduces UniXR Depth for XR Content Display</title>
+      <link>https://www.orbbec.com/news/orbbec-introduces-unixr-depth-for-xr-content-display/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-introduces-unixr-depth-for-xr-content-display/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:29 +0800</pubDate>
+      <description>The new software solution from Orbbec enables 3D content display from RGB-D data streams, working on a...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec: Revolutionizing AI and Robotics with Advanced Vision Sensors Powered by NVIDIA's Accelerated Computing</title>
+      <link>https://www.orbbec.com/news/orbbec/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec/</guid>
+      <pubDate>Tue, 13 Jun 2023 13:46:11 +0800</pubDate>
+      <description>Orbbec, a pioneer in 3D visual perception technology, is making waves in the AI and robotics industry.</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec releases 3D camera SDK that uses ChatGPT</title>
+      <link>https://www.orbbec.com/news/orbbec-releases-3d-camera-sdk-that-uses-chatgpt/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-releases-3d-camera-sdk-that-uses-chatgpt/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:28 +0800</pubDate>
+      <description>Orbbec, a provider of 3D cameras, announced its AI-Aided SDK Programming Guide that seeks to simplify...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Debuts Three 3D Vision Cameras at CES 2023</title>
+      <link>https://www.orbbec.com/news/orbbec-debuts-three-3d-vision-cameras-at-ces-2023/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-debuts-three-3d-vision-cameras-at-ces-2023/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:15 +0800</pubDate>
+      <description>The Femto Mega includes real-time streaming, and the Gemini 2 and Astra 2 support high-quality depth...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Femto Mega 3D depth and 4K RGB camera features NVIDIA Jetson Nano, Microsoft ToF technology</title>
+      <link>https://www.orbbec.com/news/orbbec-femto-mega-3d-depth-and-4k-rgb-camera-features-nvidia-jetson-nano-microsoft-tof-technology/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-femto-mega-3d-depth-and-4k-rgb-camera-features-nvidia-jetson-nano-microsoft-tof-technology/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:16 +0800</pubDate>
+      <description>Orbbec Femto Mega is a programmable multi-mode 3D depth and...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Debuts Femto Mega Powered by NVIDIA Jetson Edge AI and Robotics Platform</title>
+      <link>https://www.orbbec.com/news/orbbec-debuts-femto-mega-powered-by-nvidia-jetson-edge-ai-and-robotics-platform/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-debuts-femto-mega-powered-by-nvidia-jetson-edge-ai-and-robotics-platform/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:19 +0800</pubDate>
+      <description>Programmable camera ushers in software-defined perception for robotics...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Unveils Two New 3D Cameras at CES 2023</title>
+      <link>https://www.orbbec.com/news/orbbec-unveils-two-new-3d-cameras-at-ces-2023/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-unveils-two-new-3d-cameras-at-ces-2023/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:16 +0800</pubDate>
+      <description>Compact Gemini 2, Ideal for Product Development, and New Astra 2 Structured Light Camera Combine...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec, Microsoft launch 3D vision camera</title>
+      <link>https://www.orbbec.com/news/orbbec-microsoft-launch-3d-vision-camera/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-microsoft-launch-3d-vision-camera/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:13 +0800</pubDate>
+      <description>The universal trigger control system provides accurate frame synchronization and uses standard ethernet...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>3D Vision Camera with Integrated Depth and AI Processing</title>
+      <link>https://www.orbbec.com/news/3d-vision-camera-with-integrated-depth-and-ai-processing/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/3d-vision-camera-with-integrated-depth-and-ai-processing/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:13 +0800</pubDate>
+      <description>Orbbec has launched the Femto Mega. Built in partnership with Microsoft, it offers real-time streaming of processed...</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec Debuts Femto Mega at CES 2023</title>
+      <link>https://www.orbbec.com/news/orbbec-debuts-femto-mega-at-ces-2023/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-debuts-femto-mega-at-ces-2023/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:17 +0800</pubDate>
+      <description>Game-Changing Performance, Package and Price, Developed in Partnership with Microsoft</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec and Microsoft Set the Future Direction for 3D Cameras</title>
+      <link>https://www.orbbec.com/news/orbbec-and-microsoft-set-the-future-direction-for-3d-cameras/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-and-microsoft-set-the-future-direction-for-3d-cameras/</guid>
+      <pubDate>Fri, 30 Jun 2023 05:34:15 +0800</pubDate>
+      <description>Orbbec to manufacture and provide broad access to advanced Time-of-Flight (ToF) 3D Cameras built on Azure Depth Platform</description>      <source>ORBBEC News</source>
+    </item>
+    <item>
+      <title>Orbbec to Build Time-of-Flight 3D Cameras on Microsoft Azure Depth Platform</title>
+      <link>https://www.orbbec.com/news/orbbec-to-build-time-of-flight-3d-cameras-on-microsoft-azure-depth-platform/</link>
+      <guid isPermaLink="true">https://www.orbbec.com/news/orbbec-to-build-time-of-flight-3d-cameras-on-microsoft-azure-depth-platform/</guid>
+      <pubDate>Sat, 17 Jun 2023 08:56:25 +0800</pubDate>
+      <description>Orbbec 3D today said it is working with Microsoft Corp. to develop new...</description>      <source>ORBBEC News</source>
+    </item>
+  </channel>
+</rss>

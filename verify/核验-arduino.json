@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-arduino",
+  "interest": "开源硬件:Arduino视觉/传感器入门教程与项目实践",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:44:23.174Z",
+  "done": true,
+  "sites": {
+    "arduino": {
+      "done": true,
+      "items": [
+        {
+          "title": "Touchless Wrist Steering Car using QIM SDK",
+          "link": "https://projecthub.arduino.cc/rajanmistry/touchless-wrist-steering-car-using-qim-sdk-956fa3/",
+          "label": "PASS",
+          "reason": "摄像头手势控制项目"
+        },
+        {
+          "title": "EleTect X: Detect, Deter, Learn",
+          "link": "https://projecthub.arduino.cc/abhinav_krishna_n/eletect-x-detect-deter-learn-4b7846/",
+          "label": "PASS",
+          "reason": "传感器相机检测项目"
+        },
+        {
+          "title": "AI Room Tracker with Arduino UNO Q – Footsteps, Alarm Zone & Motion Access Control",
+          "link": "https://projecthub.arduino.cc/Hamza88/ai-room-tracker-with-arduino-uno-q-footsteps-alarm-zone-motion-access-control-009977/",
+          "label": "PASS",
+          "reason": "本地AI视觉项目"
+        },
+        {
+          "title": "Give Your Treadmill Eyes with Edge AI",
+          "link": "https://projecthub.arduino.cc/raulrm/give-your-treadmill-eyes-with-edge-ai-15e10a/",
+          "label": "PASS",
+          "reason": "相机边缘AI项目"
+        },
+        {
+          "title": "Wi-Fi HaLow Explained! Long-Range Camera Test up to 300m (ESP32 + ThinkNode G4 from ELECROW)",
+          "link": "https://projecthub.arduino.cc/mircemk/wi-fi-halow-explained-long-range-camera-test-up-to-300m-esp32-thinknode-g4-from-elecrow-72dd14/",
+          "label": "PASS",
+          "reason": "远距摄像头传输实践"
+        }
+      ]
+    }
+  }
+}

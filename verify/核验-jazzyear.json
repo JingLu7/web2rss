@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-jazzyear",
+  "interest": "科技产业智库:机器视觉与AI视觉产业、落地案例、观点趋势的深入分析",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:56:59.080Z",
+  "done": true,
+  "sites": {
+    "jazzyear": {
+      "done": true,
+      "items": [
+        {
+          "title": "资本视角下的智造落地战：五位投资人划定关键赛道与投资红线｜甲子引力X",
+          "link": "https://www.jazzyear.com/article_info.html?id=1542",
+          "label": "PASS",
+          "reason": "智能制造投资趋势深度分析"
+        },
+        {
+          "title": "阿丘科技2024新品发布会，新一轮产品、性能、应用全焕新",
+          "link": "https://www.jazzyear.com/article_info.html?id=1383",
+          "label": "PASS",
+          "reason": "工业AI视觉产业新品分析"
+        },
+        {
+          "title": "中国工业视觉技术实践系列报告",
+          "link": "https://www.jazzyear.com/study_info.html?id=129",
+          "label": "PASS",
+          "reason": "工业视觉产业研究报告"
+        },
+        {
+          "title": "第六镜科技刘闯：复杂大工业场景下基于AI机器视觉的智能制造应用",
+          "link": "https://www.jazzyear.com/article_info.html?id=864",
+          "label": "PASS",
+          "reason": "AI机器视觉产业观点分析"
+        },
+        {
+          "title": "2022中国工业视觉市场研究报告",
+          "link": "https://www.jazzyear.com/study_info.html?id=54",
+          "label": "PASS",
+          "reason": "工业视觉市场研究报告"
+        }
+      ]
+    }
+  }
+}

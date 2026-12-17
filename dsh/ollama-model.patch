@@ -1,0 +1,65 @@
+# web2rss headless 模型配置:ollama + qwen4-35b-a3b(2026-12-08 用户指令:spawn 进程默认模型用 qwen4)。
+# 如需换模型,改这里,并保持与 web profile 一致。
+- id: llm-pi-ai
+  config:
+    providers:
+      ollama:
+        displayName: Ollama (模型服务器)
+        api: openai-completions
+        # 192.168.10.239 = 模型服务器 eno1 内网地址；ollama 绑定 0.0.0.0:11434，
+        # 内网可达。本机跑 DSH 时 127.0.0.1 亦等价。
+        baseURL: http://192.168.10.239:11434/v1
+        headers:
+          Authorization: "Bearer ollama"
+        compat:
+          # Ollama 的 OpenAI 兼容端点不认 developer 角色、输出上限字段是 max_tokens
+          supportsDeveloperRole: false
+          maxTokensField: max_tokens
+        # 超时门限拉 2h（2026-11-03，用户报障：5min 默认太短）：
+        # streamIdleTimeoutMs 原默认 300000ms（llm-pi-ai config.ts:47），
+        # 单流空闲 >5min 即 DSH 断流；timeoutMs 原未设走 SDK 默认。
+        streamIdleTimeoutMs: 7200000
+        timeoutMs: 7200000
+        # 模型 id 必须带 :latest（/v1/models 返回的 id 原样）；
+        # contextWindow 取自 /api/tags 的 context_length。
+        models:
+          - id: qwen4-35b-a3b:latest
+            name: Qwen 4 35B A3B
+            contextWindow: 262144
+            maxTokens: 32768
+          - id: qwen3.8-27b:latest
+            name: Qwen 3.8 27B
+            contextWindow: 262144
+            maxTokens: 32768
+          - id: qwen3-coder-30b:latest
+            name: Qwen 3 Coder 30B
+            contextWindow: 262144
+            maxTokens: 32768
+          - id: qwen3.5-9b-32k:latest
+            name: Qwen 3.5 9B (32K)
+            contextWindow: 262144
+            maxTokens: 32768
+          - id: qwen3.5-9b:latest
+            name: Qwen 3.5 9B
+            contextWindow: 262144
+            maxTokens: 32768
+          - id: qwen3-32b:latest
+            name: Qwen 3 32B
+            contextWindow: 40960
+            maxTokens: 32768
+          - id: deepseek-r1-32b:latest
+            name: DeepSeek R1 32B
+            contextWindow: 131072
+            maxTokens: 32768
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: ollama
+    # 2026-12-08 20:10 用户指令:默认模型切到 qwen4-35b-a3b(verify 模块同日已切它,
+    # 反馈小模型误判偏多;此切换影响后续所有 generate/maintain/fulltext 任务)。
+    # 历史:08:33 曾因 9b 截断回退 27b;27b 仍保留在 models 列表可手动指定。
+    # 2026-12-11 06-task 执行书问题四#3:默认模型收 W2RSS_MODEL env 驱动
+    # (pipeline/.env 有默认值),换模型改 env 一处即可;字面量兜底,env 未设
+    # 时行为与改前一致。!!js 表达式在 user patch 层求值(dsh app-boot 测试
+    # user-patches.spec 证实),models 候选列表保持静态不变。
+    model: !!js process.env.W2RSS_MODEL || 'qwen4-35b-a3b:latest'

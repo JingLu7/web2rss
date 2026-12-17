@@ -1,0 +1,1634 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>keras - web2rss</title>
+    <link>https://keras.io/</link>
+    <description>深度学习框架:Keras视觉模型教程与模型算法动态</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:25:06 GMT</lastBuildDate>
+    <item>
+      <title>Image classification from scratch</title>
+      <link>https://keras.io/examples/vision/image_classification_from_scratch</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/image_classification_from_scratch</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>
+      <content:encoded><![CDATA[Image classification from scratch
+None
+Code examples
+Computer Vision
+Image classification from scratch
+Simple MNIST convnet
+Image classification via fine-tuning with EfficientNet
+Image classification with Vision Transformer
+Classification using Attention-based Deep Multiple Instance Learning
+Image classification with modern MLP models
+A mobile-friendly Transformer-based model for image classification
+Pneumonia Classification on TPU
+Compact Convolutional Transformers
+Image classification with ConvMixer
+Image classification with EANet (External Attention Transformer)
+Involutional neural networks
+Image classification with Perceiver
+Few-Shot learning with Reptile
+Semi-supervised image classification using contrastive pretraining with SimCLR
+Image classification with Swin Transformers
+Train a Vision Transformer on small datasets
+A Vision Transformer without Attention
+Image Classification using Global Context Vision Transformer
+When Recurrence meets Transformers
+Using the Forward-Forward Algorithm for Image Classification
+Image segmentation with a U-Net-like architecture
+Multiclass semantic segmentation using DeepLabV3+
+Highly accurate boundaries segmentation using BASNet
+Image Segmentation using Composable Fully-Convolutional Networks
+Object Detection with RetinaNet
+Keypoint Detection with Transfer Learning
+Object detection with Vision Transformers
+Efficient Object Detection with YOLOV8 and KerasCV
+3D Multimodal Brain Tumor Segmentation
+3D image classification from CT scans
+Monocular depth estimation
+3D volumetric rendering with NeRF
+Point cloud segmentation with PointNet
+Point cloud classification
+OCR model for reading Captchas
+Handwriting recognition
+Convolutional autoencoder for image denoising
+Low-light image enhancement using MIRNet
+Image Super-Resolution using an Efficient Sub-Pixel CNN
+Enhanced Deep Residual Networks for single-image super-resolution
+Zero-DCE for low-light image enhancement
+CutMix data augmentation for image classification
+MixUp augmentation for image classification
+RandAugment for Image Classification for Improved Robustness
+Image captioning
+Natural language image search with a Dual Encoder
+Visualizing what convnets learn
+Model interpretability with Integrated Gradients
+Investigating Vision Transformer representations
+Grad-CAM class activation visualization
+Near-duplicate image search
+Semantic Image Clustering
+Image similarity estimation using a Siamese Network with a contrastive loss
+Image similarity estimation using a Siamese Network with a triplet loss
+Metric learning for image similarity search
+Metric learning for image similarity search using TensorFlow Similarity
+Self-supervised contrastive learning with NNCLR
+Self-supervised contrastive learning with SimSiam
+Video Classification with a CNN-RNN Architecture
+Next-Frame Video Prediction with Convolutional LSTMs
+Video Classification with Transformers
+Video Vision Transformer
+Image Classification using BigTransfer (BiT)
+Gradient Centralization for Better Training Performance
+Learning to tokenize in Vision Transformers
+Knowledge Distillation
+FixRes: Fixing train-test resolution discrepancy
+Class Attention Image Transformers with LayerScale
+Augmenting convnets with aggregated attention
+Learning to Resize
+Semi-supervision and domain adaptation with AdaMatch
+Barlow Twins for Contrastive SSL
+Consistency training with supervision
+Distilling Vision Transformers
+Focal Modulation: A replacement for Self-Attention
+Masked image modeling with Autoencoders
+Supervised Contrastive Learning
+Natural Language Processing
+Structured Data
+Timeseries
+Generative Deep Learning
+Audio Data
+Reinforcement Learning
+Graph Data
+Quick Keras Recipes
+►
+Code examples /
+Computer Vision /
+Image classification from scratch
+Image classification from scratch
+Author: fchollet
+Date created: 2020/04/27
+Last modified: 2023/11/09
+Description: Training an image classifier from scratch on the Kaggle Cats vs Dogs dataset.
+ⓘ This example uses Keras 3
+View in Colab • GitHub source
+Introduction
+This example shows how to do image classification from scratch, starting from JPEG
+image files on disk, without leveraging pre-trained weights or a pre-made Keras
+Application model. We demonstrate the workflow on the Kaggle Cats vs Dogs binary
+classification dataset.
+We use the image_dataset_from_directory utility to generate the datasets, and
+we use Keras image preprocessing layers for image standardization and data augmentation.
+Setup
+import os
+import numpy as np
+import keras
+from keras import layers
+from tensorflow import data as tf_data
+import matplotlib.pyplot as plt
+Load the data: the Cats vs Dogs dataset
+Raw data download
+First, let's download the 786M ZIP archive of the raw data:
+!curl -O https://download.microsoft.com/download/3/E/1/3E1C3F21-ECDB-4869-8368-6DEBA77B919F/kagglecatsanddogs_5340.zip
+!unzip -q kagglecatsanddogs_5340.zip
+!ls
+% Total % Received % Xferd Average Speed Time Time Time Current
+Dload Upload Total Spent Left Speed
+100 786M 100 786M 0 0 11.1M 0 0:01:10 0:01:10 --:--:-- 11.8M
+CDLA-Permissive-2.0.pdf kagglecatsanddogs_5340.zip
+PetImages 'readme[1].txt'
+image_classification_from_scratch.ipynb
+Now we have a PetImages folder which contain two subfolders, Cat and Dog. Each
+subfolder contains image files for each category.
+!ls PetImages
+Cat Dog
+Filter out corrupted images
+When working with lots of real-world image data, corrupted images are a common
+occurence. Let's filter out badly-encoded images that do not feature the string "JFIF"
+in their header.
+num_skipped = 0
+for folder_name in ("Cat", "Dog"):
+folder_path = os.path.join("PetImages", folder_name)
+for fname in os.listdir(folder_path):
+fpath = os.path.join(folder_path, fname)
+try:
+fobj = open(fpath, "rb")
+is_jfif = b"JFIF" in fobj.peek(10)
+finally:
+fobj.close()
+if not is_jfif:
+num_skipped += 1
+# Delete corrupted image
+os.remove(fpath)
+print(f"Deleted {num_skipped} images.")
+Deleted 1590 images.
+Generate a Dataset
+image_size = (180, 180)
+batch_size = 128
+train_ds, val_ds = keras.utils.image_dataset_fr]]></content:encoded>
+      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Simple MNIST convnet</title>
+      <link>https://keras.io/examples/vision/mnist_convnet</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/mnist_convnet</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>
+      <content:encoded><![CDATA[Simple MNIST convnet
+None
+Code examples
+Computer Vision
+Image classification from scratch
+Simple MNIST convnet
+Image classification via fine-tuning with EfficientNet
+Image classification with Vision Transformer
+Classification using Attention-based Deep Multiple Instance Learning
+Image classification with modern MLP models
+A mobile-friendly Transformer-based model for image classification
+Pneumonia Classification on TPU
+Compact Convolutional Transformers
+Image classification with ConvMixer
+Image classification with EANet (External Attention Transformer)
+Involutional neural networks
+Image classification with Perceiver
+Few-Shot learning with Reptile
+Semi-supervised image classification using contrastive pretraining with SimCLR
+Image classification with Swin Transformers
+Train a Vision Transformer on small datasets
+A Vision Transformer without Attention
+Image Classification using Global Context Vision Transformer
+When Recurrence meets Transformers
+Using the Forward-Forward Algorithm for Image Classification
+Image segmentation with a U-Net-like architecture
+Multiclass semantic segmentation using DeepLabV3+
+Highly accurate boundaries segmentation using BASNet
+Image Segmentation using Composable Fully-Convolutional Networks
+Object Detection with RetinaNet
+Keypoint Detection with Transfer Learning
+Object detection with Vision Transformers
+Efficient Object Detection with YOLOV8 and KerasCV
+3D Multimodal Brain Tumor Segmentation
+3D image classification from CT scans
+Monocular depth estimation
+3D volumetric rendering with NeRF
+Point cloud segmentation with PointNet
+Point cloud classification
+OCR model for reading Captchas
+Handwriting recognition
+Convolutional autoencoder for image denoising
+Low-light image enhancement using MIRNet
+Image Super-Resolution using an Efficient Sub-Pixel CNN
+Enhanced Deep Residual Networks for single-image super-resolution
+Zero-DCE for low-light image enhancement
+CutMix data augmentation for image classification
+MixUp augmentation for image classification
+RandAugment for Image Classification for Improved Robustness
+Image captioning
+Natural language image search with a Dual Encoder
+Visualizing what convnets learn
+Model interpretability with Integrated Gradients
+Investigating Vision Transformer representations
+Grad-CAM class activation visualization
+Near-duplicate image search
+Semantic Image Clustering
+Image similarity estimation using a Siamese Network with a contrastive loss
+Image similarity estimation using a Siamese Network with a triplet loss
+Metric learning for image similarity search
+Metric learning for image similarity search using TensorFlow Similarity
+Self-supervised contrastive learning with NNCLR
+Self-supervised contrastive learning with SimSiam
+Video Classification with a CNN-RNN Architecture
+Next-Frame Video Prediction with Convolutional LSTMs
+Video Classification with Transformers
+Video Vision Transformer
+Image Classification using BigTransfer (BiT)
+Gradient Centralization for Better Training Performance
+Learning to tokenize in Vision Transformers
+Knowledge Distillation
+FixRes: Fixing train-test resolution discrepancy
+Class Attention Image Transformers with LayerScale
+Augmenting convnets with aggregated attention
+Learning to Resize
+Semi-supervision and domain adaptation with AdaMatch
+Barlow Twins for Contrastive SSL
+Consistency training with supervision
+Distilling Vision Transformers
+Focal Modulation: A replacement for Self-Attention
+Masked image modeling with Autoencoders
+Supervised Contrastive Learning
+Natural Language Processing
+Structured Data
+Timeseries
+Generative Deep Learning
+Audio Data
+Reinforcement Learning
+Graph Data
+Quick Keras Recipes
+►
+Code examples /
+Computer Vision /
+Simple MNIST convnet
+Simple MNIST convnet
+Author: fchollet
+Date created: 2015/06/19
+Last modified: 2020/04/21
+Description: A simple convnet that achieves ~99% test accuracy on MNIST.
+ⓘ This example uses Keras 3
+View in Colab • GitHub source
+Setup
+import numpy as np
+import keras
+from keras import layers
+Prepare the data
+# Model / data parameters
+num_classes = 10
+input_shape = (28, 28, 1)
+# Load the data and split it between train and test sets
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+# Scale images to the [0, 1] range
+x_train = x_train.astype("float32") / 255
+x_test = x_test.astype("float32") / 255
+# Make sure images have shape (28, 28, 1)
+x_train = np.expand_dims(x_train, -1)
+x_test = np.expand_dims(x_test, -1)
+print("x_train shape:", x_train.shape)
+print(x_train.shape[0], "train samples")
+print(x_test.shape[0], "test samples")
+# convert class vectors to binary class matrices
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+x_train shape: (60000, 28, 28, 1)
+60000 train samples
+10000 test samples
+Build the model
+model = keras.Sequential(
+[
+keras.Input(shape=input_shape),
+layers.Conv2D(32, kernel_size=(3, 3), activation="relu"),
+layers.MaxPooling2D(pool_size=(2, 2)),
+layers.Conv2D(64, kernel_size=(3, 3), activation="relu"),
+layers.MaxPooling2D(pool_size=(2, 2)),
+layers.Flatten(),
+layers.Dropout(0.5),
+layers.Dense(num_classes, activation="softmax"),
+]
+)
+model.summary()
+Model: "sequential"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Layer (type) ┃ Output Shape ┃ Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ conv2d (Conv2D) │ (None, 26, 26, 32) │ 320 │
+├─────────────────────────────────┼───────────────────────────┼────────────┤
+│ max_pooling2d (MaxPooling2D) │ (None, 13, 13, 32) │ 0 │
+├─────────────────────────────────┼───────────────────────────┼────────────┤
+│ conv2d_1 (Conv2D) │ (None, 11, 11, 64) │ 18,496 │
+├─────────────────────────────────┼───────────────────────────┼────────────┤
+│ max_pooling2d_1 (MaxPooling2D) │ (None, 5, 5, 64) │ 0 │
+├─────────────────────────────────┼───────────────────────────┼────────────┤
+│ flatten (Flatten) │ (None, 1600) │ 0 │
+├─────────────────────────────────┼───────────────────]]></content:encoded>
+      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image classification via fine-tuning with EfficientNet</title>
+      <link>https://keras.io/examples/vision/image_classification_efficientnet_fine_tuning</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/image_classification_efficientnet_fine_tuning</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>
+      <content:encoded><![CDATA[Image classification via fine-tuning with EfficientNet
+None
+Code examples
+Computer Vision
+Image classification from scratch
+Simple MNIST convnet
+Image classification via fine-tuning with EfficientNet
+Image classification with Vision Transformer
+Classification using Attention-based Deep Multiple Instance Learning
+Image classification with modern MLP models
+A mobile-friendly Transformer-based model for image classification
+Pneumonia Classification on TPU
+Compact Convolutional Transformers
+Image classification with ConvMixer
+Image classification with EANet (External Attention Transformer)
+Involutional neural networks
+Image classification with Perceiver
+Few-Shot learning with Reptile
+Semi-supervised image classification using contrastive pretraining with SimCLR
+Image classification with Swin Transformers
+Train a Vision Transformer on small datasets
+A Vision Transformer without Attention
+Image Classification using Global Context Vision Transformer
+When Recurrence meets Transformers
+Using the Forward-Forward Algorithm for Image Classification
+Image segmentation with a U-Net-like architecture
+Multiclass semantic segmentation using DeepLabV3+
+Highly accurate boundaries segmentation using BASNet
+Image Segmentation using Composable Fully-Convolutional Networks
+Object Detection with RetinaNet
+Keypoint Detection with Transfer Learning
+Object detection with Vision Transformers
+Efficient Object Detection with YOLOV8 and KerasCV
+3D Multimodal Brain Tumor Segmentation
+3D image classification from CT scans
+Monocular depth estimation
+3D volumetric rendering with NeRF
+Point cloud segmentation with PointNet
+Point cloud classification
+OCR model for reading Captchas
+Handwriting recognition
+Convolutional autoencoder for image denoising
+Low-light image enhancement using MIRNet
+Image Super-Resolution using an Efficient Sub-Pixel CNN
+Enhanced Deep Residual Networks for single-image super-resolution
+Zero-DCE for low-light image enhancement
+CutMix data augmentation for image classification
+MixUp augmentation for image classification
+RandAugment for Image Classification for Improved Robustness
+Image captioning
+Natural language image search with a Dual Encoder
+Visualizing what convnets learn
+Model interpretability with Integrated Gradients
+Investigating Vision Transformer representations
+Grad-CAM class activation visualization
+Near-duplicate image search
+Semantic Image Clustering
+Image similarity estimation using a Siamese Network with a contrastive loss
+Image similarity estimation using a Siamese Network with a triplet loss
+Metric learning for image similarity search
+Metric learning for image similarity search using TensorFlow Similarity
+Self-supervised contrastive learning with NNCLR
+Self-supervised contrastive learning with SimSiam
+Video Classification with a CNN-RNN Architecture
+Next-Frame Video Prediction with Convolutional LSTMs
+Video Classification with Transformers
+Video Vision Transformer
+Image Classification using BigTransfer (BiT)
+Gradient Centralization for Better Training Performance
+Learning to tokenize in Vision Transformers
+Knowledge Distillation
+FixRes: Fixing train-test resolution discrepancy
+Class Attention Image Transformers with LayerScale
+Augmenting convnets with aggregated attention
+Learning to Resize
+Semi-supervision and domain adaptation with AdaMatch
+Barlow Twins for Contrastive SSL
+Consistency training with supervision
+Distilling Vision Transformers
+Focal Modulation: A replacement for Self-Attention
+Masked image modeling with Autoencoders
+Supervised Contrastive Learning
+Natural Language Processing
+Structured Data
+Timeseries
+Generative Deep Learning
+Audio Data
+Reinforcement Learning
+Graph Data
+Quick Keras Recipes
+►
+Code examples /
+Computer Vision /
+Image classification via fine-tuning with EfficientNet
+Image classification via fine-tuning with EfficientNet
+Author: Yixing Fu
+Date created: 2020/06/30
+Last modified: 2026/07/13
+Description: Use EfficientNet with weights pre-trained on imagenet for Stanford Dogs classification.
+ⓘ This example uses Keras 3
+View in Colab • GitHub source
+Introduction: what is EfficientNet
+EfficientNet, first introduced in Tan and Le, 2019
+is among the most efficient models (i.e. requiring least FLOPS for inference)
+that reaches State-of-the-Art accuracy on both
+imagenet and common image classification transfer learning tasks.
+The smallest base model is similar to MnasNet, which
+reached near-SOTA with a significantly smaller model. By introducing a heuristic way to
+scale the model, EfficientNet provides a family of models (B0 to B7) that represents a
+good combination of efficiency and accuracy on a variety of scales. Such a scaling
+heuristics (compound-scaling, details see
+Tan and Le, 2019) allows the
+efficiency-oriented base model (B0) to surpass models at every scale, while avoiding
+extensive grid-search of hyperparameters.
+B0 to B7 variants of EfficientNet
+(This section provides some details on "compound scaling", and can be skipped
+if you're only interested in using the models)
+Based on the original paper people may have the
+impression that EfficientNet is a continuous family of models created by arbitrarily
+choosing scaling factor in as Eq.(3) of the paper. However, choice of resolution,
+depth and width are also restricted by many factors:
+Resolution: Resolutions not divisible by 8, 16, etc. cause zero-padding near boundaries
+of some layers which wastes computational resources. This especially applies to smaller
+variants of the model, hence the input resolution for B0 and B1 are chosen as 224 and
+240.
+Depth and width: The building blocks of EfficientNet demands channel size to be
+multiples of 8.
+Resource limit: Memory limitation may bottleneck resolution when depth
+and width can still increase. In such a situation, increasing depth and/or
+width but keep resolution can still improve performance.
+As a result, the depth, width and resolution of each variant of the EfficientNet models
+are hand-picked and proven to produce good results, though they may be significant]]></content:encoded>
+      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image classification with Vision Transformer</title>
+      <link>https://keras.io/examples/vision/image_classification_with_vision_transformer</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/image_classification_with_vision_transformer</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>
+      <content:encoded><![CDATA[Image classification with Vision Transformer
+None
+Code examples
+Computer Vision
+Image classification from scratch
+Simple MNIST convnet
+Image classification via fine-tuning with EfficientNet
+Image classification with Vision Transformer
+Classification using Attention-based Deep Multiple Instance Learning
+Image classification with modern MLP models
+A mobile-friendly Transformer-based model for image classification
+Pneumonia Classification on TPU
+Compact Convolutional Transformers
+Image classification with ConvMixer
+Image classification with EANet (External Attention Transformer)
+Involutional neural networks
+Image classification with Perceiver
+Few-Shot learning with Reptile
+Semi-supervised image classification using contrastive pretraining with SimCLR
+Image classification with Swin Transformers
+Train a Vision Transformer on small datasets
+A Vision Transformer without Attention
+Image Classification using Global Context Vision Transformer
+When Recurrence meets Transformers
+Using the Forward-Forward Algorithm for Image Classification
+Image segmentation with a U-Net-like architecture
+Multiclass semantic segmentation using DeepLabV3+
+Highly accurate boundaries segmentation using BASNet
+Image Segmentation using Composable Fully-Convolutional Networks
+Object Detection with RetinaNet
+Keypoint Detection with Transfer Learning
+Object detection with Vision Transformers
+Efficient Object Detection with YOLOV8 and KerasCV
+3D Multimodal Brain Tumor Segmentation
+3D image classification from CT scans
+Monocular depth estimation
+3D volumetric rendering with NeRF
+Point cloud segmentation with PointNet
+Point cloud classification
+OCR model for reading Captchas
+Handwriting recognition
+Convolutional autoencoder for image denoising
+Low-light image enhancement using MIRNet
+Image Super-Resolution using an Efficient Sub-Pixel CNN
+Enhanced Deep Residual Networks for single-image super-resolution
+Zero-DCE for low-light image enhancement
+CutMix data augmentation for image classification
+MixUp augmentation for image classification
+RandAugment for Image Classification for Improved Robustness
+Image captioning
+Natural language image search with a Dual Encoder
+Visualizing what convnets learn
+Model interpretability with Integrated Gradients
+Investigating Vision Transformer representations
+Grad-CAM class activation visualization
+Near-duplicate image search
+Semantic Image Clustering
+Image similarity estimation using a Siamese Network with a contrastive loss
+Image similarity estimation using a Siamese Network with a triplet loss
+Metric learning for image similarity search
+Metric learning for image similarity search using TensorFlow Similarity
+Self-supervised contrastive learning with NNCLR
+Self-supervised contrastive learning with SimSiam
+Video Classification with a CNN-RNN Architecture
+Next-Frame Video Prediction with Convolutional LSTMs
+Video Classification with Transformers
+Video Vision Transformer
+Image Classification using BigTransfer (BiT)
+Gradient Centralization for Better Training Performance
+Learning to tokenize in Vision Transformers
+Knowledge Distillation
+FixRes: Fixing train-test resolution discrepancy
+Class Attention Image Transformers with LayerScale
+Augmenting convnets with aggregated attention
+Learning to Resize
+Semi-supervision and domain adaptation with AdaMatch
+Barlow Twins for Contrastive SSL
+Consistency training with supervision
+Distilling Vision Transformers
+Focal Modulation: A replacement for Self-Attention
+Masked image modeling with Autoencoders
+Supervised Contrastive Learning
+Natural Language Processing
+Structured Data
+Timeseries
+Generative Deep Learning
+Audio Data
+Reinforcement Learning
+Graph Data
+Quick Keras Recipes
+►
+Code examples /
+Computer Vision /
+Image classification with Vision Transformer
+Image classification with Vision Transformer
+Author: Khalid Salama
+Date created: 2021/01/18
+Last modified: 2021/01/18
+Description: Implementing the Vision Transformer (ViT) model for image classification.
+ⓘ This example uses Keras 3
+View in Colab • GitHub source
+Introduction
+This example implements the Vision Transformer (ViT)
+model by Alexey Dosovitskiy et al. for image classification,
+and demonstrates it on the CIFAR-100 dataset.
+The ViT model applies the Transformer architecture with self-attention to sequences of
+image patches, without using convolution layers.
+Setup
+import os
+os.environ["KERAS_BACKEND"] = "jax" # @param ["tensorflow", "jax", "torch"]
+import keras
+from keras import layers
+from keras import ops
+import numpy as np
+import matplotlib.pyplot as plt
+Prepare the data
+num_classes = 100
+input_shape = (32, 32, 3)
+(x_train, y_train), (x_test, y_test) = keras.datasets.cifar100.load_data()
+print(f"x_train shape: {x_train.shape} - y_train shape: {y_train.shape}")
+print(f"x_test shape: {x_test.shape} - y_test shape: {y_test.shape}")
+x_train shape: (50000, 32, 32, 3) - y_train shape: (50000, 1)
+x_test shape: (10000, 32, 32, 3) - y_test shape: (10000, 1)
+Configure the hyperparameters
+learning_rate = 0.001
+weight_decay = 0.0001
+batch_size = 256
+num_epochs = 10 # For real training, use num_epochs=100. 10 is a test value
+image_size = 72 # We'll resize input images to this size
+patch_size = 6 # Size of the patches to be extract from the input images
+num_patches = (image_size // patch_size) ** 2
+projection_dim = 64
+num_heads = 4
+transformer_units = [
+projection_dim * 2,
+projection_dim,
+] # Size of the transformer layers
+transformer_layers = 8
+mlp_head_units = [
+2048,
+1024,
+] # Size of the dense layers of the final classifier
+Use data augmentation
+data_augmentation = keras.Sequential(
+[
+layers.Normalization(),
+layers.Resizing(image_size, image_size),
+layers.RandomFlip("horizontal"),
+layers.RandomRotation(factor=0.02),
+layers.RandomZoom(height_factor=0.2, width_factor=0.2),
+],
+name="data_augmentation",
+)
+# Compute the mean and the variance of the training data for normalization.
+data_augmentation.layers[0].adapt(x_train)
+Implement multilayer perceptron (MLP)
+def mlp(x, hidden_units, dropout_rate):
+for units in hidde]]></content:encoded>
+      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Classification using Attention-based Deep Multiple Instance Learning</title>
+      <link>https://keras.io/examples/vision/attention_mil_classification</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/attention_mil_classification</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>
+      <content:encoded><![CDATA[Classification using Attention-based Deep Multiple Instance Learning (MIL).
+None
+Code examples
+Computer Vision
+Image classification from scratch
+Simple MNIST convnet
+Image classification via fine-tuning with EfficientNet
+Image classification with Vision Transformer
+Classification using Attention-based Deep Multiple Instance Learning
+Image classification with modern MLP models
+A mobile-friendly Transformer-based model for image classification
+Pneumonia Classification on TPU
+Compact Convolutional Transformers
+Image classification with ConvMixer
+Image classification with EANet (External Attention Transformer)
+Involutional neural networks
+Image classification with Perceiver
+Few-Shot learning with Reptile
+Semi-supervised image classification using contrastive pretraining with SimCLR
+Image classification with Swin Transformers
+Train a Vision Transformer on small datasets
+A Vision Transformer without Attention
+Image Classification using Global Context Vision Transformer
+When Recurrence meets Transformers
+Using the Forward-Forward Algorithm for Image Classification
+Image segmentation with a U-Net-like architecture
+Multiclass semantic segmentation using DeepLabV3+
+Highly accurate boundaries segmentation using BASNet
+Image Segmentation using Composable Fully-Convolutional Networks
+Object Detection with RetinaNet
+Keypoint Detection with Transfer Learning
+Object detection with Vision Transformers
+Efficient Object Detection with YOLOV8 and KerasCV
+3D Multimodal Brain Tumor Segmentation
+3D image classification from CT scans
+Monocular depth estimation
+3D volumetric rendering with NeRF
+Point cloud segmentation with PointNet
+Point cloud classification
+OCR model for reading Captchas
+Handwriting recognition
+Convolutional autoencoder for image denoising
+Low-light image enhancement using MIRNet
+Image Super-Resolution using an Efficient Sub-Pixel CNN
+Enhanced Deep Residual Networks for single-image super-resolution
+Zero-DCE for low-light image enhancement
+CutMix data augmentation for image classification
+MixUp augmentation for image classification
+RandAugment for Image Classification for Improved Robustness
+Image captioning
+Natural language image search with a Dual Encoder
+Visualizing what convnets learn
+Model interpretability with Integrated Gradients
+Investigating Vision Transformer representations
+Grad-CAM class activation visualization
+Near-duplicate image search
+Semantic Image Clustering
+Image similarity estimation using a Siamese Network with a contrastive loss
+Image similarity estimation using a Siamese Network with a triplet loss
+Metric learning for image similarity search
+Metric learning for image similarity search using TensorFlow Similarity
+Self-supervised contrastive learning with NNCLR
+Self-supervised contrastive learning with SimSiam
+Video Classification with a CNN-RNN Architecture
+Next-Frame Video Prediction with Convolutional LSTMs
+Video Classification with Transformers
+Video Vision Transformer
+Image Classification using BigTransfer (BiT)
+Gradient Centralization for Better Training Performance
+Learning to tokenize in Vision Transformers
+Knowledge Distillation
+FixRes: Fixing train-test resolution discrepancy
+Class Attention Image Transformers with LayerScale
+Augmenting convnets with aggregated attention
+Learning to Resize
+Semi-supervision and domain adaptation with AdaMatch
+Barlow Twins for Contrastive SSL
+Consistency training with supervision
+Distilling Vision Transformers
+Focal Modulation: A replacement for Self-Attention
+Masked image modeling with Autoencoders
+Supervised Contrastive Learning
+Natural Language Processing
+Structured Data
+Timeseries
+Generative Deep Learning
+Audio Data
+Reinforcement Learning
+Graph Data
+Quick Keras Recipes
+►
+Code examples /
+Computer Vision /
+Classification using Attention-based Deep Multiple Instance Learning (MIL).
+Classification using Attention-based Deep Multiple Instance Learning (MIL).
+Author: Mohamad Jaber
+Date created: 2021/08/16
+Last modified: 2021/11/25
+Description: MIL approach to classify bags of instances and get their individual instance score.
+ⓘ This example uses Keras 3
+View in Colab • GitHub source
+Introduction
+What is Multiple Instance Learning (MIL)?
+Usually, with supervised learning algorithms, the learner receives labels for a set of
+instances. In the case of MIL, the learner receives labels for a set of bags, each of which
+contains a set of instances. The bag is labeled positive if it contains at least
+one positive instance, and negative if it does not contain any.
+Motivation
+It is often assumed in image classification tasks that each image clearly represents a
+class label. In medical imaging (e.g. computational pathology, etc.) an entire image
+is represented by a single class label (cancerous/non-cancerous) or a region of interest
+could be given. However, one will be interested in knowing which patterns in the image
+is actually causing it to belong to that class. In this context, the image(s) will be
+divided and the subimages will form the bag of instances.
+Therefore, the goals are to:
+Learn a model to predict a class label for a bag of instances.
+Find out which instances within the bag caused a position class label
+prediction.
+Implementation
+The following steps describe how the model works:
+The feature extractor layers extract feature embeddings.
+The embeddings are fed into the MIL attention layer to get
+the attention scores. The layer is designed as permutation-invariant.
+Input features and their corresponding attention scores are multiplied together.
+The resulting output is passed to a softmax function for classification.
+References
+Attention-based Deep Multiple Instance Learning.
+Some of the attention operator code implementation was inspired from https://github.com/utayao/Atten_Deep_MIL.
+Imbalanced data tutorial
+by TensorFlow.
+Setup
+import numpy as np
+import keras
+from keras import layers
+from keras import ops
+from tqdm import tqdm
+from matplotlib import pyplot as plt
+plt.style.use("ggplot")
+Create dataset
+We will create a set of bags an]]></content:encoded>
+      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image classification with modern MLP models</title>
+      <link>https://keras.io/examples/vision/mlp_image_classification</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/mlp_image_classification</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>
+      <content:encoded><![CDATA[Image classification with modern MLP models
+None
+Code examples
+Computer Vision
+Image classification from scratch
+Simple MNIST convnet
+Image classification via fine-tuning with EfficientNet
+Image classification with Vision Transformer
+Classification using Attention-based Deep Multiple Instance Learning
+Image classification with modern MLP models
+A mobile-friendly Transformer-based model for image classification
+Pneumonia Classification on TPU
+Compact Convolutional Transformers
+Image classification with ConvMixer
+Image classification with EANet (External Attention Transformer)
+Involutional neural networks
+Image classification with Perceiver
+Few-Shot learning with Reptile
+Semi-supervised image classification using contrastive pretraining with SimCLR
+Image classification with Swin Transformers
+Train a Vision Transformer on small datasets
+A Vision Transformer without Attention
+Image Classification using Global Context Vision Transformer
+When Recurrence meets Transformers
+Using the Forward-Forward Algorithm for Image Classification
+Image segmentation with a U-Net-like architecture
+Multiclass semantic segmentation using DeepLabV3+
+Highly accurate boundaries segmentation using BASNet
+Image Segmentation using Composable Fully-Convolutional Networks
+Object Detection with RetinaNet
+Keypoint Detection with Transfer Learning
+Object detection with Vision Transformers
+Efficient Object Detection with YOLOV8 and KerasCV
+3D Multimodal Brain Tumor Segmentation
+3D image classification from CT scans
+Monocular depth estimation
+3D volumetric rendering with NeRF
+Point cloud segmentation with PointNet
+Point cloud classification
+OCR model for reading Captchas
+Handwriting recognition
+Convolutional autoencoder for image denoising
+Low-light image enhancement using MIRNet
+Image Super-Resolution using an Efficient Sub-Pixel CNN
+Enhanced Deep Residual Networks for single-image super-resolution
+Zero-DCE for low-light image enhancement
+CutMix data augmentation for image classification
+MixUp augmentation for image classification
+RandAugment for Image Classification for Improved Robustness
+Image captioning
+Natural language image search with a Dual Encoder
+Visualizing what convnets learn
+Model interpretability with Integrated Gradients
+Investigating Vision Transformer representations
+Grad-CAM class activation visualization
+Near-duplicate image search
+Semantic Image Clustering
+Image similarity estimation using a Siamese Network with a contrastive loss
+Image similarity estimation using a Siamese Network with a triplet loss
+Metric learning for image similarity search
+Metric learning for image similarity search using TensorFlow Similarity
+Self-supervised contrastive learning with NNCLR
+Self-supervised contrastive learning with SimSiam
+Video Classification with a CNN-RNN Architecture
+Next-Frame Video Prediction with Convolutional LSTMs
+Video Classification with Transformers
+Video Vision Transformer
+Image Classification using BigTransfer (BiT)
+Gradient Centralization for Better Training Performance
+Learning to tokenize in Vision Transformers
+Knowledge Distillation
+FixRes: Fixing train-test resolution discrepancy
+Class Attention Image Transformers with LayerScale
+Augmenting convnets with aggregated attention
+Learning to Resize
+Semi-supervision and domain adaptation with AdaMatch
+Barlow Twins for Contrastive SSL
+Consistency training with supervision
+Distilling Vision Transformers
+Focal Modulation: A replacement for Self-Attention
+Masked image modeling with Autoencoders
+Supervised Contrastive Learning
+Natural Language Processing
+Structured Data
+Timeseries
+Generative Deep Learning
+Audio Data
+Reinforcement Learning
+Graph Data
+Quick Keras Recipes
+►
+Code examples /
+Computer Vision /
+Image classification with modern MLP models
+Image classification with modern MLP models
+Author: Khalid Salama
+Date created: 2021/05/30
+Last modified: 2023/08/03
+Description: Implementing the MLP-Mixer, FNet, and gMLP models for CIFAR-100 image classification.
+ⓘ This example uses Keras 3
+View in Colab • GitHub source
+Introduction
+This example implements three modern attention-free, multi-layer perceptron (MLP) based models for image
+classification, demonstrated on the CIFAR-100 dataset:
+The MLP-Mixer model, by Ilya Tolstikhin et al., based on two types of MLPs.
+The FNet model, by James Lee-Thorp et al., based on unparameterized
+Fourier Transform.
+The gMLP model, by Hanxiao Liu et al., based on MLP with gating.
+The purpose of the example is not to compare between these models, as they might perform differently on
+different datasets with well-tuned hyperparameters. Rather, it is to show simple implementations of their
+main building blocks.
+Setup
+import numpy as np
+import keras
+from keras import layers
+Prepare the data
+num_classes = 100
+input_shape = (32, 32, 3)
+(x_train, y_train), (x_test, y_test) = keras.datasets.cifar100.load_data()
+print(f"x_train shape: {x_train.shape} - y_train shape: {y_train.shape}")
+print(f"x_test shape: {x_test.shape} - y_test shape: {y_test.shape}")
+x_train shape: (50000, 32, 32, 3) - y_train shape: (50000, 1)
+x_test shape: (10000, 32, 32, 3) - y_test shape: (10000, 1)
+Configure the hyperparameters
+weight_decay = 0.0001
+batch_size = 128
+num_epochs = 1 # Recommended num_epochs = 50
+dropout_rate = 0.2
+image_size = 64 # We'll resize input images to this size.
+patch_size = 8 # Size of the patches to be extracted from the input images.
+num_patches = (image_size // patch_size) ** 2 # Size of the data array.
+embedding_dim = 256 # Number of hidden units.
+num_blocks = 4 # Number of blocks.
+print(f"Image size: {image_size} X {image_size} = {image_size ** 2}")
+print(f"Patch size: {patch_size} X {patch_size} = {patch_size ** 2} ")
+print(f"Patches per image: {num_patches}")
+print(f"Elements per patch (3 channels): {(patch_size ** 2) * 3}")
+Image size: 64 X 64 = 4096
+Patch size: 8 X 8 = 64
+Patches per image: 64
+Elements per patch (3 channels): 192
+Build a classification model
+We implement a method that builds a classifier given the processing block]]></content:encoded>
+      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>A mobile-friendly Transformer-based model for image classification</title>
+      <link>https://keras.io/examples/vision/mobilevit</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/mobilevit</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>
+      <content:encoded><![CDATA[MobileViT: A mobile-friendly Transformer-based model for image classification
+None
+Code examples
+Computer Vision
+Image classification from scratch
+Simple MNIST convnet
+Image classification via fine-tuning with EfficientNet
+Image classification with Vision Transformer
+Classification using Attention-based Deep Multiple Instance Learning
+Image classification with modern MLP models
+A mobile-friendly Transformer-based model for image classification
+Pneumonia Classification on TPU
+Compact Convolutional Transformers
+Image classification with ConvMixer
+Image classification with EANet (External Attention Transformer)
+Involutional neural networks
+Image classification with Perceiver
+Few-Shot learning with Reptile
+Semi-supervised image classification using contrastive pretraining with SimCLR
+Image classification with Swin Transformers
+Train a Vision Transformer on small datasets
+A Vision Transformer without Attention
+Image Classification using Global Context Vision Transformer
+When Recurrence meets Transformers
+Using the Forward-Forward Algorithm for Image Classification
+Image segmentation with a U-Net-like architecture
+Multiclass semantic segmentation using DeepLabV3+
+Highly accurate boundaries segmentation using BASNet
+Image Segmentation using Composable Fully-Convolutional Networks
+Object Detection with RetinaNet
+Keypoint Detection with Transfer Learning
+Object detection with Vision Transformers
+Efficient Object Detection with YOLOV8 and KerasCV
+3D Multimodal Brain Tumor Segmentation
+3D image classification from CT scans
+Monocular depth estimation
+3D volumetric rendering with NeRF
+Point cloud segmentation with PointNet
+Point cloud classification
+OCR model for reading Captchas
+Handwriting recognition
+Convolutional autoencoder for image denoising
+Low-light image enhancement using MIRNet
+Image Super-Resolution using an Efficient Sub-Pixel CNN
+Enhanced Deep Residual Networks for single-image super-resolution
+Zero-DCE for low-light image enhancement
+CutMix data augmentation for image classification
+MixUp augmentation for image classification
+RandAugment for Image Classification for Improved Robustness
+Image captioning
+Natural language image search with a Dual Encoder
+Visualizing what convnets learn
+Model interpretability with Integrated Gradients
+Investigating Vision Transformer representations
+Grad-CAM class activation visualization
+Near-duplicate image search
+Semantic Image Clustering
+Image similarity estimation using a Siamese Network with a contrastive loss
+Image similarity estimation using a Siamese Network with a triplet loss
+Metric learning for image similarity search
+Metric learning for image similarity search using TensorFlow Similarity
+Self-supervised contrastive learning with NNCLR
+Self-supervised contrastive learning with SimSiam
+Video Classification with a CNN-RNN Architecture
+Next-Frame Video Prediction with Convolutional LSTMs
+Video Classification with Transformers
+Video Vision Transformer
+Image Classification using BigTransfer (BiT)
+Gradient Centralization for Better Training Performance
+Learning to tokenize in Vision Transformers
+Knowledge Distillation
+FixRes: Fixing train-test resolution discrepancy
+Class Attention Image Transformers with LayerScale
+Augmenting convnets with aggregated attention
+Learning to Resize
+Semi-supervision and domain adaptation with AdaMatch
+Barlow Twins for Contrastive SSL
+Consistency training with supervision
+Distilling Vision Transformers
+Focal Modulation: A replacement for Self-Attention
+Masked image modeling with Autoencoders
+Supervised Contrastive Learning
+Natural Language Processing
+Structured Data
+Timeseries
+Generative Deep Learning
+Audio Data
+Reinforcement Learning
+Graph Data
+Quick Keras Recipes
+►
+Code examples /
+Computer Vision /
+MobileViT: A mobile-friendly Transformer-based model for image classification
+MobileViT: A mobile-friendly Transformer-based model for image classification
+Author: Sayak Paul
+Date created: 2021/10/20
+Last modified: 2025/09/30
+Description: MobileViT for image classification with combined benefits of convolutions and Transformers.
+ⓘ This example uses Keras 3
+View in Colab • GitHub source
+Introduction
+In this example, we implement the MobileViT architecture
+(Mehta et al.),
+which combines the benefits of Transformers
+(Vaswani et al.)
+and convolutions. With Transformers, we can capture long-range dependencies that result
+in global representations. With convolutions, we can capture spatial relationships that
+model locality.
+Besides combining the properties of Transformers and convolutions, the authors introduce
+MobileViT as a general-purpose mobile-friendly backbone for different image recognition
+tasks. Their findings suggest that, performance-wise, MobileViT is better than other
+models with the same or higher complexity (MobileNetV3,
+for example), while being efficient on mobile devices.
+Note: This example should be run with Tensorflow 2.13 and higher.
+Imports
+import os
+import tensorflow as tf
+os.environ["KERAS_BACKEND"] = "tensorflow"
+import keras
+from keras import layers
+from keras import backend
+import tensorflow_datasets as tfds
+tfds.disable_progress_bar()
+Hyperparameters
+# Values are from table 4.
+patch_size = 4 # 2x2, for the Transformer blocks.
+image_size = 256
+expansion_factor = 2 # expansion factor for the MobileNetV2 blocks.
+MobileViT utilities
+The MobileViT architecture is comprised of the following blocks:
+Strided 3x3 convolutions that process the input image.
+MobileNetV2-style inverted residual blocks for
+downsampling the resolution of the intermediate feature maps.
+MobileViT blocks that combine the benefits of Transformers and convolutions. It is
+presented in the figure below (taken from the
+original paper):
+def conv_block(x, filters=16, kernel_size=3, strides=2):
+conv_layer = layers.Conv2D(
+filters,
+kernel_size,
+strides=strides,
+activation=keras.activations.swish,
+padding="same",
+)
+return conv_layer(x)
+# Reference: https://github.com/keras-team/keras/blob/e3858739d178fe16a0c77ce7fab88b0be6dbbdc7/keras/applications]]></content:encoded>
+      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Pneumonia Classification on TPU</title>
+      <link>https://keras.io/examples/vision/xray_classification_with_tpus</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/xray_classification_with_tpus</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>
+      <content:encoded><![CDATA[Pneumonia Classification on TPU
+None
+Code examples
+Computer Vision
+Image classification from scratch
+Simple MNIST convnet
+Image classification via fine-tuning with EfficientNet
+Image classification with Vision Transformer
+Classification using Attention-based Deep Multiple Instance Learning
+Image classification with modern MLP models
+A mobile-friendly Transformer-based model for image classification
+Pneumonia Classification on TPU
+Compact Convolutional Transformers
+Image classification with ConvMixer
+Image classification with EANet (External Attention Transformer)
+Involutional neural networks
+Image classification with Perceiver
+Few-Shot learning with Reptile
+Semi-supervised image classification using contrastive pretraining with SimCLR
+Image classification with Swin Transformers
+Train a Vision Transformer on small datasets
+A Vision Transformer without Attention
+Image Classification using Global Context Vision Transformer
+When Recurrence meets Transformers
+Using the Forward-Forward Algorithm for Image Classification
+Image segmentation with a U-Net-like architecture
+Multiclass semantic segmentation using DeepLabV3+
+Highly accurate boundaries segmentation using BASNet
+Image Segmentation using Composable Fully-Convolutional Networks
+Object Detection with RetinaNet
+Keypoint Detection with Transfer Learning
+Object detection with Vision Transformers
+Efficient Object Detection with YOLOV8 and KerasCV
+3D Multimodal Brain Tumor Segmentation
+3D image classification from CT scans
+Monocular depth estimation
+3D volumetric rendering with NeRF
+Point cloud segmentation with PointNet
+Point cloud classification
+OCR model for reading Captchas
+Handwriting recognition
+Convolutional autoencoder for image denoising
+Low-light image enhancement using MIRNet
+Image Super-Resolution using an Efficient Sub-Pixel CNN
+Enhanced Deep Residual Networks for single-image super-resolution
+Zero-DCE for low-light image enhancement
+CutMix data augmentation for image classification
+MixUp augmentation for image classification
+RandAugment for Image Classification for Improved Robustness
+Image captioning
+Natural language image search with a Dual Encoder
+Visualizing what convnets learn
+Model interpretability with Integrated Gradients
+Investigating Vision Transformer representations
+Grad-CAM class activation visualization
+Near-duplicate image search
+Semantic Image Clustering
+Image similarity estimation using a Siamese Network with a contrastive loss
+Image similarity estimation using a Siamese Network with a triplet loss
+Metric learning for image similarity search
+Metric learning for image similarity search using TensorFlow Similarity
+Self-supervised contrastive learning with NNCLR
+Self-supervised contrastive learning with SimSiam
+Video Classification with a CNN-RNN Architecture
+Next-Frame Video Prediction with Convolutional LSTMs
+Video Classification with Transformers
+Video Vision Transformer
+Image Classification using BigTransfer (BiT)
+Gradient Centralization for Better Training Performance
+Learning to tokenize in Vision Transformers
+Knowledge Distillation
+FixRes: Fixing train-test resolution discrepancy
+Class Attention Image Transformers with LayerScale
+Augmenting convnets with aggregated attention
+Learning to Resize
+Semi-supervision and domain adaptation with AdaMatch
+Barlow Twins for Contrastive SSL
+Consistency training with supervision
+Distilling Vision Transformers
+Focal Modulation: A replacement for Self-Attention
+Masked image modeling with Autoencoders
+Supervised Contrastive Learning
+Natural Language Processing
+Structured Data
+Timeseries
+Generative Deep Learning
+Audio Data
+Reinforcement Learning
+Graph Data
+Quick Keras Recipes
+►
+Code examples /
+Computer Vision /
+Pneumonia Classification on TPU
+Pneumonia Classification on TPU
+Author: Amy MiHyun Jang
+Date created: 2020/07/28
+Last modified: 2024/02/12
+Description: Medical image classification on TPU.
+ⓘ This example uses Keras 3
+View in Colab • GitHub source
+Introduction + Set-up
+This tutorial will explain how to build an X-ray image classification model
+to predict whether an X-ray scan shows presence of pneumonia.
+import re
+import os
+import random
+import numpy as np
+import pandas as pd
+import tensorflow as tf
+import matplotlib.pyplot as plt
+try:
+tpu = tf.distribute.cluster_resolver.TPUClusterResolver.connect()
+print("Device:", tpu.master())
+strategy = tf.distribute.TPUStrategy(tpu)
+except:
+strategy = tf.distribute.get_strategy()
+print("Number of replicas:", strategy.num_replicas_in_sync)
+Device: grpc://10.0.27.122:8470
+INFO:tensorflow:Initializing the TPU system: grpc://10.0.27.122:8470
+INFO:tensorflow:Initializing the TPU system: grpc://10.0.27.122:8470
+INFO:tensorflow:Clearing out eager caches
+INFO:tensorflow:Clearing out eager caches
+INFO:tensorflow:Finished initializing TPU system.
+INFO:tensorflow:Finished initializing TPU system.
+WARNING:absl:[`tf.distribute.TPUStrategy`](https://www.tensorflow.org/api_docs/python/tf/distribute/TPUStrategy) is deprecated, please use the non experimental symbol [`tf.distribute.TPUStrategy`](https://www.tensorflow.org/api_docs/python/tf/distribute/TPUStrategy) instead.
+INFO:tensorflow:Found TPU system:
+INFO:tensorflow:Found TPU system:
+INFO:tensorflow:*** Num TPU Cores: 8
+INFO:tensorflow:*** Num TPU Cores: 8
+INFO:tensorflow:*** Num TPU Workers: 1
+INFO:tensorflow:*** Num TPU Workers: 1
+INFO:tensorflow:*** Num TPU Cores Per Worker: 8
+INFO:tensorflow:*** Num TPU Cores Per Worker: 8
+INFO:tensorflow:*** Available Device: _DeviceAttributes(/job:localhost/replica:0/task:0/device:CPU:0, CPU, 0, 0)
+INFO:tensorflow:*** Available Device: _DeviceAttributes(/job:localhost/replica:0/task:0/device:CPU:0, CPU, 0, 0)
+INFO:tensorflow:*** Available Device: _DeviceAttributes(/job:localhost/replica:0/task:0/device:XLA_CPU:0, XLA_CPU, 0, 0)
+INFO:tensorflow:*** Available Device: _DeviceAttributes(/job:localhost/replica:0/task:0/device:XLA_CPU:0, XLA_CPU, 0, 0)
+INFO:tensorflow:*** Available Device: _DeviceAttributes(/job:worker/replica:0/task:0/device:CPU:0, CPU, 0, 0]]></content:encoded>
+      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Compact Convolutional Transformers</title>
+      <link>https://keras.io/examples/vision/cct</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/cct</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image classification with ConvMixer</title>
+      <link>https://keras.io/examples/vision/convmixer</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/convmixer</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image classification with EANet (External Attention Transformer)</title>
+      <link>https://keras.io/examples/vision/eanet</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/eanet</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Involutional neural networks</title>
+      <link>https://keras.io/examples/vision/involution</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/involution</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image classification with Perceiver</title>
+      <link>https://keras.io/examples/vision/perceiver_image_classification</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/perceiver_image_classification</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Few-Shot learning with Reptile</title>
+      <link>https://keras.io/examples/vision/reptile</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/reptile</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Semi-supervised image classification using contrastive pretraining with SimCLR</title>
+      <link>https://keras.io/examples/vision/semisupervised_simclr</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/semisupervised_simclr</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image classification with Swin Transformers</title>
+      <link>https://keras.io/examples/vision/swin_transformers</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/swin_transformers</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Train a Vision Transformer on small datasets</title>
+      <link>https://keras.io/examples/vision/vit_small_ds</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/vit_small_ds</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>A Vision Transformer without Attention</title>
+      <link>https://keras.io/examples/vision/shiftvit</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/shiftvit</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image Classification using Global Context Vision Transformer</title>
+      <link>https://keras.io/examples/vision/image_classification_using_global_context_vision_transformer</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/image_classification_using_global_context_vision_transformer</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>When Recurrence meets Transformers</title>
+      <link>https://keras.io/examples/vision/temporal_latent_bottleneck</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/temporal_latent_bottleneck</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Using the Forward-Forward Algorithm for Image Classification</title>
+      <link>https://keras.io/examples/vision/forwardforward</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/forwardforward</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image Classification using BigTransfer (BiT)</title>
+      <link>https://keras.io/examples/vision/bit</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/bit</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Focal Modulation: A replacement for Self-Attention</title>
+      <link>https://keras.io/examples/vision/focal_modulation_network</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/focal_modulation_network</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image classification</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image segmentation with a U-Net-like architecture</title>
+      <link>https://keras.io/examples/vision/oxford_pets_image_segmentation</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/oxford_pets_image_segmentation</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image segmentation</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Multiclass semantic segmentation using DeepLabV3+</title>
+      <link>https://keras.io/examples/vision/deeplabv3_plus</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/deeplabv3_plus</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image segmentation</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Highly accurate boundaries segmentation using BASNet</title>
+      <link>https://keras.io/examples/vision/basnet_segmentation</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/basnet_segmentation</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image segmentation</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Image Segmentation using Composable Fully-Convolutional Networks</title>
+      <link>https://keras.io/examples/vision/fully_convolutional_network</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/fully_convolutional_network</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Image segmentation</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Keypoint Detection with Transfer Learning</title>
+      <link>https://keras.io/examples/vision/keypoint_detection</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/keypoint_detection</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Object detection</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>Object detection with Vision Transformers</title>
+      <link>https://keras.io/examples/vision/object_detection_using_vision_transformer</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/object_detection_using_vision_transformer</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · Object detection</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>3D Multimodal Brain Tumor Segmentation</title>
+      <link>https://keras.io/examples/vision/brain_tumor_segmentation</link>
+      <guid isPermaLink="true">https://keras.io/examples/vision/brain_tumor_segmentation</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>Keras Computer Vision example · 3D</description>      <source>keras.io Examples</source>
+    </item>
+    <item>
+      <title>BASNet: KerasHub 视觉预训练模型 (1 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/basnet</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/basnet</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: basnet_duts (108.89M)。BASNet model with a 34-layer ResNet backbone, pre-trained on the DUTS image dataset at a 288x288 resolution. Model training was performed by Hamid Ali (https://github.com/hamidriasat/BASNet).</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>Blip2: KerasHub 视觉预训练模型 (4 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/blip2</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/blip2</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: blip2_opt_2.7b (3.74B)。BLIP-2 model using OPT-2.7B as the frozen language model.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>CLIP: KerasHub 视觉预训练模型 (8 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/clip</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/clip</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: clip_vit_base_patch16 (149.62M)。150 million parameter, 12-layer for vision and 12-layer for text, patch size of 16, CLIP model.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>CSPNet: KerasHub 视觉预训练模型 (4 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/cspnet</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/cspnet</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: csp_resnext_50_ra_imagenet (20.57M)。A CSP-ResNeXt (Cross-Stage-Partial) image classification model pre-trained on the Randomly Augmented ImageNet 1k dataset at a 256x256 resolution.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>DeepLabV3: KerasHub 视觉预训练模型 (1 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/deeplab_v3</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/deeplab_v3</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: deeplab_v3_plus_resnet50_pascalvoc (39.19M)。DeepLabV3+ model with ResNet50 as image encoder and trained on augmented Pascal VOC dataset by Semantic Boundaries Dataset(SBD) which is having categorical accuracy of 90.01 and 0.63 Mean IoU.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>DeiT: KerasHub 视觉预训练模型 (4 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/deit</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/deit</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: deit_tiny_distilled_patch16_224_imagenet (5.52M)。DeiT-T16 model pre-trained on the ImageNet 1k dataset with image resolution of 224x224</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>DenseNet: KerasHub 视觉预训练模型 (3 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/densenet</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/densenet</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: densenet_121_imagenet (7.04M)。121-layer DenseNet model pre-trained on the ImageNet 1k dataset at a 224x224 resolution.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>DepthAnything: KerasHub 视觉预训练模型 (3 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/depth_anything</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/depth_anything</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: depth_anything_v2_small (25.31M)。Small variant of Depth Anything V2 monocular depth estimation (MDE) model trained on synthetic labeled images and real unlabeled images.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>DINOV2: KerasHub 视觉预训练模型 (8 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/dinov2</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/dinov2</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: dinov2_small (22.58M)。Vision Transformer (small-sized model) trained using DINOv2.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>DINOV3: KerasHub 视觉预训练模型 (8 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/dinov3</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/dinov3</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: dinov3_vit_small_lvd1689m (21.60M)。Vision Transformer (small-sized model) trained on LVD-1689M using DINOv3.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>EfficientNet: KerasHub 视觉预训练模型 (16 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/efficientnet</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/efficientnet</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: efficientnet_lite0_ra_imagenet (4.65M)。EfficientNet-Lite model fine-trained on the ImageNet 1k dataset with RandAugment recipe.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>Gemma3: KerasHub 视觉预训练模型 (27 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/gemma3</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/gemma3</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: gemma3_270m (268.10M)。270-million parameter(170m embedding,100m transformer params) model, 18-layer, text-only designed for hyper-efficient AI, particularly for task-specific fine-tuning.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>Gemma3n: KerasHub 视觉预训练模型 (4 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/gemma3n</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/gemma3n</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: gemma3n_e2b (5.44B)。Gemma 3n E2B multimodal model (~5B total, ~2B effective parameters) supporting multimodal inputs and optimized for on-device deployment.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>HGNetV2: KerasHub 视觉预训练模型 (5 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/hgnetv2</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/hgnetv2</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: hgnetv2_b4_ssld_stage2_ft_in1k (13.60M)。HGNetV2 B4 model with 2-stage SSLD training, fine-tuned on ImageNet-1K.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>MetaCLIP 2: KerasHub 视觉预训练模型 (4 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/metaclip_2</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/metaclip_2</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: metaclip_2_vit_huge_patch14_224 (1.86B)。2 billion parameter, 32-layer for vision and 24-layer for text, patch size of 14, image resolution 224x224. MetaCLIP 2 worldwide huge model (ViT-H-14-quickgelu-worldwide) trained on 29B seen pairs with QuickGELU activation.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>MiT: KerasHub 视觉预训练模型 (12 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/mit</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/mit</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: mit_b0_ade20k_512 (3.32M)。MiT (MixTransformer) model with 8 transformer blocks.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>MobileNet: KerasHub 视觉预训练模型 (4 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/mobilenet</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/mobilenet</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: mobilenet_v3_small_050_imagenet (278.78K)。Small Mobilenet V3 model pre-trained on the ImageNet 1k dataset at a 224x224 resolution. Has half channel multiplier.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>MobileNetV5: KerasHub 视觉预训练模型 (1 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/mobilenetv5</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/mobilenetv5</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: mobilenetv5_300m_enc_gemma3n (294.28M)。Lightweight 300M-parameter convolutional vision encoder used as the image backbone for Gemma 3n</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>PaliGemma: KerasHub 视觉预训练模型 (22 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/pali_gemma</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/pali_gemma</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: pali_gemma_3b_mix_224 (2.92B)。image size 224, mix fine tuned, text sequence length is 256</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>PARSeq: KerasHub 视觉预训练模型 (1 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/parseq</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/parseq</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: parseq (23.83M)。Permuted autoregressive sequence (PARSeq) base model for scene text recognition</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>ResNet: KerasHub 视觉预训练模型 (16 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/resnet</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/resnet</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: resnet_18_imagenet (11.19M)。18-layer ResNet model pre-trained on the ImageNet 1k dataset at a 224x224 resolution.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>RetinaNet: KerasHub 视觉预训练模型 (2 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/retinanet</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/retinanet</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: retinanet_resnet50_fpn_v2_coco (31.56M)。RetinaNet model with ResNet50 backbone fine-tuned on COCO in 800x800 resolution with FPN features created from P5 level.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>Segment Anything Model: KerasHub 视觉预训练模型 (3 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/sam</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/sam</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: sam_base_sa1b (93.74M)。The base SAM model trained on the SA1B dataset.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>Segment Anything Model 3: KerasHub 视觉预训练模型 (1 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/sam3</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/sam3</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: sam3_pcs (30.00M)。30 million parameter Promptable Concept Segmentation (PCS) SAM model.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>SigLIP: KerasHub 视觉预训练模型 (25 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/siglip</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/siglip</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: siglip_base_patch16_224 (203.16M)。200 million parameter, image size 224, pre-trained on WebLi.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>SmolVLM2: KerasHub 视觉预训练模型 (3 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/smolvlm2</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/smolvlm2</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: smolvlm2_256m_video_instruct (256.48M)。256 million parameter SmolVLM2 vision-language model with a 30-layer SmolLM2 text decoder and a 12-layer SigLIP vision encoder (512x512 images). Instruction-tuned for image and video understanding.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>Stable Diffusion 3: KerasHub 视觉预训练模型 (4 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/stable_diffusion_3</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/stable_diffusion_3</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: stable_diffusion_3_medium (2.99B)。3 billion parameter, including CLIP L and CLIP G text encoders, MMDiT generative model, and VAE autoencoder. Developed by Stability AI.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>Swin Transformer: KerasHub 视觉预训练模型 (6 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/swin_transformer</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/swin_transformer</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: swin_tiny_patch4_window7_224 (27.52M)。Swin-Tiny model pre-trained on the ImageNet 1k dataset with image resolution of 224x224.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>T5Gemma: KerasHub 视觉预训练模型 (32 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/t5gemma</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/t5gemma</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: t5gemma_s_s_ul2 (312.52M)。T5Gemma S/S model with a small encoder and small decoder, adapted as a UL2 model.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>T5Gemma2: KerasHub 视觉预训练模型 (3 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/t5gemma2</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/t5gemma2</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: t5gemma2_270m_270m (953.80M)。Encoder–decoder (T5-style) based out of Gemma3 model with 270M encoder + 270M decoder parameters, supporting text generation, multilingual tasks and long-context inputs.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>VGG: KerasHub 视觉预训练模型 (4 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/vgg</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/vgg</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: vgg_11_imagenet (9.22M)。11-layer vgg model pre-trained on the ImageNet 1k dataset at a 224x224 resolution.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>VideoPrism: KerasHub 视觉预训练模型 (4 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/video_prism</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/video_prism</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: videoprism_public_v1_base (114.00M)。114 million parameter, 12-layer ViT-B, 16-frame, 288x288 resolution, video-only encoder for spatiotemporal representation.</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>ViT: KerasHub 视觉预训练模型 (11 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/vit</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/vit</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: vit_base_patch16_224_imagenet (85.80M)。ViT-B16 model pre-trained on the ImageNet 1k dataset with image resolution of 224x224</description>      <source>keras.io KerasHub</source>
+    </item>
+    <item>
+      <title>Xception: KerasHub 视觉预训练模型 (1 presets)</title>
+      <link>https://keras.io/keras_hub/api/models/xception</link>
+      <guid isPermaLink="true">https://keras.io/keras_hub/api/models/xception</guid>
+      <pubDate>Wed, 16 Dec 2026 16:25:06 GMT</pubDate>
+      <description>预训练 preset: xception_41_imagenet (20.86M)。41-layer Xception model pre-trained on ImageNet 1k.</description>      <source>keras.io KerasHub</source>
+    </item>
+  </channel>
+</rss>

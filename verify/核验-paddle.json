@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-paddle",
+  "interest": "开源AI平台:视觉大模型、目标检测/OCR/缺陷检测算法、机器视觉教程与开源动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:05:40.092Z",
+  "done": true,
+  "sites": {
+    "paddle": {
+      "done": true,
+      "items": [
+        {
+          "title": "ERNIE-Image正式开源！",
+          "link": "https://yiyan.baidu.com/model/intro?lang=zh",
+          "label": "UNKNOWN",
+          "reason": "摘要为HTML杂文，标题相关"
+        },
+        {
+          "title": "ERNIE-4.5-VL-28B-A3B-Thinking正式开源！",
+          "link": "https://mp.weixin.qq.com/s/_Fkwik8vZlRVVJKbQCelow",
+          "label": "PASS",
+          "reason": "多模态视觉大模型开源"
+        },
+        {
+          "title": "飞桨新一代框架3.0正式发布：加速大模型时代的技术创新与产业应用",
+          "link": "https://mp.weixin.qq.com/s/MAdo7fZ6dfeGcCQUtRP2ag",
+          "label": "PASS",
+          "reason": "开源框架发布动态"
+        },
+        {
+          "title": "飞桨框架3.0推理升级：支持多款主流大模型、DeepSeek-R1满血版实现单机部署，吞吐提升一倍！",
+          "link": "https://mp.weixin.qq.com/s/rCkYWuIEDGq5nH6plh34dg",
+          "label": "PASS",
+          "reason": "框架推理部署动态"
+        },
+        {
+          "title": "PP-ChatOCRv3：通用场景精度更高，垂类微调能力更强，文本图像智能分析新飞跃！",
+          "link": "https://mp.weixin.qq.com/s/5opnycNMhgXgFE2VAMAzqQ",
+          "label": "PASS",
+          "reason": "OCR算法模型发布"
+        }
+      ]
+    }
+  }
+}

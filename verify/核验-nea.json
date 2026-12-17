@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-nea",
+  "interest": "能源与新能源领域政策:新能源、光伏、储能、电动化行业政策、动态与标准(与视觉/智能制造相关部分)",
+  "exclude": "广告软文、商城、招聘、灌水文件、人事任免",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:01:02.461Z",
+  "done": true,
+  "sites": {
+    "nea": {
+      "done": true,
+      "items": [
+        {
+          "title": "我国首笔西北—华东绿电联合交易落地",
+          "link": "https://www.nea.gov.cn/20261204/422b8eecefb5469aaa6b6f00ee060364/c.html",
+          "label": "PASS",
+          "reason": "新能源电力政策动态"
+        },
+        {
+          "title": "国内最大容量压缩空气储能电站配网工程建成",
+          "link": "https://www.nea.gov.cn/20261204/c8cd1ff2e22040c49061249e3923cf4a/c.html",
+          "label": "PASS",
+          "reason": "储能工程行业动态"
+        },
+        {
+          "title": "前10月电力市场交易电量同比增长18.3%",
+          "link": "https://www.nea.gov.cn/20261204/ae095bd685394c4584ba2206f24eafa3/c.html",
+          "label": "PASS",
+          "reason": "电力市场行业动态"
+        },
+        {
+          "title": "APEC会议实现全场景100%绿电供应",
+          "link": "https://www.nea.gov.cn/20261204/308d5620d3ab417fb5ccc6e95b9fda45/c.html",
+          "label": "PASS",
+          "reason": "绿电消费行业动态"
+        },
+        {
+          "title": "“波澜不惊”凸显能源安全底气",
+          "link": "https://www.nea.gov.cn/20261204/a8e22c06841c4affaa226638bc511f3d/c.html",
+          "label": "PASS",
+          "reason": "能源安全政策动态"
+        }
+      ]
+    }
+  }
+}

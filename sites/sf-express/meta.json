@@ -1,0 +1,21 @@
+{
+  "id": "sf-express",
+  "url": "https://www.sf-express.com/",
+  "interest": "物流科技:顺丰智能仓储、机器视觉分拣、物流自动化行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:03:49.178Z",
+  "updatedAt": "2026-12-16T16:10:03.759Z",
+  "title": "顺丰",
+  "category": {
+    "l1": "物流仓储",
+    "l2": "物流科技"
+  },
+  "sessionId": "session-99b465a7-152a-4358-9128-be0b3d890cff",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T06:49:33.784Z",
+    "agentResult": "ok: 通过 cxcms JSON API 抓取顺丰新闻资讯 2026 年 27 条并过滤出 7 条物流科技相关条目,rss.xml 已生成且 XML 校验通过"
+  }
+}

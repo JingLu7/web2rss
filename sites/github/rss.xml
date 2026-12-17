@@ -1,0 +1,1217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>github - web2rss</title>
+    <link>https://github.com/</link>
+    <description>开源代码平台:机器视觉、CV算法、视觉检测开源项目动态与教程(trending)</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:12:05 GMT</lastBuildDate>
+    <item>
+      <title>ultralytics/ultralytics</title>
+      <link>https://github.com/ultralytics/ultralytics</link>
+      <guid isPermaLink="true">https://github.com/ultralytics/ultralytics</guid>
+      <pubDate>Thu, 17 Dec 2026 00:09:34 +0800</pubDate>
+      <description>Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking | 语言: Python | ★ 64,299</description>
+      <content:encoded><![CDATA[Branches Tags
+Open more actions menu
+Latest commit
+History
+6,119 Commits
+6,119 Commits
+Folders and files
+NameNameLast commit message
+Last commit date
+.github
+.github
+docker
+docker
+docs
+docs
+examples
+examples
+tests
+tests
+ultralytics
+ultralytics
+.dockerignore
+.dockerignore
+.gitignore
+.gitignore
+AGENTS.md
+AGENTS.md
+CITATION.cff
+CITATION.cff
+CLAUDE.md
+CLAUDE.md
+CONTRIBUTING.md
+CONTRIBUTING.md
+LICENSE
+LICENSE
+MANIFEST.in
+MANIFEST.in
+README.md
+README.md
+README.zh-CN.md
+README.zh-CN.md
+mkdocs.yml
+mkdocs.yml
+pyproject.toml
+pyproject.toml
+Repository files navigation
+中文 | 한국어 | 日本語 | Русский | Deutsch | Français | Español | Português | Italiano | Türkçe | Tiếng Việt | العربية
+Ultralytics creates cutting-edge, state-of-the-art (SOTA) YOLO models built on years of foundational research in computer vision and AI. Constantly updated for performance and flexibility, our models are fast, accurate, and easy to use. They excel at object detection, instance segmentation, semantic segmentation, depth estimation, image classification, pose estimation, and oriented object detection tasks, and can track detected objects across video frames.
+Find detailed documentation in the Ultralytics Docs. Get support via GitHub Issues. Join discussions on Discord, Reddit, and the Ultralytics Community Forums!
+Request an Enterprise License for commercial use at Ultralytics Licensing.
+📄 Documentation
+See below for quickstart installation and usage examples. For comprehensive guidance on training, validation, prediction, and deployment, refer to our full Ultralytics Docs.
+Install
+Install the ultralytics package, including all requirements, in a Python>=3.8 environment with PyTorch>=1.8.
+pip install ultralytics
+For alternative installation methods, including Conda, Docker, and building from source via Git, please consult the Quickstart Guide.
+Usage
+CLI
+You can use Ultralytics YOLO directly from the Command Line Interface (CLI) with the yolo command:
+# Predict using a pretrained YOLO model (e.g., YOLO26n) on an image
+yolo predict model=yolo26n.pt source='https://ultralytics.com/images/bus.jpg'
+The yolo command supports various tasks and modes, accepting additional arguments like imgsz=640. Explore the YOLO CLI Docs for more examples.
+Python
+Ultralytics YOLO can also be integrated directly into your Python projects. It accepts the same configuration arguments as the CLI:
+from ultralytics import YOLO
+# Load a pretrained YOLO26n model
+model = YOLO("yolo26n.pt")
+# Train the model on the COCO8 dataset for 100 epochs
+train_results = model.train(
+data="coco8.yaml", # Path to dataset configuration file
+epochs=100, # Number of training epochs
+imgsz=640, # Image size for training
+device="cpu", # Device to run on (e.g., 'cpu', 0, [0,1,2,3])
+)
+# Evaluate the model's performance on the validation set
+metrics = model.val()
+# Perform object detection on an image
+results = model("path/to/image.jpg") # Predict on an image
+results[0].show() # Display results
+# Export the model to ONNX format for deployment
+path = model.export(format="onnx") # Returns the path to the exported model
+Discover more examples in the YOLO Python Docs.
+✨ Models
+YOLO27 — Coming Soon: Preview the upcoming family, currently undergoing final R&D. Models are not yet available, and no launch date is set.
+Ultralytics supports a wide range of YOLO models, from early versions like YOLOv3 to the latest YOLO26. The tables below showcase YOLO26 models for every supported task: Detection and Segmentation models are pretrained on COCO, Semantic Segmentation models on Cityscapes, Depth Estimation models on a broad multi-dataset mix (evaluated on NYU Depth V2), Classification models on ImageNet, Pose Estimation models on COCO-Pose, and OBB models on DOTAv1. Tracking mode is compatible with Detection, Segmentation, Pose, and OBB models. The listed pretrained models download automatically from the latest Ultralytics release on first use.
+Detection (COCO)
+Explore the Detection Docs for usage examples. These models are trained on the COCO dataset, featuring 80 object classes.
+Model
+size
+(pixels)
+mAPval50-95
+mAPval50-95
+(e2e)
+Speed
+CPU ONNX
+(ms)
+Speed
+T4 TensorRT10
+(ms)
+params
+(M)
+FLOPs
+(B)
+YOLO26n
+640
+40.9
+40.1
+38.9 ± 0.7
+1.7 ± 0.0
+2.4
+5.5
+YOLO26s
+640
+48.6
+47.8
+87.2 ± 0.9
+2.5 ± 0.0
+9.5
+20.9
+YOLO26m
+640
+53.1
+52.5
+220.0 ± 1.4
+4.7 ± 0.1
+20.4
+68.4
+YOLO26l
+640
+55.0
+54.4
+286.2 ± 2.0
+6.2 ± 0.2
+24.8
+86.8
+YOLO26x
+640
+57.5
+56.9
+525.8 ± 4.0
+11.8 ± 0.2
+55.7
+194.4
+mAPval values refer to single-model single-scale performance on the COCO val2017 dataset. See YOLO Performance Metrics for details.
+Reproduce with yolo detect val data=coco.yaml device=0. Add nms=False to reproduce the e2e column.
+Speed metrics are averaged over COCO val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
+Segmentation (COCO)
+Refer to the Segmentation Docs for usage examples. These models are trained on COCO-Seg, including 80 classes.
+Model
+size
+(pixels)
+mAPbox50-95
+(e2e)
+mAPmask50-95
+(e2e)
+Speed
+CPU ONNX
+(ms)
+Speed
+T4 TensorRT10
+(ms)
+params
+(M)
+FLOPs
+(B)
+YOLO26n-seg
+640
+39.6
+33.9
+53.3 ± 0.5
+2.1 ± 0.0
+2.7
+9.3
+YOLO26s-seg
+640
+47.3
+40.0
+118.4 ± 0.9
+3.3 ± 0.0
+10.4
+34.5
+YOLO26m-seg
+640
+52.5
+44.1
+328.2 ± 2.4
+6.7 ± 0.1
+23.6
+121.7
+YOLO26l-seg
+640
+54.4
+45.5
+387.0 ± 3.7
+8.0 ± 0.1
+28.0
+140.1
+YOLO26x-seg
+640
+56.5
+47.0
+787.0 ± 6.8
+16.4 ± 0.1
+62.8
+314.0
+mAPval values are for single-model single-scale on the COCO val2017 dataset. See YOLO Performance Metrics for details.
+Reproduce with yolo segment val data=coco.yaml device=0 nms=False
+Speed metrics are averaged over COCO val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
+Semantic Segmentation (Cityscapes)
+See the Semantic Segmentation Docs for usage examples. These models are trained on Cityscapes, including 19 classes.
+Model
+size
+(pixels)
+mIoUval
+Speed
+RTX3090 PyTorch
+(ms)
+params
+(M)
+FLOPs
+(B)
+YOLO26n-sem
+1024 × 2048
+78.3
+4.4 ± 0.0
+1.6
+23.8
+YOLO26s-sem
+1024 × 2048
+80.8
+8.4 ± 0.0
+6.5
+91.0
+YOLO26m-sem
+1024 × 2048
+82.0
+19.9 ± 0.1
+14.3
+305.5
+YOLO26l-sem
+1024 × 2048
+82.9
+2]]></content:encoded>
+      <source>GitHub</source>
+    </item>
+    <item>
+      <title>seeARMS/keystone</title>
+      <link>https://github.com/seeARMS/keystone</link>
+      <guid isPermaLink="true">https://github.com/seeARMS/keystone</guid>
+      <pubDate>Thu, 17 Dec 2026 00:06:22 +0800</pubDate>
+      <description>A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models. By Colin Armstrong. | 语言: Python | ★ 1,572</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>dipy/dipy</title>
+      <link>https://github.com/dipy/dipy</link>
+      <guid isPermaLink="true">https://github.com/dipy/dipy</guid>
+      <pubDate>Thu, 17 Dec 2026 00:02:29 +0800</pubDate>
+      <description>DIPY is the paragon 3D/4D+ medical imaging library in Python. Contains generic methods for spatial normalization, signal processing, machine learning, statistical analysis and visualization of medical images. Additionally, it contains specialized methods for computational anatomy including diffusion, perfusion and structural imaging. | 语言: Python | ★ 857</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>cornerstonejs/cornerstone3D</title>
+      <link>https://github.com/cornerstonejs/cornerstone3D</link>
+      <guid isPermaLink="true">https://github.com/cornerstonejs/cornerstone3D</guid>
+      <pubDate>Wed, 16 Dec 2026 23:38:27 +0800</pubDate>
+      <description>Cornerstone is a set of JavaScript libraries that can be used to build web-based medical imaging applications. It provides a framework to build radiology applications such as the OHIF Viewer. | 语言: TypeScript | ★ 1,179</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>roboflow/supervision</title>
+      <link>https://github.com/roboflow/supervision</link>
+      <guid isPermaLink="true">https://github.com/roboflow/supervision</guid>
+      <pubDate>Wed, 16 Dec 2026 23:27:52 +0800</pubDate>
+      <description>We write your reusable computer vision tools. 💜 | 语言: Python | ★ 52,062</description>
+      <content:encoded><![CDATA[Branches Tags
+Open more actions menu
+Latest commit
+History
+5,665 Commits
+5,665 Commits
+Folders and files
+NameNameLast commit message
+Last commit date
+.github
+.github
+docs
+docs
+examples
+examples
+src/supervision
+src/supervision
+tests
+tests
+.codecov.yml
+.codecov.yml
+.gitattributes
+.gitattributes
+.gitignore
+.gitignore
+.pre-commit-config.yaml
+.pre-commit-config.yaml
+AGENTS.md
+AGENTS.md
+CITATION.cff
+CITATION.cff
+CLAUDE.md
+CLAUDE.md
+LICENSE.md
+LICENSE.md
+README.md
+README.md
+demo.ipynb
+demo.ipynb
+mkdocs.yml
+mkdocs.yml
+pyproject.toml
+pyproject.toml
+tox.ini
+tox.ini
+uv.lock
+uv.lock
+Repository files navigation
+notebooks | inference | autodistill | maestro
+📑 Table of Contents
+👋 Hello
+💻 Install
+🔥 Quickstart
+Models
+Annotators
+Datasets
+🎬 Tutorials
+💜 Built with Supervision
+📚 Documentation
+🏆 Contribution
+👋 Hello
+We are your essential toolkit for computer vision. From data loading to real-time zone counting, we provide the building blocks so you can focus on building applications around your models. 🤝
+💻 Install
+Pip install the supervision package in a Python>=3.10 environment.
+pip install supervision
+Read more about conda, mamba, and installing from source in our guide.
+🔥 Quickstart
+Models
+Supervision was designed to be model agnostic. Just plug in any classification, detection, or segmentation model. For your convenience, we have created connectors for the most popular libraries like Ultralytics, Transformers, MMDetection, or Inference. Other integrations, like rfdetr, already return sv.Detections directly.
+Install the optional dependencies for this example with pip install pillow rfdetr.
+import supervision as sv
+from PIL import Image
+from rfdetr import RFDETRSmall
+image = Image.open("path/to/image.jpg")
+model = RFDETRSmall()
+detections = model.predict(image, threshold=0.5)
+len(detections)
+# 5
+👉 more model connectors
+inference
+Running with Inference requires a Roboflow API KEY.
+import supervision as sv
+from PIL import Image
+from inference import get_model
+image = Image.open("path/to/image.jpg")
+model = get_model(model_id="rfdetr-small", api_key="ROBOFLOW_API_KEY")
+result = model.infer(image)[0]
+detections = sv.Detections.from_inference(result)
+len(detections)
+# 5
+Annotators
+Supervision offers a wide range of highly customizable annotators, allowing you to compose the perfect visualization for your use case.
+import cv2
+import supervision as sv
+image = cv2.imread("path/to/image.jpg")
+# Assuming detections are obtained from a model
+detections = sv.Detections(...)
+box_annotator = sv.BoxAnnotator()
+annotated_frame = box_annotator.annotate(scene=image.copy(), detections=detections)
+supervision-0.16.0-annotators.mp4
+Datasets
+Supervision provides a set of utils that allow you to load, split, merge, and save datasets in one of the supported formats.
+import supervision as sv
+from roboflow import Roboflow
+project = Roboflow().workspace("WORKSPACE_ID").project("PROJECT_ID")
+dataset = project.version("PROJECT_VERSION").download("coco")
+ds = sv.DetectionDataset.from_coco(
+images_directory_path=f"{dataset.location}/train",
+annotations_path=f"{dataset.location}/train/_annotations.coco.json",
+)
+path, image, annotation = ds[0]
+# loads image on demand
+for path, image, annotation in ds:
+# loads image on demand
+pass
+👉 more dataset utils
+load
+dataset = sv.DetectionDataset.from_yolo(
+images_directory_path=...,
+annotations_directory_path=...,
+data_yaml_path=...,
+)
+dataset = sv.DetectionDataset.from_pascal_voc(
+images_directory_path=...,
+annotations_directory_path=...,
+)
+dataset = sv.DetectionDataset.from_coco(
+images_directory_path=...,
+annotations_path=...,
+)
+split
+train_dataset, test_dataset = dataset.split(split_ratio=0.7)
+test_dataset, valid_dataset = test_dataset.split(split_ratio=0.5)
+len(train_dataset), len(test_dataset), len(valid_dataset)
+# (700, 150, 150)
+merge
+ds_1 = sv.DetectionDataset(...)
+len(ds_1)
+# 100
+ds_1.classes
+# ['dog', 'person']
+ds_2 = sv.DetectionDataset(...)
+len(ds_2)
+# 200
+ds_2.classes
+# ['cat']
+ds_merged = sv.DetectionDataset.merge([ds_1, ds_2])
+len(ds_merged)
+# 300
+ds_merged.classes
+# ['cat', 'dog', 'person']
+save
+dataset.as_yolo(
+images_directory_path=...,
+annotations_directory_path=...,
+data_yaml_path=...,
+)
+dataset.as_pascal_voc(
+images_directory_path=...,
+annotations_directory_path=...,
+)
+dataset.as_coco(
+images_directory_path=...,
+annotations_path=...,
+)
+convert
+sv.DetectionDataset.from_yolo(
+images_directory_path=...,
+annotations_directory_path=...,
+data_yaml_path=...,
+).as_pascal_voc(
+images_directory_path=...,
+annotations_directory_path=...,
+)
+🎬 Tutorials
+Want to learn how to use Supervision? Explore our how-to guides, end-to-end examples, cheatsheet, and cookbooks!
+Dwell Time Analysis with Computer Vision | Real-Time Stream Processing
+Created: 5 Apr 2024
+Learn how to use computer vision to analyze wait times and optimize processes. This tutorial covers object detection, tracking, and calculating time spent in designated zones. Use these techniques to improve customer experience in retail, traffic management, or other scenarios.
+Speed Estimation & Vehicle Tracking | Computer Vision | Open Source
+Created: 11 Jan 2024
+Learn how to track and estimate the speed of vehicles using YOLO, ByteTrack, and Roboflow Inference. This comprehensive tutorial covers object detection, multi-object tracking, filtering detections, perspective transformation, speed estimation, visualization improvements, and more.
+💜 Built with Supervision
+Did you build something cool using supervision? Let us know!
+football-players-tracking-25.mp4
+traffic_analysis_result.mov
+vehicles-step-7-new.mp4
+📚 Documentation
+Visit our documentation page to learn how supervision can help you build computer vision applications faster and more reliably.
+🏆 Contribution
+We love your input! Please see our contributing guide to get started. Thank you 🙏 to all our contributors!
+About
+We write your reusable computer vision tools. 💜
+supervision.roboflow.com
+Topics
+classificationcococomputer-visiondeep-learninghacktoberfestimage-processinginstance-segme]]></content:encoded>
+      <source>GitHub</source>
+    </item>
+    <item>
+      <title>voxel51/fiftyone</title>
+      <link>https://github.com/voxel51/fiftyone</link>
+      <guid isPermaLink="true">https://github.com/voxel51/fiftyone</guid>
+      <pubDate>Wed, 16 Dec 2026 22:15:11 +0800</pubDate>
+      <description>Refine high-quality datasets and visual AI models | 语言: TypeScript | ★ 11,402</description>
+      <content:encoded><![CDATA[Branches Tags
+Open more actions menu
+Latest commit
+History
+34,177 Commits
+34,177 Commits
+Folders and files
+NameNameLast commit message
+Last commit date
+.github
+.github
+app
+app
+docs
+docs
+e2e-pw
+e2e-pw
+fiftyone
+fiftyone
+package
+package
+plugins
+plugins
+requirements
+requirements
+schemas/multimodal
+schemas/multimodal
+tests
+tests
+tools
+tools
+.coderabbit.yaml
+.coderabbit.yaml
+.dockerignore
+.dockerignore
+.editorconfig
+.editorconfig
+.gitignore
+.gitignore
+.pre-commit-config.yaml
+.pre-commit-config.yaml
+.prettierignore
+.prettierignore
+.prettierrc.js
+.prettierrc.js
+AGENTS.md
+AGENTS.md
+CLAUDE.md
+CLAUDE.md
+CODE_OF_CONDUCT.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+CONTRIBUTING.md
+Dockerfile
+Dockerfile
+ISSUE_POLICY.md
+ISSUE_POLICY.md
+ISSUE_TRIAGE.md
+ISSUE_TRIAGE.md
+LICENSE
+LICENSE
+MANIFEST.in
+MANIFEST.in
+Makefile
+Makefile
+README.md
+README.md
+SECURITY.md
+SECURITY.md
+STYLE_GUIDE.md
+STYLE_GUIDE.md
+codecov.yml
+codecov.yml
+install.bat
+install.bat
+install.sh
+install.sh
+mcap-ui-desloppify-audit.md
+mcap-ui-desloppify-audit.md
+pylintrc
+pylintrc
+pyproject.toml
+pyproject.toml
+pytest.ini
+pytest.ini
+setup.py
+setup.py
+Repository files navigation
+The open-source tool for building high-quality datasets and computer vision
+models
+Website •
+Docs •
+Try it Now •
+Getting Started Guides •
+Tutorials •
+Blog •
+Community
+👋 hey there!
+We created FiftyOne to supercharge your visual AI
+development by enabling you to visualize and label your data, evaluate your
+models, and maximize data and model quality more efficiently than ever before
+🤝
+If you're looking to scale to production-grade, collaborative, cloud-native
+enterprise workloads, check out Voxel51 🚀
+installation 💻
+As simple as:
+pip install fiftyone
+More details
+Installation options
+FiftyOne supports Python 3.10 - 3.13.
+For most users, we recommend installing the latest release version of FiftyOne
+via pip as shown above.
+If you want to contribute to FiftyOne or install the latest development
+version, then you can also perform a source install.
+See the prerequisites section for system-specific setup
+information.
+We strongly recommend that you install FiftyOne in a
+virtual environment to
+maintain a clean workspace.
+Consult the
+installation guide for
+troubleshooting and other information about getting up-and-running with
+FiftyOne.
+Install from source
+Source installations
+Follow the instructions below to install FiftyOne from source and build the
+App.
+You'll need the following tools installed:
+Python (3.10 - 3.13)
+Node.js - on Linux, we recommend using
+nvm to install an up-to-date version.
+Yarn - once Node.js is installed, you can
+enable Yarn via
+corepack enable
+We strongly recommend that you install FiftyOne in a
+virtual environment to
+maintain a clean workspace.
+If you are working in Google Colab,
+skip to here.
+First, clone the repository:
+git clone https://github.com/voxel51/fiftyone
+cd fiftyone
+Then run the install script:
+# Mac or Linux
+bash install.sh
+# Windows
+.\install.bat
+If you run into issues importing FiftyOne, you may need to add the path to the
+cloned repository to your PYTHONPATH:
+export PYTHONPATH=$PYTHONPATH:/path/to/fiftyone
+Note that the install script adds to your nvm settings in your ~/.bashrc or
+~/.bash_profile, which is needed for installing and building the App.
+Upgrading your source installation
+To upgrade an existing source installation to the bleeding edge, simply pull
+the latest main branch and rerun the install script:
+git checkout main
+git pull
+# Mac or Linux
+bash install.sh
+# Windows
+.\install.bat
+Rebuilding the App
+When you pull in new changes to the App, you will need to rebuild it, which you
+can do either by rerunning the install script or just running yarn build in
+the ./app directory.
+Developer installation
+If you would like to
+contribute to FiftyOne,
+you should perform a developer installation using the -d flag of the install
+script:
+# Mac or Linux
+bash install.sh -d
+# Windows
+.\install.bat -d
+Although not required, developers typically prefer to configure their FiftyOne
+installation to connect to a self-installed and managed instance of MongoDB,
+which you can do by following
+these simple steps.
+Source installs in Google Colab
+You can install from source in
+Google Colab by running the following in a
+cell and then restarting the runtime:
+%%shell
+git clone --depth 1 https://github.com/voxel51/fiftyone.git
+cd fiftyone
+# Mac or Linux
+bash install.sh
+# Windows
+.\install.bat
+Generating documentation
+See the
+docs guide for
+information on building and contributing to the documentation.
+Uninstallation
+You can uninstall FiftyOne as follows:
+pip uninstall fiftyone fiftyone-brain fiftyone-db
+Prerequisites for beginners
+System-specific setup
+Follow the instructions for your operating system or environment to perform
+basic system setup before installing FiftyOne.
+If you're an experienced developer, you've likely already done this.
+Linux
+1. Install Python and other dependencies
+These steps work on a clean install of Ubuntu Desktop 24.04, and should also
+work on Ubuntu 24.04 and 22.04, and on Ubuntu Server:
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install python3-venv python3-dev build-essential git-all libgl1-mesa-dev
+On Linux, you will need at least the openssl and libcurl packages
+On Debian-based distributions, you will need to install libcurl4 or
+libcurl3 instead of libcurl, depending on the age of your distribution
+# Ubuntu
+sudo apt install libcurl4 openssl
+# Fedora
+sudo dnf install libcurl openssl
+2. Create and activate a virtual environment
+python3 -m venv fiftyone_env
+source fiftyone_env/bin/activate
+3. Install FFmpeg (optional)
+If you plan to work with video datasets, you'll need to install
+FFmpeg:
+sudo apt-get install ffmpeg
+MacOS
+1. Install Xcode Command Line Tools
+xcode-select --install
+2. Install Homebrew
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+After running the above command, follow the instructions in your terminal to
+complete the Homebrew installation.
+3. Install Python
+brew instal]]></content:encoded>
+      <source>GitHub</source>
+    </item>
+    <item>
+      <title>ids-imaging/ids-peak-examples</title>
+      <link>https://github.com/ids-imaging/ids-peak-examples</link>
+      <guid isPermaLink="true">https://github.com/ids-imaging/ids-peak-examples</guid>
+      <pubDate>Wed, 16 Dec 2026 22:09:34 +0800</pubDate>
+      <description>IDS peak is the ideal complement for your new machine vision applications with uEye+ industrial cameras. This repository contains a series of programming examples to familiarize yourself with the API functions of the various IDS peak libraries.      | 语言: Python | ★ 14</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>roboflow/rf-detr</title>
+      <link>https://github.com/roboflow/rf-detr</link>
+      <guid isPermaLink="true">https://github.com/roboflow/rf-detr</guid>
+      <pubDate>Wed, 16 Dec 2026 22:02:56 +0800</pubDate>
+      <description>RF-DETR is a real-time object detection and segmentation model architecture developed by Roboflow, SOTA on COCO, designed for fine-tuning. [ICLR 2026]  | 语言: Python | ★ 10,356</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>opencv/opencv</title>
+      <link>https://github.com/opencv/opencv</link>
+      <guid isPermaLink="true">https://github.com/opencv/opencv</guid>
+      <pubDate>Wed, 16 Dec 2026 21:47:04 +0800</pubDate>
+      <description>Open Source Computer Vision Library | 语言: C++ | ★ 92,064</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>yakhyo/uniface</title>
+      <link>https://github.com/yakhyo/uniface</link>
+      <guid isPermaLink="true">https://github.com/yakhyo/uniface</guid>
+      <pubDate>Wed, 16 Dec 2026 21:41:19 +0800</pubDate>
+      <description>A Unified Face Analysis Library for Python | 语言: Python | ★ 2,403</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>blakeblackshear/frigate</title>
+      <link>https://github.com/blakeblackshear/frigate</link>
+      <guid isPermaLink="true">https://github.com/blakeblackshear/frigate</guid>
+      <pubDate>Wed, 16 Dec 2026 21:27:32 +0800</pubDate>
+      <description>NVR with realtime local object detection for IP cameras | 语言: Python | ★ 38,665</description>
+      <content:encoded><![CDATA[Branches Tags
+Open more actions menu
+Latest commit
+History
+6,786 Commits
+6,786 Commits
+Folders and files
+NameNameLast commit message
+Last commit date
+.cspell
+.cspell
+.cursor/rules
+.cursor/rules
+.devcontainer
+.devcontainer
+.github
+.github
+.vscode
+.vscode
+config
+config
+docker
+docker
+docs
+docs
+frigate
+frigate
+migrations
+migrations
+notebooks
+notebooks
+testing-scripts
+testing-scripts
+web
+web
+.dockerignore
+.dockerignore
+.gitignore
+.gitignore
+.pylintrc
+.pylintrc
+AGENTS.md
+AGENTS.md
+AI_POLICY.md
+AI_POLICY.md
+CLAUDE.md
+CLAUDE.md
+CODEOWNERS
+CODEOWNERS
+CONTRIBUTING.md
+CONTRIBUTING.md
+LICENSE
+LICENSE
+Makefile
+Makefile
+README.md
+README.md
+README_CN.md
+README_CN.md
+TRADEMARK.md
+TRADEMARK.md
+audio-labelmap.txt
+audio-labelmap.txt
+cspell.json
+cspell.json
+docker-compose.yml
+docker-compose.yml
+generate_analytics_schema.py
+generate_analytics_schema.py
+generate_api_auth_spec.py
+generate_api_auth_spec.py
+generate_config_translations.py
+generate_config_translations.py
+labelmap.txt
+labelmap.txt
+netlify.toml
+netlify.toml
+package-lock.json
+package-lock.json
+pyproject.toml
+pyproject.toml
+Repository files navigation
+Frigate NVR™ - Realtime Object Detection for IP Cameras
+[English] | 简体中文
+A complete and local NVR designed for Home Assistant with AI object detection. Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras.
+Use of a GPU or AI accelerator is highly recommended. AI accelerators will outperform even the best CPUs with very little overhead. See Frigate's supported object detectors.
+Tight integration with Home Assistant via a custom component
+Designed to minimize resource use and maximize performance by only looking for objects when and where it is necessary
+Leverages multiprocessing heavily with an emphasis on realtime over processing every frame
+Uses a very low overhead motion detection to determine where to run object detection
+Object detection with TensorFlow runs in separate processes for maximum FPS
+Communicates over MQTT for easy integration into other systems
+Records video with retention settings based on detected objects
+24/7 recording
+Re-streaming via RTSP to reduce the number of connections to your camera
+WebRTC & MSE support for low-latency live view
+Documentation
+View the documentation at https://docs.frigate.video
+Donations
+If you would like to make a donation to support development, please use Github Sponsors.
+License
+This project is licensed under the MIT License.
+Code: The source code, configuration files, and documentation in this repository are available under the MIT License. You are free to use, modify, and distribute the code as long as you include the original copyright notice.
+Trademarks: The "Frigate" name, the "Frigate NVR" brand, and the Frigate logo are trademarks of Frigate, Inc. and are not covered by the MIT License.
+Please see our Trademark Policy for details on acceptable use of our brand assets.
+Screenshots
+Live dashboard
+Streamlined review workflow
+Multi-camera scrubbing
+Built-in mask and zone editor
+Translations
+We use Weblate to support language translations. Contributions are always welcome.
+Copyright © 2026 Frigate, Inc.
+About
+NVR with realtime local object detection for IP cameras
+frigate.video
+Topics
+aicameragoogle-coralhome-assistanthome-automationhomeautomationmqttnvrobject-detectionrealtimertsptensorflow
+Resources
+Readme
+MIT license
+Contributing
+Contributing
+Activity
+Stars
+38.3k stars
+Watchers
+270 watching
+Forks
+4.0k forks
+Report repository
+Releases
+Sponsor this project
+Packages
+Used by
+Contributors
+Languages
+You can’t perform that action at this time.]]></content:encoded>
+      <source>GitHub</source>
+    </item>
+    <item>
+      <title>mudler/LocalAI</title>
+      <link>https://github.com/mudler/LocalAI</link>
+      <guid isPermaLink="true">https://github.com/mudler/LocalAI</guid>
+      <pubDate>Wed, 16 Dec 2026 21:12:28 +0800</pubDate>
+      <description>LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required. | 语言: Go | ★ 50,908</description>
+      <content:encoded><![CDATA[Branches Tags
+Open more actions menu
+Latest commit
+History
+11,729 Commits
+11,729 Commits
+Folders and files
+NameNameLast commit message
+Last commit date
+.agents
+.agents
+.devcontainer-scripts
+.devcontainer-scripts
+.devcontainer
+.devcontainer
+.docker
+.docker
+.github
+.github
+.impeccable/live
+.impeccable/live
+.vscode
+.vscode
+addons
+addons
+android
+android
+backend
+backend
+cmd
+cmd
+configuration
+configuration
+core
+core
+custom-ca-certs
+custom-ca-certs
+deploy/addons
+deploy/addons
+docs
+docs
+examples
+examples
+formal-verification
+formal-verification
+gallery
+gallery
+internal
+internal
+launcher
+launcher
+pkg
+pkg
+plugins
+plugins
+prompt-templates
+prompt-templates
+relay
+relay
+scripts
+scripts
+swagger
+swagger
+tests
+tests
+website
+website
+.air.toml
+.air.toml
+.dockerignore
+.dockerignore
+.editorconfig
+.editorconfig
+.env
+.env
+.gitattributes
+.gitattributes
+.gitignore
+.gitignore
+.gitmodules
+.gitmodules
+.golangci.yml
+.golangci.yml
+.goreleaser.yaml
+.goreleaser.yaml
+.impeccable.md
+.impeccable.md
+.yamllint
+.yamllint
+ADOPTERS.md
+ADOPTERS.md
+AGENTS.md
+AGENTS.md
+BRAND-USAGE.md
+BRAND-USAGE.md
+CLAUDE.md
+CLAUDE.md
+CONTRIBUTING.md
+CONTRIBUTING.md
+Dockerfile
+Dockerfile
+Entitlements.plist
+Entitlements.plist
+LICENSE
+LICENSE
+Makefile
+Makefile
+README.md
+README.md
+SECURITY.md
+SECURITY.md
+addon_host_policy_architecture_test.go
+addon_host_policy_architecture_test.go
+coverage-baseline.txt
+coverage-baseline.txt
+docker-compose.dev.yaml
+docker-compose.dev.yaml
+docker-compose.distributed.yaml
+docker-compose.distributed.yaml
+docker-compose.yaml
+docker-compose.yaml
+entrypoint.sh
+entrypoint.sh
+flake.lock
+flake.lock
+flake.nix
+flake.nix
+go.mod
+go.mod
+go.sum
+go.sum
+renovate.json
+renovate.json
+Repository files navigation
+Documentation |
+Quick start |
+Discord |
+FAQ |
+Blog
+LocalAI runs open models for chat, images, speech and video on your own machines. The API speaks the OpenAI and Anthropic formats. Your team gets chats, files and documents on top, and the assistant can write and run code. It runs on a laptop, a server, in a container or on Kubernetes, and a distributed mode spreads models over several machines. No GPU needed, though a GPU makes it faster.
+Chats, agents, Projects and a team: chats and saved agents that use tools, MCP servers, files, Knowledge collections and skills. Projects group chats, files, notes and agents around one piece of work. Users, roles, quotas and shared folders for a team (development builds).
+Add-ons: an admin installs add-ons from a library: Office, Sandbox, Tables, chat apps, mail, calendar and more.
+Every kind of model, one API: text, vision, speech to text, text to speech, images, video, music and sound, embeddings and reranking, in the OpenAI and Anthropic formats (with ElevenLabs-compatible text to speech and sound generation), with more than 80 backends. Each backend is its own image, pulled only when a model needs it.
+Your hardware: NVIDIA, AMD, Intel, Apple Silicon, Vulkan, NVIDIA Jetson or CPU only. The server, the models and your files stay on your own machines.
+Created by Ettore Di Giacinto and maintained by the LocalAI team.
+Quick start
+The buttons download the desktop app from the latest release. For other ways to install, see Install LocalAI.
+Script (Linux, and macOS on Apple Silicon): it downloads the release binary for your machine and checks it against the release checksums.
+curl -sSL https://localai.io/install.sh | sh
+local-ai
+# open http://localhost:8080 and install a model from there
+The script installs the program and does not start it; local-ai starts the server. To run a model directly, name it, for example local-ai run gemma-4-e2b-it-qat-q4_0, a small Google Gemma 4 model for CPUs (4.3 GB to download: 3.35 GB for the model and 0.99 GB for the image projector).
+Container (Docker Compose): the compose file keeps models, backends, settings and data in named volumes.
+curl -fsSL https://localai.io/install/docker-compose.yaml -o docker-compose.yaml
+docker compose up -d
+Desktop app: it installs, updates, starts and stops the server for you and shows the web interface in its own window, on macOS and Linux (Windows is experimental). Use the download buttons above. See the desktop app guide.
+The install script and the latest image give 5.0.0.
+Then open http://localhost:8080. To upgrade the container, run docker compose pull && docker compose up -d. More ways to install, and docker run and Podman commands: Containers.
+GPU images (NVIDIA, AMD, Intel, Vulkan)
+In docker-compose.yaml, change image to one of these tags and remove the # from the block for your GPU. With docker run, use these flags, and add the -v options from Containers to keep your data:
+# NVIDIA, CUDA 13
+docker run -ti --name local-ai -p 8080:8080 --gpus all localai/localai:latest-gpu-nvidia-cuda-13
+# NVIDIA, CUDA 12
+docker run -ti --name local-ai -p 8080:8080 --gpus all localai/localai:latest-gpu-nvidia-cuda-12
+# NVIDIA Jetson ARM64 (CUDA 12, for AGX Orin and similar)
+docker run -ti --name local-ai -p 8080:8080 --gpus all localai/localai:latest-nvidia-l4t-arm64
+# NVIDIA Jetson ARM64 (CUDA 13, for DGX Spark)
+docker run -ti --name local-ai -p 8080:8080 --gpus all localai/localai:latest-nvidia-l4t-arm64-cuda-13
+# AMD (ROCm)
+docker run -ti --name local-ai -p 8080:8080 --device=/dev/kfd --device=/dev/dri localai/localai:latest-gpu-hipblas
+# Intel (oneAPI)
+docker run -ti --name local-ai -p 8080:8080 --device=/dev/dri/card1 --device=/dev/dri/renderD128 localai/localai:latest-gpu-intel
+# Vulkan
+docker run -ti --name local-ai -p 8080:8080 --device=/dev/dri localai/localai:latest-gpu-vulkan
+LocalAI detects your GPU and downloads the matching backend. See GPU Acceleration.
+Load a model:
+# From the model gallery (list it with `local-ai models list` or on the Models page of the web UI)
+local-ai run gemma-4-e2b-it-qat-q4_0
+# From Hugging Face
+local-ai run huggingface://TheBloke/phi-2-GGUF/phi-2.Q8_0.gguf
+# From the Ollama OCI registry
+local-ai run ollama://gemma:2b
+# From a standard OCI registry (for example Docker Hub)
+local-ai run oci://localai/phi-]]></content:encoded>
+      <source>GitHub</source>
+    </item>
+    <item>
+      <title>pytorch/vision</title>
+      <link>https://github.com/pytorch/vision</link>
+      <guid isPermaLink="true">https://github.com/pytorch/vision</guid>
+      <pubDate>Wed, 16 Dec 2026 19:35:43 +0800</pubDate>
+      <description>Datasets, Transforms and Models specific to Computer Vision | 语言: Python | ★ 18,072</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>petercorke/machinevision-toolbox-python</title>
+      <link>https://github.com/petercorke/machinevision-toolbox-python</link>
+      <guid isPermaLink="true">https://github.com/petercorke/machinevision-toolbox-python</guid>
+      <pubDate>Wed, 16 Dec 2026 19:24:18 +0800</pubDate>
+      <description>Machine vision toolbox for Python | 语言: Python | ★ 226</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>Virtual-Path/virtual-path-vision</title>
+      <link>https://github.com/Virtual-Path/virtual-path-vision</link>
+      <guid isPermaLink="true">https://github.com/Virtual-Path/virtual-path-vision</guid>
+      <pubDate>Wed, 16 Dec 2026 12:22:06 +0800</pubDate>
+      <description>Modern Windows machine-vision desktop app (WPF + OpenCV 5 / OpenCvSharp): 11 real-time processing modes, QR/barcode, template &amp; feature matching, AI active perception (YOLO + Kalman tracking), AWS (S3 / IoT / Lambda) and industrial protocols (Modbus / OPC UA), with light/dark themes and high-DPI support. | 语言: C# | ★ 8</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>opengeos/segment-geospatial</title>
+      <link>https://github.com/opengeos/segment-geospatial</link>
+      <guid isPermaLink="true">https://github.com/opengeos/segment-geospatial</guid>
+      <pubDate>Wed, 16 Dec 2026 11:22:48 +0800</pubDate>
+      <description>A Python package for segmenting geospatial data with the Segment Anything Model (SAM) | 语言: Python | ★ 4,245</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>roflcoopter/viseron</title>
+      <link>https://github.com/roflcoopter/viseron</link>
+      <guid isPermaLink="true">https://github.com/roflcoopter/viseron</guid>
+      <pubDate>Wed, 16 Dec 2026 09:38:11 +0800</pubDate>
+      <description>Self-hosted, local only NVR and AI Computer Vision software.  With features such as object detection, motion detection, face recognition and more, it gives you the power to keep an eye on your home, office or any other place you want to monitor. | 语言: Python | ★ 3,753</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>invesalius/invesalius3</title>
+      <link>https://github.com/invesalius/invesalius3</link>
+      <guid isPermaLink="true">https://github.com/invesalius/invesalius3</guid>
+      <pubDate>Wed, 16 Dec 2026 03:36:53 +0800</pubDate>
+      <description>3D medical imaging reconstruction software | 语言: Python | ★ 826</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>lucidrains/vit-pytorch</title>
+      <link>https://github.com/lucidrains/vit-pytorch</link>
+      <guid isPermaLink="true">https://github.com/lucidrains/vit-pytorch</guid>
+      <pubDate>Wed, 16 Dec 2026 02:37:44 +0800</pubDate>
+      <description>Implementation of Vision Transformer, a simple way to achieve SOTA in vision classification with only a single transformer encoder, in Pytorch | 语言: Python | ★ 25,605</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>satellite-image-deep-learning/techniques</title>
+      <link>https://github.com/satellite-image-deep-learning/techniques</link>
+      <guid isPermaLink="true">https://github.com/satellite-image-deep-learning/techniques</guid>
+      <pubDate>Wed, 16 Dec 2026 01:13:59 +0800</pubDate>
+      <description>Techniques for deep learning with satellite &amp; aerial imagery | 语言: N/A | ★ 10,328</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>computational-cell-analytics/micro-sam</title>
+      <link>https://github.com/computational-cell-analytics/micro-sam</link>
+      <guid isPermaLink="true">https://github.com/computational-cell-analytics/micro-sam</guid>
+      <pubDate>Tue, 15 Dec 2026 23:00:40 +0800</pubDate>
+      <description>Segment Anything for Microscopy 2 | 语言: Python | ★ 822</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>deepinsight/insightface</title>
+      <link>https://github.com/deepinsight/insightface</link>
+      <guid isPermaLink="true">https://github.com/deepinsight/insightface</guid>
+      <pubDate>Tue, 15 Dec 2026 22:53:33 +0800</pubDate>
+      <description>State-of-the-art 2D and 3D Face Analysis Project | 语言: Python | ★ 30,434</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>roboflow/sports</title>
+      <link>https://github.com/roboflow/sports</link>
+      <guid isPermaLink="true">https://github.com/roboflow/sports</guid>
+      <pubDate>Tue, 15 Dec 2026 15:14:28 +0800</pubDate>
+      <description>computer vision and sports | 语言: Python | ★ 5,544</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>qubvel-org/segmentation_models.pytorch</title>
+      <link>https://github.com/qubvel-org/segmentation_models.pytorch</link>
+      <guid isPermaLink="true">https://github.com/qubvel-org/segmentation_models.pytorch</guid>
+      <pubDate>Tue, 15 Dec 2026 14:36:58 +0800</pubDate>
+      <description>Semantic segmentation models with 500+ pretrained convolutional and transformer-based backbones. | 语言: Python | ★ 11,841</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>LonelyHerbivore/halcon-mcp</title>
+      <link>https://github.com/LonelyHerbivore/halcon-mcp</link>
+      <guid isPermaLink="true">https://github.com/LonelyHerbivore/halcon-mcp</guid>
+      <pubDate>Tue, 15 Dec 2026 12:56:27 +0800</pubDate>
+      <description>HALCON MCP — 面向 AI Agent 的工业机器视觉全流程开发工具链  An end-to-end industrial machine vision development toolkit for AI agents. | 语言: Python | ★ 10</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>oarriaga/paz</title>
+      <link>https://github.com/oarriaga/paz</link>
+      <guid isPermaLink="true">https://github.com/oarriaga/paz</guid>
+      <pubDate>Tue, 15 Dec 2026 05:39:16 +0800</pubDate>
+      <description>Hierarchical perception library in Python for pose estimation, object detection, instance segmentation, keypoint estimation, face recognition, etc. | 语言: Python | ★ 717</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>serengil/deepface</title>
+      <link>https://github.com/serengil/deepface</link>
+      <guid isPermaLink="true">https://github.com/serengil/deepface</guid>
+      <pubDate>Mon, 14 Dec 2026 22:02:49 +0800</pubDate>
+      <description>A Lightweight Face Recognition and Facial Attribute Analysis (Age, Gender, Emotion and Race) Library for Python | 语言: Python | ★ 23,803</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>cameraui/camera.ui</title>
+      <link>https://github.com/cameraui/camera.ui</link>
+      <guid isPermaLink="true">https://github.com/cameraui/camera.ui</guid>
+      <pubDate>Mon, 14 Dec 2026 19:33:30 +0800</pubDate>
+      <description>Local-first camera and NVR platform. Every camera you own. One app. | 语言: TypeScript | ★ 1,186</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>spmallick/learnopencv</title>
+      <link>https://github.com/spmallick/learnopencv</link>
+      <guid isPermaLink="true">https://github.com/spmallick/learnopencv</guid>
+      <pubDate>Mon, 14 Dec 2026 17:42:15 +0800</pubDate>
+      <description>Learn OpenCV  : C++ and Python Examples | 语言: Jupyter Notebook | ★ 23,289</description>      <source>GitHub</source>
+    </item>
+    <item>
+      <title>FaceOnLive/IDV-Agent</title>
+      <link>https://github.com/FaceOnLive/IDV-Agent</link>
+      <guid isPermaLink="true">https://github.com/FaceOnLive/IDV-Agent</guid>
+      <pubDate>Mon, 14 Dec 2026 17:10:50 +0800</pubDate>
+      <description>IDV-Agent: identity verification use cases for AI agents and apps. Face liveness, face recognition (1:1 and 1:N), age verification, ID document checks and end-to-end ID verification. Web, server and mobile starting points. | 语言: JavaScript | ★ 723</description>      <source>GitHub</source>
+    </item>
+  </channel>
+</rss>

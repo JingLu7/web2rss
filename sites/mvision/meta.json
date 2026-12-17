@@ -1,0 +1,21 @@
+{
+  "id": "mvision",
+  "url": "https://www.mvision.cc/",
+  "interest": "工业视觉与机器视觉:视觉检测、相机与成像的产品发布、行业动态与落地案例",
+  "exclude": "企业招聘、广告软文、产品商城论坛灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:44.228Z",
+  "updatedAt": "2026-12-17T03:15:08.266Z",
+  "title": "MVision",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "综合资讯"
+  },
+  "sessionId": "session-39b3a4a9-10f6-4d8c-bd5c-d4942226fdf9",
+  "lastRun": {
+    "ok": false,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T14:25:18.770Z",
+    "error": "fail: 维护复核再次确认 www.mvision.cc 仍被伪装型博彩劫持(三分支实测:无 JSON API、静态/渲染 DOM 均只剩「安全加密检测→k8凯发」,视觉信号词命中 0),域名下无工业视觉内容可抓,为不伪造条目产出 0 条、无 rss.xml,建议替换为真实机器视觉源"
+  }
+}

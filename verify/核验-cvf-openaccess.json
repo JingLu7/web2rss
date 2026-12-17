@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-cvf-openaccess",
+  "interest": "视觉研究与基准:CVPR/ICCV/ECCV 等顶会论文与基准",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:50:53.130Z",
+  "done": true,
+  "sites": {
+    "cvf-openaccess": {
+      "done": true,
+      "items": [
+        {
+          "title": "Choreographing a World of Dynamic Objects",
+          "link": "https://openaccess.thecvf.com/content/CVPR2026/html/Lyu_Choreographing_a_World_of_Dynamic_Objects_CVPR_2026_paper.html",
+          "label": "PASS",
+          "reason": "CVPR 4D场景视觉论文"
+        },
+        {
+          "title": "HybridDriveVLA: Vision-Language-Action Model with Visual CoT reasoning and ToT Evaluation for Autonomous Driving",
+          "link": "https://openaccess.thecvf.com/content/CVPR2026/html/Bassole_HybridDriveVLA_Vision-Language-Action_Model_with_Visual_CoT_reasoning_and_ToT_Evaluation_CVPR_2026_paper.html",
+          "label": "PASS",
+          "reason": "CVPR自动驾驶视觉模型论文"
+        },
+        {
+          "title": "Catalyst4D: High-Fidelity 3D-to-4D Scene Editing via Dynamic Propagation",
+          "link": "https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Catalyst4D_High-Fidelity_3D-to-4D_Scene_Editing_via_Dynamic_Propagation_CVPR_2026_paper.html",
+          "label": "PASS",
+          "reason": "CVPR 3D/4D视觉编辑论文"
+        },
+        {
+          "title": "Cloning Deterministic Worlds: The Critical Role of Latent Geometry in Long-Horizon World Models",
+          "link": "https://openaccess.thecvf.com/content/CVPR2026/html/Xia_Cloning_Deterministic_Worlds_The_Critical_Role_of_Latent_Geometry_in_CVPR_2026_paper.html",
+          "label": "PASS",
+          "reason": "CVPR世界模型视觉论文"
+        },
+        {
+          "title": "CME-CAD: Heterogeneous Collaborative Multi-Expert Reinforcement Learning for CAD Code Generation",
+          "link": "https://openaccess.thecvf.com/content/CVPR2026/html/Niu_CME-CAD_Heterogeneous_Collaborative_Multi-Expert_Reinforcement_Learning_for_CAD_Code_Generation_CVPR_2026_paper.html",
+          "label": "PASS",
+          "reason": "CVPR CAD代码生成论文"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "rakinda",
+  "url": "https://www.rakindaaidc.cn/",
+  "interest": "读码OCR:条码扫描/二维码识别设备与仓储物流应用",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:34.957Z",
+  "updatedAt": "2026-12-16T17:45:04.785Z",
+  "title": "远景达",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "读码OCR"
+  },
+  "sessionId": "session-4279209a-8418-4a79-9bd5-f349b054021b",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T14:22:47.086Z",
+    "agentResult": "ok: 抓取苏州远景达「行业资讯」栏目 3 页,产出 25 条与读码/仓储物流应用相关的条目,rss.xml 已生成且 XML 合法"
+  }
+}

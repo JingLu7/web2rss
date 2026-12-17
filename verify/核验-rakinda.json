@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-rakinda",
+  "interest": "读码OCR:条码扫描/二维码识别设备与仓储物流应用",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:05:40.093Z",
+  "done": true,
+  "sites": {
+    "rakinda": {
+      "done": true,
+      "items": [
+        {
+          "title": "家电钣金件折弯后如何流转：料架绑定、工序交接与异常隔离",
+          "link": "https://www.rakindaaidc.cn/xingy/3727.html",
+          "label": "BLOCK",
+          "reason": "车间流转管理，未见读码设备"
+        },
+        {
+          "title": "农机零部件来料如何建账：多箱核对、批次分区与生产备料",
+          "link": "https://www.rakindaaidc.cn/xingy/3726.html",
+          "label": "BLOCK",
+          "reason": "来料建账管理，未见条码"
+        },
+        {
+          "title": "港口拼箱库内装箱如何核对：箱唛采集、装箱单关联与差异分流",
+          "link": "https://www.rakindaaidc.cn/xingy/3725.html",
+          "label": "PASS",
+          "reason": "箱唛采集属条码识别场景"
+        },
+        {
+          "title": "陶瓷卫浴成品下线如何核对：质量等级、包装箱号与托盘关系",
+          "link": "https://www.rakindaaidc.cn/xingy/3724.html",
+          "label": "BLOCK",
+          "reason": "成品核对管理，未见扫描"
+        },
+        {
+          "title": "连锁烘焙中央厨房批次标签如何管理：原料接收、分装标识与投料复核",
+          "link": "https://www.rakindaaidc.cn/xingy/3723.html",
+          "label": "PASS",
+          "reason": "批次标签管理与扫描相关"
+        }
+      ]
+    }
+  }
+}

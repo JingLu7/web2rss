@@ -1,0 +1,21 @@
+{
+  "id": "eetrend",
+  "url": "https://www.eetrend.com/",
+  "interest": "电子技术媒体:机器视觉、工业相机、视觉传感器、边缘视觉的行业动态、产品发布与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:42:37.487Z",
+  "updatedAt": "2026-12-16T16:32:03.033Z",
+  "title": "电子创新网",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "相机与成像"
+  },
+  "sessionId": "session-d812bc7e-3685-450a-85c5-112fd10462ef",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-16T16:32:03.030Z",
+    "agentResult": "ok: entries=7 withContent=7(前 7 条原文全文全部补齐,XML 良构,content:encoded 7 条)"
+  }
+}

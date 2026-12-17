@@ -1,0 +1,21 @@
+{
+  "id": "juejin",
+  "url": "https://juejin.cn/",
+  "interest": "开发者社区:机器视觉、视觉算法、CV模型部署的技术教程与实践",
+  "exclude": "广告软文、商城、招聘、灌水、与视觉无关热点",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:50:59.830Z",
+  "updatedAt": "2026-12-16T16:10:16.966Z",
+  "title": "掘金",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "开发者博客"
+  },
+  "sessionId": "session-eb97b758-71d9-400b-b9b6-1e9c64c2ce3c",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T04:00:14.950Z",
+    "agentResult": "ok: 掘金站内搜索 JSON API 直抓视觉关键词(分支A),产出 30 条机器视觉/CV算法/模型部署技术文章,rss.xml 生成且 XML 合法"
+  }
+}

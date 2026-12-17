@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-superlead",
+  "interest": "读码OCR:影像设备与扫码读码产品、行业应用动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:09:37.451Z",
+  "done": true,
+  "sites": {
+    "superlead": {
+      "done": true,
+      "items": [
+        {
+          "title": "“扫得快、传得远”月光宝盒扫码小平台商超零售新搭档",
+          "link": "https://www.superlead.com/news/64.html",
+          "label": "PASS",
+          "reason": "扫码读码产品零售应用"
+        },
+        {
+          "title": "科技美学，技术革新——SuperLead7208/7280助力新零售",
+          "link": "https://www.superlead.com/news/66.html",
+          "label": "PASS",
+          "reason": "扫码器产品新零售应用"
+        },
+        {
+          "title": "SuperLead 7200性能升级说明",
+          "link": "https://www.superlead.com/news/60.html",
+          "label": "PASS",
+          "reason": "读码产品软硬件升级"
+        },
+        {
+          "title": "“码”上分类 | 斯普锐扫码设备进社区，助力垃圾智能分类",
+          "link": "https://www.superlead.com/news/57.html",
+          "label": "PASS",
+          "reason": "扫码设备行业落地案例"
+        },
+        {
+          "title": "科技改变出行，苏州斯普锐助力160余座城市公交和地铁实现扫码乘车",
+          "link": "https://www.superlead.com/news/50.html",
+          "label": "PASS",
+          "reason": "扫码乘车行业应用动态"
+        }
+      ]
+    }
+  }
+}

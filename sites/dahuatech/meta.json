@@ -1,0 +1,21 @@
+{
+  "id": "dahuatech",
+  "url": "https://www.dahuatech.com/",
+  "interest": "相机与成像/头部厂商:大华智慧视觉产品发布与行业解决方案",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T11:03:05.653Z",
+  "updatedAt": "2026-12-16T16:15:05.384Z",
+  "title": "大华股份",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "相机与成像"
+  },
+  "sessionId": "session-4523c916-153b-423d-ad39-c2de1900a202",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T11:02:13.848Z",
+    "agentResult": "ok: 静态HTML分支B抓取大华官网新闻中心前2页,产出18条官方新闻产品/解决方案条目,rss.xml校验合法"
+  }
+}

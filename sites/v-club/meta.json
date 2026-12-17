@@ -1,0 +1,21 @@
+{
+  "id": "v-club",
+  "url": "https://www.v-club.com/home",
+  "interest": "工业视觉:机器视觉、视觉检测、相机/镜头/光源/工业相机、机器视觉大模型、视觉算法等行业资讯",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-04T12:40:57.839Z",
+  "updatedAt": "2026-12-16T16:00:08.676Z",
+  "title": "V社区",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "综合资讯"
+  },
+  "sessionId": "session-a4098735-70af-4482-bc34-3bec117e3fe1",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-04T13:49:02.260Z",
+    "agentResult": "ok: 分支B(SSR首页静态HTML+2个公开JSON API),机器视觉板块过滤后产出8条工业视觉相关条目,rss.xml已生成且XML合法"
+  }
+}

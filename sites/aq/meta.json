@@ -1,0 +1,21 @@
+{
+  "id": "aq",
+  "url": "https://cn.aqrose.com/",
+  "interest": "工业视觉大模型",
+  "exclude": "",
+  "status": "ready",
+  "createdAt": "2026-12-04T10:43:57.179Z",
+  "updatedAt": "2026-12-16T16:00:14.374Z",
+  "title": "阿丘科技",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "视觉大模型"
+  },
+  "sessionId": "session-9085b0b4-3316-486a-9ee5-20b948bcb618",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-04T10:59:06.480Z",
+    "agentResult": "ok: 分支B静态HTML解析(新闻动态栏目,服务端渲染前12条,无JSON API),产出8条工业视觉大模型相关新闻,rss.xml 生成且XML合法"
+  }
+}

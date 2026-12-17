@@ -1,0 +1,21 @@
+{
+  "id": "arduino",
+  "url": "https://www.arduino.cc/",
+  "interest": "开源硬件:Arduino视觉/传感器入门教程与项目实践",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T09:42:06.589Z",
+  "updatedAt": "2026-12-16T16:16:02.519Z",
+  "title": "Arduino",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "开源硬件"
+  },
+  "sessionId": "session-6426bbd4-8d57-4bd1-84fc-705a3a9e89c3",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T10:44:45.824Z",
+    "agentResult": "ok: 分支A(JSON API)抓取 Arduino Project Hub 视觉/传感器教程与项目 25 条,rss.xml 已生成且 XML 合法"
+  }
+}

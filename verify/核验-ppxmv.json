@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-ppxmv",
+  "interest": "光源与光学:机器视觉光源产品与工业视觉行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:05:40.092Z",
+  "done": true,
+  "sites": {
+    "ppxmv": {
+      "done": true,
+      "items": [
+        {
+          "title": "工控网 | 以技术重构产品力，磐鑫自动化即将亮相VISION CHINA 2026上海视觉展",
+          "link": "https://ppxmv.com/news-detail/nid-61.html",
+          "label": "PASS",
+          "reason": "机器视觉行业展会动态"
+        },
+        {
+          "title": "中国工控网专访丨磐鑫总经理何鑫：“软硬协同”重构机器视觉光源竞争力",
+          "link": "https://ppxmv.com/news-detail/nid-60.html",
+          "label": "PASS",
+          "reason": "视觉光源行业人物访谈"
+        },
+        {
+          "title": "【人物专访】扬帆深海正当时",
+          "link": "https://ppxmv.com/news-detail/nid-59.html",
+          "label": "PASS",
+          "reason": "机器视觉杂志企业专访"
+        },
+        {
+          "title": "机器视觉中条形光源的关键作用与优势",
+          "link": "https://ppxmv.com/news-detail/nid-38.html",
+          "label": "PASS",
+          "reason": "条形光源技术介绍"
+        },
+        {
+          "title": "同轴光源在机器视觉中的应用",
+          "link": "https://ppxmv.com/news-detail/nid-37.html",
+          "label": "PASS",
+          "reason": "同轴光源技术应用"
+        }
+      ]
+    }
+  }
+}

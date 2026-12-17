@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-ytxvision",
+  "interest": "光源与光学:机器视觉产品与行业动态(颖图电子)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:12:11.352Z",
+  "done": true,
+  "sites": {
+    "ytxvision": {
+      "done": true,
+      "items": [
+        {
+          "title": "颖图电子·视觉产品:光源",
+          "link": "https://www.ytxvision.cn/page224",
+          "label": "PASS",
+          "reason": "光源产品线，相关"
+        },
+        {
+          "title": "颖图电子·视觉产品:工业镜头",
+          "link": "https://www.ytxvision.cn/page215",
+          "label": "PASS",
+          "reason": "视觉产品镜头"
+        },
+        {
+          "title": "颖图电子·视觉产品:光源控制器",
+          "link": "https://www.ytxvision.cn/page226",
+          "label": "PASS",
+          "reason": "光源控制器产品"
+        },
+        {
+          "title": "颖图电子·视觉产品:工业相机",
+          "link": "https://www.ytxvision.cn/page214",
+          "label": "PASS",
+          "reason": "工业相机产品"
+        },
+        {
+          "title": "颖图电子·视觉产品:智能相机",
+          "link": "https://www.ytxvision.cn/page223",
+          "label": "PASS",
+          "reason": "智能相机产品"
+        }
+      ]
+    }
+  }
+}

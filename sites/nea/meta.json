@@ -1,0 +1,21 @@
+{
+  "id": "nea",
+  "url": "https://www.nea.gov.cn/",
+  "interest": "能源与新能源领域政策:新能源、光伏、储能、电动化行业政策、动态与标准(与视觉/智能制造相关部分)",
+  "exclude": "广告软文、商城、招聘、灌水文件、人事任免",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:42:34.440Z",
+  "updatedAt": "2026-12-16T16:10:05.983Z",
+  "title": "国家能源局",
+  "category": {
+    "l1": "行业媒体与政策",
+    "l2": "政策与标准"
+  },
+  "sessionId": "session-4031ba10-1edc-41d4-a58f-e92de5320725",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T01:33:43.031Z",
+    "agentResult": "ok: 分支A直读ds_*.json接口抓5栏目,产出40条新能源政策/动态条目,rss.xml已生成且XML合法"
+  }
+}

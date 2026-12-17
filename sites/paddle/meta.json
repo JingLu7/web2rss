@@ -1,0 +1,21 @@
+{
+  "id": "paddle",
+  "url": "https://www.paddlepaddle.org.cn/",
+  "interest": "开源AI平台:视觉大模型、目标检测/OCR/缺陷检测算法、机器视觉教程与开源动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:40.731Z",
+  "updatedAt": "2026-12-16T16:00:22.054Z",
+  "title": "飞桨",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "深度学习框架"
+  },
+  "sessionId": "session-135c71e3-f006-4021-a88e-c744cda9a9a5",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T14:24:05.385Z",
+    "agentResult": "ok: 条目 11 条，正文成功 8 条 (前 8 条中 7 条抓到全文，1 条因目标站无正文容器跳过),XML 良构"
+  }
+}

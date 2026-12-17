@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-dji",
+  "interest": "大疆:无人机视觉、机器视觉相机、农业/工业视觉方案产品发布与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:52:53.056Z",
+  "done": true,
+  "sites": {
+    "dji": {
+      "done": true,
+      "items": [
+        {
+          "title": "低空向实、智用百业 大疆发布全场景轻型旗舰 DJI Matrice 5T",
+          "link": "https://www.dji.com/cn/media-center/announcements/dji-release-matrice-5t",
+          "label": "PASS",
+          "reason": "无人机视觉感知系统新品发布"
+        },
+        {
+          "title": "单年作业面积突破 42 亿亩次、年内培训 23 万人！大疆农业携 2026 最新成果亮相中国国际农机展",
+          "link": "https://www.dji.com/cn/media-center/announcements/dji-agriculture-4-2b-mu-230k-trained",
+          "label": "PASS",
+          "reason": "农业无人机产品行业动态"
+        },
+        {
+          "title": "广东率先推进农业无人机吊运操作指引制定，探索丘陵果园采收转运\"广东样板\"",
+          "link": "https://www.dji.com/cn/media-center/announcements/drone-hoisting-operation-attend-training",
+          "label": "PASS",
+          "reason": "农业无人机行业动态"
+        },
+        {
+          "title": "低空经济迎来新基建 大疆发布 25 秒自动换电无人值守平台\"大疆机场4\"",
+          "link": "https://www.dji.com/cn/media-center/announcements/dji-release-dock-4",
+          "label": "PASS",
+          "reason": "无人机平台产品发布"
+        },
+        {
+          "title": "大疆携多元产品生态亮相柏林IFA 2026展会，四款新品斩获29项大奖",
+          "link": "https://www.dji.com/cn/media-center/announcements/ifa-2026-dji-berlin-osmo-360-2-romo-2-power-system-cn",
+          "label": "BLOCK",
+          "reason": "消费影像能源类，与视觉无关"
+        }
+      ]
+    }
+  }
+}

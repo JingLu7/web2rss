@@ -1,0 +1,21 @@
+{
+  "id": "oschina",
+  "url": "https://www.oschina.net/",
+  "interest": "开源社区:机器视觉开源项目、视觉大模型、部署与工程的技术教程与开源动态",
+  "exclude": "广告软文、商城、招聘、灌水、与视觉无关的热点",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:42.775Z",
+  "updatedAt": "2026-12-16T16:00:30.840Z",
+  "title": "开源中国",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "开源社区"
+  },
+  "sessionId": "session-59c3e033-441e-4e37-96c8-02d388526ee8",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T21:44:46.352Z",
+    "agentResult": "ok: 分支A(搜索JSON API直读),产出30条机器视觉/视觉大模型/部署工程相关博文,rss.xml XML合法"
+  }
+}

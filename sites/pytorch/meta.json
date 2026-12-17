@@ -1,0 +1,21 @@
+{
+  "id": "pytorch",
+  "url": "https://www.pytorch.org/",
+  "interest": "深度学习框架与视觉模型算法:PyTorch视觉/CV模型动态、教程与研究进展",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T09:42:02.515Z",
+  "updatedAt": "2026-12-16T17:45:23.085Z",
+  "title": "PyTorch",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "深度学习框架"
+  },
+  "sessionId": "session-62af969f-1bd5-4653-9f40-36364ad889c7",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T03:52:53.113Z",
+    "agentResult": "ok — entries=25, withContent=8(前 8 条全覆盖,XML 良构,单条 15s 超时串行抓取,总耗时 15.4s)"
+  }
+}

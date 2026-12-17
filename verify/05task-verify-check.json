@@ -1,0 +1,29 @@
+{
+  "taskId": "05task-verify-check",
+  "interest": "工业视觉,3D视觉",
+  "exclude": "招聘",
+  "model": "qwen4-35b-a3b:latest",
+  "createdAt": "2026-12-14T01:17:37.462Z",
+  "done": true,
+  "sites": {
+    "hikrobotics": {
+      "items": [
+        {
+          "title": "全阵容登陆德国VISION 2026！海康机器人以视觉创新连接全球智造",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=91",
+          "label": "PASS",
+          "reason": "介绍工业相机与3D视觉产品应用",
+          "judgedAt": "2026-12-14T01:17:40.639Z"
+        },
+        {
+          "title": "“眼脚手”全栈出征，海康机器人亮相2026东京国际物流综合展",
+          "link": "https://www.hikrobotics.com/cn/news/newsdetail/?id=94",
+          "label": "PASS",
+          "reason": "含3D视觉引导拆码垛、结构光相机等工业视觉方案",
+          "judgedAt": "2026-12-14T01:17:47.109Z"
+        }
+      ],
+      "done": true
+    }
+  }
+}

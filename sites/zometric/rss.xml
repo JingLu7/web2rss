@@ -1,0 +1,586 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>zometric - web2rss</title>
+    <link>https://www.zometric.com/</link>
+    <description>视觉大模型/模型算法:边缘视觉AI模型与工业质检软件动态、研究进展</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Sun, 06 Dec 2026 15:57:37 GMT</lastBuildDate>
+    <item>
+      <title>AI Visual Inspection Software for Defect Detection</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>AI visual inspection on edge devices: detect defects, anomalies and missing components at line speed. Only the verdict leaves the device, never the video.</description>
+      <source>Zometric 官网 · 产品页</source>
+    
+      <content:encoded><![CDATA[Part ofZometric QMSZometric MES
+Product 15 · QualityCan you catch every visual defect at line speed, without shipping video to the cloud?
+AI-powered visual inspection running entirely on edge devices — no streaming, no latency. Detect defects, anomalies, missing components and more at line speed. Models run on edge hardware and sync decisions to Zometric Core on-prem or on-cloud; only the verdict leaves the device, never the video.
+See it in action
+Watch the Vision AI Edge workflow
+Short walkthroughs of the actual product. Select any clip to play it.
+Packaging print-quality inspection
+Vision AI inspecting packaging print quality on the line.
+Gas-stove flame-colour monitoring
+Live flame-colour monitoring on a gas-stove production line.
+Missing-sealant detection
+Missing-sealant detection on an assembled part.
+PCB missing-component detection
+Identifying missing components on a populated PCB.
+What it does
+Vision AI Edge Models — what you actually get.
+Each capability is tied to a decision your team is already trying to make.
+Visual Defect Detection
+Surface cracks, voids, scratches and dimensional errors. Proven on PCB, stamped components, moulded parts and pharma packaging.
+Component Verification
+Missing, wrong or misaligned components on assemblies. Solder joints, fasteners, label placement and fill levels — caught before they move forward.
+Line-Speed Inference
+Real-time detection at full production speed with no throughput compromise. Designed for high-speed automated lines.
+100% On-Edge AI
+Runs entirely on edge hardware. No video or audio streams, low latency. Decisions synced to Zometric Core on-prem or on-cloud — only the verdict leaves the device.
+OCR & Code Reading
+Part numbers, lot codes, date codes and barcodes — read directly from the line. Automate traceability capture without scanners or manual entry.
+Anomaly Detection
+Unsupervised model flags deviations from baseline — no labelled defect samples needed. Ideal for low-defect-rate and high-mix processes.
+Pre-Trained & Custom Models
+Deploy from a growing model library or train on your own images. Demonstrated: PCB, flame colour, missing component, liquid level and label verification.
+Sorting & Misclassification
+Wrong variants, mixed-part trays, incorrect orientation and mislabelled items — detected and flagged before dispatch or the next operation.
+Person Identification
+Register and identify workers on-device. Automate fire-drill attendance, detect PPE non-compliance and enforce skill-matrix-based machine authorisation — only certified operators at certified stations.
+Platform Integration
+Feeds In-Process Quality, Inspection and Continual Improvement modules with full defect traceability. Automotive, Electronics, Pharma, Chemicals and Food & Beverage.
+Better Together
+Products that work alongside this one.
+Zometric's products share a single data backbone — adopting more of them compounds the signal-to-noise advantage.
+Product 05
+Inspection
+Statistically valid lot acceptance — replacing paper and Excel inspection.
+Product 02
+In-Process Quality & SPC
+Catch process deviations before they become defects.
+Product 09
+Zometric Edge
+Connect any machine, PLC, sensor or database to the platform.
+Product 06
+Continuous Improvement
+From idea to financial impact — structured CI pipeline.
+See Vision AI Edge running on your line.
+A 30-minute discovery call. A 2–3 week pilot on real factory data. Then scale at your pace.
+Talk to an engineer]]></content:encoded></item>
+    <item>
+      <title>Vision AI Edge — Visual Defect Detection</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-visual-defect-detection</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-visual-defect-detection</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Surface cracks, voids, scratches and dimensional errors. Proven on PCB, stamped components, moulded parts and pharma packaging.</description>
+      <source>Zometric 官网 · 产品页</source>
+    
+      <content:encoded><![CDATA[Part ofZometric QMSZometric MES
+Product 15 · QualityCan you catch every visual defect at line speed, without shipping video to the cloud?
+AI-powered visual inspection running entirely on edge devices — no streaming, no latency. Detect defects, anomalies, missing components and more at line speed. Models run on edge hardware and sync decisions to Zometric Core on-prem or on-cloud; only the verdict leaves the device, never the video.
+See it in action
+Watch the Vision AI Edge workflow
+Short walkthroughs of the actual product. Select any clip to play it.
+Packaging print-quality inspection
+Vision AI inspecting packaging print quality on the line.
+Gas-stove flame-colour monitoring
+Live flame-colour monitoring on a gas-stove production line.
+Missing-sealant detection
+Missing-sealant detection on an assembled part.
+PCB missing-component detection
+Identifying missing components on a populated PCB.
+What it does
+Vision AI Edge Models — what you actually get.
+Each capability is tied to a decision your team is already trying to make.
+Visual Defect Detection
+Surface cracks, voids, scratches and dimensional errors. Proven on PCB, stamped components, moulded parts and pharma packaging.
+Component Verification
+Missing, wrong or misaligned components on assemblies. Solder joints, fasteners, label placement and fill levels — caught before they move forward.
+Line-Speed Inference
+Real-time detection at full production speed with no throughput compromise. Designed for high-speed automated lines.
+100% On-Edge AI
+Runs entirely on edge hardware. No video or audio streams, low latency. Decisions synced to Zometric Core on-prem or on-cloud — only the verdict leaves the device.
+OCR & Code Reading
+Part numbers, lot codes, date codes and barcodes — read directly from the line. Automate traceability capture without scanners or manual entry.
+Anomaly Detection
+Unsupervised model flags deviations from baseline — no labelled defect samples needed. Ideal for low-defect-rate and high-mix processes.
+Pre-Trained & Custom Models
+Deploy from a growing model library or train on your own images. Demonstrated: PCB, flame colour, missing component, liquid level and label verification.
+Sorting & Misclassification
+Wrong variants, mixed-part trays, incorrect orientation and mislabelled items — detected and flagged before dispatch or the next operation.
+Person Identification
+Register and identify workers on-device. Automate fire-drill attendance, detect PPE non-compliance and enforce skill-matrix-based machine authorisation — only certified operators at certified stations.
+Platform Integration
+Feeds In-Process Quality, Inspection and Continual Improvement modules with full defect traceability. Automotive, Electronics, Pharma, Chemicals and Food & Beverage.
+Better Together
+Products that work alongside this one.
+Zometric's products share a single data backbone — adopting more of them compounds the signal-to-noise advantage.
+Product 05
+Inspection
+Statistically valid lot acceptance — replacing paper and Excel inspection.
+Product 02
+In-Process Quality & SPC
+Catch process deviations before they become defects.
+Product 09
+Zometric Edge
+Connect any machine, PLC, sensor or database to the platform.
+Product 06
+Continuous Improvement
+From idea to financial impact — structured CI pipeline.
+See Vision AI Edge running on your line.
+A 30-minute discovery call. A 2–3 week pilot on real factory data. Then scale at your pace.
+Talk to an engineer]]></content:encoded></item>
+    <item>
+      <title>Vision AI Edge — Component Verification</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-component-verification</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-component-verification</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Missing, wrong or misaligned components on assemblies. Solder joints, fasteners, label placement and fill levels — caught before they move forward.</description>
+      <source>Zometric 官网 · 产品页</source>
+    
+      <content:encoded><![CDATA[Part ofZometric QMSZometric MES
+Product 15 · QualityCan you catch every visual defect at line speed, without shipping video to the cloud?
+AI-powered visual inspection running entirely on edge devices — no streaming, no latency. Detect defects, anomalies, missing components and more at line speed. Models run on edge hardware and sync decisions to Zometric Core on-prem or on-cloud; only the verdict leaves the device, never the video.
+See it in action
+Watch the Vision AI Edge workflow
+Short walkthroughs of the actual product. Select any clip to play it.
+Packaging print-quality inspection
+Vision AI inspecting packaging print quality on the line.
+Gas-stove flame-colour monitoring
+Live flame-colour monitoring on a gas-stove production line.
+Missing-sealant detection
+Missing-sealant detection on an assembled part.
+PCB missing-component detection
+Identifying missing components on a populated PCB.
+What it does
+Vision AI Edge Models — what you actually get.
+Each capability is tied to a decision your team is already trying to make.
+Visual Defect Detection
+Surface cracks, voids, scratches and dimensional errors. Proven on PCB, stamped components, moulded parts and pharma packaging.
+Component Verification
+Missing, wrong or misaligned components on assemblies. Solder joints, fasteners, label placement and fill levels — caught before they move forward.
+Line-Speed Inference
+Real-time detection at full production speed with no throughput compromise. Designed for high-speed automated lines.
+100% On-Edge AI
+Runs entirely on edge hardware. No video or audio streams, low latency. Decisions synced to Zometric Core on-prem or on-cloud — only the verdict leaves the device.
+OCR & Code Reading
+Part numbers, lot codes, date codes and barcodes — read directly from the line. Automate traceability capture without scanners or manual entry.
+Anomaly Detection
+Unsupervised model flags deviations from baseline — no labelled defect samples needed. Ideal for low-defect-rate and high-mix processes.
+Pre-Trained & Custom Models
+Deploy from a growing model library or train on your own images. Demonstrated: PCB, flame colour, missing component, liquid level and label verification.
+Sorting & Misclassification
+Wrong variants, mixed-part trays, incorrect orientation and mislabelled items — detected and flagged before dispatch or the next operation.
+Person Identification
+Register and identify workers on-device. Automate fire-drill attendance, detect PPE non-compliance and enforce skill-matrix-based machine authorisation — only certified operators at certified stations.
+Platform Integration
+Feeds In-Process Quality, Inspection and Continual Improvement modules with full defect traceability. Automotive, Electronics, Pharma, Chemicals and Food & Beverage.
+Better Together
+Products that work alongside this one.
+Zometric's products share a single data backbone — adopting more of them compounds the signal-to-noise advantage.
+Product 05
+Inspection
+Statistically valid lot acceptance — replacing paper and Excel inspection.
+Product 02
+In-Process Quality & SPC
+Catch process deviations before they become defects.
+Product 09
+Zometric Edge
+Connect any machine, PLC, sensor or database to the platform.
+Product 06
+Continuous Improvement
+From idea to financial impact — structured CI pipeline.
+See Vision AI Edge running on your line.
+A 30-minute discovery call. A 2–3 week pilot on real factory data. Then scale at your pace.
+Talk to an engineer]]></content:encoded></item>
+    <item>
+      <title>Vision AI Edge — Line-Speed Inference</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-line-speed-inference</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-line-speed-inference</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Real-time detection at full production speed with no throughput compromise. Designed for high-speed automated lines.</description>
+      <source>Zometric 官网 · 产品页</source>
+    
+      <content:encoded><![CDATA[Part ofZometric QMSZometric MES
+Product 15 · QualityCan you catch every visual defect at line speed, without shipping video to the cloud?
+AI-powered visual inspection running entirely on edge devices — no streaming, no latency. Detect defects, anomalies, missing components and more at line speed. Models run on edge hardware and sync decisions to Zometric Core on-prem or on-cloud; only the verdict leaves the device, never the video.
+See it in action
+Watch the Vision AI Edge workflow
+Short walkthroughs of the actual product. Select any clip to play it.
+Packaging print-quality inspection
+Vision AI inspecting packaging print quality on the line.
+Gas-stove flame-colour monitoring
+Live flame-colour monitoring on a gas-stove production line.
+Missing-sealant detection
+Missing-sealant detection on an assembled part.
+PCB missing-component detection
+Identifying missing components on a populated PCB.
+What it does
+Vision AI Edge Models — what you actually get.
+Each capability is tied to a decision your team is already trying to make.
+Visual Defect Detection
+Surface cracks, voids, scratches and dimensional errors. Proven on PCB, stamped components, moulded parts and pharma packaging.
+Component Verification
+Missing, wrong or misaligned components on assemblies. Solder joints, fasteners, label placement and fill levels — caught before they move forward.
+Line-Speed Inference
+Real-time detection at full production speed with no throughput compromise. Designed for high-speed automated lines.
+100% On-Edge AI
+Runs entirely on edge hardware. No video or audio streams, low latency. Decisions synced to Zometric Core on-prem or on-cloud — only the verdict leaves the device.
+OCR & Code Reading
+Part numbers, lot codes, date codes and barcodes — read directly from the line. Automate traceability capture without scanners or manual entry.
+Anomaly Detection
+Unsupervised model flags deviations from baseline — no labelled defect samples needed. Ideal for low-defect-rate and high-mix processes.
+Pre-Trained & Custom Models
+Deploy from a growing model library or train on your own images. Demonstrated: PCB, flame colour, missing component, liquid level and label verification.
+Sorting & Misclassification
+Wrong variants, mixed-part trays, incorrect orientation and mislabelled items — detected and flagged before dispatch or the next operation.
+Person Identification
+Register and identify workers on-device. Automate fire-drill attendance, detect PPE non-compliance and enforce skill-matrix-based machine authorisation — only certified operators at certified stations.
+Platform Integration
+Feeds In-Process Quality, Inspection and Continual Improvement modules with full defect traceability. Automotive, Electronics, Pharma, Chemicals and Food & Beverage.
+Better Together
+Products that work alongside this one.
+Zometric's products share a single data backbone — adopting more of them compounds the signal-to-noise advantage.
+Product 05
+Inspection
+Statistically valid lot acceptance — replacing paper and Excel inspection.
+Product 02
+In-Process Quality & SPC
+Catch process deviations before they become defects.
+Product 09
+Zometric Edge
+Connect any machine, PLC, sensor or database to the platform.
+Product 06
+Continuous Improvement
+From idea to financial impact — structured CI pipeline.
+See Vision AI Edge running on your line.
+A 30-minute discovery call. A 2–3 week pilot on real factory data. Then scale at your pace.
+Talk to an engineer]]></content:encoded></item>
+    <item>
+      <title>Vision AI Edge — 100% On-Edge AI</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-100-on-edge-ai</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-100-on-edge-ai</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Runs entirely on edge hardware. No video or audio streams, low latency. Decisions synced to Zometric Core on-prem or on-cloud — only the verdict leaves the device.</description>
+      <source>Zometric 官网 · 产品页</source>
+    
+      <content:encoded><![CDATA[Part ofZometric QMSZometric MES
+Product 15 · QualityCan you catch every visual defect at line speed, without shipping video to the cloud?
+AI-powered visual inspection running entirely on edge devices — no streaming, no latency. Detect defects, anomalies, missing components and more at line speed. Models run on edge hardware and sync decisions to Zometric Core on-prem or on-cloud; only the verdict leaves the device, never the video.
+See it in action
+Watch the Vision AI Edge workflow
+Short walkthroughs of the actual product. Select any clip to play it.
+Packaging print-quality inspection
+Vision AI inspecting packaging print quality on the line.
+Gas-stove flame-colour monitoring
+Live flame-colour monitoring on a gas-stove production line.
+Missing-sealant detection
+Missing-sealant detection on an assembled part.
+PCB missing-component detection
+Identifying missing components on a populated PCB.
+What it does
+Vision AI Edge Models — what you actually get.
+Each capability is tied to a decision your team is already trying to make.
+Visual Defect Detection
+Surface cracks, voids, scratches and dimensional errors. Proven on PCB, stamped components, moulded parts and pharma packaging.
+Component Verification
+Missing, wrong or misaligned components on assemblies. Solder joints, fasteners, label placement and fill levels — caught before they move forward.
+Line-Speed Inference
+Real-time detection at full production speed with no throughput compromise. Designed for high-speed automated lines.
+100% On-Edge AI
+Runs entirely on edge hardware. No video or audio streams, low latency. Decisions synced to Zometric Core on-prem or on-cloud — only the verdict leaves the device.
+OCR & Code Reading
+Part numbers, lot codes, date codes and barcodes — read directly from the line. Automate traceability capture without scanners or manual entry.
+Anomaly Detection
+Unsupervised model flags deviations from baseline — no labelled defect samples needed. Ideal for low-defect-rate and high-mix processes.
+Pre-Trained & Custom Models
+Deploy from a growing model library or train on your own images. Demonstrated: PCB, flame colour, missing component, liquid level and label verification.
+Sorting & Misclassification
+Wrong variants, mixed-part trays, incorrect orientation and mislabelled items — detected and flagged before dispatch or the next operation.
+Person Identification
+Register and identify workers on-device. Automate fire-drill attendance, detect PPE non-compliance and enforce skill-matrix-based machine authorisation — only certified operators at certified stations.
+Platform Integration
+Feeds In-Process Quality, Inspection and Continual Improvement modules with full defect traceability. Automotive, Electronics, Pharma, Chemicals and Food & Beverage.
+Better Together
+Products that work alongside this one.
+Zometric's products share a single data backbone — adopting more of them compounds the signal-to-noise advantage.
+Product 05
+Inspection
+Statistically valid lot acceptance — replacing paper and Excel inspection.
+Product 02
+In-Process Quality & SPC
+Catch process deviations before they become defects.
+Product 09
+Zometric Edge
+Connect any machine, PLC, sensor or database to the platform.
+Product 06
+Continuous Improvement
+From idea to financial impact — structured CI pipeline.
+See Vision AI Edge running on your line.
+A 30-minute discovery call. A 2–3 week pilot on real factory data. Then scale at your pace.
+Talk to an engineer]]></content:encoded></item>
+    <item>
+      <title>Vision AI Edge — OCR &amp; Code Reading</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-ocr-and-code-reading</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-ocr-and-code-reading</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Part numbers, lot codes, date codes and barcodes — read directly from the line. Automate traceability capture without scanners or manual entry.</description>
+      <source>Zometric 官网 · 产品页</source>
+    
+      <content:encoded><![CDATA[Part ofZometric QMSZometric MES
+Product 15 · QualityCan you catch every visual defect at line speed, without shipping video to the cloud?
+AI-powered visual inspection running entirely on edge devices — no streaming, no latency. Detect defects, anomalies, missing components and more at line speed. Models run on edge hardware and sync decisions to Zometric Core on-prem or on-cloud; only the verdict leaves the device, never the video.
+See it in action
+Watch the Vision AI Edge workflow
+Short walkthroughs of the actual product. Select any clip to play it.
+Packaging print-quality inspection
+Vision AI inspecting packaging print quality on the line.
+Gas-stove flame-colour monitoring
+Live flame-colour monitoring on a gas-stove production line.
+Missing-sealant detection
+Missing-sealant detection on an assembled part.
+PCB missing-component detection
+Identifying missing components on a populated PCB.
+What it does
+Vision AI Edge Models — what you actually get.
+Each capability is tied to a decision your team is already trying to make.
+Visual Defect Detection
+Surface cracks, voids, scratches and dimensional errors. Proven on PCB, stamped components, moulded parts and pharma packaging.
+Component Verification
+Missing, wrong or misaligned components on assemblies. Solder joints, fasteners, label placement and fill levels — caught before they move forward.
+Line-Speed Inference
+Real-time detection at full production speed with no throughput compromise. Designed for high-speed automated lines.
+100% On-Edge AI
+Runs entirely on edge hardware. No video or audio streams, low latency. Decisions synced to Zometric Core on-prem or on-cloud — only the verdict leaves the device.
+OCR & Code Reading
+Part numbers, lot codes, date codes and barcodes — read directly from the line. Automate traceability capture without scanners or manual entry.
+Anomaly Detection
+Unsupervised model flags deviations from baseline — no labelled defect samples needed. Ideal for low-defect-rate and high-mix processes.
+Pre-Trained & Custom Models
+Deploy from a growing model library or train on your own images. Demonstrated: PCB, flame colour, missing component, liquid level and label verification.
+Sorting & Misclassification
+Wrong variants, mixed-part trays, incorrect orientation and mislabelled items — detected and flagged before dispatch or the next operation.
+Person Identification
+Register and identify workers on-device. Automate fire-drill attendance, detect PPE non-compliance and enforce skill-matrix-based machine authorisation — only certified operators at certified stations.
+Platform Integration
+Feeds In-Process Quality, Inspection and Continual Improvement modules with full defect traceability. Automotive, Electronics, Pharma, Chemicals and Food & Beverage.
+Better Together
+Products that work alongside this one.
+Zometric's products share a single data backbone — adopting more of them compounds the signal-to-noise advantage.
+Product 05
+Inspection
+Statistically valid lot acceptance — replacing paper and Excel inspection.
+Product 02
+In-Process Quality & SPC
+Catch process deviations before they become defects.
+Product 09
+Zometric Edge
+Connect any machine, PLC, sensor or database to the platform.
+Product 06
+Continuous Improvement
+From idea to financial impact — structured CI pipeline.
+See Vision AI Edge running on your line.
+A 30-minute discovery call. A 2–3 week pilot on real factory data. Then scale at your pace.
+Talk to an engineer]]></content:encoded></item>
+    <item>
+      <title>Vision AI Edge — Anomaly Detection</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-anomaly-detection</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-anomaly-detection</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Unsupervised model flags deviations from baseline — no labelled defect samples needed. Ideal for low-defect-rate and high-mix processes.</description>
+      <source>Zometric 官网 · 产品页</source>
+    
+      <content:encoded><![CDATA[Part ofZometric QMSZometric MES
+Product 15 · QualityCan you catch every visual defect at line speed, without shipping video to the cloud?
+AI-powered visual inspection running entirely on edge devices — no streaming, no latency. Detect defects, anomalies, missing components and more at line speed. Models run on edge hardware and sync decisions to Zometric Core on-prem or on-cloud; only the verdict leaves the device, never the video.
+See it in action
+Watch the Vision AI Edge workflow
+Short walkthroughs of the actual product. Select any clip to play it.
+Packaging print-quality inspection
+Vision AI inspecting packaging print quality on the line.
+Gas-stove flame-colour monitoring
+Live flame-colour monitoring on a gas-stove production line.
+Missing-sealant detection
+Missing-sealant detection on an assembled part.
+PCB missing-component detection
+Identifying missing components on a populated PCB.
+What it does
+Vision AI Edge Models — what you actually get.
+Each capability is tied to a decision your team is already trying to make.
+Visual Defect Detection
+Surface cracks, voids, scratches and dimensional errors. Proven on PCB, stamped components, moulded parts and pharma packaging.
+Component Verification
+Missing, wrong or misaligned components on assemblies. Solder joints, fasteners, label placement and fill levels — caught before they move forward.
+Line-Speed Inference
+Real-time detection at full production speed with no throughput compromise. Designed for high-speed automated lines.
+100% On-Edge AI
+Runs entirely on edge hardware. No video or audio streams, low latency. Decisions synced to Zometric Core on-prem or on-cloud — only the verdict leaves the device.
+OCR & Code Reading
+Part numbers, lot codes, date codes and barcodes — read directly from the line. Automate traceability capture without scanners or manual entry.
+Anomaly Detection
+Unsupervised model flags deviations from baseline — no labelled defect samples needed. Ideal for low-defect-rate and high-mix processes.
+Pre-Trained & Custom Models
+Deploy from a growing model library or train on your own images. Demonstrated: PCB, flame colour, missing component, liquid level and label verification.
+Sorting & Misclassification
+Wrong variants, mixed-part trays, incorrect orientation and mislabelled items — detected and flagged before dispatch or the next operation.
+Person Identification
+Register and identify workers on-device. Automate fire-drill attendance, detect PPE non-compliance and enforce skill-matrix-based machine authorisation — only certified operators at certified stations.
+Platform Integration
+Feeds In-Process Quality, Inspection and Continual Improvement modules with full defect traceability. Automotive, Electronics, Pharma, Chemicals and Food & Beverage.
+Better Together
+Products that work alongside this one.
+Zometric's products share a single data backbone — adopting more of them compounds the signal-to-noise advantage.
+Product 05
+Inspection
+Statistically valid lot acceptance — replacing paper and Excel inspection.
+Product 02
+In-Process Quality & SPC
+Catch process deviations before they become defects.
+Product 09
+Zometric Edge
+Connect any machine, PLC, sensor or database to the platform.
+Product 06
+Continuous Improvement
+From idea to financial impact — structured CI pipeline.
+See Vision AI Edge running on your line.
+A 30-minute discovery call. A 2–3 week pilot on real factory data. Then scale at your pace.
+Talk to an engineer]]></content:encoded></item>
+    <item>
+      <title>Vision AI Edge — Pre-Trained &amp; Custom Models</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-pre-trained-and-custom-models</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-pre-trained-and-custom-models</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Deploy from a growing model library or train on your own images. Demonstrated: PCB, flame colour, missing component, liquid level and label verification.</description>
+      <source>Zometric 官网 · 产品页</source>
+    
+      <content:encoded><![CDATA[Part ofZometric QMSZometric MES
+Product 15 · QualityCan you catch every visual defect at line speed, without shipping video to the cloud?
+AI-powered visual inspection running entirely on edge devices — no streaming, no latency. Detect defects, anomalies, missing components and more at line speed. Models run on edge hardware and sync decisions to Zometric Core on-prem or on-cloud; only the verdict leaves the device, never the video.
+See it in action
+Watch the Vision AI Edge workflow
+Short walkthroughs of the actual product. Select any clip to play it.
+Packaging print-quality inspection
+Vision AI inspecting packaging print quality on the line.
+Gas-stove flame-colour monitoring
+Live flame-colour monitoring on a gas-stove production line.
+Missing-sealant detection
+Missing-sealant detection on an assembled part.
+PCB missing-component detection
+Identifying missing components on a populated PCB.
+What it does
+Vision AI Edge Models — what you actually get.
+Each capability is tied to a decision your team is already trying to make.
+Visual Defect Detection
+Surface cracks, voids, scratches and dimensional errors. Proven on PCB, stamped components, moulded parts and pharma packaging.
+Component Verification
+Missing, wrong or misaligned components on assemblies. Solder joints, fasteners, label placement and fill levels — caught before they move forward.
+Line-Speed Inference
+Real-time detection at full production speed with no throughput compromise. Designed for high-speed automated lines.
+100% On-Edge AI
+Runs entirely on edge hardware. No video or audio streams, low latency. Decisions synced to Zometric Core on-prem or on-cloud — only the verdict leaves the device.
+OCR & Code Reading
+Part numbers, lot codes, date codes and barcodes — read directly from the line. Automate traceability capture without scanners or manual entry.
+Anomaly Detection
+Unsupervised model flags deviations from baseline — no labelled defect samples needed. Ideal for low-defect-rate and high-mix processes.
+Pre-Trained & Custom Models
+Deploy from a growing model library or train on your own images. Demonstrated: PCB, flame colour, missing component, liquid level and label verification.
+Sorting & Misclassification
+Wrong variants, mixed-part trays, incorrect orientation and mislabelled items — detected and flagged before dispatch or the next operation.
+Person Identification
+Register and identify workers on-device. Automate fire-drill attendance, detect PPE non-compliance and enforce skill-matrix-based machine authorisation — only certified operators at certified stations.
+Platform Integration
+Feeds In-Process Quality, Inspection and Continual Improvement modules with full defect traceability. Automotive, Electronics, Pharma, Chemicals and Food & Beverage.
+Better Together
+Products that work alongside this one.
+Zometric's products share a single data backbone — adopting more of them compounds the signal-to-noise advantage.
+Product 05
+Inspection
+Statistically valid lot acceptance — replacing paper and Excel inspection.
+Product 02
+In-Process Quality & SPC
+Catch process deviations before they become defects.
+Product 09
+Zometric Edge
+Connect any machine, PLC, sensor or database to the platform.
+Product 06
+Continuous Improvement
+From idea to financial impact — structured CI pipeline.
+See Vision AI Edge running on your line.
+A 30-minute discovery call. A 2–3 week pilot on real factory data. Then scale at your pace.
+Talk to an engineer]]></content:encoded></item>
+    <item>
+      <title>Vision AI Edge — Sorting &amp; Misclassification</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-sorting-and-misclassification</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-sorting-and-misclassification</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Wrong variants, mixed-part trays, incorrect orientation and mislabelled items — detected and flagged before dispatch or the next operation.</description>
+      <source>Zometric 官网 · 产品页</source>
+    </item>
+    <item>
+      <title>Vision AI Edge — Person Identification</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-person-identification</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-person-identification</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Register and identify workers on-device. Automate fire-drill attendance, detect PPE non-compliance and enforce skill-matrix-based machine authorisation — only certified operators at certified stations.</description>
+      <source>Zometric 官网 · 产品页</source>
+    </item>
+    <item>
+      <title>Vision AI Edge — Platform Integration</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#capability-platform-integration</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#capability-platform-integration</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Feeds In-Process Quality, Inspection and Continual Improvement modules with full defect traceability. Automotive, Electronics, Pharma, Chemicals and Food &amp; Beverage.</description>
+      <source>Zometric 官网 · 产品页</source>
+    </item>
+    <item>
+      <title>Vision AI Edge 产线演示 — Packaging print-quality inspection</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#demo-packaging-print-quality-inspection</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#demo-packaging-print-quality-inspection</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Vision AI inspecting packaging print quality on the line.</description>
+      <source>Zometric 官网 · 产品页</source>
+    </item>
+    <item>
+      <title>Vision AI Edge 产线演示 — Gas-stove flame-colour monitoring</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#demo-gas-stove-flame-colour-monitoring</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#demo-gas-stove-flame-colour-monitoring</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Live flame-colour monitoring on a gas-stove production line.</description>
+      <source>Zometric 官网 · 产品页</source>
+    </item>
+    <item>
+      <title>Vision AI Edge 产线演示 — Missing-sealant detection</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#demo-missing-sealant-detection</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#demo-missing-sealant-detection</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Missing-sealant detection on an assembled part.</description>
+      <source>Zometric 官网 · 产品页</source>
+    </item>
+    <item>
+      <title>Vision AI Edge 产线演示 — PCB missing-component detection</title>
+      <link>https://www.zometric.com/en/products/vision-ai-edge-models#demo-pcb-missing-component-detection</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/vision-ai-edge-models#demo-pcb-missing-component-detection</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Identifying missing components on a populated PCB.</description>
+      <source>Zometric 官网 · 产品页</source>
+    </item>
+    <item>
+      <title>Manufacturing Quality Control &amp; Inspection Software</title>
+      <link>https://www.zometric.com/en/products/inspection</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/inspection</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Incoming and outgoing inspection software with ANSI Z1.4, Z1.9 and c=0 sampling, switching from lot history, approver sign-off and lot traceability.</description>
+      <source>Zometric 官网 · 产品页</source>
+    </item>
+    <item>
+      <title>SPC Software for Real-Time Statistical Process Control</title>
+      <link>https://www.zometric.com/en/products/in-process-quality-spc</link>
+      <guid isPermaLink="true">https://www.zometric.com/en/products/in-process-quality-spc</guid>
+      <pubDate>Sun, 06 Dec 2026 15:57:37 GMT</pubDate>
+      <description>Browser-based SPC software for every line, plant and shift. Nelson-rule alerts catch process drift before it becomes a defect, with Cp, Cpk and Ppk built in.</description>
+      <source>Zometric 官网 · 产品页</source>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,674 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>adlink - web2rss</title>
+    <link>https://www.adlinktech.com/</link>
+    <description>3D视觉/边缘部署:嵌入式视觉/边缘计算与机器视觉行业信息</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 17:55:18 GMT</lastBuildDate>
+    <item>
+      <title>ADLINK Showcases Next-Generation Railway Edge AI, Onboard PIDS, and Smart Station Displays at InnoTrans 2026</title>
+      <link>https://www.adlinktech.com/en/news/adlink-innotrans-2026</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/adlink-innotrans-2026</guid>
+      <pubDate>Fri, 04 Sep 2026 00:00:00 +0800</pubDate>
+      <description>TAIPEI, TAIWAN – September 4, 2026 – ADLINK Technology Inc., a global leader in edge computing, announced its participation at InnoTrans 2026, the world’s leading trade fair for transport technology, taking place September 22–...</description>
+      <content:encoded><![CDATA[TAIPEI, TAIWAN – September 4, 2026 – ADLINK Technology Inc. , a global leader in edge computing, announced its participation at InnoTrans 2026 , the world’s leading trade fair for transport technology, taking place September 22–25 at Messe Berlin. Exhibiting in Hall 4.1, Booth 672 , ADLINK will highlight its latest railway solutions and intelligent systems designed to drive digital transformation across rail infrastructure under the theme: "Bridging AI to Smart Rail: Empowering Intelligent Railway Operations."
+
+
+
+At this year's show, ADLINK’s showcase is structured around three core pillars, each engineered to address critical operational challenges faced by rail operators, train builders, and system integrators:
+
+
+
+
+
+
+
+Railway AI & Edge Inference Computing
+
+To accelerate autonomous operations, obstacle detection, and predictive maintenance, ADLINK will display its high-performance all new AVA-7200 rugged AI inference platform. Featuring the latest Intel ® Core™ Ultra Series 3 processors and NVIDIA RTX PRO Blackwell Embedded GPUs , these solutions deliver real-time vision processing in harsh railway environments while adhering to EN 50155 standards.
+
+In addition, ADLINK will highlight its complete CompactPCI Serial system offerings. By pairing high-performance CPU, GPU, and versatile I/O modules with fully integrated rugged chassis and backplanes, ADLINK provides rail operators with a scalable and highly reliable computing architecture for wayside signaling, Train Control and Management Systems (TCMS), and onboard Automatic Train Operation (ATO) platforms.
+
+
+
+
+Connected Onboard Passenger Information Systems ( PIDS )
+
+Bridging the gap between moving vehicles and central management, ADLINK presents a unified onboard PIDS architecture with its panel powered by AUO Display Plus. Integrated with onboard content servers and 5G Train-to-Ground gateways, the solution demonstrates low-latency telemetry, automated passenger updates, and seamless failover connectivity.
+
+
+
+
+Smart Station & Platform Display Solutions
+
+Modern transit hubs demand high-visibility, energy-efficient signage. ADLINK will highlight its 49.5-inch stretched overhead sign display , specifically designed for high-density platform timetables and trackside advisories. Additionally, ADLINK will feature its outdoor 13.3-inch and 40-inch ePaper solutions in both high-contrast Black/White and color versions, powered by ADLINK’s self-designed boards and rugged housings for outdoor use. These solutions are also solar-compatible, with ultra-low power consumption, helping solve power supply challenges.
+
+"As the global rail industry transitions toward higher automation and enhanced passenger expectations, computing at the edge becomes the ultimate enabler," said Ryan Chiu, VP of ADLINK DMS+ & Rugged Computing BU . "At InnoTrans 2026, we are demonstrating how our EN 50155-compliant NVIDIA-powered computing platforms, resilient 5G gateways, and highly reliable onboard/platform displays work together to form a dependable digital backbone for smart railway networks worldwide."
+
+
+
+
+
+
+Event Details & VIP Booking
+
+
+
+
+
+Event: InnoTrans 2026
+
+
+Dates: September 22 – 25, 2026
+
+
+Location: Messe Berlin GmbH, Germany
+
+
+ADLINK Booth: Hall 4.1, Booth #672
+
+
+
+
+
+
+ADLINK’s team of railway hardware engineers and product specialists will be available on-site for technical consultations and private briefings in the dedicated space within the booth. To schedule meetings or request technical demonstrations, visit https://www.adlinktech.com/en/innotrans-2026 .]]></content:encoded>
+      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Powers Formula Student Team Delft's Next‑Generation Autonomous Race Car, DUT26</title>
+      <link>https://www.adlinktech.com/en/news/formula-student-team-delft-autonomous-race-car-sbc35-arl</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/formula-student-team-delft-autonomous-race-car-sbc35-arl</guid>
+      <pubDate>Wed, 24 Jun 2026 00:00:00 +0800</pubDate>
+      <description>ADLINK today announced its sponsorship and technical support for Formula Student Team Delft, one of the world’s leading student engineering teams. The collaboration supports the development of the team’s next autonomous electric race...</description>
+      <content:encoded><![CDATA[ADLINK today announced its sponsorship and technical support for Formula Student Team Delft, one of the world’s leading student engineering teams. The collaboration supports the development of the team’s next autonomous electric race car, DUT26, with ADLINK’s new SBC35‑ARL single board computer selected as the vehicle’s Autonomous Processing Unit (APU).
+
+
+
+
+
+This year’s showcase integrates cutting-edge technologies from ADLINK’s global AI platform collaborators, including Intel, NVIDIA, MediaTek, NXP, AMD and Qualcomm Technology, Inc., highlighting ADLINK’s expertise in cross-architecture and cross-domain system integration. Furthermore, ADLINK will feature deep collaborations with AUO Display Plus for advanced display technologies and Noble Machines for the development and field deployment of humanoid robotics, presenting a comprehensive edge AI ecosystem spanning computing platforms, smart displays, and robotic applications.
+
+
+
+
+Industrial‑grade computing for real‑time autonomy
+
+
+
+The APU is responsible for running the full autonomous pipeline — from sensor ingestion to real‑time vehicle control. In DUT26, the SBC35‑ARL will enable low‑latency processing at the edge, supporting reliable autonomous operation in a demanding motorsport environment.
+
+
+
+
+
+Receives data from sensors including lidar, cameras, IMU and GPS, and from vehicle networks
+
+
+Runs advanced autonomy frameworks such as YOLO v11 for perception, graphSLAM for state estimation, and MPC for control
+
+
+Outputs steering and torque setpoints that are transmitted via CAN to embedded control units for actuation
+
+
+Designed to operate in real time with minimal latency — a critical requirement for autonomous racing]]></content:encoded>
+      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Unleashes Physical AI at COMPUTEX 2026</title>
+      <link>https://www.adlinktech.com/en/news/adlink-computex-2026</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/adlink-computex-2026</guid>
+      <pubDate>Tue, 26 May 2026 00:00:00 +0800</pubDate>
+      
+      <content:encoded><![CDATA[Taoyuan, Taiwan – May 26, 2026 — ADLINK Technology Inc. , (TAIEX: 6166), a global leader in edge AI computing solutions, today announced its participation in COMPUTEX 2026. Under the theme “Leading Edge AI Computing,” ADLINK will showcase seven major edge AI application zones in collaboration with its global ecosystem. The exhibit will demonstrate how AI is evolving from theoretical model inference to real-world perception, decision-making, control, and autonomous action—accelerating the deployment of Physical AI and Edge AI Agents across manufacturing, healthcare, retail, humanoid robotics, and unmanned vehicles.
+
+
+
+
+
+This year’s showcase integrates cutting-edge technologies from ADLINK’s global AI platform collaborators, including Intel, NVIDIA, MediaTek, NXP, AMD and Qualcomm Technology, Inc., highlighting ADLINK’s expertise in cross-architecture and cross-domain system integration. Furthermore, ADLINK will feature deep collaborations with AUO Display Plus for advanced display technologies and Noble Machines for the development and field deployment of humanoid robotics, presenting a comprehensive edge AI ecosystem spanning computing platforms, smart displays, and robotic applications.
+
+
+
+
+ADLINK’s booth will feature seven specialized exhibition areas:
+
+
+
+
+
+Empowering Robotic Intelligence: Featuring the general-purpose robot "Moby" from Noble Machines. Moby is powered by ADLINK’s DLAP-711 edge AI platform—equipped with NVIDIA Jetson Thor—to support multi-sensor fusion, real-time AI reasoning inference, and whole-body control.
+
+
+3D Imaging & MedTech AI: Combining ADLINK’s Medical MLB platform , MXM modules , and AUO Display Plus’s advanced display technology to create Naked-eye 3D and AI medical solutions for smart healthcare, precision diagnosis, and next-generation medical imaging.
+
+
+Smart Display Interaction for Retail: Showcasing real-time translation, content analysis, and immersive retail and public space experiences via AUO Display Plus’s dual-sided transparent MicroLED displays – integrated with ADLINK’s MXA-312M dual 4K display system, powered by MediaTek Genio 720/520.
+
+
+SoftMotion Control & AI Simulation: Highlighting the APC Series SoftMotion control platform and AI motion control simulations, designed to help automation equipment manufacturers accelerate development, verify motion control, and implement AI-assisted workflows.
+
+
+Low-Power Agentic Edge Platform: Featuring ADLINK Express-PTL COM modules based on the Intel ® Core™ Ultra Series 3 platform, this demo showcases efficient local AI agents at the edge through a compact robotic arm control scenario, highlighting local AI inference and agentic task execution.
+
+
+Agentic Smart Manufacturing: Presenting the Gartner Innovation Award-winning AI Agent Factory. Centered around the newly released ADLINK AXE series Edge AI Servers and integrated with high-performance GPUs, this zone demonstrates the role of AI Agents in data analysis, decision support, and operational optimization.
+
+
+Autonomous UxV Intelligence: Leveraging ADLINK’s rugged platforms to provide edge AI computing and autonomous decision-making capabilities for unmanned systems, supporting real-time perception and mobility across diverse environments.
+
+
+
+
+
+
+"As AI applications accelerate across various sectors, industries require industrial-grade edge AI platforms that are flexible, reliable, and capable of long-term deployment," said Stephen Huang, President & COO at ADLINK "For over thirty years, ADLINK has been rooted in edge computing and industrial innovation. By combining the latest technologies from our global collaborators with our commitment to stable supply and long-term support, we help customers confidently bridge the gap from AI concept to large-scale deployment. COMPUTEX 2026 is a concentrated showcase of ADLINK's achievements in bringing Physical AI to life."
+
+
+
+
+ADLINK’s exhibition underscores its strategy of "Co-creation Industrial Value with AI Ecosystem Partners," demonstrating a unique ability to integrate edge computing platforms with AI software frameworks for real-world industrial impact.
+
+
+
+
+
+Exhibition Information:
+
+
+
+COMPUTEX 2026
+
+
+
+
+
+Date: June 2 – June 5, 2026
+
+
+Location: Taipei Nangang Exhibition Center, Hall 2, 1F
+
+
+ADLINK Booth: P0425a (Industrial IoT & Embedded Systems Zone)
+
+
+
+
+
+Learn more about ADLINK’s COMPUTEX: https://www.adlinktech.com/en/computex-2026]]></content:encoded>
+      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Unveils Next-Generation Edge AI Platforms Powered by NVIDIA Jetson Thor and NVIDIA IGX Thor to Accelerate Physical AI</title>
+      <link>https://www.adlinktech.com/en/news/adlink-edge-ai-platforms-nvidia-thor</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/adlink-edge-ai-platforms-nvidia-thor</guid>
+      <pubDate>Tue, 17 Mar 2026 00:00:00 +0800</pubDate>
+      <description>ADLINK unveils DLAP-IGX and DLAP-700 Series powered by NVIDIA IGX Thor and Jetson Thor to accelerate Physical AI, robotics, and medical imaging.</description>
+      <content:encoded><![CDATA[Taoyuan, Taiwan – March 17, 2026 – ADLINK Technology Inc. , a global leader in edge AI computing announced its next-generation Edge AI platforms, DLAP-IGX Series , powered by NVIDIA IGX T7000 . ADLINK sees strong potential for the NVIDIA IGX Thor platform to drive the next generation of safe, high-performance AI at the edge—particularly in industrial robotics and the humanoid market. Compared with NVIDIA IGX Orin, NVIDIA IGX Thor offers up to 8&times; higher AI compute on iGPUs, 2.5&times; higher AI compute on dGPUs, and 2&times; better connectivity with 4&times; greater efficiency, enabling the seamless operation of large language models (LLMs) and vision language models (VLMs) at the edge.
+
+
+
+
+
+Headlined by the industrial-grade DLAP-IGX Series and the compact DLAP-700 Series , ADLINK provides comprehensive solutions powered by NVIDIA IGX Thor and NVIDIA Jetson Thor. These platforms deliver the massive compute and functional safety required for the most demanding "Physical AI" applications, including medical imaging, humanoid robotics, and autonomous systems.
+
+
+
+
+
+DLAP-IGX Series : Enterprise-Grade AI with Functional Safety
+
+
+
+The ADLINK DLAP-IGX is a high-performance industrial Edge AI platform designed for environments where real-time reasoning and rigorous safety standards are non-negotiable. It features a unique architecture that combines an integrated NVIDIA Blackwell GPU with an optional discrete GPU for unmatched processing power.
+
+
+
+
+
+
+
+Extreme AI Performance: Embedded with NVIDIA IGX T7000 up to 4,293 TFLOPS (FP4-Sparse) with NVIDIA RTX PRO 5000 Blackwell for multi-model generative AI workloads.
+
+
+High-Bandwidth Networking: Integrated NVIDIA ConnectX-7 SmartNIC supporting dual 200GbE QSFP28 ports for high-fidelity sensor data ingestion.
+
+
+Functional Safety & Reliability: Includes a dedicated Functional Safety Island on the SoC, a Safety MCU on the carrier board, and a Board Management Controller (BMC) for enterprise-grade remote monitoring.
+
+
+Expansion & I/O: Equipped with PCIe Gen5 (x8, x16) slots and high-speed USB 3.2 connectivity to support complex peripheral ecosystems.
+
+
+
+
+
+
+DLAP-701: Jetson Thor Edge AI Platform
+
+
+
+A general-purpose platform designed for concept-proven and high-bandwidth memory usage applications, such as medical image analysis. The DLAP-701 Series brings NVIDIA Blackwell -level performance to a compact form factor.
+
+
+
+
+
+
+
+Next-Gen Performance: Powered by NVIDIA Jetson T5000 or NVIDIA Jetson T4000, offering up to 2,070 FP4 TFLOPS of AI performance.
+
+
+Advanced Processing: Features a 14-core ARM Neoverse-V3AE CPU and up to 128GB LPDDR5X memory to handle multi-model generative AI workloads.
+
+
+Industrial Connectivity: Includes 2x GbE LAN and 1x QSFP (supporting 4x 25GbE) for seamless edge integration.
+
+
+Rugged Design: Compact footprint (211 mm x 194 mm x 94 mm) capable of operating in temperatures ranging from -10&deg;C to 35&deg;C.
+
+
+
+
+
+
+DLAP-711: Compact Power for Humanoid Robotics
+
+
+
+Designed specifically for Humanoid Robots, Vision Sensing Systems (VSS), and Autonomous Mobile Robots (AMRs), the DLAP-711 Series brings high-level performance to a compact form factor.
+
+
+
+
+
+
+
+Next-Gen Performance: Powered by NVIDIA Jetson T5000 or NVIDIA Jetson T4000, offering up to 2,070 FP4 TFLOPS of AI performance.
+
+
+Advanced Processing: Features a 14-core ARM Neoverse-V3AE CPU and up to 128GB LPDDR5X memory to handle multi-model generative AI workloads.
+
+
+Industrial Connectivity: Includes 4x GbE LAN, 2x 100M LAN, and 1x QSFP (supporting 4x 25GbE) for seamless edge integration.
+
+
+Rugged Design: Compact footprint (224 mm x 124 mm x 85 mm) capable of operating in temperatures ranging from -20&deg;C to 65&deg;C.
+
+
+
+
+
+
+Accelerating the Transition to Physical AI
+
+
+
+ADLINK provides the hardware foundation for the next wave of industrial automation. These platforms support the full NVIDIA AI Enterprise software suite, including NVIDIA Isaac and NVIDIA Holoscan , ensuring developers have a unified, long-lifecycle environment for deploying mission-critical AI.
+
+
+
+
+
+"By positioning Edge AI platforms powered by NVIDIA IGX Thor and NVIDIA Jetson Thor at the forefront of our lineup, we are addressing the urgent need for safe, high-performance computing in industrial and medical sectors," said Ethan Chen, the General Manager of the Embedded Computing Platform Business Unit at ADLINK. "The combination of NVIDIA Blackwell architecture and ADLINK's rugged engineering enables our customers to deploy Physical AI in environments where it was previously difficult."
+
+
+
+
+
+We look forward to deepening our collaboration with NVIDIA to bring advanced edge AI innovations to life and empower the next wave of intelligent systems in robotics and the humanoid market.
+
+
+
+
+
+For more information, please visit ADLINK product pages:
+
+
+
+https://www.adlinktech.com/products/deep_learning_accelerator_platform_and_server/inference_platform/dlap-701
+
+
+
+https://www.adlinktech.com/products/deep_learning_accelerator_platform_and_server/inference_platform/dlap-igx]]></content:encoded>
+      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Edge AI Platform Supports Noble Machines’ General-Purpose Robots for Heavy Industry</title>
+      <link>https://www.adlinktech.com/en/news/adlink-partners-with-Noble-Machines</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/adlink-partners-with-Noble-Machines</guid>
+      <pubDate>Tue, 10 Mar 2026 00:00:00 +0800</pubDate>
+      
+      <content:encoded><![CDATA[Taoyuan, Taiwan. – Mar 10, 2026 – ADLINK Technology Inc. , a global leader in edge AI computing, today announced the signing of a "Strategic Alliance and Joint Development Agreement" with Noble Machines. Noble Machines, a robotics startup building fully integrated AI autonomy for whole-body control of bi-pedal and bi-manual general-purpose robots. By combining ADLINK’s high-performance Edge AI computing platforms with Noble Machines’ Autonomy Stack and AI-Driven Whole-Body Control, the partnership aims to accelerate the deployment and scalability of general-purpose robots capable of operating heavy payloads in the harshest environments. This alliance marks a pivotal step in ADLINK’s physical AI and robotics strategy, extending its edge computing platforms into next-generation general-purpose robotic systems targeting core industries with high economic value—such as manufacturing, mining, construction, energy, petrochemicals, and public utilities—that have long faced labor shortages and safety challenges due to physically-demanding tasks or hazardous environments.
+
+
+
+
+A Rugged Computing Core Purpose-Built for General-Purpose Robot
+
+
+
+To meet the demanding computational requirements of Noble Machines’ general-purpose robots in complex scenarios, ADLINK provides the Edge AI platform, DLAP series , powered by NVIDIA Jetson Thor platform for real-time reasoning AI and sensor processing. Designed specifically for general-purpose robots, this platform enables Noble Machines to focus on optimizing the integration of AI models and control systems across perception, reasoning, action, and execution. Key technical features include:
+
+
+
+
+
+
+Extreme Environment Adaptability: Supports a wide operating temperature range and is certified to IEC 60068 standards for shock and vibration resistance, ensuring reliable operation in the dust-filled, high-vibration environments of mining and construction sites.
+
+
+High-Bandwidth Sensing and Communication: Integrates up to 8 GMSL camera interfaces (with PoC), 4 Gigabit Ethernet ports, and expansion slots for 5G and Wi-Fi modules, delivering ultra-high-speed, low-latency transmission of environmental perception data.
+
+
+Industrial-Grade Power Management: Tailored for mobile robotics, the system supports wide voltage input, significantly enhancing battery energy efficiency and system stability.
+
+
+
+
+
+
+"Noble Machines’ leadership in the field of fully integrated AI-Driven Whole-Body Control and autonomy is undeniable," said Ethan Chen, General Manager of ADLINK’s Edge Computing Platforms Business Unit. "Through this joint development agreement, ADLINK is rapidly introducing high-performance computing hardware into the emerging general-purpose robot market. Moving from our current DLAP platform support to a jointly developed dedicated platform featuring the NVIDIA Jetson Thor platform, we are committed to providing a long-term, scalable computing architecture for the most challenging applications, accelerating Noble Machines’ entry into high-value heavy industry markets."
+
+
+
+
+"Our alliance with ADLINK is not just a technical cooperation; it is a shared commitment to our industrial vision," stated Wei Ding, CEO of Noble Machines. "ADLINK’s leadership in edge computing and their industrial-grade design capabilities perfectly complement Noble Machines’ fully integrated AI-Driven Whole-Body Control and autonomy. This partnership enables us to deliver truly rugged, durable, and highly intelligent robotic solutions to our heavy industry clients, making the automation of dangerous tasks a reality."
+
+
+
+
+Driving Heavy Industry's Smart Transformation through Strategic Alliance and Technology Collaboration
+
+
+
+This alliance addresses critical challenges regarding hardware durability and supply chain integration in extreme environments. By seamlessly combining Noble Machines’ cutting-edge with ADLINK’s Edge AI platforms, the partnership injects powerful momentum into the automation of heavy industry. The companies will jointly target the construction, mining, and energy sectors, accelerating the vision of unmanned and intelligent operations in high-difficulty scenarios.
+
+
+
+
+Meet Noble Machines’ Robot, which was built with ADLINK’s Edge AI platform powered by NVIDIA Jetson Thor at Booth Number: 141, GTC 2026
+
+
+
+
+About Noble Machines
+
+Noble Machines is the leader in general-purpose robots for high-payload tasks in demanding industrial environments. Noble’s AI-Driven Whole-Body Control and AI Autonomy integrated stack accelerates learning of new tasks while providing the stability and intelligence required for heavy material handling in dynamic environments. Tasks completed by Noble Machines enable customers to redefine the future of work making work safer, more efficient, and more productive for people in manufacturing, construction, logistics, energy, and oil and gas. Noble Machines was founded in 2024 and has raised seed funding backed by Up Ventures, South Park Commons, and Centre Street Partners.
+
+
+
+
+
+Learn more at http://noblemachines.ai .]]></content:encoded>
+      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK launches MXM Modules Powered by NVIDIA Blackwell— Empowering Edge AI with High-Performance GPU Solutions</title>
+      <link>https://www.adlinktech.com/en/news/mxm-modules-blackwell</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/mxm-modules-blackwell</guid>
+      <pubDate>Mon, 09 Mar 2026 00:00:00 +0800</pubDate>
+      <description>ADLINK launches MXM Modules Powered by NVIDIA Blackwell— Empowering Edge AI with High-Performance GPU Solutions</description>
+      <content:encoded><![CDATA[Taipei, Taiwan – March 9, 2026 - ADLINK Technology Inc. , a global leader in edge computing, has launched the ADLINK MXM family of embedded graphics and AI accelerator modules based on NVIDIA Blackwell architecture. Offered in industry-standard MXM 3.1 Type A/B form factors, the new modules deliver scalable performance and energy efficiency for next-generation AI, robotics, and edge computing applications. They are designed to power intelligent systems that operate locally across a broad range of use cases, including robots and industrial machines, smart cameras and inspection systems, autonomous vehicles, retail infrastructure, and medical imaging and healthcare devices.
+
+
+
+
+
+To address the wide range of deployment environments seen across various AI application demands, ADLINK’s MXM Modules powered by NVIDIA RTX PRO TM Blackwell Generation Embedded GPUs deliver exceptional flexibility in power and performance configuration. With support for power budgets ranging from 35W to 150W, the platform enables system designers to precisely tailor performance profiles based on application priorities, whether maximizing compute capability or operating within strict thermal and energy constraints.
+
+
+
+
+
+ADLINK’s EGX-MXM-BW2000 , for example, sets a new benchmark for compact edge AI performance by delivering up to 100W of performance in a MXM 3.1 Type A form factor (82x70mm), maximizing compute density for space-constrained embedded systems. At the high end, the EGX-MXM-BW5000 is the flagship model of the series. Featuring up to 24GB of high-speed GDDR7 memory, it delivers exceptional AI inference and graphics performance for the most demanding embedded AI workloads. Optimized for large language models (LLMs), generative AI, multi-stream AI inference, and other compute-intensive edge AI applications.
+
+
+
+
+“Having worked closely with customers for many years across diverse embedded applications—from medical imaging to industrial automation—we have witnessed a major shift in how AI is deployed at the edge,” says Edgar Chen, Managing Director of the Edge Visualization Business Unit at ADLINK. “As AI adoption accelerates, our customers demand higher GPU performance, larger memory capacity, and uncompromising reliability. With our MXM modules based on NVIDIA Blackwell architecture, we deliver a powerful combination of performance, efficiency, and flexibility, empowering system designers to confidently build next-generation edge AI solutions tailored to their environments.”
+
+
+
+
+
+Built on NVIDIA Blackwell, the new MXM modules deliver breakthrough AI inference performance with FP4 precision, achieving up to 2x throughput while reducing memory bandwidth demands. The latest NVIDIA CUDA Cores, 4th-gen RT Cores, and 5th-gen Tensor Cores provide powerful GPU acceleration for AI inference, computer vision, and real-time data analytics, with peak FP32 performance ranging from 9.2 to 49.8 TFLOPS. All models include next-generation GDDR7 memory, providing high bandwidth and low latency for consistent, high-efficiency processing of complex, data-intensive workloads at the edge.
+
+
+
+
+
+Depending on the configuration, the GDDR7 memory subsystem supports up to 24GB, memory interfaces up to 256-bit, and bandwidth reaching up to 896GB/s, significantly boosting throughput by while minimizing latency for demanding applications such as deep learning, high-resolution imaging, and advanced simulation.
+
+
+
+
+
+All modules support up to four DisplayPort 1.4a outputs, enabling multi-display visualization for industrial, transportation, and autonomous systems. With 5-year availability and wide operating temperature ranges (Standard: 0˚C to 55˚C, Extended: -40˚C to 85˚C), the platform ensures long-term reliability, lifecycle stability, and dependable operation across both commercial and harsh industrial environments.
+
+
+
+
+
+Product availability includes:
+
+
+
+
+
+EGX-MXM-BW500 - NVIDIA RTX PRO 500 Blackwell Generation Embedded GPU, MXM 3.1 Type A, 82 x 70mm
+
+
+EGX-MXM-BW2000 - NVIDIA RTX PRO 2000 Blackwell Generation Embedded GPU, MXM 3.1 Type A, 82 x 70mm
+
+
+EGX-MXM-BW4000 - NVIDIA RTX PRO 4000 Blackwell Generation Embedded GPU, MXM 3.1 Type B, 82 x 105mm
+
+
+EGX-MXM-BW5000 - NVIDIA RTX PRO 5000 Blackwell Generation Embedded GPU, MXM 3.1 Type B, 82 x 105mm]]></content:encoded>
+      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Showcases Full-Spectrum Edge AI at Embedded World 2026</title>
+      <link>https://www.adlinktech.com/en/news/adlink-at-embedded-world-2026</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/adlink-at-embedded-world-2026</guid>
+      <pubDate>Thu, 05 Mar 2026 00:00:00 +0800</pubDate>
+      <description>N&amp;uuml;rnberg, Germany – 5th March 2026 – ADLINK Technology Inc., a global leader in edge AI computing, will showcase its latest market-leading edge AI portfolio at Embedded World 2026 under the theme “Leading Edge A...</description>
+      <content:encoded><![CDATA[N&uuml;rnberg, Germany – 5th March 2026 – ADLINK Technology Inc. , a global leader in edge AI computing, will showcase its latest market-leading edge AI portfolio at Embedded World 2026 under the theme “Leading Edge AI Computing.” The showcase highlights a unified edge AI architecture spanning a full range of form factors—from COM modules and industrial motherboards to embedded systems, workstation-class GPU servers, and modular MXM and PEG GPU acceleration—designed to support scalable AI deployment in real-world environments.
+
+
+
+
+As industrial AI transitions from experimentation to large-scale implementation, customers demand computing platforms that strike a balance between performance, efficiency, and long-term deployment stability. At this year’s event, ADLINK demonstrates how its portfolio supports AI from compact embedded systems to high-density server environments.
+
+
+
+Intel-Based Edge AI Architecture — From Modules to High-Performance Systems 
+
+
+A key highlight is ADLINK’s expanding portfolio built on Intel® Core™ Ultra Series 3, delivering integrated NPU acceleration for embedded and edge AI systems. Express-PTL and COM-HPC-mPTL modules provide a compact foundation with DDR5 memory support, showcasing the performance potential of ADLINK’s embedded platforms.
+
+
+
+
+Beyond hardware, ADLINK also simplifies deployment and lifecycle management. Together with AMI and Linaro, the partners are showcasing a unified embedded firmware solution for COM-based Arm systems at Embedded World 2026 that brings a true BIOS experience. This enables developers to run standard Windows or Linux distributions with full OS security updates while reducing the need for custom OS stacks.
+
+
+
+
+SBC35-PTL 3.5” boards and VNX-PTL processor blades extend high-performance computing for rugged industrial applications, while the portfolio also includes complete systems, from the ultra-compact MXE-330 edge AI computer to the Twin Lake-based SP2-TWL and STC2-TWL panel PCs, delivering real-time inference, industrial visualization, and AI-enabled automation.
+
+
+
+
+For higher-performance workloads, platforms based on Intel® Xeon® 600 Processors for Workstations—including the ISB-W890 server board and AXE GPU server series—deliver multi-GPU scalability and high-bandwidth processing for demanding edge AI inference.
+
+
+
+Robotics and Autonomous AI Platforms Powered by NVIDIA Jetson Thor 
+
+
+ADLINK also presents platforms powered by NVIDIA Jetson Thor for robotics and autonomous systems. The DLAP-700 Series , built on NVIDIA Jetson Thor, supports real-time perception and adaptive AI processing for humanoid and collaborative industrial robotics.
+
+
+
+Intelligent Aerial Systems Collaboration 
+
+
+Expanding into intelligent aerial systems, ADLINK will co-exhibit a UAV solution in collaboration with Xdynamics. The lightweight all-in-one flight control platform integrates edge computing, flight control, and RF capabilities within a compact unit, demonstrating how ADLINK’s scalable AI architecture extends from ground robotics to aerial applications.
+
+
+
+Preparing for the Next Wave of GPU Acceleration 
+
+
+Looking ahead, ADLINK will preview its upcoming MXM graphics cards powered by NVIDIA Blackwell architecture within its broader platform roadmap, addressing increasing AI compute density requirements and enabling scalable GPU acceleration as next-generation technologies become commercially available.
+
+
+
+
+By integrating embedded modules, edge systems, and GPU servers within a unified framework, ADLINK supports seamless scalability from compact embedded platforms to high-density server environments. The portfolio is designed to enable progressive AI deployment across industrial and mission-critical applications while maintaining operational stability and long-term scalability.
+
+
+
+
+ADLINK will exhibit its edge AI portfolio at Hall 3, Booth 3-147 during Embedded World.]]></content:encoded>
+      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Unveils Next-Generation Server Board and 2U/4U Edge AI Servers Powered by Intel® Xeon® 600 Processors for Workstations</title>
+      <link>https://www.adlinktech.com/en/news/intel-xeon-w-edge-ai-servers</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/intel-xeon-w-edge-ai-servers</guid>
+      <pubDate>Tue, 03 Feb 2026 00:00:00 +0800</pubDate>
+      <description>ADLINK expands its Edge AI portfolio with Intel® Xeon® W server boards and 2U/4U servers for real-time vision and GenAI.</description>
+      <content:encoded><![CDATA[Taoyuan, Taiwan – February 3, 2026 – ADLINK Technology Inc. , a global leader in edge AI computing, announced the expansion of its product portfolio with four high-performance, server-class edge AI systems—the ISB-W890 server board, and the AXE-7440GW , AXE-7420GWA , and AXE-7220GW GPU servers. This new lineup is purpose-built on the Intel ® Xeon ® 600 processors , complementing ADLINK’s existing Edge AI platforms by addressing more compute-intensive workloads, enabling high-end, real-time vision processing, advanced analytics, and large-scale generative AI at the edge.
+
+
+
+As industries move beyond AI pilots, the demand for server-class performance at the edge is growing rapidly, particularly for real-time visual intelligence and on-site generative AI inference. ADLINK’s Edge AI servers support high-end vision processing and analytics—including VLA workloads—making them ideal for demanding environments like medical imaging, robotics, and smart factory AOI, where latency, accuracy, and reliability are critical.
+
+
+
+“As AI workloads at the edge grow in complexity—from high-end, real-time vision processing to large-scale generative and multimodal AI,” said Eric Kao, General Manager of ADLINK’s Net&Com and Automotive Business Unit. “This expanded lineup empowers customers to precisely match compute power and form factor to their specific operational needs, ensuring seamless scalability at every milestone of their AI evolution.”
+
+
+
+ISB-W890 : The Foundation for High-Performance Workstations
+
+The ISB-W890 is a CEB form factor server board designed for system integrators who require maximum I/O flexibility and long-term support.
+
+
+
+
+
+High Expansion: Features 7x PCIe slots (including 3x PCIe x16 Gen5), enabling multi-GPU scalability for complex inference tasks.
+
+
+Versatile Storage: Offers multiple M.2 NVMe and SATA III options to facilitate high-speed data handling.
+
+
+
+
+
+
+AXE-7440GW, AXE-7420GWA, AXE-7220GW: 4U/2U Edge AI GPU Servers
+
+
+
+The new AXE series offers targeted solutions for diverse deployment scenarios.
+
+
+
+
+
+
+
+AXE-7440GW : High-Complexity GenAI & Multimodal AI
+
+
+
+
+
+As a high-end generative AI powerhouse, the AXE-7440GW is a 4U server engineered to handle the most demanding intelligence tasks. By supporting up to four FHFLDW GPU Gen5 x16 cards, it provides the massive horsepower required for deploying Large Language Models (LLMs) and multimodal AI directly at the edge, bridging the gap between intensive AI training and real-time compute-heavy inference.
+
+
+
+
+
+
+AXE-7420GWA : Advanced Automation & Consolidated Edge AI
+
+
+
+
+
+The AXE-7420GWA is an automation-ready server designed to bring server-class intelligence to industrial backends. Featuring a short-depth 4U chassis (550mm) and industrial ATX power support, it optimizes rack efficiency in factory environments. This platform is specifically tailored for consolidating complex automation workloads, allowing for seamless AI integration within existing industrial infrastructures.
+
+
+
+
+
+
+AXE-7220GW : Designed for edge locations where floor space is at a premium
+
+
+
+The AXE-7220GW is a Small Form Factor (SFF) GPU server that refuses to compromise on performance. Within its compact 2U short-depth (450mm) chassis, it supports two FHFLDW GPU Gen5 x16 cards, making it the ideal solution for high-bandwidth vision workloads and edge, real-time AI inference in tight or remote deployment sites.
+
+
+
+For more information on configuration details and availability, please contact ADLINK Technology .]]></content:encoded>
+      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Unveils Edge AI Platforms Featuring Intel® Core™ 200S Series Processors</title>
+      <link>https://www.adlinktech.com/en/news/intel-core-200s-series-platform</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/intel-core-200s-series-platform</guid>
+      <pubDate>Thu, 18 Sep 2025 00:00:00 +0800</pubDate>
+      <description>ADLINK unveils Intel® Core™ 200S Series Processors support across multiple platforms, boosting AI performance and efficiency for industrial and edge AI deployments.</description>      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK EdgeOpen™ Consortium Aligns with Industry Partners Fueling AI at the Edge</title>
+      <link>https://www.adlinktech.com/en/news/edgeopen-consortium-apac-2025</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/edgeopen-consortium-apac-2025</guid>
+      <pubDate>Thu, 10 Jul 2025 00:00:00 +0800</pubDate>
+      <description>Over 100 business and technology leaders from across our customer and partner network gathered for the EdgeOpen™ Consortium APAC 2025 event, held at ADLINK headquarters in Taoyuan, Taiwan, on May 19–20, 2025.</description>      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Unveils New Expandable DLAP Edge AI Platforms to Power Industrial AI at Scale</title>
+      <link>https://www.adlinktech.com/en/news/expandable-dlap-edge-ai-platforms</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/expandable-dlap-edge-ai-platforms</guid>
+      <pubDate>Thu, 26 Jun 2025 00:00:00 +0800</pubDate>
+      <description>ADLINK introduces rugged, expandable DLAP platforms with up to 91.1 TFLOPS AI performance for industrial applications across AI, automation, and logistics.</description>      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Launches New 3.5” Single Board Computers for Scalable Edge AI and Rugged Embedded Applications</title>
+      <link>https://www.adlinktech.com/en/news/sbc35-ai-rugged-sbc</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/sbc35-ai-rugged-sbc</guid>
+      <pubDate>Thu, 19 Jun 2025 00:00:00 +0800</pubDate>
+      <description>ADLINK launches SBC35-MTL &amp; SBC35-ASL—compact 3.5” SBCs designed for scalable AI and rugged edge applications with flexible I/O expansion.</description>      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Showcases Enhanced Robotics Vision at NVIDIA GTC Paris 2025</title>
+      <link>https://www.adlinktech.com/en/news/robotics-vision-nvidia-gtc-paris-2025</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/robotics-vision-nvidia-gtc-paris-2025</guid>
+      <pubDate>Wed, 11 Jun 2025 00:00:00 +0800</pubDate>
+      <description>ADLINK Technology Inc., a global leader in edge computing with 30 years of innovation and an NVIDIA Preferred Partner, is set to demonstrate its innovations in robotic vision and Edge AI solutions at the upcoming 2025 NVIDIA GTC Paris, at Booth E14. ...</description>      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Advances Edge AI and Generative AI Innovations at NVIDIA GTC 2025</title>
+      <link>https://www.adlinktech.com/en/news/adlink-nvidia-gtc-2025</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/adlink-nvidia-gtc-2025</guid>
+      <pubDate>Tue, 18 Mar 2025 00:00:00 +0800</pubDate>
+      <description>ADLINK Technology Inc., a global leader in edge computing an NVIDIA Elite Partner, is set to showcase its Edge AI, generative AI, and robotics solutions at the upcoming 2025 NVIDIA GTC conference, at booth #2121. Accelerating Economical Ge...</description>      <source>ADLINK News</source>
+    </item>
+    <item>
+      <title>ADLINK Technology at Embedded World 2025: Showcasing Green Computing with New Open Standard Modules and Edge AI Innovations</title>
+      <link>https://www.adlinktech.com/en/news/embedded-world-2025</link>
+      <guid isPermaLink="true">https://www.adlinktech.com/en/news/embedded-world-2025</guid>
+      <pubDate>Wed, 05 Mar 2025 00:00:00 +0800</pubDate>
+      <description>ADLINK Technology Inc., a global leader in edge computing and green technology solutions, will showcase its latest advancements in Hall 3, Booth 147 at Embedded World 2025. This year's presence and many live demos focus on &quot;Greener Tech, Sma...</description>      <source>ADLINK News</source>
+    </item>
+  </channel>
+</rss>

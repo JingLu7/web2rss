@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-kunlunxin",
+  "interest": "AI芯片:昆仑芯边缘视觉/智能计算产品发布与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:58:36.550Z",
+  "done": true,
+  "sites": {
+    "kunlunxin": {
+      "done": true,
+      "items": [
+        {
+          "title": "昆仑芯完成商汤SenseNova Loop-9B模型Day 0适配，持续推动芯模协同发展",
+          "link": "https://www.kunlunxin.com/news/5206.html",
+          "label": "PASS",
+          "reason": "昆仑芯模型适配动态"
+        },
+        {
+          "title": "昆仑芯完成MiniMax H3-Image首发适配，持续完善国产AI生态",
+          "link": "https://www.kunlunxin.com/news/5203.html",
+          "label": "PASS",
+          "reason": "昆仑芯模型适配动态"
+        },
+        {
+          "title": "昆仑芯亮相2026移动网络大会，携手中国移动共建智能算力生态",
+          "link": "https://www.kunlunxin.com/news/5201.html",
+          "label": "PASS",
+          "reason": "昆仑芯算力行业动态"
+        },
+        {
+          "title": "昆仑芯与openEuler完成兼容性互认证，持续拓展国产算力生态协同",
+          "link": "https://www.kunlunxin.com/news/5195.html",
+          "label": "PASS",
+          "reason": "昆仑芯生态认证动态"
+        },
+        {
+          "title": "极速响应，生态共建｜昆仑芯完成MiniMax M3.1 Flash模型Day 0适配",
+          "link": "https://www.kunlunxin.com/news/5196.html",
+          "label": "PASS",
+          "reason": "昆仑芯模型适配动态"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-10T14:19:03.819Z",
+  "concurrency": 16,
+  "siteCount": 16,
+  "cpuCores": 8,
+  "baseline": {
+    "memAvailableGb": 6.75,
+    "swapFreeGb": 20.04
+  },
+  "minMemAvailableGb": 3.03,
+  "minSwapFreeGb": 19.95,
+  "peakSingleChildRssGb": 0.05,
+  "peakChildrenSumGb": 0.81,
+  "ok": 14,
+  "failedCount": 2,
+  "failed": [
+    {
+      "slug": "basler-vision",
+      "code": 1,
+      "err": "fatal: CDP 调试端口未就绪(chromium 可能启动失败)\n"
+    },
+    {
+      "slug": "chuandong",
+      "code": 1,
+      "err": "chuandong: 抓取失败 https://www.chuandong.com/p/vison/news.html: The operation was aborted due to timeout\nchuandong: 抓取失败 https://www.chuandong.com/p/vison/tech.htm"
+    }
+  ],
+  "perSite": [
+    {
+      "slug": "autohome",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 3
+    },
+    {
+      "slug": "aq",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 4
+    },
+    {
+      "slug": "ascend",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 4
+    },
+    {
+      "slug": "aiera",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 6
+    },
+    {
+      "slug": "byd",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 10
+    },
+    {
+      "slug": "21ic",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 10
+    },
+    {
+      "slug": "cambricon",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 11
+    },
+    {
+      "slug": "arxivcv",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 12
+    },
+    {
+      "slug": "catl",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 14
+    },
+    {
+      "slug": "barcodewang",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 15
+    },
+    {
+      "slug": "alliedvision",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 18
+    },
+    {
+      "slug": "china-vision",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 23
+    },
+    {
+      "slug": "basler-vision",
+      "code": 1,
+      "rssPeakMb": 52,
+      "durS": 41
+    },
+    {
+      "slug": "chuandong",
+      "code": 1,
+      "rssPeakMb": 52,
+      "durS": 61
+    },
+    {
+      "slug": "arduino",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 65
+    },
+    {
+      "slug": "adlink",
+      "code": 0,
+      "rssPeakMb": 52,
+      "durS": 67
+    }
+  ],
+  "samples": 134
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-datatang",
+  "interest": "AI训练数据服务:数据标注、视觉数据标注行业的产品发布、行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:52:53.055Z",
+  "done": true,
+  "sites": {
+    "datatang": {
+      "done": true,
+      "items": [
+        {
+          "title": "设备、平台、服务一体化！数据堂助力构建具身智能数据闭环",
+          "link": "https://www.datatang.com/news/1251",
+          "label": "PASS",
+          "reason": "具身智能数据采集标注服务动态"
+        },
+        {
+          "title": "具身智能数据案例分享｜五台设备同步，上万小时人类操作数据如何采集？",
+          "link": "https://www.datatang.com/news/1250",
+          "label": "PASS",
+          "reason": "数据采集案例，行业相关"
+        },
+        {
+          "title": "数据堂出席高质量数据集和数据标注先行先试现场会：共探数据产业高质量发展新路径",
+          "link": "https://www.datatang.com/news/1249",
+          "label": "PASS",
+          "reason": "数据标注行业会议动态"
+        },
+        {
+          "title": "聚焦高质量数据集建设｜数据堂CEO齐红威出席2026交通运输数智化发展大会",
+          "link": "https://www.datatang.com/news/1248",
+          "label": "PASS",
+          "reason": "高质量数据集建设动态"
+        },
+        {
+          "title": "新华网专访｜数据堂创始人齐红威：让机器不仅\"看得懂\"，更\"做得到\"",
+          "link": "https://www.datatang.com/news/1247",
+          "label": "PASS",
+          "reason": "AI训练数据主题专访"
+        }
+      ]
+    }
+  }
+}

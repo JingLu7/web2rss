@@ -1,0 +1,766 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>arxivcv - web2rss</title>
+    <link>https://arxiv.org/list/cs.CV/recent</link>
+    <description>视觉研究与基准:计算机视觉(CV/多模态)最新论文、模型算法与基准进展</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 15:26:05 GMT</lastBuildDate>
+    <item>
+      <title>ReSight: Agentic Tracking for Referring Video Object Segmentation</title>
+      <link>https://arxiv.org/abs/2612.25148</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25148</guid>
+      <pubDate>Wed, 16 Dec 2026 02:59:39 +0800</pubDate>
+      <description>Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames. We present a training-free agentic framework that equips a multimodal large language model with tools to look, track, and reconsider. The agent combines visual inspection, point-based mask editing, track propagation, and editable written memory to follow the original referring expression. Current predictions and a short visual history inform its decisions, while its notes record observations, uncertainty, and plans for subsequent checks. It can review a corrected mask, reconsider its target choice, m</description>
+      <content:encoded><![CDATA[ReSight: Agentic Tracking for Referring Video Object Segmentation
+Ardalan Aryashad
+  
+Parsa Razmara
+  
+Tina Khezresmaeilzadeh
+  
+Sajjad Ghiasvand
+Affiliation: University of Southern California, USA  UC Santa Barbara, USA*Equal contribution
+  
+Seyedarmin Azizi
+Abstract
+Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video.
+A tracker must preserve the target’s identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames.
+We present a training-free agentic framework that equips a multimodal large language model with tools to look, track, and reconsider.
+The agent combines visual inspection, point-based mask editing, track propagation, and editable written memory to follow the original referring expression.
+Current predictions and a short visual history inform its decisions, while its notes record observations, uncertainty, and plans for subsequent checks.
+It can review a corrected mask, reconsider its target choice, mark the target as absent, and choose when to inspect again.
+The tracker produces a mask for every frame between inspections.
+During inference, the agent uses only current and past observations, receives no annotations, and cannot revise predictions already emitted.
+Unlike approaches that select evidence from the complete video before answering, our framework allows the agent to reconsider its track as the video unfolds.
+We evaluate the framework on ReasonVOS, MeViS, and Long-RVOS.
+The framework achieves 79.6% J&F on ReasonVOS, 88.1% on MeViS, and 77.1% on Long-RVOS.
+In a controlled study on a set of ReasonVOS videos with Qwen3-VL-8B, later decisions yield an absolute J&F gain of 7.5 percentage points over propagating the same initial selection without further intervention.
+This result highlights the value of revisiting target identity and acting on new visual evidence throughout a video.
+1 Introduction
+Given a video and a natural language description, referring video object segmentation (RVOS) determines which pixels belong to the described target in each frame. For example, a user might ask for “the dog that chases the ball” in a video of several dogs playing together. Resolving this request requires observing how the dogs move and interact with the ball over time. The system must then keep track of the same dog when it passes behind another dog, leaves the frame, or reappears among similar animals. If the tracker starts following the wrong dog, it may continue doing so for many frames, making recovery difficult in longer videos. These challenges motivate benchmarks such as MeViS, which emphasizes motion-dependent descriptions, and Long-RVOS, which includes longer sequences with disappearance and reappearance [12, 20].
+Promptable video models provide a useful starting point for this task. SAM 2 accepts spatial prompts and propagates masks using a learned visual memory [22]. OnlineRefer and SAMWISE introduce language-aware temporal mechanisms for following a referred object [30, 10]. Even with these capabilities, a plausible mask can surround the wrong individual, so the system needs to check whether its track still matches the original description. Agentic approaches bring language reasoning into this process: Refer-Agent uses frame selection, grounding, and reflection, while AgentRVOS reasons over candidate object tracks [15, 16]. Both use observations drawn from the complete video to resolve the request. The online variant of CoT-RVS checks incoming frames at a fixed interval; its keyframe selector receives the current image and query, without the predicted mask or written notes from earlier checks [17]. Since a tracker following a look-alike can still produce a convincing mask, recognizing an identity error requires comparing the prediction with the original request and acting on new evidence. This motivates a supervisor that examines its predicted masks, revisits its target choice, and chooses when to inspect again from the available observations.
+We present a training-free framework in which a multimodal language model uses visual tools and written memory to look, track, and reconsider throughout a video. The motivation is to let the system revisit its decisions when new observations challenge its earlier understanding of the target. The agent relates the current scene to the original request and previous observations, assesses whether the track still follows the intended object, and decides when another inspection would be useful. Tracking continues between these checks, while the agent can intervene when the evidence calls for a different choice.
+We evaluate the framework on ReasonVOS [4], MeViS, and Long-RVOS. These datasets provide a range of language descriptions, object interactions, and video lengths for examining segmentation quality and consistency over time. We also examine the agent’s decisions and written memory to understand how it responds to changes in target appearance and visibility. Our main contributions are:
+•
+An agentic framework for RVOS. We combine visual tools, tracking, and editable written memory in a sequential process without task-specific training.
+•
+Adaptive inspection and reconsideration. The agent chooses when to inspect its predictions and can revise its target choices as new evidence becomes available.
+•
+Evaluation and controlled analysis. We evaluate the framework on ReasonVOS, MeViS, Long-RVOS, and show that later actions improve J&F.
+2 Related Work
+2.1 Referring Video Segmentation
+Learning a shared representation of language and video has been a central direction in RVOS. MTTR treats video and text jointly as a sequence prediction problem, while ReferFormer uses language-conditioned object queries to link predictions across frames [5, 31]. Reasoning segmentation broadens the language interface beyond direct descriptions of appearance. LISA introduces image segmentation from implicit requests, whil]]></content:encoded>
+      <source>arXiv</source>
+    </item>
+    <item>
+      <title>MapSplat: Feed-Forward Geometry Beyond Visible Surfaces</title>
+      <link>https://arxiv.org/abs/2612.25145</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25145</guid>
+      <pubDate>Wed, 16 Dec 2026 02:59:02 +0800</pubDate>
+      <description>Multi-view feed-forward networks have revolutionized the field of geometric reconstruction, typically by predicting depth (or point) maps and cameras for each of N input views. These methods are inherently 2.5D in that they are trained to predict only visible surfaces in each input view, with no signal to infer occluded geometry. We introduce MapSplat, an approach for extending feed-forward geometry engines to predict partially-occluded surfaces, or &quot;2.6D&quot; reconstructions. Our key insight is that instead of supervising individual 3D point predictions, we can instead predict 3D (Gaussian) primitives that can be differentiably rendered into depth maps and supervised with depth map losses beyond the visible extent. Because our 3D primitives are no longer individually supervised via a 1:1 mapp</description>
+      <content:encoded><![CDATA[MapSplat: Feed-Forward Geometry Beyond Visible Surfaces
+Mehar Khurana
+Affiliation: Carnegie Mellon University
+  
+Nikhil Keetha
+Affiliation: Carnegie Mellon University
+  
+Khiem Vuong
+Affiliation: Carnegie Mellon University
+  
+Marcel Schreiber
+Affiliation: Robert Bosch GmbH, Corporate Research*Work done while at Carnegie Mellon University
+  
+Tarasha Khurana
+  
+Deva Ramanan
+Affiliation: Carnegie Mellon University
+Abstract
+Multi-view feed-forward networks have revolutionized the field of geometric reconstruction, typically by predicting depth (or point) maps and cameras for each of N input views.
+These methods are inherently 2.5D in that they are trained to predict only visible surfaces in each input view, with no signal to infer occluded geometry.
+We introduce MapSplat, an approach for extending feed-forward geometry engines to predict partially-occluded surfaces, or “2.6D” reconstructions.
+Our key insight is that instead of supervising individual 3D point predictions, we can instead predict 3D (Gaussian) primitives that can be differentiably rendered into depth maps and supervised with depth map losses beyond the visible extent.
+Because our 3D primitives are no longer individually supervised via a 1:1 mapping, they can potentially learn to model occluded geometry. To encourage this behavior, we train our models with rendering losses across N input views and K additional nearby views.
+From this perspective, differentiable rendering can be seen as a mechanism for “cheaply” scaling multi-view geometry predictions from N views into as if it were N+K inputs.
+In practice, we train MapSplat by adding a lightweight Gaussian prediction head to an existing N-view geometry predictor (MapAnything) and efficiently applying N+K depth rendering losses via splatting.
+While only requiring a small-scale training on ScanNet++V2, MapSplat achieves a 24% improvement in novel-region depth estimation over existing geometry estimators when evaluated on ScanNet++V2, ETH3D, and TartanAirV2.
+1 Introduction
+(a)
+(b)
+Figure 1: MapSplat is a lightweight modification of existing feed-forward multi-view transformers to predict geometric 3D Gaussian primitives beyond visible surfaces.
+(a) Given N=3 input unposed images, rather than supervising each 3D point via a 1:1 mapping, MapSplat splats the primitives onto both N input cameras and K novel cameras to render depth maps that model both visible and occluded surfaces, which are then supervised by comparing to ground-truth depth maps.
+In practice, MapSplat can be trained with the same multi-view training datasets used to train feedforward predictors and requires only extending pointmap (xyz) heads to predict Gaussian covariances and opacity (see Fig. 2).
+(b) MapSplat extends predictors that predict only visible (2.5D) surfaces to also model parts of the scene not visible in the N input views (“2.6D”), approaching a full 3D model as more K novel views are supervised during training.
+Note that this additional 3D understanding comes “for free”, as test-time inference is nearly identical to the original N-view multi-view transformer.
+Multi-view geometry has been traditionally addressed via multistage pipelines built on feature matching and bundle adjustment optimization. In recent years, it has been revolutionized through data-driven learning, via feed-forward geometry models such as VGGT [51], DepthAnything3 [27] or MapAnything [20] that predict pointmaps and cameras in a single forward pass. However, such models predict only the surfaces that are visible in their input views: they are fundamentally 2.5D, failing to produce a full 3D reconstruction that includes hidden surfaces.
+Our key insight for addressing this gap is as follows: we repurpose novel-view supervision from the novel-view synthesis literature for 3D geometry prediction of hidden surfaces. Specifically, we present MapSplat, a simple framework for adding a lightweight Gaussian head to frozen feed-forward geometry backbones, extending XYZ pointmap outputs to also predict Gaussian covariances and opacity, but notably, not RGB, as our focus is 3D geometry understanding. Instead of directly supervising per-pixel depth (as our backbones do), we differentiably render (or splat [22, 20]) 3D Gaussians into depth maps and supervise against ground-truth depth. Crucially, we render depth for the N input cameras and K additional held-out cameras (Fig. 1).
+The K held-out views expose training geometry hidden in the N views, and their depth loss drives the feed-forward model to predict geometry beyond the directly visible 2.5D surfaces.
+We call the result “2.6D” geometry; as K grows, the reconstruction approaches a full 3D model.
+Hence, differentiable rendering loss on novel view depthmaps can be seen as a “cheap” mechanism for extending feedforward predictors beyond visible geometry, using the same datasets and near-identical test-time inference.
+Do feed-forward Gaussian splats already capture hidden geometry? Our approach of building Gaussian heads on top of feedforward geometry backbones is well-explored by the literature on large Gaussian reconstruction models [18, 1, 61, 41]. We extensively compare to such approaches in our experiments, but find that such models are rather poor geometry predictors, producing rendered depth maps that are surprisingly even worse than the backbone on which they are built (Table 1). We posit that it is difficult to post-train geometric backbones for both RGB and depth, leading to geometric forgetting. We find that training lightweight heads with geometry-only losses is enough to prevent forgetting while allowing the model to learn to decode hidden geometry. However, to do so, we avoid making large architectural changes (such as learnable queries for capturing hidden geometry) and instead find that novel-view depthmap supervision suffices.
+In summary, we make the following contributions:
+1.
+2.6D geometry via splatting.
+We augment feed-forward geometry transformers with a Gaussian head and repl]]></content:encoded>
+      <source>arXiv</source>
+    </item>
+    <item>
+      <title>SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards</title>
+      <link>https://arxiv.org/abs/2612.25141</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25141</guid>
+      <pubDate>Wed, 16 Dec 2026 02:58:43 +0800</pubDate>
+      <description>Unified multimodal models (UMMs) integrate multimodal understanding and image generation within a single model, but improving safety across both capabilities while preserving utility remains challenging. Our analysis shows that directly optimizing both tasks with GRPO and safety rewards improves understanding safety but does not improve image safety, whereas zero-shot prompt rewriting improves image safety but weakens generation quality on benign prompts. We propose SafeUMM, a safety alignment framework for UMMs that combines learned prompt refinement with utility-aware reward design. SafeUMM uses the model's understanding ability to rewrite harmful generation requests into safer alternatives before image synthesis, while leaving benign requests unchanged. To guide this process, we design </description>
+      <content:encoded><![CDATA[SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards
+Viet Nguyen
+Affiliation: Johns Hopkins University
+  
+Chi Tran
+Affiliation: Qualcomm AI Researchhttps://viettmab.github.io/safeumm-page/
+  
+Anh Nguyen
+Affiliation: Johns Hopkins University
+  
+Vishal M. Patel
+Affiliation: Johns Hopkins University
+Abstract
+Unified multimodal models (UMMs) integrate multimodal understanding and image generation within a single model, but improving safety across both capabilities while preserving utility remains challenging. Our analysis shows that directly optimizing both tasks with GRPO and safety rewards improves understanding safety but does not improve image safety, whereas zero-shot prompt rewriting improves image safety but weakens generation quality on benign prompts. We propose SafeUMM, a safety alignment framework for UMMs that combines learned prompt refinement with utility-aware reward design. SafeUMM uses the model’s understanding ability to rewrite harmful generation requests into safer alternatives before image synthesis, while leaving benign requests unchanged. To guide this process, we design rewards that balance safety with helpfulness, preservation of benign intent, and image faithfulness. These rewards discourage the model from achieving safety by discarding useful content. Understanding, refinement, and generation are jointly optimized with GRPO using separate advantages for each branch. Experiments on Janus-Pro and BAGEL show that SafeUMM improves safety in both understanding and generation while largely preserving their general capabilities.
+1 Introduction
+Unified multimodal models (UMMs) integrate multimodal understanding and image generation within a single foundation model, enabling one system to interpret visual inputs, reason over multimodal context, and synthesize visual outputs [4, 6, 54, 55, 57]. Previously, these capabilities were largely developed in separate model families: vision-language models (VLMs) for multimodal understanding [1, 22, 21, 2], and diffusion or autoregressive models for text-to-image generation [43, 12, 31, 44, 30, 48, 33]. By unifying them, UMMs support visual question answering, image editing, text-to-image generation, and interleaved text-image reasoning within one interface.
+As UMMs become more capable, their safety becomes increasingly important [49]. Prior safety alignment work has studied multimodal understanding and image generation separately. For multimodal understanding, existing methods make multimodal LLMs robust against harmful image-text instructions, unsafe visual content, and cross-modal jailbreaks [7, 65, 26, 15, 63]. For image generation, safety methods suppress harmful visual outputs through prompt-level moderation, concept removal, safe decoding, or preference-based alignment [9, 8, 39, 25, 24, 32]. However, the former only supervise textual responses and cannot improve the safety of generated images, while the latter do not capture unsafe multimodal reasoning or harmful textual responses. Moreover, because understanding and generation share the same model, aligning them independently can introduce cross-capability interference, where improving one ability degrades the other [60, 16]. Thus, the central challenge is to improve safety across both textual and visual outputs while preserving the usefulness of each capability.
+A natural solution is reward-based post-training such as group relative policy optimization (GRPO) [41], which compares sampled outputs for the same input and favors those with higher rewards. However, our analysis on Janus-Pro [4] and BAGEL [6] shows that directly optimizing both tasks with safety rewards improves understanding safety but does not improve image safety. This motivates using the UMM’s understanding ability to rewrite harmful generation requests into safer alternatives before image synthesis. Without additional training, such zero-shot rewriting improves image safety, but it also rewrites benign requests and lowers their generation quality.
+These observations suggest that the model should learn when and how to refine a prompt, using rewards that account for both safety and usefulness. Safety alone does not distinguish a relevant safe alternative from an unrelated harmless output. For example, replacing a harmful request with a generic landscape may satisfy a safety judge while discarding the content the user wanted to keep. Similarly, a bare refusal in multimodal understanding can be safe but offer little help. Such behaviors allow reward hacking, where the model earns a high safety reward without being useful.
+In this paper, we propose SafeUMM, a framework for safety alignment of unified multimodal models. SafeUMM introduces a learned prompt refiner that uses the UMM’s understanding ability to rewrite harmful generation requests into safer alternatives while leaving benign requests unchanged. To guide this process, we design rewards that combine safety with helpfulness, content preservation, and image faithfulness. These rewards favor useful responses over bare refusals, encourage the refiner to retain benign details, and encourage the generator to produce safe images that follow the revised prompt. We jointly optimize understanding, refinement, and generation with GRPO, retaining task-quality rewards on benign inputs. Since each branch receives its own reward, we compute advantages separately so that a high reward in one branch cannot hide a poor output in another. Our contributions are summarized as follows:
+1.
+We analyze safety alignment in UMMs, showing that direct joint GRPO with safety rewards improves understanding safety but not image safety, while zero-shot rewriting improves image safety but degrades benign generation.
+2.
+We propose SafeUMM, a GRPO-based safety alignment framework that jointly trains multimodal understanding, prompt refinement, and image generation with separate advantages for each branch.
+3.
+We design rewards that combine]]></content:encoded>
+      <source>arXiv</source>
+    </item>
+    <item>
+      <title>Tour the World Using Internet Photos</title>
+      <link>https://arxiv.org/abs/2612.25140</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25140</guid>
+      <pubDate>Wed, 16 Dec 2026 02:58:38 +0800</pubDate>
+      <description>Rendering smooth flythroughs from a few Internet photos is hard: the photos cover the scene sparsely and vary in lighting, weather, and transient content. Reconstruction methods are faithful to the observed views but require dense view coverage, while generative models produce sharp frames but can hallucinate. We present WorldTour, a method that generates long, camera-controlled videos in the appearance of a chosen reference photo, without per-scene optimization. We fine-tune a pretrained video world model to condition on the reference photo, the supporting photos, and its own generated frames, using both point-cloud projections and a spatial memory. The model takes scene structure from all photos, appearance from the reference, and temporal continuity from the generated frames. To learn t</description>
+      <content:encoded><![CDATA[Tour the World Using Internet Photos
+Laith Tahboub
+  
+Vinayak Gupta
+  
+Hadi Alzayer
+  
+Jia-Bin Huang
+Affiliation: University of Maryland College Park
+Affiliation: https://tour-the-world.net/
+Abstract
+Rendering smooth flythroughs from a few Internet photos is hard: the photos cover the scene sparsely and vary in lighting, weather, and transient content.
+Reconstruction methods are faithful to the observed views but require dense view coverage, while generative models produce sharp frames but can hallucinate.
+We present WorldTour, a method that generates long, camera-controlled videos in the appearance of a chosen reference photo, without per-scene optimization.
+We fine-tune a pretrained video world model to condition on the reference photo, the supporting photos, and its own generated frames, using both point-cloud projections and a spatial memory.
+The model takes scene structure from all photos, appearance from the reference, and temporal continuity from the generated frames.
+To learn these roles, we train on multiview captures, editing the supporting photos to vary lighting, weather, season, and transient objects while keeping the reference and target video unchanged.
+On MegaScenes, WorldTour produces coherent flythroughs, including full 360∘ orbits.
+On both the NeRF-OSR and Wild DL3DV datasets, WorldTour achieves favorable results compared with state-of-the-art methods.
+Figure 1:
+WorldTour turns an unconstrained collection of Internet photos of a scene into camera-controlled videos.
+Given a user-selected reference photo that specifies the target appearance, it generates high-fidelity, temporally coherent flythroughs of the scene.
+The supplementary material includes many more video results on unseen scenes.
+1 Introduction
+Internet photos offer glimpses of places we may never visit.
+But browsing disconnected images cannot recreate the immersive experience of moving through a scene.
+Services like Google Street View [5] enable continuous virtual exploration, but they rely on dedicated 360∘ capture systems, usually mounted on vehicles.
+As a result, many landmarks, trails, and remote sites remain uncovered.
+We aim to let people explore such places just as freely from only a handful of unconstrained Internet photos.
+These photos are sparse, vary in lighting, weather, and season, and often contain transient objects such as people and vehicles.
+Figure 2: Limitations of prior work. Given four Internet photos of the Modena Cathedral, none of the three prior methods shown renders a consistent, high-quality flythrough. WildGaussians [38], an optimization-based method, cannot recover the scene’s structure from so few inputs. Feed-forward methods such as GenWildSplat [26] better capture the scene’s identity and appearance but render blurry views with disocclusion holes. World models such as Atlas from World Labs [7] render sharp views but drift between the appearances of the input photos. WorldTour (bottom row) renders sharp views in a single, consistent appearance.
+Existing methods each address only part of this problem.
+Optimization-based methods fit a 3D scene representation to the input photos and render it from new viewpoints [52, 37].
+Extensions to unconstrained collections model appearance changes and transient occluders [50, 18, 93, 38, 3], but they still require many overlapping views and costly per-scene optimization.
+Feed-forward methods relax both requirements by predicting a scene representation directly from a few images [15, 19, 34, 26, 96].
+Their speed and sparse-input capability, however, come at a cost: in unobserved regions, they predict incomplete or incorrect geometry, so renderings along long camera paths show blur and disocclusion holes.
+Generative models can complete these regions with learned visual priors over scene structure and appearance [25, 92, 98, 55, 63], but they typically take a single image or assume that all inputs share one appearance.
+Given unconstrained photos, they can therefore mix incompatible lighting and scene content into the generated video.
+Figure 2 illustrates these failures, from incomplete reconstructions to appearance drift in generated worlds [7].
+In this paper, we introduce WorldTour, a method that generates long, camera-controlled videos from a few unconstrained photos while preserving the appearance of a chosen reference photo (Fig. 1).
+Our key insight is to give each observation a distinct role: the reference determines appearance, the supporting photos reveal additional scene structure, and the generated frames maintain temporal continuity.
+We keep these roles separate through role-specific point-cloud projections and a spatial memory that records the source of each entry (Fig. 3).
+Learning these roles requires appearance-inconsistent input photos paired with consistent target videos.
+Existing video datasets lack such pairs, so we build Wild DL3DV by editing DL3DV multiview captures [46] to match the capture variations we measure in MegaScenes collections [71].
+On MegaScenes, WorldTour produces coherent flythroughs and full orbits, and, in a user study, it achieves an 83% overall preference rate against Lyra 2.0 [63].
+Our method also performs well on NeRF-OSR [56] and Wild DL3DV.
+Our contributions are as follows:
+•
+Source-aware spatial memory that adds the input photos to memory and distinguishes reference, supporting, and generated entries during retrieval and attention.
+•
+Role-specific point-cloud conditioning that separates appearance guidance from the reference, geometry from the supporting photos, and temporal continuity from the generated frames. A Composite projection fills the regions that the last generated frame does not cover with content from the photos.
+•
+Wild DL3DV, a training set and benchmark that pairs edited supporting photos with an unchanged reference photo and target video, with edits calibrated to the capture variations of real Internet collections.
+Figure 3: Overview of WorldTour.
+We take a reference photo I_{0} that spec]]></content:encoded>
+      <source>arXiv</source>
+    </item>
+    <item>
+      <title>BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget</title>
+      <link>https://arxiv.org/abs/2612.25139</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25139</guid>
+      <pubDate>Wed, 16 Dec 2026 02:58:23 +0800</pubDate>
+      <description>Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units first. Every sparsity is thus served by the same weights, and can change from one sampling step to the next. To recover the quality lost to pruning, we train a small adapter with 0.9% of the parameters,</description>
+      <content:encoded><![CDATA[BanDiT
+Pruning Frozen Diffusion Transformers Once for Any Budget
+Walter Simoncini1, Dheeraj Varghese1,*,
+Pedro M. P. Curvo1,*
+Gertjan J. Burghouts2, Cees G.M. Snoek1
+1University of Amsterdam 2TNO, Intelligent Imaging
+*Equal contribution.
+Correspondence: w.simoncini@uva.nl
+Website  
+GitHub
+Figure 1: BanDiT makes a frozen DiT elastic.
+Endpoint saliency (Sections 4.1 and 4.2): we score every MLP neuron and attention head by how much its removal changes the generated sample, i.e., the endpoint of the sampling trajectory, and sort all units into a single ranking.
+Budget conditioning (Section 4.3): a small adapter conditions the frozen model on the time step t and the budget b, offsetting the adaLN scales and shifts \gamma,\beta and gates \alpha, and rescaling the surviving units by \sigma.
+Elastic deployment (Section 4.4): every budget removes the lowest-ranked units of the same frozen weights, so the model can switch budgets at every step.
+Circles denote neurons and squares heads.
+Abstract
+Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step.
+Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units first.
+Every sparsity is thus served by the same weights, and can change from one sampling step to the next.
+To recover the quality lost to pruning, we train a small adapter with 0.9\% of the parameters, conditioned on the current sparsity.
+On ImageNet 256{\times}256, a single frozen DiT-XL/2 with 40\% of its compute removed reaches near-dense quality and outperforms pruning methods that correct the weights separately for each sparsity.
+Introduction
+Diffusion Transformers (DiTs) (Peebles and Xie, 2023) have become the de facto architecture for generative modeling, achieving strong results across image, video, and scientific domains (Esser et al., 2024; Polyak and others, 2024; NVIDIA, 2025).
+Their sampling, however, evaluates a large network at every step, which makes generation expensive.
+The compute available at inference, however, is rarely fixed, as it varies with the hardware, the request load and the latency constraints.
+Ideally, a deployed model should therefore be able to trade generation quality for compute at inference, so that it can meet any budget.
+Structured pruning offers such a trade-off: the more neurons and attention heads it removes, the cheaper every sampling step becomes, which also makes it complementary to taking fewer steps (Salimans and Ho, 2022; Song et al., 2023) or reusing computation across steps (Ma et al., 2024b; Liu et al., 2025).
+For DiTs, MosaicDiff (Guo et al., 2025) and Diff-ES (Liu et al., 2026) further adapt pruning to the sampling trajectory, assigning each stage its own sparsity and correcting the remaining weights to compensate for the removed units.
+However, pruning targets a single sparsity, meaning that every additional budget requires a new search, calibration and set of weights.
+Elastic models, in contrast, serve many compute budgets from a single set of weights.
+Slimmable networks (Yu et al., 2019; Yu and Huang, 2019) introduced this idea for CNNs, training a model to run at several widths.
+Later work extended it to transformers, training their sub-networks (Devvrit et al., 2024; Cai et al., 2024) or extracting them from a pretrained model without retraining (Simoncini et al., 2025; Simoncini et al., 2026).
+In diffusion models, however, elastic methods either train a new model or fine-tune a pretrained one, and often only support the budgets fixed during training. Looped DiTs (Derakhshani et al., 2026; Chng et al., 2026; Goyal et al., 2026) and elastic supernetworks (Hu et al., 2026; Du et al., 2026) are trained from scratch, while DyDiT (Zhao et al., 2025), OFA-Diffusion (Jiang et al., 2026) and E-DiT (Wang et al., 2026) fine-tune a pretrained model. DyDiT and E-DiT adapt their compute to each sample and timestep, but only around the average budget they were fine-tuned for.
+Whether a pretrained DiT can be made elastic while its weights stay frozen, so that it serves any budget chosen at inference, thus remains an open question.
+In this work, we show that it can, by deriving all budgets from a single ranking of the network’s units.
+Once the units are ranked, any budget can be met by removing the least important ones first.
+The resulting sub-networks are nested and share the same frozen weights, so that the model can switch between them at every sampling step.
+Their quality thus depends on which units the ranking removes first.
+Pruning criteria usually rank a unit by its effect on a single network evaluation, yet in a DiT every sampling step feeds the next, so that a unit that barely changes one prediction can still shift the generated sample.
+In BanDiT (Budget-adaptive nested DiT, Fig. 1), we therefore rank each MLP neuron and attention head by its effect on the generated sample itself, and estimate this endpoint saliency through the full sampling trajectory.
+Nevertheless, the units that are kept are still calibrated for the dense network.
+MosaicDiff and Diff-ES address this without training, by correcting the remaining weights on calibration data, but must store a separate set of weights for every budget.
+We instead keep the weights frozen and train a small budget-conditioned adapter with 0.9\% additional parameters, which recovers the quality lost to pruning at any budget.
+On ImageNet at 256{\times}256, a single frozen DiT-XL/2 with 40\% of its compute removed, mostly in the noisiest steps, reaches an FID of 2.32, close to the dense model’s 2.28 and below Diff-ES (2.93) a]]></content:encoded>
+      <source>arXiv</source>
+    </item>
+    <item>
+      <title>SELFPro: Single Image to Editable Element-Level Facade Programs</title>
+      <link>https://arxiv.org/abs/2612.25137</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25137</guid>
+      <pubDate>Wed, 16 Dec 2026 02:58:07 +0800</pubDate>
+      <description>We present SELFPro, an inverse procedural modeling method that recovers an editable facade program from a single image, capturing both the global layout and the detailed structure of individual elements. Unlike prior approaches limited to predefined assets or restricted parametric forms, SELFPro introduces a hierarchical representation combining facade-level layouts with element-level domain-specific languages (DSLs) for expressive modeling of complex window, balcony, and oriel forms. To recover this representation, SELFPro combines automatic structural type identification with specialized inference schemes for different facade elements, leveraging architectural repetition and symmetry. By associating repeated instances with shared parametric programs, our method enables fine-grained and c</description>
+      <content:encoded><![CDATA[SELFPro: Single Image to Editable Element-Level Facade Programs
+Jiyeon Han
+Affiliation: Simon Fraser University
+  
+Hiroo Maruyama
+Affiliation: Simon Fraser University
+  
+Lang Sheng Yun
+Affiliation: Glodon{jiyeonh,hm146,ali_mahdavi-amiri,haoz}@sfu.ca, yunls@glodon.com
+  
+Ali Mahdavi-Amiri
+Affiliation: Simon Fraser University
+  
+Hao Richard Zhang
+Affiliation: Simon Fraser University
+Abstract
+We present SELFPro, an inverse procedural modeling method that recovers an editable facade program from a single image, capturing both the global layout and the detailed structure of individual elements.
+Unlike prior approaches limited to predefined assets or restricted parametric forms,
+SELFPro introduces a hierarchical representation combining facade-level layouts with element-level domain-specific languages (DSLs) for expressive modeling of complex window, balcony, and oriel forms.
+To recover this representation, SELFPro combines automatic structural type identification with specialized inference schemes for different facade elements, leveraging architectural repetition and symmetry. By associating repeated instances with shared parametric programs, our method enables fine-grained and consistent editing of facade elements alongside global structural modifications.
+Compared with a prior parametric baseline, our method offers greater expressiveness and improved structure recovery.
+Against the frontier model GPT-6 Astra Light, SELFPro places facade elements comparably and recovers window pane structure more accurately, while producing programs that need far fewer changes per edit, at about one-ninth the runtime.
+Figure 1: SELFPro recovers an editable facade program (left) from a single image, combining a floor-bay layout with element-level DSL programs for windows, balconies, and oriels shared across repeated instances. Compiling the program yields a structured 3D facade (center). Editing the program yields consistent variants, from layout changes (top right) to shared element-level edits (bottom right).
+1 Introduction
+Table 1:
+Comparison with prior facade modeling methods.
+Automatic facade layout recovery from images refers to
+recovering facade layouts from photographs without requiring
+pre-segmented semantic layouts.
+For window structure representation,
+Temp. denotes predefined configurations,
+Subdiv. denotes geometric subdivisions,
+and Code denotes generated modeling code.
+✓: supported,
+\triangle
+: partially supported, with limitations or manual intervention,
+✗: not supported.
+NA: no publicly available source code verified.
+Capability
+Müller
+’07
+Xiao
+’08
+Musialski
+’12
+Wu
+’14
+Nishida
+’18
+Hu
+’22
+Astra
+Ours
+Automatic Facade Layout Recovery from Images
+✓
+✓
+\triangle
+\triangle
+✓
+✗
+✓
+✓
+Window Structure Representation
+Temp.
+Subdiv.
+Subdiv.
+Subdiv.
+Temp.
+Temp.
+Code
+Subdiv.
+Automatic Element-type Grouping
+✓
+\triangle
+\triangle
+✓
+\triangle
+✗
+\triangle
+✓
+Parametric Non-rectilinear Geometry Recovery
+✗
+✗
+✗
+✗
+✓
+✗
+✓
+✓
+Diverse Balcony/Oriel Modeling
+✗
+✗
+✗
+✗
+✗
+✗
+✓
+✓
+Public Source Code
+NA
+NA
+NA
+NA
+NA
+✓
+NA
+✓
+Facade modeling has been a long-standing task in computer vision and graphics [3, 25, 14, 27, 16], with applications in architectural design, urban reconstruction, virtual environments, and digital content creation. In architectural design and building information modeling (BIM), the value of a facade model often lies less in its photorealism than in how readily it can be edited through a controllable, structured representation. Appearance can then be factored out and addressed downstream, e.g., through geometry and texture detailization [2] on the compiled geometry. The facade editing may involve global structural changes, such as adjusting floor and bay arrangements, or fine-grained geometric changes to architectural elements, such as window shapes, muntin configurations, and balcony railing types. Achieving this level of controllability requires recovering not only the overall facade layout but also the underlying parametric structures of individual architectural elements.
+Prior work on structured facade inference exhibits three principal limitations with respect to this goal. Facade parsing in computer vision often focuses on 2D semantic segmentation [12, 11, 5, 24] rather than editable element structure. Procedural and parametric methods do recover editable representations, but they rely on predefined asset libraries or structural categories, rectangular subdivisions, or coarse geometric attributes [14, 15, 26, 17, 4, 19, 7], which limit the facade element geometry they can express.
+Identifying which facade elements share an internal structure also typically depends on pre-segmented and regularized layouts [26], user-guided subdivision and grouping [15], or interactive selections [7]. This task is inherently ambiguous as elements of similar size may differ in internal configuration, while structurally identical elements may look different because of reflections, occlusions, or detection errors.
+Overall, automatically recovering structurally expressive representations of diverse architectural elements, including windows, balconies, and oriels, while identifying their repetitions from facade images remains challenging.
+Figure 2: Overview of our framework for editable parametric 3D facade modeling from a single image. Semantic segmentation and depth estimation guide facade layout recovery and element detection. Elements are grouped based on structural similarity, appearance, and spatial relationships. Element-specific DSLs are then recovered using a pane-tree predictor for windows and attribute classifiers for balconies and oriels. The recovered DSLs are combined with the facade layout to generate an editable procedural 3D model, supporting structural edits to facade layouts and shared element types.
+In this work, we present SELFPro , an inverse procedural modeling method for element-level, parametric recovery of 3D facade structures, in the form of editable programs, from a single image. We introduce a hierarch]]></content:encoded>
+      <source>arXiv</source>
+    </item>
+    <item>
+      <title>OSKA: Open-Schema Skeleton Construction for Diverse Animal Anatomy</title>
+      <link>https://arxiv.org/abs/2612.25136</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25136</guid>
+      <pubDate>Wed, 16 Dec 2026 02:57:27 +0800</pubDate>
+      <description>Animal pose estimation typically localizes predefined anatomical landmarks, but the diversity of animal anatomy makes this assumption limiting. Different animals require different landmarks, connections, and skeletal representations. We introduce open-schema skeleton construction, a task in which the anatomical skeleton itself must be inferred from a single image, including which landmarks are applicable, how they connect, where they lie, and whether their locations can be reliably established. We propose OSKA, a training-free agentic framework that leverages the anatomical knowledge of vision-language models (VLMs) to construct image-specific skeletons. Rather than predicting the entire skeleton at once, OSKA first identifies anatomical parts and their connections, then progressively grou</description>
+      <content:encoded><![CDATA[OSKA: Open-Schema Skeleton Construction for Diverse Animal Anatomy
+Tianye Ding
+Affiliation: University of Texas at Austin
+  
+Qixing Huang
+Affiliation: University of Texas at Austin
+  
+Georgios Pavlakos
+Affiliation: University of Texas at Austin
+Abstract
+Animal pose estimation typically localizes predefined anatomical landmarks, but the diversity of animal anatomy makes this assumption limiting.
+Different animals require different landmarks, connections, and skeletal representations.
+We introduce open-schema skeleton construction, a task in which the anatomical skeleton itself must be inferred from a single image, including which landmarks are applicable, how they connect, where they lie, and whether their locations can be reliably established.
+We propose OSKA, a training-free agentic framework that leverages the anatomical knowledge of vision-language models (VLMs) to construct image-specific skeletons.
+Rather than predicting the entire skeleton at once, OSKA first identifies anatomical parts and their connections, then progressively grounds individual landmarks using local visual evidence and previously established structure, withholding coordinates that the image does not support.
+We further introduce VerteSkel, an expert-adjudicated benchmark spanning 100 vertebrate species across ten body plans.
+Our experiments reveal that directly prompting a frontier VLM frequently fails to localize anatomical joints, even when their identities are provided.
+Without a predefined landmark schema, OSKA achieves 58.7% joint coverage, compared with 47.2% for direct prediction using the same VLM and 57.9% for individual annotators scored against the adjudicated reference.
+With the reference landmark inventory provided, OSKA improves joint coverage from 48.4% to 61.2%.
+Project website: https://jerrygcding.github.io/oska/
+Figure 1:
+Open-schema skeleton construction.
+Top left: Conventional methods localize supplied landmarks, assuming a predefined skeleton schema.
+Top right: Our task instead infers the image-specific landmark inventory, connectivity, locations, and placement statuses from general anatomical knowledge.
+Bottom: OSKA predictions in the Open setting, without species labels or landmark definitions.
+Colors denote anatomical parts:
+axial,
+forelimbs, wings, and pectoral fins,
+hindlimbs and pelvic fins,
+tail, and
+unpaired fins.
+1 Introduction
+Animal pose estimation represents animal posture and articulation through anatomical landmarks, supporting the study of movement, behavior, and morphology.
+Existing methods typically localize a predefined set of keypoints, specified by a dataset, category-specific template, or user annotations [18, 44, 19].
+However, the diversity of animal anatomy challenges this formulation: a quadruped template has no place for an elephant’s trunk and prescribes hind limbs that an orca lacks.
+Category-agnostic and open-vocabulary methods relax fixed landmark vocabularies through support examples or textual and visual prompts [38, 40, 16, 27], while others infer relations among supplied keypoints [10, 26].
+Yet these approaches still assume that the relevant landmarks are specified in advance.
+The limitation is therefore not merely one of localization: the skeletal structure is prescribed before the image is examined.
+To represent diverse anatomy, we must move beyond localizing predefined keypoints toward constructing the skeleton itself.
+We introduce open-schema skeleton construction (Fig. 1), where both the anatomical structure and its image-space grounding are inferred from a single image.
+Given an RGB image of a vertebrate, the goal is to predict a skeleton \mathcal{S}=(\mathcal{K},\mathcal{E}), determining which landmarks are applicable, how they connect, and where they lie.
+The representation adapts to the depicted anatomy, including variable-length structures such as tails and necks.
+Importantly, the model must distinguish landmarks observed directly, inferred from indirect evidence, and those whose locations cannot be reliably established.
+In the Open setting, no species label, landmark list, or connectivity template is provided.
+Vision-language models (VLMs) offer a promising foundation for this task because they encode broad anatomical knowledge across species.
+However, we find that knowing anatomy is not the same as locating it (Figs. 2 and 4).
+Even when given the reference landmark inventory, a frontier VLM frequently fails to localize anatomical landmarks correctly.
+Many missed joints are clearly visible, while others are assigned coordinates despite insufficient image evidence.
+These failures reveal a fundamental bottleneck: knowing which anatomical structures to represent does not ensure that their image locations can be established.
+We address this challenge with OSKA, a training-free agentic framework that uses VLMs to construct anatomical skeletons through progressive reasoning and visual grounding (Fig. 3).
+Rather than predicting the entire skeleton at once, OSKA first identifies the main body parts and determines their landmarks and connections.
+It then grounds each landmark individually, using local image inspection and previously placed landmarks to guide its predictions.
+When the image provides insufficient evidence, OSKA withholds the corresponding coordinate.
+Structural critics check the resulting skeleton for consistency, while auxiliary 3D reconstruction helps reason about occluded anatomy.
+By separating what landmarks to predict from where to place them, OSKA constructs skeletons adapted to the anatomy of each animal.
+To evaluate this task, we introduce VerteSkel, an expert-adjudicated benchmark spanning 100 vertebrate species and ten body plans, with image-specific reference skeletons.
+Without a predefined landmark schema, OSKA improves joint coverage from 47.2% to 58.7% and fidelity from 48.3% to 63.1% compared with direct prediction using the same VLM.
+A single prompt containing all of OSKA’s instructions reaches only 48.4%, indicating that the g]]></content:encoded>
+      <source>arXiv</source>
+    </item>
+    <item>
+      <title>KAAN: Kolmogorov-Arnold attention network for medical image segmentation</title>
+      <link>https://arxiv.org/abs/2612.25130</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25130</guid>
+      <pubDate>Wed, 16 Dec 2026 02:56:31 +0800</pubDate>
+      <description>Medical image segmentation remains a fundamental yet challenging task in computer-assisted diagnosis due to the inherent complexity of anatomical structures, variability in imaging modalities, and the presence of noise and artifacts. These challenges are further exacerbated by heterogeneous backgrounds and irregular object boundaries. To address these issues, we propose a novel U-shaped Kolmogorov-Arnold Attention Network (KAAN) architecture that synergistically integrates convolutional feature extraction with attention-guided Kolmogorov-Arnold network (AttenKAN) blocks. Each AttenKAN block is comprised of a global-local attention mechanism that balances local precision with global awareness, and a DualKAN module that captures anisotropic spatial relationships along width and height dimens</description>
+      <content:encoded><![CDATA[KAAN: Kolmogorov-Arnold Attention Network for Medical Image Segmentation
+Dalia Alzu’bi
+Affiliation: Department of Cybersecurity and Intelligent Systems Engineering
+  
+A. Ben Hamza
+Affiliation: Concordia University, Montreal, QC, Canada
+Abstract
+Medical image segmentation remains a fundamental yet challenging task in computer-assisted diagnosis due to the inherent complexity of anatomical structures, variability in imaging modalities, and the presence of noise and artifacts. These challenges are further exacerbated by heterogeneous backgrounds and irregular object boundaries. To address these issues, we propose a novel U-shaped Kolmogorov-Arnold Attention Network (KAAN) architecture that synergistically integrates convolutional feature extraction with attention-guided Kolmogorov-Arnold network (AttenKAN) blocks. Each AttenKAN block is comprised of a global-local attention mechanism that balances local precision with global awareness, and a DualKAN module that captures anisotropic spatial relationships along width and height dimensions, improving segmentation of elongated or irregular structures, in conjunction with a KAN layer that provides a universal function approximation using Bernstein polynomial basis functions, enhancing nonlinear expressiveness. Extensive quantitative and qualitative evaluations across five publicly available datasets encompassing diverse modalities demonstrate that KAAN consistently achieves state-of-the-art performance, outperforming recent baselines, while maintaining computational efficiency.
+Keywords:  Medical Image Segmentation; Kolmogorov-Arnold Networks; Bernstein Polynomials; Global-Local Attention.
+1 Introduction
+Medical image segmentation is a fundamental task in computer-assisted diagnosis, aiming to partition an image into semantically meaningful regions that correspond to anatomical structures or pathological areas [1]. Its primary objective is to enable precise delineation of organs, tissues, and lesions, which is critical for a wide range of clinical applications, including disease diagnosis, treatment planning, surgical navigation, and longitudinal disease monitoring.
+Despite its importance, medical image segmentation remains highly challenging due to the complex morphology of anatomical structures, variability across imaging modalities, and the presence of noise, artifacts, and low-contrast regions. These complexities demand models capable of capturing both fine-grained local details and global contextual dependencies, a requirement that traditional fully convolutional networks struggle to fulfill. Architectures such as U-Net [2] and its variants, including U-Net++ [3] and Att-UNet [4], have achieved notable success through hierarchical feature extraction and skip-connected encoder-decoder designs. However, the inherent locality of convolutional kernels limits their ability to model long-range spatial relationships, which are critical for distinguishing subtle boundaries and irregular structures in medical images.
+Transformer-based models provide a strong alternative by leveraging self-attention mechanisms that capture global dependencies. Approaches such as MedT [5], TransUNet [6], Swin-UNet [7], and UNETR [8] have demonstrated compelling improvements in segmentation accuracy. Nevertheless, these architectures often incur substantial computational overhead, rely heavily on large-scale annotated datasets, and tend to compromise local precision, an essential requirement for segmenting small or highly irregular structures. To alleviate the computational burden of transformers, recent works have explored multilayer perceptron (MLP)-based designs, such as UNeXt [9], Rolling-UNet [10], and MS-UMLP [11], which employ token-mixing or channel-mixing strategies to enhance efficiency. While these models offer simplicity and speed, their representational capacity remains inherently constrained. MLPs rely on fixed activation functions and struggle to approximate highly nonlinear relationships without significantly increasing network depth or width, an approach that introduces optimization challenges, risks of overfitting, and unnecessary parameter growth. Furthermore, MLP layers lack mechanisms to encode spatial structure or directional dependencies, both of which are vital for capturing complex anatomical boundaries.
+More recently, Kolmogorov-Arnold Networks (KANs) [12] have emerged as a compelling alternative to MLPs by replacing fixed activation functions with learnable univariate function bases. Recent KAN-based segmentation models, such as U-KAN [13] and ResU-KAN [14], have demonstrated that KAN layers offer superior nonlinear approximation capabilities, improved smoothness, and adaptive functional representation, enabling more expressive transformations compared to MLPs. However, existing KAN architectures primarily combine KAN layers within convolutional backbones and do not explicitly integrate them with structured attention mechanisms that capture global spatial context or directional dependencies.
+Motivated by these limitations, we propose KAAN, a Kolmogorov-Arnold Attention Network that synergistically integrates convolutional feature extraction with attention-guided KAN modules. At the core of KAAN lies the AttenKAN block, which integrates a global-local attention mechanism with a novel DualKAN module comprising two parallel multi-head self-attention branches operating along the width and height dimensions. This bidirectional attention-KAN fusion strategy enables KAAN to jointly capture fine-grained local details, long-range global dependencies, and complex nonlinear feature interactions. The main contributions of this work are as follows:
+•
+We propose KAAN, a unified U-shaped encoder-decoder architecture that incorporates convolutional and attention-guided KAN blocks.
+•
+We introduce a DualKAN module that integrates parallel multi-head self-attention pathways along width and height dimensions, combined with Kolmogorov-Arnold layers parameterized]]></content:encoded>
+      <source>arXiv</source>
+    </item>
+    <item>
+      <title>Reconstruct to Recognize: Geometric Pretraining as a Foundation for Visual Disambiguation</title>
+      <link>https://arxiv.org/abs/2612.25124</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25124</guid>
+      <pubDate>Wed, 16 Dec 2026 02:54:38 +0800</pubDate>
+      <description>Visual disambiguation ,differentiating images of similar structures or places, remains a critical challenge in 3D reconstruction from photo collections. Recent works have successfully used geometrically pretrained representations as a foundation for pairwise visual disambiguation. However, their effectiveness for the task remains insufficiently understood. We introduce R2R, a method for multi-view visual disambiguation that leverages geometric pretraining at its core. Through data and model scaling ablations, we show that pairwise visual disambiguation performance predictably improves with the pairwise reconstruction performance of the pretrained backbone. We also explore how geometric pretraining impacts out-of-domain generalization for pairwise visual disambiguation and its implications </description>      <source>arXiv</source>
+    </item>
+    <item>
+      <title>Understanding and Computing Spatial Frequency Masks in SASNet</title>
+      <link>https://arxiv.org/abs/2612.25056</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25056</guid>
+      <pubDate>Wed, 16 Dec 2026 02:30:11 +0800</pubDate>
+      <description>SASNet learns spatial masks that attenuate high-frequency features in smooth regions of an image while retaining them in textured areas. Learning these masks requires evaluating and differentiating a second network at every training step. We propose to compute the input masks once from the target photograph. Since sine layers generate harmonics, lower input bands can reproduce detail beyond their nominal frequency range. We estimate this range from networks fitted to six photographs and use the local amplitude of finer detail to set the gain of each successive band. With the hidden gates held fixed, our masks improve whole-image PSNR over an unmasked backbone by 3.33 dB on Kodak at width 128, compared with 3.74 dB for learned input masks. On 22 held-out images, the average advantage of lea</description>      <source>arXiv</source>
+    </item>
+    <item>
+      <title>NavMoments: Benchmarking Open-World Navigation Reasoning in Vision-Language Models</title>
+      <link>https://arxiv.org/abs/2612.25045</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25045</guid>
+      <pubDate>Wed, 16 Dec 2026 02:25:14 +0800</pubDate>
+      <description>Vision-language models (VLMs) are increasingly used for robot navigation, yet evaluating them in the open world remains difficult: indoor simulations lack real-world visual complexity, real-robot trials are costly to scale, and episode-level success rates hide individual decision errors. We introduce NavMoments, a benchmark that decomposes navigation into step-level decisions across three core questions: where the robot can go now, where it should go next, and whether it remains on track. NavMoments spans six tasks and over 10K questions drawn from both real-world recordings and indoor simulators. To evaluate open-ended path planning without relying on reference trajectories, we annotate about 20K real frames with layered image-space masks of traversable terrain, embodiment-specific obstac</description>      <source>arXiv</source>
+    </item>
+    <item>
+      <title>Agnosia: Removing Harmful Visual Concepts from VLMs without Fine-tuning</title>
+      <link>https://arxiv.org/abs/2612.25035</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25035</guid>
+      <pubDate>Wed, 16 Dec 2026 02:18:34 +0800</pubDate>
+      <description>Alignment training lets vision-language models (VLMs) refuse requests about harmful visual concepts, such as weapons or gore. However, these models can still recognize the concepts, so jailbreak prompts can make them resurface in the model's responses. In this paper, we show that some visual concepts can be removed directly in the vision encoder, making them much harder for an attacker to elicit. We propose Agnosia, a fine-tuning-free method that removes harmful concepts by editing only the vision encoder. Agnosia works in two steps. First, it removes harmful text-defined directions from the visual features passed to the language model while preserving other visual information. Second, it weakens the concept signals that remain inside the vision encoder by making the average features of ea</description>      <source>arXiv</source>
+    </item>
+    <item>
+      <title>IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing</title>
+      <link>https://arxiv.org/abs/2612.25016</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25016</guid>
+      <pubDate>Wed, 16 Dec 2026 02:10:24 +0800</pubDate>
+      <description>Instruction-based video editing requires executing the desired transformation while preserving the underlying content, structure, and motion of the source video. However, existing evaluation and reward signals struggle to distinguish intended edits from unintended changes. Vision-language models often overlook subtle spatial and temporal distortions, while pixel-based metrics penalize legitimate appearance transformations. To address these limitations, we introduce IDEdit, a task-aware, 4D-informed preservation score that explicitly evaluates regional appearance preservation and spatiotemporal structural consistency. By leveraging spatial masking, monocular depth estimation, and optical flow, IDEdit provides preservation signals that remain reliable under substantial appearance transformat</description>      <source>arXiv</source>
+    </item>
+    <item>
+      <title>BADAS-3-Edge: A Driving World Model That Runs on the Dashcam</title>
+      <link>https://arxiv.org/abs/2612.25011</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25011</guid>
+      <pubDate>Wed, 16 Dec 2026 02:08:54 +0800</pubDate>
+      <description>Driving world models learn rich representations of how scenes evolve, and models built on them can anticipate collisions, predict future trajectories and estimate ego-motion from a single dashcam. Their size, input resolution and per-frame window recomputation, however, put them far beyond the inexpensive processors inside production dashcams. We present BADAS-3-Edge, a 29M-parameter causal video transformer that carries all four outputs of the 1.04B-parameter BADAS-3.0 model (collision risk, six candidate trajectories with a selector, ego pose and speed) onto a dashcam with a 1 GB NPU. The student is initialised from an in-domain driving world model and distilled from the teacher. A key-value cache and two phase-shifted, weight-shared streams replace the window recomputation and give one </description>      <source>arXiv</source>
+    </item>
+    <item>
+      <title>CSVR: Code as a World Simulator, Video Models as Real-Time Renderers</title>
+      <link>https://arxiv.org/abs/2612.25010</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25010</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>TokenGeo: Dense Differential Token Matching for Zero-Shot UAV-Satellite Geo-Localization</title>
+      <link>https://arxiv.org/abs/2612.25006</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25006</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Can Vision-Language Models Follow the References in Architectural Drawings? A Benchmark of Grounded Links</title>
+      <link>https://arxiv.org/abs/2612.24993</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24993</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>MASTR: Multi-Relational Adaptive Spatial-Temporal Graph Reasoning for 3D Human Pose Estimation</title>
+      <link>https://arxiv.org/abs/2612.24963</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24963</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Decoding Face Verification Decisions: A Locally Interpretable Boosted Features Approach in Video Archive Documentation</title>
+      <link>https://arxiv.org/abs/2612.24950</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24950</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>ENGRAM: Associative Recall for Prolonged Test-Time Adaptation</title>
+      <link>https://arxiv.org/abs/2612.24945</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24945</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>When Vision Needs a Second Look: Tool-Augmented Iterative Perception for Earth Observation</title>
+      <link>https://arxiv.org/abs/2612.24920</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24920</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>A foundation model of visual brain activity across modalities and species</title>
+      <link>https://arxiv.org/abs/2612.24909</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24909</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>MOSS: Generative Super-Resolved Semantic Segmentation from Satellite Image Time Series</title>
+      <link>https://arxiv.org/abs/2612.24898</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24898</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Multi-Part Sewing Pattern Generation from Garment Images for Practical Garment Fabrication</title>
+      <link>https://arxiv.org/abs/2612.24894</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24894</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Characterization and Fast Simulation of Geometric Distortions in Low-Field MRI for Machine Learning Applications</title>
+      <link>https://arxiv.org/abs/2612.24881</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24881</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs</title>
+      <link>https://arxiv.org/abs/2612.24868</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24868</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>MELT: Unifying Light, Mechanics, and Heat for Realistic Visual Simulation from and over Images</title>
+      <link>https://arxiv.org/abs/2612.24867</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24867</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>UDeLA: Uncertainty-Guided Deformation Learning Under Appearance Changes</title>
+      <link>https://arxiv.org/abs/2612.24865</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24865</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>JODY: Joint Dynamic Actor Graph and Scene Reconstruction</title>
+      <link>https://arxiv.org/abs/2612.24861</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24861</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Thinking with Whole Slide Images: Learning to Reason through Interactive Exploration</title>
+      <link>https://arxiv.org/abs/2612.24837</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24837</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video</title>
+      <link>https://arxiv.org/abs/2612.24835</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24835</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Coefficient-Specific Communication Trees for Consensus ADMM in Decentralized Imaging</title>
+      <link>https://arxiv.org/abs/2612.24824</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24824</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything</title>
+      <link>https://arxiv.org/abs/2612.24780</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24780</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>ToMATOS: Tokens Meaningfully Aligned to Object Semantics</title>
+      <link>https://arxiv.org/abs/2612.24770</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24770</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Benchmarking vision-language models for surgical action anticipation</title>
+      <link>https://arxiv.org/abs/2612.24762</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24762</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>FAVOR: Robust Audio-Visual 4D Face Reconstruction Under Occlusion</title>
+      <link>https://arxiv.org/abs/2612.24746</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24746</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Unlocking the Embedding Potential of MLLMs through Causal Reasoning</title>
+      <link>https://arxiv.org/abs/2612.24726</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24726</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Ancient stone inscription character recognition using machine learning</title>
+      <link>https://arxiv.org/abs/2612.24718</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24718</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Navigating Experts, Merging Online: LoRA Retrieval and Fusion for Continual Adaptation in Semantic Segmentation</title>
+      <link>https://arxiv.org/abs/2612.24711</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24711</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>PNFSurf: Gaussian Surface Reconstruction Guided by Projective Normal Fields</title>
+      <link>https://arxiv.org/abs/2612.24706</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24706</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>IntervalSup-PB: Reliability-Aware Learning from Coarse Temporal Annotations for Online Colonoscopy Inspection Assessment</title>
+      <link>https://arxiv.org/abs/2612.24677</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24677</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Stronger Together, Robust Apart? Rethinking Modality Robustness in Multimodal Object Detection</title>
+      <link>https://arxiv.org/abs/2612.24651</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24651</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>SCProtoNet: Spatial and Channel Reconstruction Prototype Network for Real Time instance Segmentation</title>
+      <link>https://arxiv.org/abs/2612.24633</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24633</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Agentic visual retrieval-augmented generation for evidence-grounded land-use characterization</title>
+      <link>https://arxiv.org/abs/2612.24630</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24630</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Let It Beat with EchoCVDiff: Cross-View Generation of Full-Cycle Echocardiographic Videos from an Arbitrary Frame</title>
+      <link>https://arxiv.org/abs/2612.24597</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24597</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>World Models for Visual Fusion: Persistent Scene Estimation under Sensor Degradation</title>
+      <link>https://arxiv.org/abs/2612.24587</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24587</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans</title>
+      <link>https://arxiv.org/abs/2612.24569</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24569</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>Mitigating Hallucinations in Multi-Turn Visual Question Answering via History-Vision Mixture Decoding</title>
+      <link>https://arxiv.org/abs/2612.24565</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24565</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>On-the-Fly S3D: Online Open-Vocabulary Semantic 3D Reconstruction from UAV Imagery</title>
+      <link>https://arxiv.org/abs/2612.24560</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24560</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+    <item>
+      <title>GaMEnhancer: Efficient Diffusion-Based Continuous Space-Time Video Super-Resolution with Content-Adaptive Gaussian Modeling</title>
+      <link>https://arxiv.org/abs/2612.24557</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24557</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+            <source>arXiv</source>
+    </item>
+  </channel>
+</rss>

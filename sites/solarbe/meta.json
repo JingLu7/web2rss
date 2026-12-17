@@ -1,0 +1,21 @@
+{
+  "id": "solarbe",
+  "url": "https://www.solarbe.com/",
+  "interest": "光伏新能源产业:光伏电站/组件质量检测(视觉检测AOI)、新能源行业动态与政策趋势",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:50:57.789Z",
+  "updatedAt": "2026-12-16T17:45:12.551Z",
+  "title": "索比光伏网",
+  "category": {
+    "l1": "汽车与新能源",
+    "l2": "新能源"
+  },
+  "sessionId": "session-5864beee-58d0-4f6c-bdde-9afe192a57b3",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T05:27:08.346Z",
+    "agentResult": "ok 脚本与站点均正常(30 条目、XML 合法、前 8 条中 7 条含全文),无需修复"
+  }
+}

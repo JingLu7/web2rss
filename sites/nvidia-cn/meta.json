@@ -1,0 +1,21 @@
+{
+  "id": "nvidia-cn",
+  "url": "https://developer.nvidia.cn/",
+  "interest": "AI开发者社区(中国):视觉大模型、边缘视觉部署、机器视觉SDK/算法的技术内容与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:35.649Z",
+  "updatedAt": "2026-12-16T16:00:10.267Z",
+  "title": "英伟达开发者社区",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "AI开发者"
+  },
+  "sessionId": "session-a8d4e9bb-991f-4b82-89a3-ef704954bed1",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T18:48:53.772Z",
+    "agentResult": "ok: 分支A(WP REST JSON API /blog/wp-json/wp/v2/posts,分类 32/1232/31/921 单请求60条)经视觉+边缘主题白名单过滤产出15条相关条目,rss.xml 生成且XML合法"
+  }
+}

@@ -1,0 +1,971 @@
+{
+  "at": "2026-12-11T16:27:40.451Z",
+  "total": 105,
+  "counts": {
+    "ok": 101,
+    "empty": 0,
+    "failed": 4
+  },
+  "failed": [
+    {
+      "id": "basler-vision",
+      "error": "scraper exit 1: fatal: CDP 调试端口未就绪(chromium 可能启动失败)"
+    },
+    {
+      "id": "mvision",
+      "error": "scraper exit 1:   - 页面标题/摘要: 欢迎光临 通过安全加密检测 &#65;&#71;&#30452;&#33829;&#44;&#50;&#48;&#21608;&#24180;&#20449;&#35465;&#20445;&#38556;&#33; 链接检测中…… |   - 跳转目标: 页面 JS 将用户导向 IP 直连博彩站 (k8凯发, 34.92.x.x:15555)。 |   - 处置: 不伪造条目、不抓博彩页, 输出空数组; 建议上游标记该源失效/被劫持并替换为真实机器视觉源。"
+    },
+    {
+      "id": "semiinsights",
+      "error": "scraper exit 1: [semiinsights] page title = 雨燕在线观看NBA_雨燕体育直播NBA直播免费看_雨燕NBA在线直播-雨燕高清直播 | [semiinsights] 新闻列表共解析 40 条,排除栏目(招聘/商城/广告/论坛) 0 条,命中兴趣(半导体制造与检测/AOI/视觉检测) 0 条 | [semiinsights] FAIL: www.semiinsights.com 已重新停放/改用途为中文体育直播站(雨燕体育直播), 全站仅有 足球/篮球/直播/录像/集锦/赛事/球队/球员 栏目,无任何「半导体制造与检测/AOI缺陷检测/半导体视觉检测」栏目或条目(关键词扫描 0 命中)。"
+    },
+    {
+      "id": "test-cat-flow",
+      "error": "scraper exit 1: scraper: 仅得到 4 条相关条目(<5):example.com 是 IANA 保留的静态示例单页,全站仅 / 与 /s.js 两个内容资源(www 为别名、/index.html 为 404),无栏目/列表/分页/JSON API,与「测试」相关且 URL 不同的内容仅以上 4 条,已穷尽,不重复凑数"
+    }
+  ],
+  "empty": [],
+  "sites": {
+    "gongkong": {
+      "id": "gongkong",
+      "at": "2026-12-08T13:00:10.794Z",
+      "status": "ok",
+      "items": 22,
+      "error": null,
+      "durationMs": 64405,
+      "xmlOk": true
+    },
+    "21ic": {
+      "id": "21ic",
+      "at": "2026-12-11T16:09:42.976Z",
+      "status": "ok",
+      "items": 24,
+      "error": null,
+      "durationMs": 71213,
+      "xmlOk": true
+    },
+    "adlink": {
+      "id": "adlink",
+      "at": "2026-12-11T16:10:54.191Z",
+      "status": "ok",
+      "items": 15,
+      "error": null,
+      "durationMs": 142566,
+      "xmlOk": true
+    },
+    "aiera": {
+      "id": "aiera",
+      "at": "2026-12-11T16:13:16.760Z",
+      "status": "ok",
+      "items": 20,
+      "error": null,
+      "durationMs": 66366,
+      "xmlOk": true
+    },
+    "alliedvision": {
+      "id": "alliedvision",
+      "at": "2026-12-11T16:14:23.128Z",
+      "status": "ok",
+      "items": 24,
+      "error": null,
+      "durationMs": 73035,
+      "xmlOk": true
+    },
+    "aq": {
+      "id": "aq",
+      "at": "2026-12-11T16:15:36.164Z",
+      "status": "ok",
+      "items": 8,
+      "error": null,
+      "durationMs": 62580,
+      "xmlOk": true
+    },
+    "arduino": {
+      "id": "arduino",
+      "at": "2026-12-11T16:16:38.746Z",
+      "status": "ok",
+      "items": 25,
+      "error": null,
+      "durationMs": 119069,
+      "xmlOk": true
+    },
+    "arxivcv": {
+      "id": "arxivcv",
+      "at": "2026-12-11T16:18:37.816Z",
+      "status": "ok",
+      "items": 50,
+      "error": null,
+      "durationMs": 78906,
+      "xmlOk": true
+    },
+    "ascend": {
+      "id": "ascend",
+      "at": "2026-12-11T16:19:56.723Z",
+      "status": "ok",
+      "items": 15,
+      "error": null,
+      "durationMs": 63650,
+      "xmlOk": true
+    },
+    "autohome": {
+      "id": "autohome",
+      "at": "2026-12-11T16:21:00.375Z",
+      "status": "ok",
+      "items": 12,
+      "error": null,
+      "durationMs": 63340,
+      "xmlOk": true
+    },
+    "barcodewang": {
+      "id": "barcodewang",
+      "at": "2026-12-11T16:22:03.716Z",
+      "status": "ok",
+      "items": 10,
+      "error": null,
+      "durationMs": 75596,
+      "xmlOk": true
+    },
+    "basler-vision": {
+      "id": "basler-vision",
+      "at": "2026-12-11T16:23:19.314Z",
+      "status": "failed",
+      "items": 0,
+      "error": "scraper exit 1: fatal: CDP 调试端口未就绪(chromium 可能启动失败)",
+      "durationMs": 40743
+    },
+    "byd": {
+      "id": "byd",
+      "at": "2026-12-11T16:24:00.057Z",
+      "status": "ok",
+      "items": 12,
+      "error": null,
+      "durationMs": 67694,
+      "xmlOk": true
+    },
+    "cambricon": {
+      "id": "cambricon",
+      "at": "2026-12-11T16:25:07.754Z",
+      "status": "ok",
+      "items": 10,
+      "error": null,
+      "durationMs": 71931,
+      "xmlOk": true
+    },
+    "catl": {
+      "id": "catl",
+      "at": "2026-12-11T16:26:19.686Z",
+      "status": "ok",
+      "items": 13,
+      "error": null,
+      "durationMs": 80764,
+      "xmlOk": true
+    },
+    "china-vision": {
+      "id": "china-vision",
+      "at": "2026-12-08T12:29:33.067Z",
+      "status": "ok",
+      "items": 22,
+      "error": null,
+      "durationMs": 68251,
+      "xmlOk": true
+    },
+    "chuandong": {
+      "id": "chuandong",
+      "at": "2026-12-08T12:30:41.319Z",
+      "status": "ok",
+      "items": 47,
+      "error": null,
+      "durationMs": 62063,
+      "xmlOk": true
+    },
+    "circuitnet": {
+      "id": "circuitnet",
+      "at": "2026-12-08T12:31:43.383Z",
+      "status": "ok",
+      "items": 23,
+      "error": null,
+      "durationMs": 63606,
+      "xmlOk": true
+    },
+    "cnblogs": {
+      "id": "cnblogs",
+      "at": "2026-12-08T12:32:46.990Z",
+      "status": "ok",
+      "items": 11,
+      "error": null,
+      "durationMs": 62750,
+      "xmlOk": true
+    },
+    "cnenergynews": {
+      "id": "cnenergynews",
+      "at": "2026-12-08T12:33:49.740Z",
+      "status": "ok",
+      "items": 30,
+      "error": null,
+      "durationMs": 64300,
+      "xmlOk": true
+    },
+    "csdn": {
+      "id": "csdn",
+      "at": "2026-12-08T12:34:54.040Z",
+      "status": "ok",
+      "items": 40,
+      "error": null,
+      "durationMs": 70307,
+      "xmlOk": true
+    },
+    "cvf-openaccess": {
+      "id": "cvf-openaccess",
+      "at": "2026-12-08T12:36:04.347Z",
+      "status": "ok",
+      "items": 60,
+      "error": null,
+      "durationMs": 129401,
+      "xmlOk": true
+    },
+    "d1ev": {
+      "id": "d1ev",
+      "at": "2026-12-08T12:38:13.748Z",
+      "status": "ok",
+      "items": 19,
+      "error": null,
+      "durationMs": 63524,
+      "xmlOk": true
+    },
+    "daheng-imaging": {
+      "id": "daheng-imaging",
+      "at": "2026-12-08T12:39:17.273Z",
+      "status": "ok",
+      "items": 27,
+      "error": null,
+      "durationMs": 327284,
+      "xmlOk": true
+    },
+    "dahuatech": {
+      "id": "dahuatech",
+      "at": "2026-12-08T12:44:44.558Z",
+      "status": "ok",
+      "items": 18,
+      "error": null,
+      "durationMs": 62458,
+      "xmlOk": true
+    },
+    "datatang": {
+      "id": "datatang",
+      "at": "2026-12-08T12:45:47.017Z",
+      "status": "ok",
+      "items": 9,
+      "error": null,
+      "durationMs": 66970,
+      "xmlOk": true
+    },
+    "demo-fake": {
+      "id": "demo-fake",
+      "at": "2026-12-08T12:46:53.988Z",
+      "status": "ok",
+      "items": 8,
+      "error": null,
+      "durationMs": 62258,
+      "xmlOk": true
+    },
+    "dji": {
+      "id": "dji",
+      "at": "2026-12-08T12:47:56.247Z",
+      "status": "ok",
+      "items": 12,
+      "error": null,
+      "durationMs": 65561,
+      "xmlOk": true
+    },
+    "eefocus": {
+      "id": "eefocus",
+      "at": "2026-12-08T12:49:01.809Z",
+      "status": "ok",
+      "items": 9,
+      "error": null,
+      "durationMs": 64411,
+      "xmlOk": true
+    },
+    "eepw": {
+      "id": "eepw",
+      "at": "2026-12-08T12:50:06.220Z",
+      "status": "ok",
+      "items": 12,
+      "error": null,
+      "durationMs": 71294,
+      "xmlOk": true
+    },
+    "eetrend": {
+      "id": "eetrend",
+      "at": "2026-12-08T12:51:17.514Z",
+      "status": "ok",
+      "items": 13,
+      "error": null,
+      "durationMs": 100123,
+      "xmlOk": true
+    },
+    "ejohon": {
+      "id": "ejohon",
+      "at": "2026-12-08T12:52:57.639Z",
+      "status": "ok",
+      "items": 31,
+      "error": null,
+      "durationMs": 68753,
+      "xmlOk": true
+    },
+    "elecfans": {
+      "id": "elecfans",
+      "at": "2026-12-08T12:54:06.393Z",
+      "status": "ok",
+      "items": 8,
+      "error": null,
+      "durationMs": 68730,
+      "xmlOk": true
+    },
+    "gasgoo": {
+      "id": "gasgoo",
+      "at": "2026-12-08T12:55:15.124Z",
+      "status": "ok",
+      "items": 30,
+      "error": null,
+      "durationMs": 61789,
+      "xmlOk": true
+    },
+    "geekplus": {
+      "id": "geekplus",
+      "at": "2026-12-08T12:56:16.914Z",
+      "status": "ok",
+      "items": 8,
+      "error": null,
+      "durationMs": 61197,
+      "xmlOk": true
+    },
+    "gitee": {
+      "id": "gitee",
+      "at": "2026-12-08T12:57:18.113Z",
+      "status": "ok",
+      "items": 30,
+      "error": null,
+      "durationMs": 71691,
+      "xmlOk": true
+    },
+    "github": {
+      "id": "github",
+      "at": "2026-12-08T12:58:29.805Z",
+      "status": "ok",
+      "items": 30,
+      "error": null,
+      "durationMs": 100989,
+      "xmlOk": true
+    },
+    "gongkong-vision": {
+      "id": "gongkong-vision",
+      "at": "2026-12-08T13:01:15.200Z",
+      "status": "ok",
+      "items": 12,
+      "error": null,
+      "durationMs": 65727,
+      "xmlOk": true
+    },
+    "greatbit": {
+      "id": "greatbit",
+      "at": "2026-12-08T13:02:20.928Z",
+      "status": "ok",
+      "items": 31,
+      "error": null,
+      "durationMs": 69277,
+      "xmlOk": true
+    },
+    "hairobotics": {
+      "id": "hairobotics",
+      "at": "2026-12-08T13:03:30.206Z",
+      "status": "ok",
+      "items": 25,
+      "error": null,
+      "durationMs": 66966,
+      "xmlOk": true
+    },
+    "halcon": {
+      "id": "halcon",
+      "at": "2026-12-08T13:04:37.172Z",
+      "status": "ok",
+      "items": 22,
+      "error": null,
+      "durationMs": 61305,
+      "xmlOk": true
+    },
+    "hikrobotics": {
+      "id": "hikrobotics",
+      "at": "2026-12-08T14:37:02.519Z",
+      "status": "ok",
+      "items": 36,
+      "error": null,
+      "durationMs": 60943,
+      "xmlOk": true
+    },
+    "humanplus": {
+      "id": "humanplus",
+      "at": "2026-12-08T13:05:39.520Z",
+      "status": "ok",
+      "items": 18,
+      "error": null,
+      "durationMs": 71570,
+      "xmlOk": true
+    },
+    "ijiwei": {
+      "id": "ijiwei",
+      "at": "2026-12-08T13:06:51.090Z",
+      "status": "ok",
+      "items": 7,
+      "error": null,
+      "durationMs": 62020,
+      "xmlOk": true
+    },
+    "inovance": {
+      "id": "inovance",
+      "at": "2026-12-08T14:38:03.506Z",
+      "status": "ok",
+      "items": 14,
+      "error": null,
+      "durationMs": 61162,
+      "xmlOk": true
+    },
+    "intelliblink": {
+      "id": "intelliblink",
+      "at": "2026-12-08T13:07:57.748Z",
+      "status": "ok",
+      "items": 105,
+      "error": null,
+      "durationMs": 60733,
+      "xmlOk": true
+    },
+    "jazzyear": {
+      "id": "jazzyear",
+      "at": "2026-12-08T13:08:58.482Z",
+      "status": "ok",
+      "items": 6,
+      "error": null,
+      "durationMs": 68290,
+      "xmlOk": true
+    },
+    "jdl": {
+      "id": "jdl",
+      "at": "2026-12-08T13:10:06.772Z",
+      "status": "ok",
+      "items": 6,
+      "error": null,
+      "durationMs": 63441,
+      "xmlOk": true
+    },
+    "jiqizhixin": {
+      "id": "jiqizhixin",
+      "at": "2026-12-08T13:11:10.214Z",
+      "status": "ok",
+      "items": 30,
+      "error": null,
+      "durationMs": 62882,
+      "xmlOk": true
+    },
+    "juejin": {
+      "id": "juejin",
+      "at": "2026-12-08T13:12:13.098Z",
+      "status": "ok",
+      "items": 30,
+      "error": null,
+      "durationMs": 72474,
+      "xmlOk": true
+    },
+    "keras": {
+      "id": "keras",
+      "at": "2026-12-08T13:13:25.573Z",
+      "status": "ok",
+      "items": 64,
+      "error": null,
+      "durationMs": 63217,
+      "xmlOk": true
+    },
+    "keyence": {
+      "id": "keyence",
+      "at": "2026-12-08T13:14:28.790Z",
+      "status": "ok",
+      "items": 7,
+      "error": null,
+      "durationMs": 62026,
+      "xmlOk": true
+    },
+    "kunlunxin": {
+      "id": "kunlunxin",
+      "at": "2026-12-08T13:15:30.817Z",
+      "status": "ok",
+      "items": 14,
+      "error": null,
+      "durationMs": 65670,
+      "xmlOk": true
+    },
+    "langguan": {
+      "id": "langguan",
+      "at": "2026-12-08T13:16:36.488Z",
+      "status": "ok",
+      "items": 45,
+      "error": null,
+      "durationMs": 66403,
+      "xmlOk": true
+    },
+    "lanxin": {
+      "id": "lanxin",
+      "at": "2026-12-08T13:17:42.892Z",
+      "status": "ok",
+      "items": 17,
+      "error": null,
+      "durationMs": 63254,
+      "xmlOk": true
+    },
+    "leiphone": {
+      "id": "leiphone",
+      "at": "2026-12-08T13:18:46.146Z",
+      "status": "ok",
+      "items": 15,
+      "error": null,
+      "durationMs": 63989,
+      "xmlOk": true
+    },
+    "lotsmv": {
+      "id": "lotsmv",
+      "at": "2026-12-08T13:19:50.136Z",
+      "status": "ok",
+      "items": 30,
+      "error": null,
+      "durationMs": 61030,
+      "xmlOk": true
+    },
+    "lusterinc": {
+      "id": "lusterinc",
+      "at": "2026-12-08T13:20:51.167Z",
+      "status": "ok",
+      "items": 48,
+      "error": null,
+      "durationMs": 61521,
+      "xmlOk": true
+    },
+    "mech-mind": {
+      "id": "mech-mind",
+      "at": "2026-12-08T13:21:52.689Z",
+      "status": "ok",
+      "items": 18,
+      "error": null,
+      "durationMs": 65575,
+      "xmlOk": true
+    },
+    "megvii": {
+      "id": "megvii",
+      "at": "2026-12-08T13:22:58.265Z",
+      "status": "ok",
+      "items": 25,
+      "error": null,
+      "durationMs": 61163,
+      "xmlOk": true
+    },
+    "miit": {
+      "id": "miit",
+      "at": "2026-12-08T13:23:59.429Z",
+      "status": "ok",
+      "items": 40,
+      "error": null,
+      "durationMs": 69102,
+      "xmlOk": true
+    },
+    "modelscope": {
+      "id": "modelscope",
+      "at": "2026-12-08T13:25:08.532Z",
+      "status": "ok",
+      "items": 18,
+      "error": null,
+      "durationMs": 64092,
+      "xmlOk": true
+    },
+    "mvision": {
+      "id": "mvision",
+      "at": "2026-12-08T13:26:12.624Z",
+      "status": "failed",
+      "items": 0,
+      "error": "scraper exit 1:   - 页面标题/摘要: 欢迎光临 通过安全加密检测 &#65;&#71;&#30452;&#33829;&#44;&#50;&#48;&#21608;&#24180;&#20449;&#35465;&#20445;&#38556;&#33; 链接检测中…… |   - 跳转目标: 页面 JS 将用户导向 IP 直连博彩站 (k8凯发, 34.92.x.x:15555)。 |   - 处置: 不伪造条目、不抓博彩页, 输出空数组; 建议上游标记该源失效/被劫持并替换为真实机器视觉源。",
+      "durationMs": 1779
+    },
+    "nea": {
+      "id": "nea",
+      "at": "2026-12-08T13:26:14.407Z",
+      "status": "ok",
+      "items": 40,
+      "error": null,
+      "durationMs": 72016,
+      "xmlOk": true
+    },
+    "numethod": {
+      "id": "numethod",
+      "at": "2026-12-08T13:27:26.424Z",
+      "status": "ok",
+      "items": 12,
+      "error": null,
+      "durationMs": 62938,
+      "xmlOk": true
+    },
+    "numimag": {
+      "id": "numimag",
+      "at": "2026-12-08T13:28:29.363Z",
+      "status": "ok",
+      "items": 15,
+      "error": null,
+      "durationMs": 75238,
+      "xmlOk": true
+    },
+    "nvidia-cn": {
+      "id": "nvidia-cn",
+      "at": "2026-12-08T13:29:44.601Z",
+      "status": "ok",
+      "items": 15,
+      "error": null,
+      "durationMs": 62624,
+      "xmlOk": true
+    },
+    "ofweek-vm": {
+      "id": "ofweek-vm",
+      "at": "2026-12-08T13:30:47.226Z",
+      "status": "ok",
+      "items": 24,
+      "error": null,
+      "durationMs": 61822,
+      "xmlOk": true
+    },
+    "omron": {
+      "id": "omron",
+      "at": "2026-12-08T13:31:49.050Z",
+      "status": "ok",
+      "items": 18,
+      "error": null,
+      "durationMs": 62393,
+      "xmlOk": true
+    },
+    "opendatalab": {
+      "id": "opendatalab",
+      "at": "2026-12-08T13:32:51.444Z",
+      "status": "ok",
+      "items": 97,
+      "error": null,
+      "durationMs": 62360,
+      "xmlOk": true
+    },
+    "optmv": {
+      "id": "optmv",
+      "at": "2026-12-08T13:33:53.805Z",
+      "status": "ok",
+      "items": 23,
+      "error": null,
+      "durationMs": 61037,
+      "xmlOk": true
+    },
+    "orbbec": {
+      "id": "orbbec",
+      "at": "2026-12-08T13:34:54.843Z",
+      "status": "ok",
+      "items": 75,
+      "error": null,
+      "durationMs": 101923,
+      "xmlOk": true
+    },
+    "oschina": {
+      "id": "oschina",
+      "at": "2026-12-08T13:36:36.766Z",
+      "status": "ok",
+      "items": 30,
+      "error": null,
+      "durationMs": 78835,
+      "xmlOk": true
+    },
+    "paddle": {
+      "id": "paddle",
+      "at": "2026-12-08T14:39:04.723Z",
+      "status": "ok",
+      "items": 11,
+      "error": null,
+      "durationMs": 69989,
+      "xmlOk": true
+    },
+    "ppxmv": {
+      "id": "ppxmv",
+      "at": "2026-12-08T13:38:06.156Z",
+      "status": "ok",
+      "items": 7,
+      "error": null,
+      "durationMs": 61120,
+      "xmlOk": true
+    },
+    "pytorch": {
+      "id": "pytorch",
+      "at": "2026-12-08T13:39:07.277Z",
+      "status": "ok",
+      "items": 25,
+      "error": null,
+      "durationMs": 65309,
+      "xmlOk": true
+    },
+    "qbitai": {
+      "id": "qbitai",
+      "at": "2026-12-08T13:40:12.588Z",
+      "status": "ok",
+      "items": 20,
+      "error": null,
+      "durationMs": 62218,
+      "xmlOk": true
+    },
+    "quicktron": {
+      "id": "quicktron",
+      "at": "2026-12-08T13:41:14.808Z",
+      "status": "ok",
+      "items": 10,
+      "error": null,
+      "durationMs": 77976,
+      "xmlOk": true
+    },
+    "rakinda": {
+      "id": "rakinda",
+      "at": "2026-12-08T13:42:32.784Z",
+      "status": "ok",
+      "items": 25,
+      "error": null,
+      "durationMs": 62345,
+      "xmlOk": true
+    },
+    "resking": {
+      "id": "resking",
+      "at": "2026-12-08T13:43:35.130Z",
+      "status": "ok",
+      "items": 11,
+      "error": null,
+      "durationMs": 60748,
+      "xmlOk": true
+    },
+    "saic": {
+      "id": "saic",
+      "at": "2026-12-08T13:44:35.879Z",
+      "status": "ok",
+      "items": 6,
+      "error": null,
+      "durationMs": 62339,
+      "xmlOk": true
+    },
+    "seeed": {
+      "id": "seeed",
+      "at": "2026-12-08T13:45:38.220Z",
+      "status": "ok",
+      "items": 18,
+      "error": null,
+      "durationMs": 72472,
+      "xmlOk": true
+    },
+    "semiengineering": {
+      "id": "semiengineering",
+      "at": "2026-12-08T13:46:50.693Z",
+      "status": "ok",
+      "items": 12,
+      "error": null,
+      "durationMs": 70130,
+      "xmlOk": true
+    },
+    "semiinsights": {
+      "id": "semiinsights",
+      "at": "2026-12-08T13:48:00.824Z",
+      "status": "failed",
+      "items": 0,
+      "error": "scraper exit 1: [semiinsights] page title = 雨燕在线观看NBA_雨燕体育直播NBA直播免费看_雨燕NBA在线直播-雨燕高清直播 | [semiinsights] 新闻列表共解析 40 条,排除栏目(招聘/商城/广告/论坛) 0 条,命中兴趣(半导体制造与检测/AOI/视觉检测) 0 条 | [semiinsights] FAIL: www.semiinsights.com 已重新停放/改用途为中文体育直播站(雨燕体育直播), 全站仅有 足球/篮球/直播/录像/集锦/赛事/球队/球员 栏目,无任何「半导体制造与检测/AOI缺陷检测/半导体视觉检测」栏目或条目(关键词扫描 0 命中)。",
+      "durationMs": 43494
+    },
+    "sf-express": {
+      "id": "sf-express",
+      "at": "2026-12-08T13:48:44.320Z",
+      "status": "ok",
+      "items": 7,
+      "error": null,
+      "durationMs": 61157,
+      "xmlOk": true
+    },
+    "siarobot": {
+      "id": "siarobot",
+      "at": "2026-12-08T13:49:45.478Z",
+      "status": "ok",
+      "items": 20,
+      "error": null,
+      "durationMs": 62764,
+      "xmlOk": true
+    },
+    "siemens": {
+      "id": "siemens",
+      "at": "2026-12-08T13:50:48.243Z",
+      "status": "ok",
+      "items": 20,
+      "error": null,
+      "durationMs": 75096,
+      "xmlOk": true
+    },
+    "smtc": {
+      "id": "smtc",
+      "at": "2026-12-08T13:52:03.340Z",
+      "status": "ok",
+      "items": 7,
+      "error": null,
+      "durationMs": 73929,
+      "xmlOk": true
+    },
+    "solarbe": {
+      "id": "solarbe",
+      "at": "2026-12-08T13:53:17.269Z",
+      "status": "ok",
+      "items": 30,
+      "error": null,
+      "durationMs": 65262,
+      "xmlOk": true
+    },
+    "sophgo": {
+      "id": "sophgo",
+      "at": "2026-12-08T13:54:22.532Z",
+      "status": "ok",
+      "items": 7,
+      "error": null,
+      "durationMs": 63427,
+      "xmlOk": true
+    },
+    "superlead": {
+      "id": "superlead",
+      "at": "2026-12-08T13:55:25.960Z",
+      "status": "ok",
+      "items": 24,
+      "error": null,
+      "durationMs": 62441,
+      "xmlOk": true
+    },
+    "teledynevision": {
+      "id": "teledynevision",
+      "at": "2026-12-08T13:56:28.402Z",
+      "status": "ok",
+      "items": 12,
+      "error": null,
+      "durationMs": 128709,
+      "xmlOk": true
+    },
+    "test-cat-flow": {
+      "id": "test-cat-flow",
+      "at": "2026-12-08T13:58:37.112Z",
+      "status": "failed",
+      "items": 0,
+      "error": "scraper exit 1: scraper: 仅得到 4 条相关条目(<5):example.com 是 IANA 保留的静态示例单页,全站仅 / 与 /s.js 两个内容资源(www 为别名、/index.html 为 404),无栏目/列表/分页/JSON API,与「测试」相关且 URL 不同的内容仅以上 4 条,已穷尽,不重复凑数",
+      "durationMs": 1378
+    },
+    "tztek": {
+      "id": "tztek",
+      "at": "2026-12-08T13:58:38.491Z",
+      "status": "ok",
+      "items": 39,
+      "error": null,
+      "durationMs": 70622,
+      "xmlOk": true
+    },
+    "v-club": {
+      "id": "v-club",
+      "at": "2026-12-08T13:59:49.114Z",
+      "status": "ok",
+      "items": 9,
+      "error": null,
+      "durationMs": 60943,
+      "xmlOk": true
+    },
+    "vatoptec": {
+      "id": "vatoptec",
+      "at": "2026-12-08T14:00:50.059Z",
+      "status": "ok",
+      "items": 23,
+      "error": null,
+      "durationMs": 62090,
+      "xmlOk": true
+    },
+    "visionorg": {
+      "id": "visionorg",
+      "at": "2026-12-08T14:01:52.151Z",
+      "status": "ok",
+      "items": 43,
+      "error": null,
+      "durationMs": 114477,
+      "xmlOk": true
+    },
+    "visionportal": {
+      "id": "visionportal",
+      "at": "2026-12-08T14:03:46.630Z",
+      "status": "ok",
+      "items": 18,
+      "error": null,
+      "durationMs": 61810,
+      "xmlOk": true
+    },
+    "wisautic": {
+      "id": "wisautic",
+      "at": "2026-12-08T14:04:48.441Z",
+      "status": "ok",
+      "items": 7,
+      "error": null,
+      "durationMs": 65712,
+      "xmlOk": true
+    },
+    "xamv": {
+      "id": "xamv",
+      "at": "2026-12-08T14:05:54.154Z",
+      "status": "ok",
+      "items": 20,
+      "error": null,
+      "durationMs": 72872,
+      "xmlOk": true
+    },
+    "yjvisual": {
+      "id": "yjvisual",
+      "at": "2026-12-08T14:07:07.028Z",
+      "status": "ok",
+      "items": 24,
+      "error": null,
+      "durationMs": 62149,
+      "xmlOk": true
+    },
+    "ytxvision": {
+      "id": "ytxvision",
+      "at": "2026-12-08T14:08:09.178Z",
+      "status": "ok",
+      "items": 6,
+      "error": null,
+      "durationMs": 61636,
+      "xmlOk": true
+    },
+    "zhidx": {
+      "id": "zhidx",
+      "at": "2026-12-08T14:09:10.815Z",
+      "status": "ok",
+      "items": 20,
+      "error": null,
+      "durationMs": 62178,
+      "xmlOk": true
+    },
+    "zjrobots": {
+      "id": "zjrobots",
+      "at": "2026-12-08T14:10:12.994Z",
+      "status": "ok",
+      "items": 5,
+      "error": null,
+      "durationMs": 62019,
+      "xmlOk": true
+    },
+    "zometric": {
+      "id": "zometric",
+      "at": "2026-12-08T14:11:15.013Z",
+      "status": "ok",
+      "items": 17,
+      "error": null,
+      "durationMs": 69248,
+      "xmlOk": true
+    }
+  }
+}

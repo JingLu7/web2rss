@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-alliedvision",
+  "interest": "相机与成像:工业相机与成像传感器产品、视觉行业技术动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:44:23.174Z",
+  "done": true,
+  "sites": {
+    "alliedvision": {
+      "done": true,
+      "items": [
+        {
+          "title": "Now available: Allied Vision’s eVision Machine Vision Software Release 26.10.",
+          "link": "https://www.alliedvision.com/en/company/news/view/now-available-allied-visions-evision-machine-vision-software-release-26-10",
+          "label": "PASS",
+          "reason": "机器视觉软件发布"
+        },
+        {
+          "title": "Allied Vision’s Alecs VSWIR Smart Camera receives inspect award 2026",
+          "link": "https://www.alliedvision.com/en/company/news/view/allied-visions-alecs-vswir-smart-camera-receives-inspect-award-2026",
+          "label": "PASS",
+          "reason": "工业智能相机获奖"
+        },
+        {
+          "title": "Allied Vision extends its 100GigE Machine Vision Ecosystem",
+          "link": "https://www.alliedvision.com/en/company/news/view/allied-visions-evision-machine-vision-ecosystem",
+          "label": "PASS",
+          "reason": "高分辨率工业相机新品"
+        },
+        {
+          "title": "Allied Vision unveils Camtastic G1 at VISION Stuttgart 2026",
+          "link": "https://www.alliedvision.com/en/company/news/view/allied-vision-unveils-camtastic-g1-at-vision-stuttgart-2026",
+          "label": "PASS",
+          "reason": "GigE工业相机新品"
+        },
+        {
+          "title": "Allied Vision at VISION Stuttgart: One Partner. One Ecosystem.",
+          "link": "https://www.alliedvision.com/en/company/news/view/allied-vision-at-vision-stuttgart-one-partner-one-ecosystem",
+          "label": "PASS",
+          "reason": "机器视觉技术展示"
+        }
+      ]
+    }
+  }
+}

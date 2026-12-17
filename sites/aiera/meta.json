@@ -1,0 +1,21 @@
+{
+  "id": "aiera",
+  "url": "https://aiera.com.cn/",
+  "interest": "人工智能与机器视觉大模型:视觉大模型、模型/算法的行业动态、产品发布与观点趋势",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:21.850Z",
+  "updatedAt": "2026-12-16T17:45:08.425Z",
+  "title": "新智元",
+  "category": {
+    "l1": "行业媒体与政策",
+    "l2": "行业媒体"
+  },
+  "sessionId": "session-7fffbdcc-54ec-4913-8d70-f14adb75678b",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T03:14:38.050Z",
+    "agentResult": "ok: entries=20 withContent=8(前 8 条全覆盖,均为 ≥200 字纯文本全文)"
+  }
+}

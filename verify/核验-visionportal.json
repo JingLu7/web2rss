@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-visionportal",
+  "interest": "机器视觉技术门户:视觉检测、3D视觉、缺陷检测、读码的行业动态、产品发布与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:12:11.351Z",
+  "done": true,
+  "sites": {
+    "visionportal": {
+      "done": true,
+      "items": [
+        {
+          "title": "机器视觉行业最新动态大揭秘！",
+          "link": "https://www.0755vc.com/28840.html",
+          "label": "PASS",
+          "reason": "机器视觉行业动态，相关"
+        },
+        {
+          "title": "机器视觉行业最新趋势大揭秘！",
+          "link": "https://www.0755vc.com/28838.html",
+          "label": "PASS",
+          "reason": "机器视觉行业趋势，相关"
+        },
+        {
+          "title": "如何通过卷积神经网络实现实时视觉检测",
+          "link": "https://www.0755vc.com/28835.html",
+          "label": "PASS",
+          "reason": "CNN实现视觉检测教程"
+        },
+        {
+          "title": "c#开发视觉检测,机器视觉mfc halcon 流程化开发",
+          "link": "https://www.0755vc.com/28834.html",
+          "label": "PASS",
+          "reason": "机器视觉开发教程"
+        },
+        {
+          "title": "视觉检测相机的设备兼容性如何检查",
+          "link": "https://www.0755vc.com/28833.html",
+          "label": "PASS",
+          "reason": "视觉检测设备检查"
+        }
+      ]
+    }
+  }
+}

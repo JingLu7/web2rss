@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-mech-mind",
+  "interest": "3D智能与机器人视觉:梅卡曼德3D视觉/机械臂引导产品发布、行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:01:02.461Z",
+  "done": true,
+  "sites": {
+    "mech-mind": {
+      "done": true,
+      "items": [
+        {
+          "title": "Mech-Mind Launches the Mech-Eye LNX-7000 Series: Region-Specific Imaging for Complex Surfaces and Full-Range Scan Rates up to 20 kHz",
+          "link": "https://www.mech-mind.com/news/mech-mind-launches-mech-eye-lnx-7000-series-imaging-complex-surfaces-scan-rates.html",
+          "label": "PASS",
+          "reason": "梅卡曼德3D视觉产品发布"
+        },
+        {
+          "title": "Mech-Mind at VIMF 2026 | Empowering Precision Manufacturing Worldwide with Robotic “Eye-Brain-Hand” Technologies",
+          "link": "https://www.mech-mind.com/news/mech-mind-at-vimf-2026.html",
+          "label": "PASS",
+          "reason": "机器人视觉展会动态"
+        },
+        {
+          "title": "Mech-Mind Japan Open Day | 10 Years of Mech-Mind, A New Chapter in Embodied AI",
+          "link": "https://www.mech-mind.com/news/mech-mind-Japan-open-day-2026.html",
+          "label": "PASS",
+          "reason": "公司具身AI行业动态"
+        },
+        {
+          "title": "Mech-Mind Korea Open Day | Visiting the New Seoul Office and Exploring the Future of Embodied AI",
+          "link": "https://www.mech-mind.com/news/mech-mind-korea-open-day-2026.html",
+          "label": "PASS",
+          "reason": "公司业务与具身AI动态"
+        },
+        {
+          "title": "Mech-Mind at VISION 2026 | New Products, New Possibilities for 3D Vision and Embodied AI",
+          "link": "https://www.mech-mind.com/news/mech-mind-at-vision-2026.html",
+          "label": "PASS",
+          "reason": "3D视觉新品发布"
+        }
+      ]
+    }
+  }
+}

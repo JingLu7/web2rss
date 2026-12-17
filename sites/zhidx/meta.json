@@ -1,0 +1,21 @@
+{
+  "id": "zhidx",
+  "url": "https://www.zhidx.com/",
+  "interest": "智能产业媒体中机器视觉与AI方向内容:视觉大模型、智能视觉落地案例的行业动态与观点趋势",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:44:23.883Z",
+  "updatedAt": "2026-12-16T16:00:16.395Z",
+  "title": "智东西",
+  "category": {
+    "l1": "行业媒体与政策",
+    "l2": "行业媒体"
+  },
+  "sessionId": "session-21624b5e-92ae-4588-97ca-72a3668c1b1f",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T15:03:54.347Z",
+    "agentResult": "ok: entries=20 withContent=8(前8条全覆盖,XML良构,仅改sites/zhidx/)"
+  }
+}

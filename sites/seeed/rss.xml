@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>seeed - web2rss</title>
+    <link>https://www.seeedstudio.com/</link>
+    <description>开源硬件与边缘视觉部署:树莓派/视觉传感器/嵌入式机器视觉的教程实践与产品发布</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:15:15 GMT</lastBuildDate>
+    <item>
+      <title>When Retail Projects Need Programmable AI Cameras</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/16/programmable-ai-cameras-retail/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/16/programmable-ai-cameras-retail/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:19:02 +0800</pubDate>
+      <description>Learn when retail projects need programmable AI cameras and how custom AI models, business rules and workflows improve store operations.</description>      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>SenseCAP LoRaWAN Trackers for Personnel Safety in Schools, Construction Sites, and Nursing Homes</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/14/sensecap-lorawan-trackers-for-personnel-safety-in-schools-construction-sites-and-nursing-homes/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/14/sensecap-lorawan-trackers-for-personnel-safety-in-schools-construction-sites-and-nursing-homes/</guid>
+      <pubDate>Mon, 14 Dec 2026 10:01:49 +0800</pubDate>
+      <description>Seeed Studio’s SenseCAP T1000-A, T1000-B, and T1000-E for LoRaWAN are card-sized wearable trackers that report</description>      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>Real-world Use Cases using Open Source Robotic Arm</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/14/real-world-use-cases-using-open-source-robotic-arm/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/14/real-world-use-cases-using-open-source-robotic-arm/</guid>
+      <pubDate>Mon, 14 Dec 2026 03:35:22 +0800</pubDate>
+      <description>When talking about the applications of open-source robotic arm, physical AI development, sim-to-real VLA learning,</description>      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>How to Set Up Your NVIDIA Jetson AGX Orin: Hardware Selection, JetPack Installation, and Connectivity</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/10/how-to-set-up-your-nvidia-jetson-agx-orin-hardware-selection-jetpack-installation-and-connectivity/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/10/how-to-set-up-your-nvidia-jetson-agx-orin-hardware-selection-jetpack-installation-and-connectivity/</guid>
+      <pubDate>Thu, 10 Dec 2026 10:32:08 +0800</pubDate>
+      <description>Selecting an NVIDIA Jetson AGX Orin system for an edge AI or robotics application involves</description>      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>Surface Defect Detection on the Line: Building a Sealed Edge AI Inspection &amp; Rejection Loop</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/10/surface-defect-detection-edge-ai/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/10/surface-defect-detection-edge-ai/</guid>
+      <pubDate>Thu, 10 Dec 2026 06:14:28 +0800</pubDate>
+      <description>Micro-scratches, pits, and hairline defects can be difficult to detect consistently on a high-speed production</description>      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>How Does Microclimate Sensing Affect Farming? A Raspberry Case Study in Guizhou, China</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/09/microclimate-sensing-smart-farming-case-study/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/09/microclimate-sensing-smart-farming-case-study/</guid>
+      <pubDate>Wed, 09 Dec 2026 07:38:45 +0800</pubDate>
+      <description>Cold air pools in hollows, so a county in Guizhou's Wumeng Mountains stopped trusting a weather station ten kilometres away and put SenseCAP S700 sensors in each raspberry block and SenseCAP S2108 probes in the root zone. Here is what changed, and what is worth copying.</description>      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>How SenseCAP Combo Weather Sensor Helps With Seed Warehouse Monitoring</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/08/seed-warehouse-environmental-monitoring/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/08/seed-warehouse-environmental-monitoring/</guid>
+      <pubDate>Tue, 08 Dec 2026 08:12:27 +0800</pubDate>
+      <description>Why seed storage matters Seed companies need each lot to reach growers with the germination</description>      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>E Ink Picture Frame: Create Your Own Digital Gallery in Full-Color Ink</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/08/e-ink-picture-frame-color-digital-gallery/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/08/e-ink-picture-frame-color-digital-gallery/</guid>
+      <pubDate>Tue, 08 Dec 2026 02:56:08 +0800</pubDate>
+      <description>Walk into a room with a well-planned gallery wall, and each framed piece naturally becomes</description>      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>Mobile Robot Full-stack Development In Practice Ⅵ: How Does a Robot Find Its Way? ROS 2 Nav2 Localization and Path Planning</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/04/mobile-robot-full-stack-development-m6-ros2-nav2-navigation/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/04/mobile-robot-full-stack-development-m6-ros2-nav2-navigation/</guid>
+      <pubDate>Fri, 04 Dec 2026 12:12:54 +0800</pubDate>
+      <description>Imagine sending a mobile robot through an office doorway. This time, a traffic cone stands</description>
+      <content:encoded><![CDATA[Imagine sending a mobile robot through an office doorway. This time, a traffic cone stands where its saved map shows open floor. How does the robot determine its position, plan a route, and navigate around the unexpected obstacle? In Module 05, we explored how robots build, correct, and reload maps. Now let’s put those maps to work.
+In Module 06 of Seeed Studio’s Mobile Robot Full-Stack Development course, you’ll build a 2D occupancy map, relocalize against the saved map with adaptive Monte Carlo localization (AMCL), and see how ROS 2 Nav2 navigation combines global planning with local obstacle avoidance.
+You’ll learn how to verify localization, understand why a robot takes a detour, evaluate goal arrival and obstacle clearance, and use rosbag to review your experiments. Follow the linked hands-on guides for installation, launch commands, and experiments you can reproduce.
+From mapping and localization to autonomous navigation. Course roadmap
+From Simulation to Onboard Robotics with NVIDIA Jetson
+The navigation exercises run on a development PC with ROS 2 Humble and Gazebo Fortress. When moving toward physical deployment, the reComputer Robotics J501 family brings NVIDIA Jetson AGX Orin compute together with camera, USB, Ethernet, and CAN interfaces. For example, this combination gives you a starting point for integrating an Ethernet LiDAR, a compatible CAN-connected chassis, and cameras, subject to sensor and driver compatibility.
+reComputer Robotics J5012 with NVIDIA Jetson AGX Orin 64GB and GMSL expansion. Photo: Seeed Studio. Seeed Studio product page
+Explore reComputer Robotics J5012 with GMSL for hardware specifications and configuration options.
+Open the J501 Robotics Wiki for interfaces, JetPack flashing, and setup.
+1. Build a Map, Restart, and Find the Robot Again
+The simulated office provides doorways, shelves, and corridors for testing a differential-drive robot. Simulation scene
+The mapping experiment uses a differential-drive chassis in Ubuntu 22.04, ROS 2 Humble and Gazebo Fortress. A height slice of the simulated 3D LiDAR cloud is projected into a 2D LaserScan. Next, SLAM Toolbox uses those scans and odometry during a survey of the office, building an occupancy grid the robot can later reload. The robot follows predefined survey waypoints. However, walls behind shelves can remain unknown even after a successful run.
+The transform chain explains how the robot can move smoothly while correcting a drifting position. The extended Kalman filter (EKF) combines wheel-derived forward velocity, a zero lateral velocity measurement constraint and IMU yaw rate to provide continuous local motion in odom → base_footprint. During mapping, SLAM supplies map → odom. In contrast, after a restart in navigation mode, AMCL supplies that correction against the saved map. For this reason, checking who publishes each transform and whether timestamps agree can explain a bent wall or a jumping pose before you touch any planner settings.
+Wall alignment in separate wheel-only and wheel/IMU EKF simulation runs. Mapping comparison
+Separate wheel-only and wheel/IMU EKF simulations illustrate the effect of heading drift. Specifically, in these runs, the 95th-percentile distance from occupied map cells to the known scene surfaces fell from about 0.400 m to 0.075 m. That metric describes how closely the observed occupied cells align with the simulated surfaces. However, to assess map coverage, also inspect which passages and walls the survey actually observed. Mapping evaluation records
+Save the Map and Relocalize with AMCL
+Mapping, map saving, relocalization, and navigation are distinct stages, with separate recordings for mapping and navigation. Mapping and relocalization workflow
+Save the occupancy image and YAML metadata for Map Server and AMCL, as well as the serialized SLAM pose graph. Then, restart explicitly in navigation mode to test map reuse. Make sure you save the map while SLAM is still running. Give AMCL an approximate starting pose, then let it update against the scans. In this implementation, navigation activates only after fresh observations, bounded position and yaw uncertainty, sufficient scan-to-map agreement, and five consecutive passing AMCL updates. However, in a symmetric corridor, two poses may still look similar to the scanner. For example, use a distinctive doorway or corner in RViz to cross-check the estimate. Map reuse and relocalization guide
+2. Global Path Planning and Local Motion Control in Nav2
+The global planner determines a route through the office, while the local controller determines how the chassis should move along it. The footprint and inflation layer influence both decisions. For example, a path that looks clear for a point robot may leave too little room for a differential-drive base to turn through a doorway.
+ComponentAlgorithms and configurationWhat to inspect
+Global plannerA* and Dijkstra in NavFn, plus the native Theta* pluginRoute shape, length and clearance with a fixed map, start and goal
+Local controllerDWB samples and scores candidate motions. MPPI evaluates sampled control sequences. RPP tracks a path while regulating speed and checking collisions.Progress at corners, changes in speed, recoveries and final pose
+CostmapsA static-map global costmap and a local costmap updated by live LiDARWhether a new obstacle appears where and when you expect it to
+Planner and controller exercise
+Left: three global planners tested with the same map, start, and goal. Right: a separate MPPI test using a fixed reference path around an unmapped box. Planning results
+To isolate the planner, request a path with ComputePathToPose, and inspect it without moving the robot. For a separate controller test, save a reference route, insert an unmapped box, and invoke FollowPath without global replanning. Instead, use NavigateToPose when you want to observe the complete behavior tree, including replanning and recovery. In one recorded DWB corner-stagnation case, the robot stopped maki]]></content:encoded>
+      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>How to Choose a Robot Arm for Imitation Learning</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/04/how-to-choose-a-robot-arm-for-imitation-learning/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/04/how-to-choose-a-robot-arm-for-imitation-learning/</guid>
+      <pubDate>Fri, 04 Dec 2026 02:54:32 +0800</pubDate>
+      <description>A practical robot imitation learning setup needs a follower arm with a suitable gripper, a</description>
+      <content:encoded><![CDATA[A practical robot imitation learning setup needs a follower arm with a suitable gripper, a supported way to demonstrate actions, cameras, secure mounts, compatible power supplies, and a computer. Model training also needs computing resources, which can be separate from the computer beside the robot.
+An imitation learning workflow from demonstrations to policy deployment.
+Imitation learning is an important approach in Physical AI: instead of programming every movement, you collect demonstrations and train a policy to produce robot actions. The ALOHA research, Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware, introduced both a bimanual teleoperation system and Action Chunking with Transformers (ACT). Mobile ALOHA extended that research direction to mobile, two-arm tasks with whole-body teleoperation. Both show why the demonstration interface matters alongside the robot itself.
+A tabletop pick-and-place task broken down into repeatable steps.
+You do not need to start with a mobile, dual-arm system. A useful first goal is simpler: teach one arm to pick up an object and place it in a tray. This guide walks through the hardware choices using reBot Arm B601-RS as a concrete example, with the aim of building a manageable workstation for collecting demonstrations and developing a pick-and-place policy with LeRobot.
+What Hardware Do You Need for Robot Imitation Learning?
+Before choosing parts, distinguish the software from the hardware. LeRobot is a framework and toolset; ACT and Diffusion Policy are policy methods; ALOHA is a teleoperation hardware system. These are related parts of robot learning, rather than interchangeable names for a robot arm.
+How demonstrations, data, and policy training fit together.
+For example, ACT uses camera images and robot joint state to predict a sequence of future actions. Diffusion Policy uses action diffusion to generate robot behavior. Whichever policy you explore, check that your robot integration can record the observations and actions it expects, and execute the resulting commands. A supported end-to-end path is more useful for a first project than a long list of model names.
+Each part of the workstation has a different job:
+ComponentWhat it doesWhat to prepare
+Follower arm and gripperPerforms the taskAn arm that can reach the task area and handle the object
+Demonstration interfaceLets you show the desired behaviorA compatible leader arm for the workflow in this guide
+CameraRecords visual observationsA stable RGB view; another view if the task needs it
+Mounts and work surfaceKeep the physical arrangement repeatableA rigid table, appropriate clamps, and a camera mount
+Power suppliesPower the follower and leaderSeparate supplies matched to the exact devices
+Protection and stopping provisionsAddress electrical and motion risksThe model-specific hardware and documented stopping procedure
+Control computerConnects devices and records dataA computer running the supported software environment
+Training computeFits a policy to demonstrationsResources suited to the policy and dataset, locally or remotely
+Interfaces, cables, and task objectsComplete the setupRequired adapters, cables, a tray, and easy-to-grasp objects
+Start with a small, clearly defined task. Moving one object into one tray gives you a clearer first milestone than asking the robot to tidy an entire desk.
+1. The Follower Arm: Where Learning Becomes Motion
+The follower is the arm that interacts with the objects. During teleoperation, it follows the operator’s commands. During autonomous evaluation, it executes actions produced by the trained policy.
+Choose it around the task. Check the object’s weight and shape, the gripper opening, the arm’s working range, and the wrist orientation needed to grasp and release. Reaching the object is only part of the job: the arm also needs a workable approach and a clear route to the destination. If the task genuinely needs two coordinated hands, a single-arm setup changes the experiment.
+Then check the software path. Can you calibrate the arm, read its state, send actions, and record camera data using the intended integration? The reBot B601-RS LeRobot guide covers the corresponding setup, teleoperation, recording, training, and evaluation workflow. Follow that integration’s environment requirements rather than mixing instructions from unrelated versions.
+For a first project, an assembled arm lets you focus on calibration, demonstrations, and evaluation. Building from parts is useful when learning the hardware is itself part of the project. In either case, an arm, a teleoperation workstation, and a workstation with a computer are different purchases.
+2. The Leader Arm: How You Show the Robot What to Do
+In a leader–follower setup, you move the leader by hand while the follower carries out the corresponding motion. The recording software captures visual observations, robot state, and actions to create a demonstration dataset.
+The leader stays on the operator’s side of the workstation; the follower handles the task objects. This makes it possible to demonstrate a complete sequence—approach, grasp, lift, move, and release—without programming every waypoint individually.
+The B601-RS workflow uses the reBot Arm 102 leader, listed in the hardware configuration options as “Star Arm 102 for reBot B601-DM&RS Leader Arm.” It has its own power requirement, separate from the follower.
+Before recording, complete calibration and verify the leader-to-follower mapping in the integration guide. A smooth demonstration should come from a correctly configured system, rather than an operator constantly compensating for unexpected motion. A different teleoperation device may also be possible, but it needs its own supported integration; physical similarity alone does not establish compatibility.
+3. Cameras: Give the Policy a Useful View
+A camera should show the information needed to complete the task. For simple tabletop pick-and-place, begin with a fixed view that includes th]]></content:encoded>
+      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>reComputer RK3576 and RK3588 AI Boxes: Beyond Ethernet and Wi-Fi with 4G, Wi-Fi HaLow, and LoRaWAN</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/03/recomputer-rk3576-and-rk3588-ai-boxes-beyond-ethernet-and-wi-fi-with-4g-wi-fi-halow-and-lorawan/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/03/recomputer-rk3576-and-rk3588-ai-boxes-beyond-ethernet-and-wi-fi-with-4g-wi-fi-halow-and-lorawan/</guid>
+      <pubDate>Thu, 03 Dec 2026 08:06:34 +0800</pubDate>
+      <description>Beyond Ethernet and Wi-Fi A roadside monitoring system may have no fixed Internet connection. Cameras</description>
+      <content:encoded><![CDATA[Beyond Ethernet and Wi-Fi
+A roadside monitoring system may have no fixed Internet connection. Cameras across an outdoor site may be too far from a network switch, while soil sensors scattered across farmland may only need to send a few bytes at a time.
+Our reComputer RK3576 and RK3588 AI Boxes come with Ethernet, Wi-Fi 6 and Bluetooth 5.4. For deployments that need a different connection, their Mini PCIe slot supports optional 4G LTE, Wi-Fi HaLow and LoRaWAN modules.
+4G LTE connects the AI Box to the Internet through a mobile network. Wi-Fi HaLow extends a local IP network over longer distances. LoRaWAN connects low-power sensors to a gateway. Here’s what you can build with each option.
+Introducing reComputer RK3576/RK3588
+Both AI Boxes feature a Rockchip processor, a 6 TOPS NPU and multiple networking interfaces. Applications can run supported vision models on the NPU, process sensor data locally and upload results without sending every camera frame to the cloud.
+FeaturereComputer RK3576 AI BoxreComputer RK3588 AI Box
+ProcessorRockchip RK3576Rockchip RK3588
+Built-in AI accelerator6 TOPS NPU6 TOPS NPU
+Ethernet2 × Gigabit Ethernet2 × 2.5 Gigabit Ethernet
+Standard OSArmbianArmbian
+Wireless expansionMini PCIeMini PCIe
+Optional modules4G LTE / Wi-Fi HaLow / LoRaWAN4G LTE / Wi-Fi HaLow / LoRaWAN
+Explore the RK3576 AI Box, RK3588 AI Box and reComputer AI Lab model library for model deployment resources and hardware specifications.
+Three wireless expansion options
+TechnologyExample moduleNetworking role
+4G LTEQuectel EC25 Mini PCIeCellular Internet backhaul
+Wi-Fi HaLowWio-WM6108 (SPI)Long-range local IP network
+LoRaWANWio-WM1302 (SPI)LoRaWAN gateway
+Each AI Box has one Mini PCIe expansion slot for these optional modules. Install one of these modules per AI Box. Ethernet and onboard Wi-Fi remain available for other connections. Confirm the module’s electrical interface, software support and regional radio variant before ordering. For hardware setup, see the reComputer RK3576 Mini PCIe setup guide.
+4G LTE: Cellular Connectivity for Remote Edge AI
+What is 4G LTE?
+4G LTE provides Internet connectivity over a mobile operator’s cellular network. Instead of installing a fixed broadband line at a remote site, an edge computer can connect through a compatible cellular modem and an active SIM data plan.
+Local cameras and other equipment can stay on Ethernet or Wi-Fi while reComputer uses LTE to reach remote services.
+How does 4G work with reComputer RK?
+Install a compatible Quectel EC25 Mini PCIe LTE module, connect suitable cellular antennas and insert a Nano SIM with an active data plan while the system is powered off. Configure the modem and carrier APN using the supported Linux networking tools.
+The EC25 is an LTE Category 4 modem rated for up to 150 Mbps downlink and 50 Mbps uplink under suitable LTE-FDD conditions. Real throughput depends on signal quality, the operator’s network, congestion and the data plan. These are modem specifications, not measured reComputer application performance.
+Remote and Mobile Deployments
+Remote AI monitoring: Run object detection on camera streams at a site without broadband and upload events, snapshots or alerts rather than continuous video.
+Mobile edge computing: Keep equipment connected to a remote monitoring system while moving between areas with cellular coverage.
+Remote infrastructure monitoring: Collect equipment status and environmental data from pumping stations, energy installations or temporary facilities.
+For remote administration, note that many mobile networks use carrier-grade NAT (CGNAT). An outbound VPN or a secure remote-access service may be needed instead of assuming that the device has a publicly reachable IP address.
+Hardware and setup: EC25 Mini PCIe LTE module · Quectel EC25 specifications · reComputer RK3576 Mini PCIe setup guide.
+Select the EC25 variant that matches your carrier and deployment region; the linked AFXGA SKU is a North American variant.
+Wi-Fi HaLow: Long-Range IP Connectivity for IoT
+What is Wi-Fi HaLow?
+Wi-Fi HaLow is based on IEEE 802.11ah and operates in sub-1 GHz spectrum. Compared with conventional 2.4 GHz and 5 GHz Wi-Fi, its lower operating frequencies can improve coverage and penetration in suitable environments. Its design also accommodates power-sensitive IoT clients.
+HaLow carries IP traffic, so compatible cameras can stream video using RTSP, sensors can report via MQTT, and controllers can communicate over standard IP networks.
+How does Wi-Fi HaLow work with reComputer?
+The optional Wio-WM6108 Mini PCIe module uses Quectel’s FGH100M-H radio. With appropriate host drivers, firmware and access-point configuration, a reComputer can serve as a HaLow access point connected to an existing Ethernet LAN. HaLow-compatible clients can then exchange IP traffic with the edge computer.
+Quectel specifies a maximum physical-layer rate of 32.5 Mbps. A link of around 1 km in line-of-sight conditions is a useful reference, but neither figure is a measured reComputer benchmark. Actual throughput drops with link quality, and coverage depends on antennas, obstacles, channel width, interference and regional regulations.
+Connecting Devices Across Large Sites
+Outdoor surveillance: Connect compatible IP cameras or ordinary cameras through HaLow client bridges. Check each camera’s encoded bitrate, link quality and aggregate capacity before deployment.
+Industrial monitoring: Connect IP-based controllers and monitoring devices in warehouses or across industrial sites.
+Smart agriculture and building automation: Extend local connectivity to environmental monitoring stations and controllers beyond conventional Wi-Fi coverage.
+For several high-bitrate camera streams, wired Ethernet or Wi-Fi 6 may still be the better choice.
+Hardware and resources: Wio-WM6108 Mini PCIe module · FGH100M-H specifications · Seeed Wi-Fi HaLow module guide.
+The module guide demonstrates a Raspberry Pi host; use it as a technology reference and confirm reComputer-specifi]]></content:encoded>
+      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>Zone Robotics: Build Browser-Controlled LEGO Technic Robots with XIAO ESP32-S3 Sense</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/01/zone-robotics-zrcar-xiao-esp32-s3-sense/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/01/zone-robotics-zrcar-xiao-esp32-s3-sense/</guid>
+      <pubDate>Tue, 01 Dec 2026 10:45:00 +0800</pubDate>
+      <description>Anyone who has tried building a robot from scratch knows where the time really goes.</description>
+      <content:encoded><![CDATA[Anyone who has tried building a robot from scratch knows where the time really goes. Before the robot can do anything interesting, the motor drivers, power management, camera streaming, wireless link, control interface, and firmware all have to work together. Most projects stall somewhere in that plumbing.
+Michael McCarty has spent around fifteen years working on that problem. As founder of Zone Robotics, based in Idaho Falls, he and a small part-time team of three (Michael, software designer Abdullah, and hardware designer Rijo) have built a modular robotics platform that handles the infrastructure for you. At its core is our Seeed Studio XIAO ESP32-S3 Sense, paired with a custom carrier board and ZROS, free firmware that lets you drive a robot from any web browser within minutes of powering it on.
+ZRCar, the first complete Zone Robotics robot. Image: Zone Robotics
+Zone Robotics isn’t a single robot. It’s a foundation for whatever robot-like gadget a builder has in mind: the electronics provide the brains, and the builder decides what the robot becomes. ZRCar is the first complete kit and is available now on Tindie, with the larger tracked ZRTank and ZRClaw, a claw-machine game anyone can play over the internet, both in development. Because the mechanical system is LEGO Technic-compatible, the same electronics can become a car, a tracked vehicle, a walking robot, an excavator, a pan-tilt camera, an automated pet feeder, or a garden watcher. Builders can even wire the ZRSense board into an old RC car that lost its controller and bring it back to life over Wi-Fi.
+It’s designed for students, educators, university projects, hobbyists, makers, and LEGO enthusiasts — anyone who would rather spend their time building and experimenting than wiring up infrastructure.
+Hardware Overview
+The XIAO ESP32-S3 Sense provides the processor, camera, microphone, Wi-Fi, and Bluetooth. It plugs into ZRSense, Zone Robotics’ 35 × 22.5 mm carrier board, which connects it to the physical world. ZRSense is sold on its own or bundled with a pre-programmed XIAO ESP32-S3 Sense, but you don’t need it to use ZROS: the firmware runs on any XIAO ESP32-S3 Sense, and Zone Robotics encourages people to use it even without their boards.
+Main board
+Seeed Studio XIAO ESP32-S3 Sense, pre-flashed with ZROS
+ZRSense carrier board
+TI DRV8212 DC motor driver
+Two servo outputs for steering and camera positioning
+12 WS2812B addressable RGB LEDs in a 3 × 4 array
+White LED headlight and a controllable red laser
+I²C and UART expansion connections
+Battery input and power management, with pogo pins connecting the LiPo battery to the XIAO
+Automatic switching between USB and LiPo power
+Front and back of the ZRSense board, showing the XIAO ESP32-S3 Sense, VL53L5CX rangefinder, headlight, RGB array, servo, laser and motor outputs, LiPo input, and I²C expansion. Image: Zone Robotics.
+ZRCar mechanical platform
+N20 geared rear-drive motor
+Steering servo, plus a second servo for camera tilt, both modified for LEGO Technic mounting
+3D-printed structural components
+LEGO Technic-compatible wheels, axles, and chassis parts
+Builders can add sensors through the expansion ports. ZRSense supports the VL53L5CX time-of-flight sensor, which measures 64 points across its field of view at 2 to 400 cm, and the MPU6050 accelerometer and gyroscope. On ZRCar the rangefinder is an optional add-on, and the team plans a rotating rangefinder module.
+Michael thinks of it like a computer, but for robots: instead of a PCI bus, there’s an I²C bus, and you plug in new devices as your build grows. ZROS is designed around exactly that idea.
+ZRCar with add-on sensors connected over I²C, including a VL53L5CX 8×8 laser rangefinder at the front and an MPU6050 accelerometer and gyroscope. Image: Zone Robotics.
+The ZRCar parts, grouped by function: control, actuation, steering, tilt, and drive. Image: Zone Robotics
+The LEGO Technic compatibility is one of the platform’s central design decisions. Rather than locking the electronics inside a proprietary enclosure, Zone Robotics uses Technic-compatible mounting points and developed ways to connect standard motors and servos to Technic parts. Change the chassis, add a mechanism, or design an entirely different robot — the electronics stay the same.
+Standard servos fitted with 3D-printed mounts and gears so they connect straight to LEGO Technic parts. Image: Zone Robotics.
+ZRCar is the compact entry point. For bigger builds, a second board, ZRCore, handles motion and power: 16 channels of PWM for servos and actuators, a dual H-bridge for two DC motors, a GPIO expander, 12 servo connectors, and a dual 18650 battery bay rated for five-plus hours of run time. ZRCore and ZRSense stack together over I²C, and that pairing powers the larger tracked ZRTank, driven by N20 gear motors on each side.
+How Zone Robotics Works
+From box to driving
+The XIAO ESP32-S3 Sense ships pre-flashed with ZROS, so there’s no firmware to compile and no development environment to install before the first drive:
+Assemble the chassis and install the electronics, motors, and servos.
+Power on the robot.
+Connect a phone, tablet, or computer to the robot’s Wi-Fi access point.
+Open a browser and follow the setup wizard to connect the robot to your Wi-Fi.
+Open the ZROS interface and start driving.
+From there, users can explore the camera, lighting, sensors, and programming tools — or rebuild the robot into something new.
+A ZRCar part-way through assembly, with the head unit, servos, and battery wired up before the chassis is finished. Image: Zone Robotics.
+ZROS: one firmware, many robots
+ZROS is a product in its own right, handling everything you need to set up a robot. Rather than writing separate firmware for every robot design, it provides reusable building blocks that can be configured for different hardware. It covers Wi-Fi provisioning, live MJPEG camera streaming, motor and servo control, RGB lighting and GPIO, sensor integration, console access and telemetry, and]]></content:encoded>
+      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>Introducing XIAO Robot Kit: Build Your Own Robot with ESP32-S3</title>
+      <link>https://www.seeedstudio.com/blog/2026/12/01/introducing-xiao-robot-kit-build-your-own-robot-with-esp32-s3/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/12/01/introducing-xiao-robot-kit-build-your-own-robot-with-esp32-s3/</guid>
+      <pubDate>Tue, 01 Dec 2026 08:02:21 +0800</pubDate>
+      <description>What if you could build a robot that moves, senses, and responds — without starting</description>
+      <content:encoded><![CDATA[What if you could build a robot that moves, senses, and responds — without starting from scratch?
+Seeed Studio XIAO Robot Kit is a modular robotics development kit built around the XIAO ESP32-S3 Plus. With two encoder motors, two metal-gear servos, an onboard 6-axis IMU, and flexible expansion interfaces, it gives you the essential building blocks to create your own mobile robots, explore motion control, and experiment with intelligent robotic behaviors.
+The new XIAO Robot Kit is available for purchase now via Seeed Studio webstore in two options:
+XIAO Robot Board — The core controller board. Pair it with your own motors, servos, chassis, and components.
+XIAO Robot Kit — A ready-to-build bundle with the Robot Board, motors, servos, wheels, and accessories to get your robot moving sooner.
+Shop XIAO Robot Robard at $29.90
+Shop XIAO Robot Kit at $59.90
+What's Inside the Kit?
+The kit combines essential robotics components to help you get started:
+XIAO Robot Board – An integrated controller for motors, servos, sensors, and wireless communication.
+N20 Encoder Motors × 2 – Drive your robot and measure motion with encoder feedback.
+Metal-Gear Servos × 2 – Build steering mechanisms, moving arms, pan-tilt systems, and more.
+Wheels & Mounting Accessories – Get your movement system started and adapt it to your own chassis designs.
+Design and 3D-print your own robot body, experiment with different mechanical structures, and reuse the same core hardware for new builds.
+1. All-in-One Robot Controller Board
+At its core is the XIAO Robot Board, integrating the XIAO ESP32-S3 Plus, dual motor drivers, encoder interfaces, four servo channels, an onboard 6-axis IMU, and Grove expansion. With the core hardware ready, you can focus on designing your robot’s body, movement, and behavior.
+Dual DC motor outputs: Drive two motors independently to control speed, direction, and movement.
+Four servo control channels: Support up to four servo channels for additional movement and mechanical interaction.
+Onboard 6-axis IMU: Detect acceleration and angular motion to explore orientation, movement, and motion-responsive behaviors.
+Grove expansion interfaces: Connect additional sensors and peripherals to give your robot more ways to sense and interact with its environment.
+2. Build Smarter Motion with Encoder Feedback
+Making a robot move is easy. Making it move precisely is where things get interesting.
+Unlike basic DC motors, the included N20 motors feature quadrature encoders that provide feedback on wheel rotation. This feedback allows your program to track motor movement and build more controlled motion behaviors. And the two included Feetech FT1190M metal-gear servos can offer reliable actuation for your custom mechanisms.
+With encoder feedback, you can experiment with:
+Wheel rotation measurement and speed estimation
+Distance-based movement
+Speed control and PID tuning
+Differential-drive control
+More consistent turns and movement
+Closed-loop motion control
+Combined with the onboard IMU, XIAO Robot Kit gives you a practical platform to explore the fundamentals of robotics control — from open-loop motor commands to feedback-based movement.
+3. Connect Your Robot with Wi-Fi and BLE
+The XIAO Robot Kit supports 2.4 GHz Wi-Fi and Bluetooth LE connectivity. With wireless connectivity and the flexibility of the ESP32-S3 platform, you can explore projects such as Wi-Fi-controlled mobile robots, Bluetooth remote control, Wireless telemetry and sensor monitoring, Remote robot interfaces, and AI-connected robotic applications, etc.
+4. Reference Design & 3D Print Files
+And there’s more for makers! We’ve open-sourced the XIAO Robot Kit 3D print files as a reference model, giving you a starting point to design, print, and personalize your own robot enclosure.
+Click and download the 3D Model from: Printables, Thingiverse, and Makerworld.
+See It in Action
+Want to see what the XIAO Robot Kit can do? Our Application Engineer Atul has turned the XIAO Robot Kit into a wireless-controlled robot. Drive it from a browser over Wi-Fi—no app installation needed—or send BLE commands for more flexible control and experimentation.
+In addition to Arduino-based development support, XIAO Robot Kit can be used alongside AI coding tools such as Codex and Claude Code to help you explore its hardware, write code, debug behavior, and develop custom robot applications.
+Explore the Demos and Getting Started Wiki
+The XIAO Robot Kit is now available at our official websotre for $59.90, or get the Robot Board alone for $29.90 if you already have your own components.
+Shop XIAO Robot Robard at $29.90
+Shop XIAO Robot Kit at $59.90
+End Note
+Hey community, we’re curating a bi-weekly newsletter centering around the beloved Seeed Studio XIAO. If you want to stay up-to-date with:
+️ Cool Projects from the Community to get inspiration and tutorials
+Product Updates: firmware update, new product spoiler
+Wiki Updates: new wikis + wiki contribution
+News: events, contests, and other community stuff
+Click the image below to subscribe now!
+About Author
+Ellie Cai
+See author's posts
+Tags: esp32, ESP32-S3, ESP32-S3 robot kit, News, Seeed Studio XIAO, XIAO
+Leave a Reply Cancel reply
+Calendar
+December 2026
+M
+T
+W
+T
+F
+S
+S
+123456
+78910111213
+14151617181920
+21222324252627
+28293031
+Notifications]]></content:encoded>
+      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>On-Vehicle Forklift Safety AI with reComputer Rugged Series</title>
+      <link>https://www.seeedstudio.com/blog/2026/11/26/on-vehicle-forklift-safety-ai-with-recomputer-rugged-series/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/11/26/on-vehicle-forklift-safety-ai-with-recomputer-rugged-series/</guid>
+      <pubDate>Thu, 26 Nov 2026 10:25:49 +0800</pubDate>
+      <description>A single reComputer Rugged J4012 can support blind-spot detection, driver drowsiness monitoring, and pallet guidance</description>
+      <content:encoded><![CDATA[A single reComputer Rugged J4012 can support blind-spot detection, driver drowsiness monitoring, and pallet guidance on a construction forklift. Built on NVIDIA Jetson Orin NX 16GB with up to 100 TOPS, the J4012 combines AI computing with an IP66-rated, fanless design for on-vehicle deployment, keeping AI applications running locally rather than relying on cloud processing.
+This case study explores the deployment requirements, the three AI applications, camera connections, onboard alert integration, and the role of rugged edge computing in on-vehicle AI systems.
+Why forklift safety needs edge AI, not more cameras
+A forklift operating on an active site faces three distinct challenges that need to be addressed:
+People enter areas the driver cannot see. During reversing and tight manoeuvring, workers, vehicles and equipment may move through blind spots, making continuous visual monitoring essential.
+Attention can drop during long shifts. Fatigue, repetitive tasks and demanding working conditions can affect operator attention. Driver monitoring can help identify signs of drowsiness and provide timely alerts, while local processing reduces dependence on network connectivity.
+Loads require accurate positioning. Pallet pickup and placement depend on clear visual guidance, especially when the load or fork assembly partially obstructs the operator’s view.
+One approach is to deploy a dedicated vision system for each task. However, this can add computing hardware, cabling, power requirements and maintenance overhead to an already demanding vehicle environment, where equipment is exposed to dust, moisture, vibration and fluctuating power conditions.
+What the reComputer Rugged J4012 is
+The reComputer Rugged J4012 is an IP66-rated industrial edge AI computer from Seeed Studio, powered by NVIDIA Jetson Orin NX 16GB with up to 100 TOPS of AI computing performance. Its fanless enclosure and lockable M12 connectors are designed for edge deployments in demanding industrial environments.
+Two properties make it particularly relevant to on-vehicle AI. First, its IP66-rated enclosure and fanless design help address environmental challenges such as dust and water exposure in industrial settings. Second, its connectivity and power options support system integration: a wide 19–48 V DC input, four PoE Gigabit Ethernet ports for network-connected cameras, and industrial interfaces for integration with vehicle systems and external alert devices.
+Together, these features provide an integrated computing platform capable of supporting multiple AI applications without requiring a separate computer for each task.
+A rugged platform for three on-vehicle AI applications
+The reComputer Rugged J4012 is a general-purpose edge AI platform, and its value on a forklift is that the same device can be configured for different safety and productivity workloads. Whether a deployment focuses on blind-spot monitoring, driver attention, or pallet guidance — or a combination of them — the hardware, power and camera interfaces are already covered, following one pattern: perception, then detection, then guidance.
+For an integrator, that means a single device model to mount, cool, power and service across a mixed fleet, even when individual vehicles run different application sets.
+Three applications the platform supports
+Blind-spot detection for reversing
+A rear-mounted camera streams live video into a pedestrian and obstacle detection model. The model overlays people, estimated distance, and the hazard zone onto the operator’s display, and triggers an in-cabin alarm when someone enters the reversing blind zone.
+Driver attention monitoring in the cab
+An in-cabin infrared camera watches the operator’s face and eyes and classifies alertness state. When signs of drowsiness are detected, the system triggers an in-cab warning to prompt the operator to regain attention. The video is processed locally on the vehicle.
+Pallet detection and fork guidance
+A camera recognizes pallets and the target drop zone, then projects alignment marks onto the display so the operator can place the forks precisely.
+How the cameras, power, and the cab alarm connect
+The J4012 carries the interfaces these applications need, which is why it can absorb them without requiring a custom harness for each:
+4× PoE gigabit Ethernet. Cameras are powered and connected over the same cable, with no extra switch and no separate power run.
+Lockable M12 connectors. Mechanically locked cable connections help secure wiring in vibration-prone environments. Proper mating connectors and installation are required to maintain the enclosure’s intended protection.
+19–48 V DC wide input. The wide-range DC input supports integration with vehicle power systems within the specified input range. Installation should account for vehicle-specific power conditions and appropriate electrical protection.
+Isolated CAN-FD, RS-232/422/485, and digital I/O. These connect the computer to the vehicle itself and to the cab alarm lamp and indicator.
+M.2 B-key expansion. A 5G or GPS module can be added when the machine operates beyond Wi-Fi coverage.
+What stays on the truck
+Local inference is central to these deployments for three reasons.
+Low-latency response. Processing camera streams on the vehicle reduces dependence on network round trips for detection and alert generation.
+Data privacy. Video streams are processed locally on the vehicle, with no cloud-based video processing required for the safety applications.
+Connectivity independence. The core detection and alert workflow operates without requiring an active internet connection, making it suitable for construction sites with limited network coverage.
+Specifications that decide the deployment
+SpecificationreComputer Rugged J4012
+AI ComputeNVIDIA Jetson Orin NX 16GB, up to 100 TOPS
+EnclosureIP66-rated, fanless
+ConnectorsLockable M12 connectors
+Camera Ports4× Gigabit Ethernet PoE (PSE), 1× Gigabit Ethernet
+Power Input19–48 V DC
+Operating Temperature−20 °C to]]></content:encoded>
+      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>LeRobot v0.7.0 Opens New Possibilities for Robot Learning with Language, New Models, and Seeed reBot Arm B601-RS Support</title>
+      <link>https://www.seeedstudio.com/blog/2026/11/25/lerobot-v070-update-robot-learning-rebot-b601-rs-support/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/11/25/lerobot-v070-update-robot-learning-rebot-b601-rs-support/</guid>
+      <pubDate>Wed, 25 Nov 2026 08:11:15 +0800</pubDate>
+      <description>A robot is picking up a red block when its operator changes the goal: “Put</description>
+      <content:encoded><![CDATA[A robot is picking up a red block when its operator changes the goal: “Put everything back in the box.” Understanding that request takes more than recognizing a few words. The system needs to interpret the scene, choose a next step and translate that step into motions the arm can execute.
+LeRobot v0.7.0 brings these parts of robot learning closer together. Released by Hugging Face on November 5, 2026, it adds interactive language-guided rollouts, new robot models, larger-scale data and training workflows, and remote policy inference. For Seeed developers, it also expands reBot Arm B601 support to RobStride Dynamics alongside DAMIAO, with configurable single-arm and bimanual setups.
+Our reading of this release is that its lasting value lies in the connections between these features. Language gives a task structure; demonstrations connect that structure to observations and actions; training turns those examples into a policy; deployment brings the policy back to a physical robot. Improving those connections makes it easier to investigate why an experiment works—and what to change when it does not.
+Credit: Hugging Face / LeRobot. Official announcement
+1. Language Becomes Part of the Robot’s Working Loop
+For an operator, changing a task should be a practical interaction. In v0.7.0, interactive sessions keep the robot connection, policy weights and processors loaded between commands. That creates a more convenient setting for trying instructions and observing their effects.
+Three commands illustrate different levels of interaction. /subtask changes the current instruction while the robot runs. /vqa asks a question about the observed scene. /autosteer supplies a higher-level goal so the system can select subsequent subtasks. The last two require a text-generating policy or an external vision-language model planner; the release’s language-in-the-loop explanation describes both options.
+Consider “clear the table.” A planning layer might identify an object, select a container and issue a specific placement instruction. An action policy then needs to turn camera observations and robot state into appropriate movements. These are different responsibilities. A plausible plan is useful only when the action policy can carry out the resulting instruction in the physical scene.
+This distinction gives developers a better way to examine a failure. If the robot selects the wrong object, inspect the observation and task interpretation. If it selects the right object but misses the grasp, examine the demonstrated behavior, camera coverage and control execution. Language makes the intended task easier to express and inspect; it also makes the boundary between planning and manipulation more visible.
+An external VLM can supply high-level reasoning through an OpenAI-compatible API, served locally or remotely. This lets a team explore language planning without requiring the action model itself to generate text. Its instructions still need to describe behaviors the action policy can perform.
+Credit: Hugging Face / LeRobot. Source
+Why the Language Attached to Demonstrations Matters
+Instructions also need to make sense during training. A recording of someone tidying a table contains several distinct behaviors: reaching, grasping, moving and releasing. Associating meaningful subtasks with the relevant observations makes the relationship between an instruction and an action more explicit.
+The release includes recipe-driven language supervision and highlights FineART, a Scale AI and Hugging Face dataset with more than 40,000 bimanual episodes, 1,718 hours and over 533,000 subtask annotations. FineART-VLA extends π0.5 with a language head. The official description connects these annotations to a system that predicts a subtask in words and an action expert that carries it out.
+For a smaller reBot project, the useful lesson is about structure. Consistent task descriptions and clearly identified transitions are worth planning before collecting a large volume of demonstrations. A collection of motions becomes more useful when another researcher can understand what the operator intended at each stage.
+2. Data Infrastructure Changes How Quickly You Can Learn from an Experiment
+As robot datasets grow, moving and decoding video can take substantial effort before training begins. That matters because robot learning is iterative: collect a behavior, inspect the examples, train, evaluate, then return to the data with a more specific question.
+LeRobot v0.7.0 addresses several stages of this cycle. Its disk-less streaming reader fetches the video byte ranges needed for training from the Hub or a Storage Bucket. LanceDB support offers another storage path, keeping original MP4s as blobs rather than re-encoding them. GPU image augmentation moves transforms onto the accelerator. These changes address data access and preparation as well as model computation. See the official dataset and training overview.
+The reported numbers need their context: Hugging Face reports 2.1–2.5× more samples per second with four DataLoader workers for the streaming reader, and 2.8× faster ACT training on H100 / 3.3× on A100 with GPU image transforms. These describe the upstream workloads, rather than measured speedups for a B601 or Jetson system.
+The engineering implication is to identify which resource limits your experiment. Streaming reduces the need to stage an entire dataset locally, while its behavior still depends on data access. GPU augmentation addresses a different bottleneck from policy inference or motor control. Measuring these stages separately helps a team choose the relevant improvement instead of treating a training-speed figure as an end-to-end robot-performance claim.
+Credit: Hugging Face / LeRobot. Source
+FSDP2, HSDP and distributed checkpoints support larger training jobs, alongside Trackio experiment tracking. For teams exploring large models, these infrastructure choices affect memory use, recovery and reproducibility. For a developer]]></content:encoded>
+      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>Mobile Robot Full-stack Development In Practice Ⅴ: How Does a Robot Build and Reuse a Map? 3D Reconstruction and SLAM on Jetson</title>
+      <link>https://www.seeedstudio.com/blog/2026/11/24/mobile-robot-full-stack-development-m5-3d-reconstruction-slam/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/11/24/mobile-robot-full-stack-development-m5-3d-reconstruction-slam/</guid>
+      <pubDate>Tue, 24 Nov 2026 12:30:11 +0800</pubDate>
+      <description>From motion estimation to maps a robot can save, reload and use. In Part IV,</description>
+      <content:encoded><![CDATA[From motion estimation to maps a robot can save, reload and use.
+In Part IV, we explored how a robot interprets its camera observations: detecting objects, tracking them across frames, separating scene regions and estimating a known object’s pose. Those outputs describe what the robot sees. As it moves through a room, it also needs to connect observations to a stable spatial reference and recognize places it has visited before.
+3D reconstruction and SLAM turn sensor observations into a map the robot can build, inspect and reuse. SLAM estimates motion while maintaining an environment map; in this module, reconstruction fuses depth observations and poses into geometric surfaces and distance representations. Map reuse then tests whether the robot can recover its position after restarting.
+Module 05 of Seeed Studio’s Mobile Robot Full-Stack Development course follows that progression: from FAST-LIO2 motion estimation and RTAB-Map loop closure to Nvblox reconstruction, semantic-map design and navigation-map preparation.
+What you will learn:
+Inspect motion estimates and distinguish local odometry from globally corrected poses.
+Understand loop closure, surface reconstruction and obstacle-distance representations.
+Connect M04 perception to the design of a semantic map, with depth, timing and coordinate frames kept consistent.
+Save a SLAM database, test relocalization and prepare a map for the navigation stack.
+Before you start: basic ROS 2 topic/TF knowledge and the earlier sensor-calibration setup will help. Choose the LiDAR-inertial or RGB-D route that matches your sensors; you can work through them independently.
+If this is your first time joining the series, the course introduction explains the full learning path. Revisit Part I: Jetson and ROS 2 foundations, Part II: cameras and calibration, Part III: motion and sensor fusion, or Part IV: AI perception when you need the corresponding foundation.
+Choose the Mapping Question Before the Algorithm
+Imagine moving a robot through an office, around a corridor and back to its starting point. Different stages of that journey need different outputs:
+QuestionM05 routeOutput to inspect
+How did the sensor move?FAST-LIO2 with Livox MID-360Pose, trajectory and odometry messages
+Have I returned to a known place?RTAB-Map with Orbbec Gemini 2Loop constraints and an optimized pose graph
+What shape is the surrounding space?Isaac ROS Nvblox reconstruction routeTSDF, mesh and obstacle-distance information
+What do mapped regions represent?Semantic-map design using M04 perceptionLabels and object records aligned with geometry
+Can I use this map after restarting?RTAB-Map localization and Nav2 map interfaceRelocalization evidence, a saved grid and its metadata
+The LiDAR-inertial and RGB-D experiments are separate sensor routes. The RTAB-Map exercise starts its own RGB-D odometry; it does not automatically consume the FAST-LIO2 trajectory from the previous lesson. Likewise, a semantic label layer and a navigation grid serve different purposes.
+For a first experiment, choose one route and one small, repeatable scene. A closed walk around a desk or corridor gives you something concrete to compare when you revisit the same place.
+Prepare the Platform and Sensor Path
+The course is built around reComputer Robotics J501, with Jetson AGX Orin configurations. The M05 semantic-mapping reference specifies AGX Orin 32GB, JetPack 6.2.1 / L4T R36.4.4 and ROS 2 Humble. The Nvblox lesson uses Isaac ROS release 3.2 documentation. Keep the environment for your chosen route consistent rather than mixing ROS distributions across terminals.
+RouteWhat to prepare
+LiDAR-inertial odometryMID-360, its Ethernet configuration, Livox-SDK2, livox_ros_driver2 and the course’s FAST-LIO2 ROS 2 build
+RGB-D SLAM and map reuseGemini 2, the Orbbec ROS 2 driver, registered RGB-D images, RTAB-Map and database storage
+Dense reconstructionValid RGB-D/CameraInfo and TF, plus the matching Isaac ROS development environment
+Semantic-map designM04 detection/tracking/segmentation outputs, aligned depth and calibrated sensor transforms
+You can begin the RGB-D mapping route without assembling the complete mobile chassis. In that experiment, camera_link is the moving reference frame. A later chassis integration needs the measured mounting transform between the camera and robot body.
+The maintained M05 lessons contain installation and sensor setup. The commands below are selected checkpoints for those prepared environments.
+1. Estimate Motion with FAST-LIO2
+Odometry builds a trajectory by composing relative motion estimates. Small errors in those estimates accumulate, so a smooth trajectory can still drift away from the true path.
+Visual odometry estimates motion from image observations. Visual-inertial odometry adds IMU measurements; LiDAR-inertial odometry combines inertial prediction with point-cloud geometry. M5.1 introduces these alternatives, then uses FAST-LIO2 and the MID-360 for its hands-on motion-estimation route.
+Before starting the estimator, verify both /livox/lidar and /livox/imu. A visible point cloud does not establish that the IMU stream, timestamps or LiDAR–IMU extrinsics are correct.
+How Inertial Prediction and Geometry Work Together
+The two sensors contribute at different stages of the estimate:
+Predict with the IMU. Angular velocity and acceleration propagate orientation, velocity and position between LiDAR updates, accounting for gravity and estimated sensor biases. The prediction also carries uncertainty.
+Correct with LiDAR geometry. FAST-LIO2 compensates for motion during a scan, then compares its points with local surfaces in the map. Point-to-plane discrepancies provide measurement constraints for an iterated Kalman update. The FAST-LIO2 paper explains this combination of inertial prediction and geometric correction.
+Update the local map. The corrected pose places new observations in the map; the incremental ikd-Tree supports the neighboring-point searches and map updates needed for subseq]]></content:encoded>
+      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>Into Industrial AI with reGoggles: Building the Right Frontline Interface to AI</title>
+      <link>https://www.seeedstudio.com/blog/2026/11/24/into-industrial-ai-with-regoggles-building-the-right-frontline-interface-to-ai/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/11/24/into-industrial-ai-with-regoggles-building-the-right-frontline-interface-to-ai/</guid>
+      <pubDate>Tue, 24 Nov 2026 06:23:02 +0800</pubDate>
+      <description>80% of workers are on the frontline, yet they adopt AI only at half the</description>      <source>Seeed Studio Blog</source>
+    </item>
+    <item>
+      <title>Bringing Vision to the Edge: On-Device AI and FLRC Image Transmission with Wio-LR2021</title>
+      <link>https://www.seeedstudio.com/blog/2026/11/24/bringing-vision-to-the-edge-on-device-ai-and-flrc-image-transmission-with-wio-lr2021/</link>
+      <guid isPermaLink="true">https://www.seeedstudio.com/blog/2026/11/24/bringing-vision-to-the-edge-on-device-ai-and-flrc-image-transmission-with-wio-lr2021/</guid>
+      <pubDate>Tue, 24 Nov 2026 01:42:11 +0800</pubDate>
+      <description>Edge AI and the Next Step for Wireless IoT For years, long-range wireless IoT has</description>      <source>Seeed Studio Blog</source>
+    </item>
+  </channel>
+</rss>

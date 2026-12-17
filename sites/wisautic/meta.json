@@ -1,0 +1,21 @@
+{
+  "id": "wisautic",
+  "url": "http://www.wisautic.com/",
+  "interest": "光源与光学:视觉光源、影像检测与标定产品行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:29.881Z",
+  "updatedAt": "2026-12-16T16:25:08.592Z",
+  "title": "汇奥德",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "光源与光学"
+  },
+  "sessionId": "session-b5601680-afac-4785-b15c-73677353c5a8",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T13:02:54.758Z",
+    "agentResult": "ok: 分支B静态HTML抓取新闻资讯3页列表+7个详情页,JSON-LD取精确日期,产出7条视觉光源/影像检测/标定相关条目,rss.xml生成且XML合法"
+  }
+}

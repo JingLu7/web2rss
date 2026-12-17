@@ -1,0 +1,21 @@
+{
+  "id": "autohome",
+  "url": "https://www.autohome.com.cn/",
+  "interest": "汽车产业:智能驾驶、车载视觉感知、汽车制造质检的行业动态与落地案例",
+  "exclude": "汽车评测导购、广告软文、商城、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:38.698Z",
+  "updatedAt": "2026-12-16T16:00:14.781Z",
+  "title": "汽车之家",
+  "category": {
+    "l1": "汽车与新能源",
+    "l2": "智能驾驶"
+  },
+  "sessionId": "session-1b3ec38b-b3d6-4124-908e-59fb0b3893d8",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T19:52:22.390Z",
+    "agentResult": "ok: 已生成 sites/autohome/rss.xml，抓取汽车之家行业频道前3页并过滤出 11 条智能驾驶/车载智能/汽车产业相关条目，XML 校验通过"
+  }
+}

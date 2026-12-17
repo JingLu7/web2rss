@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-megvii",
+  "interest": "AI公司:旷视机器视觉、视觉大模型、零售/安防视觉产品发布与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:01:02.461Z",
+  "done": true,
+  "sites": {
+    "megvii": {
+      "done": true,
+      "items": [
+        {
+          "title": "旷视联合华北电力大学计算机系发布「源网智巡」电力方案",
+          "link": "https://www.megvii.com/news_detail/383",
+          "label": "PASS",
+          "reason": "旷视视觉方案落地"
+        },
+        {
+          "title": "旷视参编团标获评\"2026年度北京市高质量团体标准\"",
+          "link": "https://www.megvii.com/news_detail/382",
+          "label": "PASS",
+          "reason": "视频图像感知标准动态"
+        },
+        {
+          "title": "亮相中网赛场，旷视向国际赛事组织展示智慧通行方案",
+          "link": "https://www.megvii.com/news_detail/381",
+          "label": "PASS",
+          "reason": "旷视智慧通行方案落地"
+        },
+        {
+          "title": "旷视与华北电力大学计算机系签署战略合作协议",
+          "link": "https://www.megvii.com/news_detail/377",
+          "label": "UNKNOWN",
+          "reason": "签约信息未涉具体视觉内容"
+        },
+        {
+          "title": "旷视智能体落地广东制造，携手联通探索“智赋中小”路径",
+          "link": "https://www.megvii.com/news_detail/376",
+          "label": "UNKNOWN",
+          "reason": "智能体未明是否视觉相关"
+        }
+      ]
+    }
+  }
+}

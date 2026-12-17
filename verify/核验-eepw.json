@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-eepw",
+  "interest": "电子产业媒体:机器视觉、工业相机、视觉传感器、边缘视觉的行业动态、产品发布与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:52:53.056Z",
+  "done": true,
+  "sites": {
+    "eepw": {
+      "done": true,
+      "items": [
+        {
+          "title": "ASICFPGA 中文网站正式上线，介绍相机 ISP IP 核及无需 DPU 或 NPU 的 AI 降噪 IP 核",
+          "link": "https://www.eepw.com.cn/article/202611/484727.htm",
+          "label": "PASS",
+          "reason": "相机ISP成像技术动态"
+        },
+        {
+          "title": "思特威8.3MP车规级CMOS图像传感器SC860AT荣获2026第八届金辑奖",
+          "link": "https://www.eepw.com.cn/article/202611/484479.htm",
+          "label": "PASS",
+          "reason": "图像传感器产品动态"
+        },
+        {
+          "title": "豪威集团推出业界首款2.2微米全局快门单曝光HDR图像传感器，赋能工业机器与机器人视觉",
+          "link": "https://www.eepw.com.cn/article/202610/484289.htm",
+          "label": "PASS",
+          "reason": "机器人视觉传感器新品"
+        },
+        {
+          "title": "深度拆解：实现优异HDR的三种核心方法",
+          "link": "https://www.eepw.com.cn/article/202610/483993.htm",
+          "label": "PASS",
+          "reason": "视觉成像传感器教程"
+        },
+        {
+          "title": "豪威集团推出全新TheiaCel™图像传感器，助力车外摄像头实现业界领先的LED闪烁抑制功能",
+          "link": "https://www.eepw.com.cn/article/202609/483772.htm",
+          "label": "PASS",
+          "reason": "车载摄像头传感器新品"
+        }
+      ]
+    }
+  }
+}

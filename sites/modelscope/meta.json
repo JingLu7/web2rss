@@ -1,0 +1,20 @@
+{
+  "id": "modelscope",
+  "url": "https://modelscope.cn/",
+  "interest": "开源模型社区:视觉大模型、目标检测、OCR模型动态与教程",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:48.873Z",
+  "updatedAt": "2026-12-16T16:00:11.046Z",
+  "title": "ModelScope",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "开源模型社区"
+  },
+  "sessionId": "session-6218c26f-eb33-4301-9da6-09454cb11506",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T23:35:59.813Z"
+  }
+}

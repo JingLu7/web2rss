@@ -1,0 +1,1542 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>gitee - web2rss</title>
+    <link>https://gitee.com/</link>
+    <description>开源代码社区:机器视觉开源项目、视觉算法库的开源动态与教程</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 21:55:11 GMT</lastBuildDate>
+    <item>
+      <title>apache/commons-imaging</title>
+      <link>https://gitee.com/apache/commons-imaging</link>
+      <guid isPermaLink="true">https://gitee.com/apache/commons-imaging</guid>
+      <pubDate>Thu, 17 Dec 2026 00:20:48 +0800</pubDate>
+      <description>pure-Java image library. | 语言: Java | star 4</description>      <source>apache</source>
+    </item>
+    <item>
+      <title>openvinotoolkit-prc/cvat</title>
+      <link>https://gitee.com/openvinotoolkit-prc/cvat</link>
+      <guid isPermaLink="true">https://gitee.com/openvinotoolkit-prc/cvat</guid>
+      <pubDate>Thu, 17 Dec 2026 00:20:47 +0800</pubDate>
+      <description>CVAT is free, online, interactive video and image annotation tool for computer vision. | 语言: Python | star 10</description>
+      <content:encoded><![CDATA[cvat: CVAT is free, online, interactive video and image annotation tool for computer vision.
+代码拉取完成，页面将自动刷新
+开源项目
+>
+人工智能
+>
+计算机视觉/人脸识别
+&&
+Watch
+不关注
+关注所有动态
+仅关注版本发行动态
+关注但不提醒动态
+2
+Star
+10
+Fork
+4
+openvinotoolkit-prc / cvat
+代码
+Wiki
+统计
+流水线
+服务
+质量分析
+Jenkins for Gitee
+腾讯云托管
+腾讯云 Serverless
+悬镜安全
+阿里云 SAE
+Codeblitz
+SBOM
+开发画像分析
+加入 Gitee
+与超过 1400万 开发者一起发现、参与优秀开源项目，私有仓库也完全免费 ：）
+免费加入
+已有帐号？
+立即登录
+返回
+develop
+分支 (190)
+标签 (165)
+管理
+管理
+develop
+gh-pages
+bs/call_record
+gp/3d-review-workflow
+gs/quality-3d
+az/cvat-online-support-docs
+kl/keypoint-conflitcs
+bs/previews
+asz/imp-3d-loading
+ae/allure_e2e_audio
+as/add-libx264-support
+gp/fix-remove-underlying-pixels
+dependabot/npm_and_yarn/dompurify-3.5.0
+dependabot/npm_and_yarn/ws-8.23.1
+dependabot/npm_and_yarn/tests/cross-spawn-7.1.2
+dependabot/pip/cvat/requirements/django-allauth-65.23.0
+as/add-transfer-ownership-action-item
+dependabot/npm_and_yarn/http-proxy-middleware-2.0.12
+dependabot/npm_and_yarn/terser-5.51.4
+dependabot/npm_and_yarn/cross-spawn-7.1.2
+v2.84.0
+v2.83.0
+v2.82.0
+v2.81.0
+v2.80.0
+v2.79.0
+v2.78.0
+v2.77.0
+v2.76.0
+v2.75.0
+v2.74.1
+v2.74.0
+v2.73.0
+v2.72.0
+v2.71.0
+v2.70.0
+v2.69.0
+v2.68.0
+v2.67.0
+v2.66.0
+克隆/下载
+克隆/下载
+HTTPS
+SSH
+SVN
+SVN+SSH
+下载ZIP
+提示
+下载代码请复制以下命令到终端执行
+为确保你提交的代码身份被 Gitee 正确识别，请执行以下命令完成配置
+git config --global user.name userName
+git config --global user.email userEmail
+初次使用 SSH 协议进行代码克隆、推送等操作时，需按下述提示完成 SSH 配置
+1
+生成 RSA 密钥
+2
+获取 RSA 公钥内容，并配置到 SSH公钥 中
+在 Gitee 上使用 SVN，请访问 使用指南
+使用 HTTPS 协议时，命令行会出现如下账号密码验证步骤。基于安全考虑，Gitee 建议 配置并使用私人令牌 替代登录密码进行克隆、推送等操作
+Username for 'https://gitee.com': userName
+Password for 'https://userName@gitee.com':
+#
+私人令牌
+新建文件
+新建子模块
+上传文件
+分支 190
+标签 165
+贡献代码
+同步代码
+创建 Pull Request
+了解更多
+对比差异
+通过 Pull Request 同步
+同步更新到分支
+通过 Pull Request 同步
+将会在向当前分支创建一个 Pull
+Request，合入后将完成同步
+Aleksei Sosov
+Docs: describe billing management without ...
+8c5b026
+6742 次提交
+.claude/skills/cvat-guidelines
+.github
+.regal
+.vscode
+ai-models
+backend_entrypoint.d
+changelog.d
+components
+cvat-canvas
+cvat-canvas3d
+cvat-cli
+cvat-core
+cvat-data
+cvat-sdk
+cvat-ui
+cvat
+dev
+helm-chart
+serverless
+site
+supervisord
+tests
+utils
+.bandit
+.coveragerc
+.dockerignore
+.editorconfig
+.eslintrc.cjs
+.gitattributes
+.gitignore
+.gitmodules
+.nycrc
+.prettierignore
+.prettierrc
+.pylintrc
+.remarkignore
+.remarkrc.js
+.stylelintrc.json
+.yarnrc.yml
+.zizmor.yml
+AGENTS.md
+CHANGELOG.md
+CITATION.cff
+CLAUDE.md
+Dockerfile
+Dockerfile.ci
+Dockerfile.ui
+LICENSE
+README.md
+SECURITY.md
+_typos.toml
+backend_entrypoint.sh
+docker-compose.ci.yml
+docker-compose.dev.yml
+docker-compose.external_db.yml
+docker-compose.https.yml
+docker-compose.yml
+eslint.config.mjs
+lint-staged.config.js
+manage.py
+package.json
+pyproject.toml
+rqscheduler.py
+wait_for_deps.sh
+yarn.lock
+Loading...
+README
+MIT
+[![CVAT Community header](site/content/en/images/cvat_github_header.webp)](https://app.cvat.ai)
+# CVAT: Computer Vision Annotation Tool
+[![Release][release-img]][release-url]
+[![GitHub stars][stars-img]][stars-url]
+[![License][license-img]][license-url]
+[![CI][ci-img]][ci-url]
+[![server pulls][docker-server-pulls-img]][docker-server-image-url]
+[![ui pulls][docker-ui-pulls-img]][docker-ui-image-url]
+[![CVAT Online][online-img]][online-url]
+[![CVAT Enterprise][enterprise-img]][enterprise-url]
+[![Status][status-img]][status-url]
+[![Discord][discord-img]][discord-url]
+[![Docs][docs-img]][docs-url]
+[Website](https://www.cvat.ai/) ·
+[Docs](https://docs.cvat.ai/docs/) ·
+[Changelog](https://www.cvat.ai/resources/changelog) ·
+[Tutorials](https://www.cvat.ai/resources/videos) ·
+[Academy](https://www.cvat.ai/resources/academy) ·
+[Blog](https://www.cvat.ai/resources/blog)
+## What is CVAT Community?
+**CVAT Community** is the free, self-hosted open-source edition of [CVAT](https://www.cvat.ai/) — one of
+the most widely used platforms for image, video, audio, and 3D annotation.
+Since 2018, CVAT has become one of the best-known data annotation tools in computer vision, with a
+large open-source community, millions of Docker pulls, and broad adoption across research and
+production AI teams.
+CVAT Community supports image, video, audio, and 3D annotation, dataset management, team collaboration, cloud storage
+integration, developer-friendly SDKs and APIs, and gives your team full control over your data
+and annotation infrastructure.
+The platform serves as the foundation of
+[CVAT Online](https://www.cvat.ai/cvat-online) and
+[CVAT Enterprise](https://www.cvat.ai/enterprise), and is actively maintained by the CVAT engineering team.
+Why teams choose CVAT Community:
+- **Own your data:** Run entirely within your own infrastructure. No data leaves your environment.
+- **AI-powered annotation:** Connect your own ML models for detection, segmentation, and tracking to speed up labeling.
+- **Team collaboration:** Multi-user and multi-organization support with roles, task assignments,
+and review workflows.
+- **MIT-licensed core:** Use, modify, and distribute CVAT Community under the permissive MIT License. Some serverless
+assets and dependencies may have separate licenses.
+- **Production-grade:** The foundation of all CVAT commercial products — battle-tested at scale.
+- **True open-source:** Transparent development, active community, on GitHub since 2018.
+This repository contains the source code and deployment assets for CVAT Community.
+For a fully managed setup, annotation services, or enterprise features, see
+[CVAT Online](https://www.cvat.ai/cvat-online),
+[CVAT Enterprise](https://www.cvat.ai/enterprise) and
+[CVAT Labeling Services](https://www.cvat.ai/annotation-services).
+## Getting Started
+> 💡 Want to explore CVAT before deploying anything?
+> **[Try CVAT Online (Free plan)](https://app.cvat.ai)** directly in your browser.
+> Feature availability and usage limits vary by plan; see
+> [CVAT Online pricing](https://www.cvat.ai/pricing/cvat-online) for details.
+### Installation
+**Prerequisites:**
+- [Docker Engine](https://docs.docker.com/engine/install/)
+- [Docker Compose](https://docs.docker.com/compose/install/)
+- [Git](https://git-scm.com/)
+> 💡 CVAT is primarily tested with Chromium-based]]></content:encoded>
+      <source>openvinotoolkit-prc</source>
+    </item>
+    <item>
+      <title>HxiaoStudio/Color_Card</title>
+      <link>https://gitee.com/HxiaoStudio/Color_Card</link>
+      <guid isPermaLink="true">https://gitee.com/HxiaoStudio/Color_Card</guid>
+      <pubDate>Wed, 16 Dec 2026 22:09:02 +0800</pubDate>
+      <description>取色卡是一款专为摄影师和设计师打造的一站式配色工具和图片色彩分析工具，集成了图片颜色提取、明度分析、智能配色生成、配色管理、配色预览等全方位功能。 | 语言: Python | star 13</description>
+      <content:encoded><![CDATA[取色卡: 取色卡是一款专为摄影师和设计师打造的一站式配色工具和图片色彩分析工具，集成了图片颜色提取、明度分析、智能配色生成、配色管理、配色预览等全方位功能。
+代码拉取完成，页面将自动刷新
+开源项目
+>
+程序开发
+>
+图像处理
+&&
+Watch
+不关注
+关注所有动态
+仅关注版本发行动态
+关注但不提醒动态
+2
+Star
+13
+Fork
+4
+浮晓 Hxiao / 取色卡
+代码
+Issues
+2
+Pull Requests
+0
+Wiki
+统计
+流水线
+服务
+质量分析
+Jenkins for Gitee
+腾讯云托管
+腾讯云 Serverless
+悬镜安全
+阿里云 SAE
+Codeblitz
+SBOM
+开发画像分析
+加入 Gitee
+与超过 1400万 开发者一起发现、参与优秀开源项目，私有仓库也完全免费 ：）
+免费加入
+已有帐号？
+立即登录
+返回
+main
+分支 (5)
+标签 (19)
+管理
+管理
+main
+feat/color-distribution-analysis
+Next
+style/about-dialog-redesign
+G3-圆角
+1.12.1
+1.12.0
+1.11.0
+1.10.2
+1.10.1
+1.10.0
+1.9.0
+1.8.0
+1.7.1
+1.7.0
+1.6.0
+1.5.1
+1.5.0
+1.4.1
+1.4.0
+1.3.0-beta
+1.2.0
+1.1.0
+1.0.0
+克隆/下载
+克隆/下载
+HTTPS
+SSH
+SVN
+SVN+SSH
+下载ZIP
+提示
+下载代码请复制以下命令到终端执行
+为确保你提交的代码身份被 Gitee 正确识别，请执行以下命令完成配置
+git config --global user.name userName
+git config --global user.email userEmail
+初次使用 SSH 协议进行代码克隆、推送等操作时，需按下述提示完成 SSH 配置
+1
+生成 RSA 密钥
+2
+获取 RSA 公钥内容，并配置到 SSH公钥 中
+在 Gitee 上使用 SVN，请访问 使用指南
+使用 HTTPS 协议时，命令行会出现如下账号密码验证步骤。基于安全考虑，Gitee 建议 配置并使用私人令牌 替代登录密码进行克隆、推送等操作
+Username for 'https://gitee.com': userName
+Password for 'https://userName@gitee.com':
+#
+私人令牌
+新建文件
+新建 Diagram 文件
+新建子模块
+上传文件
+分支 5
+标签 19
+贡献代码
+同步代码
+创建 Pull Request
+了解更多
+对比差异
+通过 Pull Request 同步
+同步更新到分支
+通过 Pull Request 同步
+将会在向当前分支创建一个 Pull
+Request，合入后将完成同步
+青山公仔
+[内容调整] 更新 v1.12.1 更新日志并同步公开日志与版本统计
+dda28b4
+1327 次提交
+.github/workflows
+app_log
+color_data
+core
+dialogs
+docs
+file
+installer
+locales
+logo
+scenes_data
+scripts
+skills
+tests
+ui
+utils
+website
+文档
+.gitignore
+AGENTS.md
+LICENSE
+README.md
+installer_main.py
+main.py
+mypy.ini
+pyproject.toml
+pytest.ini
+requirements.txt
+uppercase_hex_colors.py
+version.py
+version.txt
+version_info.txt
+Loading...
+README
+<p align="center">
+<img src="./docs/logo.png" alt="Color Card Logo" width="180">
+</p>
+<p align="center">
+<b>为摄影师和设计师打造的一站式配色工具和图片色彩分析工具</b>
+</p>
+<p align="center">
+<a href="#中文版">简体中文</a> &nbsp;
+<a href="#english-version">English</a>
+</p>
+<p align="center">
+<a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
+<a href="https://doc.qt.io/qtforpython/"><img src="https://img.shields.io/badge/PySide6-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="PySide6"></a>
+<a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL%203.0-FF6B6B?style=for-the-badge" alt="License"></a>
+</p>
+***
+<a name="中文版"></a>
+## 📖 项目概述
+**取色卡（Color Card）是一款专为摄影师和设计师打造的一站式配色工具和图片色彩分析工具**，集成了图片色彩信息提取、明度分析、配色方案生成、渐变色生成、配色管理、配色预览等全方位功能。本工具基于 PySide6 和 PySide6-Fluent-Widgets 开发，提供了现代化的流畅界面，帮助用户快速获取图片的色彩数据并生成专业的配色。
+**开发理念**：在摄影后期处理和设计创作中，色彩分析是一个重要环节。摄影师可以通过分析优秀照片的色彩和影调来提升自己的拍摄和后期水平，而设计师则可以直接从照片中提取相应的色彩，直接运用到设计中。
+不同与常见的色彩工具或网站，只提供一种功能——取色卡就是为摄影师和设计师提供一个简单、直观的一站式色彩工具，从图片中提取颜色、分析明度分布、生成配色、生成渐变色、管理配色、预览配色效果，满足从色彩分析到配色应用的全流程需求。
+**关于本项目**：取色卡是借助 AI 编程工具（如 Trae 等）开发的**非商业开源项目**。项目功能设计借鉴参考了 [Adobe Color](https://color.adobe.com/)、[色采](https://www.wxsecai.com/) 、[palettemakel](https://palettemaker.com/)等优秀的在线配色工具，为用户提供一个**无需联网、无需注册、隐私安全、一步即达**的本地替代品。所有代码均为独立实现，与 Adobe 等公司无任何关联。
+**开源协议**：本项目采用 **GNU General Public License v3.0 (GPL 3.0)** 开源协议，所有代码和文档均遵循该协议的条款和条件。
+**开源地址**：
+- **主仓库（Gitee）**：<https://gitee.com/HxiaoStudio/Color_Card>
+- **镜像仓库（GitHub）**：<https://github.com/qingshangongzai/Color_Card>
+- **镜像仓库（GitCode）**：<https://gitcode.com/HxiaoStudio/Color_Card>
+- **官方网站**：<https://color-card.hxiaostudio.cn>
+### 🚀 开发历程
+自 2026-02-05 发布首个版本以来，项目保持快速稳定的迭代节奏：
+| 指标 | 数据 |
+| :---- | :----------------------- |
+| 发布版本 | 19 个版本（v1.0.0 → v1.12.1） |
+| 开发周期 | 276 天 |
+| 总更新项 | **218 项** |
+| 平均每版本 | 11.5 项 |
+**详细分类统计**：
+| 分类 | 数量 | 说明 |
+| :------- | :----: | :-------------- |
+| ✨ 新增功能 | **53** | 包含首次发布的 9 项核心功能 |
+| 🔧 问题修复 | **51** | 持续修复 Bug，提升稳定性 |
+| 🎨 界面优化 | **52** | 用户体验打磨 |
+| ⚡ 性能提升 | **18** | 缓存机制、启动优化等 |
+| 📝 内容调整 | **16** | 文本、名称等调整 |
+| ⚙️ 体验优化 | **11** | 交互体验改进 |
+| 🏗️ 代码优化 | **9** | 代码结构优化 |
+| 🔮 逻辑优化 | **2** | 算法逻辑改进 |
+| 📛 命名调整 | **3** | 面板名称统一 |
+| 🖥️ 平台支持 | **1** | Mac 版本适配 |
+| 📜 许可证完善 | **1** | 开源合规性 |
+| 🚀 功能优化 | **1** | 功能增强 |
+### ✨ 核心功能特色
+<table align="center">
+<tr>
+<td align="center" width="25%">
+🎨 <strong>色彩分析</strong> <small>多色彩空间支持</small>
+</td>
+<td align="center" width="25%">
+📊 <strong>明度分析</strong> <small>9级分区可视化</small>
+</td>
+<td align="center" width="25%">
+🌈 <strong>配色生成</strong> <small>5种专业方案</small>
+</td>
+<td align="center" width="25%">
+👁️ <strong>配色预览</strong> <small>8种场景预览</small>
+</td>
+</tr>
+</table>
+> 🎯 **一站式色彩解决方案**：从图片分析到配色应用，提供完整的色彩工作流
+| 功能 | 截图预览 |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **色彩信息分析**通过可拖动取色点实时提取图片颜色，支持多色彩空间显示（HSB、LAB、HSL、CMYK、RGB） | ![色彩分析](docs/screenshots/color-extract.png) |
+| **明度分析**将图片按明度分为9个区域（基于Adobe标准），提供直方图可视化，可快速分析图片影调 | ![明度分析](docs/screenshots/luminance-extract.png) |
+| **渐变色提取**支持双色渐变和单色明度梯度两种模式，双色渐变通过起始色和结束色生成渐变色序列，单色明度梯度固定色相饱和度按明度分级生成色阶（类似 Tailwind 50-900），支持 RGB/HSB/HSL/LAB 四种颜色空间插值 | ![渐变色提取](docs/screenshots/Gradient%20Extract.png) |
+| **配色生成**提供5种专业配色方案（同色系、邻近色、互补色、分离补色、双补色），支持可交互色环选择 | ![配色生成](docs/screenshots/color-generation.png) |
+| **配色收藏**支持收藏、管理配色方案，支持批量导入导出为JSON文件，支持单组色卡导出为 Adobe ASE 格式 | ![配色管理](docs/screenshots/palette-management.png) |
+| **内置色彩库**集成 Open Color、Tailwind CSS、Material Design 等13大开源配色方案，总计661组色卡 | ![内置色彩库](docs/screenshots/preset-colors.png) |
+| **配色预览**支持手机UI、网页、插画、排版、品牌、海报、图案、杂志等9种场景预览，并支持导入自定义SVG | ![配色预览](docs/screenshots/color-preview.png) |
+| **多语言支持**支持简体中文、繁体中文、英语、日语、法语、俄语等6种语言 | ![多语言支持](docs/screenshots/locales.png) |
+| **现代化界面**基于 Fluent Design 设计语言，支持深色/浅色主题切换 | ![深色/浅色模式](./docs/screenshots/Dark%20mode%26light%20mode.png) |
+### 🎯 适用场景
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+**📷 摄影师工作流**
+- ✨ **摄影后期**：分析照片的色调分布，辅助调色决策
+- 🎨 **色彩参考**：从优秀作品中提取配色，获取创作灵感
+- 📊 **明度分析**：评估照片的明度分布，优化曝光和对比度
+</td>
+<td width="50%" valign="top">
+**🎨 设计师工作流**
+- 💡 **设计配色**：从参考图中提取配色，快速获取设计灵感
+- 👁️ **配色预览**：在多种场景下预览配色效果
+- 📚 **色彩管理**：收藏和管理配色方案，建立个人色彩库
+- 🔬 **色彩研究**：学习理解不同图片的色彩构成
+</td>
+</tr>
+</table>
+<p align="center">
+🔗 跨场景协作 · 📖 色彩教学]]></content:encoded>
+      <source>HxiaoStudio</source>
+    </item>
+    <item>
+      <title>greatv/oar-ocr</title>
+      <link>https://gitee.com/greatv/oar-ocr</link>
+      <guid isPermaLink="true">https://gitee.com/greatv/oar-ocr</guid>
+      <pubDate>Wed, 16 Dec 2026 20:55:28 +0800</pubDate>
+      <description>A comprehensive OCR library, built in Rust with ONNX Runtime for efficient inference. | 语言: Rust | star 7</description>
+      <content:encoded><![CDATA[oar-ocr: A comprehensive OCR library, built in Rust with ONNX Runtime for efficient inference.
+代码拉取完成，页面将自动刷新
+开源项目
+>
+人工智能
+>
+计算机视觉/人脸识别
+&&
+Watch
+不关注
+关注所有动态
+仅关注版本发行动态
+关注但不提醒动态
+2
+Star
+7
+Fork
+2
+Wang Xin / oar-ocr
+代码
+Issues
+0
+Pull Requests
+0
+统计
+流水线
+服务
+质量分析
+Jenkins for Gitee
+腾讯云托管
+腾讯云 Serverless
+悬镜安全
+阿里云 SAE
+Codeblitz
+SBOM
+开发画像分析
+加入 Gitee
+与超过 1400万 开发者一起发现、参与优秀开源项目，私有仓库也完全免费 ：）
+免费加入
+已有帐号？
+立即登录
+返回
+main
+分支 (3)
+标签 (32)
+管理
+管理
+main
+feat/metal-native-f16-fast-path
+feat/optional-weight-quantization
+v0.11.2
+v0.11.1
+v0.11.0
+v0.10.3
+v0.10.2
+v0.10.1
+v0.10.0
+v0.9.2
+v0.9.1
+v0.9.0
+v0.8.1
+v0.8.0
+v0.7.4
+v0.7.3
+v0.7.2
+v0.7.1
+v0.7.0
+v0.6.3
+v0.6.2
+v0.6.1
+克隆/下载
+克隆/下载
+HTTPS
+SSH
+SVN
+SVN+SSH
+下载ZIP
+提示
+下载代码请复制以下命令到终端执行
+为确保你提交的代码身份被 Gitee 正确识别，请执行以下命令完成配置
+git config --global user.name userName
+git config --global user.email userEmail
+初次使用 SSH 协议进行代码克隆、推送等操作时，需按下述提示完成 SSH 配置
+1
+生成 RSA 密钥
+2
+获取 RSA 公钥内容，并配置到 SSH公钥 中
+在 Gitee 上使用 SVN，请访问 使用指南
+使用 HTTPS 协议时，命令行会出现如下账号密码验证步骤。基于安全考虑，Gitee 建议 配置并使用私人令牌 替代登录密码进行克隆、推送等操作
+Username for 'https://gitee.com': userName
+Password for 'https://userName@gitee.com':
+#
+私人令牌
+新建文件
+新建 Diagram 文件
+新建子模块
+上传文件
+分支 3
+标签 32
+贡献代码
+同步代码
+创建 Pull Request
+了解更多
+对比差异
+通过 Pull Request 同步
+同步更新到分支
+通过 Pull Request 同步
+将会在向当前分支创建一个 Pull
+Request，合入后将完成同步
+Wang Xin
+perf(vl): fuse Metal native/partial RoPE, ...
+9b657bd
+291 次提交
+.github
+docs
+examples
+oar-ocr-bench
+oar-ocr-cli
+oar-ocr-core
+oar-ocr-vl
+src
+tests
+.gitignore
+CODE_OF_CONDUCT.md
+Cargo.toml
+LICENSE
+README.md
+Loading...
+README
+Apache-2.0
+# OAR-OCR
+[![Crates.io Version](https://img.shields.io/crates/v/oar-ocr)](https://crates.io/crates/oar-ocr) ![Crates.io Downloads (recent)](https://img.shields.io/crates/dr/oar-ocr) [![dependency status](https://deps.rs/repo/github/GreatV/oar-ocr/status.svg)](https://deps.rs/repo/github/GreatV/oar-ocr) ![GitHub License](https://img.shields.io/github/license/GreatV/oar-ocr)
+A Rust toolkit for text recognition, document layout analysis, and vision-language page parsing.
+## Highlights
+- Detect and recognize text with PP-OCRv6 in three model sizes.
+- Analyze layout and tables with PP-StructureV3 and PP-DocLayoutV4. Add formulas, seals, orientation, or rectification as needed.
+- Parse pages with native Candle models in `oar-ocr-vl`. The CLI defaults to PaddleOCR-VL-1.8.
+- Export classic structure and vision-language results as Markdown, shared page JSON, or DocLang XML.
+- Run on CPU or GPU, download models on first use, or load embedded ONNX bytes.
+- Process images and selected PDF pages from the shell with `oar`.
+## Quick Start
+### Command line
+Install with `cargo install oar-ocr-cli`. Models download on first use, and `auto` selects an available compiled device. See the [CLI guide](https://github.com/GreatV/oar-ocr/blob/main/oar-ocr-cli/README.md) for installation, presets, and output formats.
+```bash
+oar ocr page.png
+oar parse page.png
+oar indra page.png --device cpu
+oar structure report.pdf --pages 1-3 --format json
+```
+### Rust library
+Install with `cargo add oar-ocr` for ONNX Runtime binaries and SIMD, or `cargo add oar-ocr --features cuda,auto-download` to also enable CUDA and fetch registered models. Without auto-download, model names resolve as local paths.
+```rust
+use oar_ocr::prelude::*;
+let ocr = OAROCRBuilder::pp_ocrv6(PpOcrV6Size::Small).build()?;
+let pages = ocr.predict(vec![load_image("page.png")?])?;
+println!("{}", pages[0].concatenated_text("\n"));
+```
+Choose `Tiny` for the fastest pair, reduced dictionary, and 0.4 box threshold, or `Small` or `Medium` for the larger dictionary and 0.45 threshold. Seal detection and explicit detection settings can override the preset.
+```rust
+use oar_ocr::prelude::*;
+let structure = OARStructureBuilder::pp_structurev3().build()?;
+println!("{}", structure.predict("page.png")?.to_markdown());
+```
+For vision-language parsing, install `cargo add oar-ocr-vl --features auto-download`. Select a checkpoint by its model ID on CPU, CUDA, or Metal.
+```rust
+use oar_ocr_vl::{AnyPageParser, AnyPageParserModel, PageParser, auto_device};
+use oar_ocr_vl::utils::image::load_image;
+let parser = AnyPageParser::from_pretrained(
+AnyPageParserModel::PaddleOcrVl1_8, auto_device(), &Default::default(),
+)?;
+let page = parser.parse_page(&load_image("page.png")?, &Default::default())?;
+println!("{}", page.markdown.as_deref().unwrap_or_default());
+```
+Both pipelines provide `to_json(width, height)`. Use `page.to_doclang()` on a VL page or `result.to_doclang(width, height)` on a classic structure result.
+## Supported Models
+| Classic ONNX task | Supported model families |
+|---|---|
+| Text detection | PP-OCRv4, PP-OCRv5, and PP-OCRv6 DB detectors |
+| Text recognition | PP-OCRv3, PP-OCRv4, PP-OCRv5, PP-OCRv6, SVTRv2, and RepSVTR CTC recognizers |
+| Document preprocessing | PP-LCNet document orientation, PP-LCNet text-line orientation, and UVDoc rectification |
+| Layout detection | PicoDet, RT-DETR-H, PP-DocLayout S/M/L, PP-DocLayout Plus-L, PP-DocLayoutV2/V3/V4, and PP-DocBlockLayout |
+| Table analysis | PP-LCNet table classification, RT-DETR-L cell detection, and SLANet, SLANet+, and SLANeXt structure recognition |
+| Formula recognition | PP-FormulaNet, PP-FormulaNet Plus, and UniMERNet |
+| Seal text detection | PP-OCRv4 mobile and server seal detectors |
+OpenThai Text handles printed Thai and English, OCRia-nano-1 adds multilingual OCR and LayoutNet, and Indra reads 80+ languages with optional inline math. See the [usage guide](https://github.com/GreatV/oar-ocr/blob/main/docs/usage.md) and [pre-trained model guide](https://github.com/GreatV/oar-ocr/blob/main/docs/models.md) for checkpoints, dictionaries, and licenses.
+Choose a full-page parser or pair a layout detector with a region recognizer. See the [VL quick start](https://github.com/GreatV/oar-ocr/blob/main/oar-ocr-vl/README.md) and [VL model reference](https://github.com/GreatV/oar-ocr/blob/main/docs/vl-models.md) for model options and licenses.
+<details><summary>Supported Vision-Language Models (30+)</summary>
+| Model | Params | Highlights |
+|---|---:|---|
+|]]></content:encoded>
+      <source>greatv</source>
+    </item>
+    <item>
+      <title>dl-cv/OpenIVS</title>
+      <link>https://gitee.com/dl-cv/OpenIVS</link>
+      <guid isPermaLink="true">https://gitee.com/dl-cv/OpenIVS</guid>
+      <pubDate>Wed, 16 Dec 2026 19:29:06 +0800</pubDate>
+      <description>OpenIVS是一个开源的工业视觉系统，它提供了一套工业视觉软件框架，帮助你快速完成工业视觉检测项目。 | 语言: C# | star 298</description>      <source>dl-cv</source>
+    </item>
+    <item>
+      <title>monkeycc/ultralytics</title>
+      <link>https://gitee.com/monkeycc/ultralytics</link>
+      <guid isPermaLink="true">https://gitee.com/monkeycc/ultralytics</guid>
+      <pubDate>Tue, 15 Dec 2026 13:56:18 +0800</pubDate>
+      <description>Ultralytics 同步更新官方最新版 YOLO26 | 语言: Python | star 136</description>      <source>monkeycc</source>
+    </item>
+    <item>
+      <title>oakchina/depthai-core</title>
+      <link>https://gitee.com/oakchina/depthai-core</link>
+      <guid isPermaLink="true">https://gitee.com/oakchina/depthai-core</guid>
+      <pubDate>Tue, 15 Dec 2026 04:34:15 +0800</pubDate>
+      <description>DepthAI C++ Library | star 13</description>
+      <content:encoded><![CDATA[depthai-core: DepthAI C++ Library
+代码拉取完成，页面将自动刷新
+开源项目
+>
+人工智能
+>
+计算机视觉/人脸识别
+&&
+Watch
+不关注
+关注所有动态
+仅关注版本发行动态
+关注但不提醒动态
+2
+Star
+13
+Fork
+5
+OAKChina / depthai-core
+代码
+Issues
+1
+Pull Requests
+0
+Wiki
+统计
+流水线
+服务
+JavaDoc
+PHPDoc
+质量分析
+Jenkins for Gitee
+腾讯云托管
+腾讯云 Serverless
+悬镜安全
+阿里云 SAE
+Codeblitz
+SBOM
+开发画像分析
+加入 Gitee
+与超过 1400万 开发者一起发现、参与优秀开源项目，私有仓库也完全免费 ：）
+免费加入
+已有帐号？
+立即登录
+返回
+main
+分支 (668)
+标签 (166)
+管理
+管理
+main
+ci/rvc2-weekly-stability
+feat/imu-failure-telemetry
+fix/test-wrapper-slow-sigint-exit
+test/wrapper-sweep-keep-protocol
+fix/stitching-perspective-ground-canvas
+fix/rvc4-socket-eeprom-select
+fix/clang-tidy-bugprone-errors
+fix/rvc4-warp-default-interpolation
+rvc2-3a-optimization
+develop
+fix/imu-mixed-report-rates
+fix/imagemanip-drop-failed-conversion
+rvc2ng_develop
+ci/clang-tidy-diff-werror
+ros-old-devel
+ros-devel
+feat/rectification-backends
+fix/rvc4-usb-gate-discovery-race
+feat/rvc2ng-stereo-matcher-filters
+ros-old-v3.13.0
+ros-v3.13.0
+v3.13.0
+v3.12.2
+v2.34.0
+v3.12.1
+ros-old-v3.12.0
+ros-v3.12.0
+v3.12.0
+ros-v2.33.0
+ros-old-v3.11.0
+ros-v3.11.0
+v3.11.0
+ros-old-v3.10.0
+ros-v3.10.0
+v3.10.0
+v2.33.0
+ros-old-v3.9.0
+ros-v3.9.0
+v3.9.0
+克隆/下载
+克隆/下载
+HTTPS
+SSH
+SVN
+SVN+SSH
+下载ZIP
+提示
+下载代码请复制以下命令到终端执行
+为确保你提交的代码身份被 Gitee 正确识别，请执行以下命令完成配置
+git config --global user.name userName
+git config --global user.email userEmail
+初次使用 SSH 协议进行代码克隆、推送等操作时，需按下述提示完成 SSH 配置
+1
+生成 RSA 密钥
+2
+获取 RSA 公钥内容，并配置到 SSH公钥 中
+在 Gitee 上使用 SVN，请访问 使用指南
+使用 HTTPS 协议时，命令行会出现如下账号密码验证步骤。基于安全考虑，Gitee 建议 配置并使用私人令牌 替代登录密码进行克隆、推送等操作
+Username for 'https://gitee.com': userName
+Password for 'https://userName@gitee.com':
+#
+私人令牌
+新建文件
+新建 Diagram 文件
+新建子模块
+上传文件
+分支 668
+标签 166
+贡献代码
+同步代码
+创建 Pull Request
+了解更多
+对比差异
+通过 Pull Request 同步
+同步更新到分支
+通过 Pull Request 同步
+将会在向当前分支创建一个 Pull
+Request，合入后将完成同步
+aljazkonec1
+delete the tests readme
+510941a
+13985 次提交
+.agents/skills/depthai-cpp-review
+.github
+3rdparty
+bindings
+ci
+cmake
+device/rvc4
+examples
+generated
+images
+include
+notices
+protos
+scripts
+shaders
+shared
+src
+tests
+utilities
+.clang-format
+.clang-tidy
+.gitattributes
+.gitignore
+.gitmodules
+AGENTS.md
+CMakeLists.txt
+CMakePresets.json
+LICENSE
+PipelineDebugging.md
+README.md
+V2V3PortinGuide.md
+portfile.cmake
+vcpkg-configuration.json
+vcpkg.json
+Loading...
+README
+MIT
+# DepthAI Library
+[![Forum](https://img.shields.io/badge/Forum-discuss-orange)](https://discuss.luxonis.com/)
+[![Docs](https://img.shields.io/badge/Docs-DepthAI_API-yellow)](https://docs.luxonis.com/software-v3/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+DepthAI library for interfacing with Luxonis DepthAI hardware. It's written in C++ and offers Python bindings out of the box.
+<p align="center">
+<img src="./images/oak_scan.gif" alt="OAK camera scanning an object" width="600">
+</p>
+> **Important — You’re viewing the `v3.x.y` branch.**
+>
+> * For production projects that still rely on **v2**, check out the
+> [`v2_stable` branch](https://github.com/luxonis/depthai-core/tree/v2_stable).
+> * Need to migrate? Follow the step-by-step [v2 → v3 Porting Guide](./V2V3PortinGuide.md).
+## Documentation
+Documentation is available over at [Luxonis DepthAI API](https://docs.luxonis.com/software-v3/depthai/)
+## Examples
+Examples for both C++ and Python are available in the `examples` folder. To see how to build and run them see [README.md](./examples/README.md) for more information.
+To build the examples in C++ configure with the following option added:
+```
+cmake -S. -Bbuild -D'DEPTHAI_BUILD_EXAMPLES=ON'
+cmake --build build
+```
+For the complete model-description YAML format, see [nn_model_description.yaml](./examples/models/nn_model_description.yaml).
+## Beta features
+The `beta` namespace is a staging area for experimental DepthAI features. It
+allows new features to be developed and iterated on quickly before they are
+promoted to the main `depthai` namespace.
+The API and behavior of beta features can change between releases without notice.
+In C++, beta nodes are available under `dai::beta::node`:
+```cpp
+auto node = pipeline.create<dai::beta::node::ClassificationParser>();
+```
+In Python, they are available under `dai.beta.node`:
+```python
+node = pipeline.create(dai.beta.node.ClassificationParser)
+```
+On-device execution of Beta nodes is supported only on RVC4. If running Beta nodes on RVC2, DepthAI
+automatically configures beta nodes to run on the host.
+## Multi-device pipelines
+Add multiple devices to a single pipeline by calling `addDevice(...)`. The first device
+that you add becomes the master (default device): nodes created without an explicit
+device run on it. For more information, see the [multi-device documentation](https://docs.luxonis.com/software-v3/depthai/depthai-components/multi-device/). A code example can be found at [multi_device_frame_sync.py](./examples/python/MultiDevice/multi_device_frame_sync.py).
+```python
+pipeline = dai.Pipeline(False) # no implicit device
+devA = pipeline.addDevice("10.0.0.10") # promoted to master
+devB = pipeline.addDevice("10.0.0.11")
+camA = pipeline.create(dai.node.Camera).build(dai.CameraBoardSocket.CAM_A) # master
+camB = pipeline.create(dai.node.Camera, device=devB).build(dai.CameraBoardSocket.CAM_A)
+sync = pipeline.create(dai.node.Sync) # host Sync aligns both streams
+sync.setRunOnHost(True)
+camA.requestOutput((640, 400)).link(sync.inputs["a"])
+camB.requestOutput((640, 400)).link(sync.inputs["b"])
+```
+### Running on the device (standalone)
+The pipeline process may itself run on an RVC4 and use the local device over shared
+memory, with further devices attached over the network:
+```python
+local = pipeline.addDevice(dai.DeviceInfo.local()) # this RVC4, no search timeout
+remote = pipeline.addDevice("10.0.0.11") # a remote device over TCP
+```
+Requirements: outbound TCP to each remote device's gate (port 11492) and XLink ports,
+and `/tmp` shared with the device runtime for the local socket. Note that
+`DEPTHAI_PROTOCOL` and `DEPTHAI_DEVICE_ID_LIST` are process-wide discovery filters -
+leave them unset (`any`) when mixing local and remote devices.
+#]]></content:encoded>
+      <source>oakchina</source>
+    </item>
+    <item>
+      <title>aaronfeng0711/Waifu2x-Extension-GUI</title>
+      <link>https://gitee.com/aaronfeng0711/Waifu2x-Extension-GUI</link>
+      <guid isPermaLink="true">https://gitee.com/aaronfeng0711/Waifu2x-Extension-GUI</guid>
+      <pubDate>Sun, 13 Dec 2026 13:50:16 +0800</pubDate>
+      <description>图片, GIF 和 视频 放大与降噪(超分辨率)及视频补帧(插帧)程序 集成了 Waifu2x, SRMD, RealSR, Anime4K, Real-ESRGAN, Real-CUGAN, RIFE, RTX Super Resolution, IFRNet, CAIN, DAIN 和 ACNet. | 语言: C++ | star 993</description>      <source>aaronfeng0711</source>
+    </item>
+    <item>
+      <title>aizuda/deep-vision</title>
+      <link>https://gitee.com/aizuda/deep-vision</link>
+      <guid isPermaLink="true">https://gitee.com/aizuda/deep-vision</guid>
+      <pubDate>Sun, 13 Dec 2026 13:47:40 +0800</pubDate>
+      <description>🔥🔥🔥 从数据标注、模型训练到实时推理监控的全流程AI视觉系统 | star 188</description>      <source>aizuda</source>
+    </item>
+    <item>
+      <title>yqy19970129/easyai-plate</title>
+      <link>https://gitee.com/yqy19970129/easyai-plate</link>
+      <guid isPermaLink="true">https://gitee.com/yqy19970129/easyai-plate</guid>
+      <pubDate>Sun, 13 Dec 2026 10:11:15 +0800</pubDate>
+      <description>EasyAi Plate 是一款基于 Java 17 和 EasyAi 的中国车牌检测与识别系统，采用 MyYolo、ResNet、FPN 和 DarkInk 技术，支持本地离线运行。 主要功能包括： - 普通蓝牌、新能源绿牌、单排及双排黄牌识别 - 自动定位车牌并识别号码 - 可视化测试、人工核对及准确率统计 - CSV 记录导出和本地 HTTP 接口 - Windows 免安装运行 | star 29</description>      <source>yqy19970129</source>
+    </item>
+    <item>
+      <title>mirrors/libvips</title>
+      <link>https://gitee.com/mirrors/libvips</link>
+      <guid isPermaLink="true">https://gitee.com/mirrors/libvips</guid>
+      <pubDate>Sat, 12 Dec 2026 01:04:58 +0800</pubDate>
+      <description>libvips 是一个需求驱动的多线程图像处理库 | 语言: C/C++ | star 7</description>      <source>mirrors</source>
+    </item>
+    <item>
+      <title>mirrors/ImageMagick</title>
+      <link>https://gitee.com/mirrors/ImageMagick</link>
+      <guid isPermaLink="true">https://gitee.com/mirrors/ImageMagick</guid>
+      <pubDate>Sat, 12 Dec 2026 00:58:25 +0800</pubDate>
+      <description>ImageMagick 是一个用来创建、编辑、合成图片的软件 | 语言: C | star 72</description>      <source>mirrors</source>
+    </item>
+    <item>
+      <title>mirrors/Squoosh</title>
+      <link>https://gitee.com/mirrors/Squoosh</link>
+      <guid isPermaLink="true">https://gitee.com/mirrors/Squoosh</guid>
+      <pubDate>Sat, 12 Dec 2026 00:55:19 +0800</pubDate>
+      <description>Squoosh 是谷歌推出的一款在线图像压缩工具，可帮助网站开发人员快速压缩图片，在保持图片质量的同时，提升网站访问速度 | 语言: TypeScript | star 37</description>      <source>mirrors</source>
+    </item>
+    <item>
+      <title>mirrors/Triangle</title>
+      <link>https://gitee.com/mirrors/Triangle</link>
+      <guid isPermaLink="true">https://gitee.com/mirrors/Triangle</guid>
+      <pubDate>Sat, 12 Dec 2026 00:33:11 +0800</pubDate>
+      <description>Triangle 是使用点集三角剖分技术（delaunay triangulation technique）构建艺术图像的工具 | 语言: Go | star 4</description>      <source>mirrors</source>
+    </item>
+    <item>
+      <title>mirrors/Caire</title>
+      <link>https://gitee.com/mirrors/Caire</link>
+      <guid isPermaLink="true">https://gitee.com/mirrors/Caire</guid>
+      <pubDate>Sat, 12 Dec 2026 00:29:38 +0800</pubDate>
+      <description>Caire 是一个基于论文《Seam Carving for Content-Aware Image Resizing》（图像伸缩变换算法）实现的内容感知图像 (尺寸) 压缩/扩展 | 语言: Go | star 42</description>      <source>mirrors</source>
+    </item>
+    <item>
+      <title>oakchina/depthai-python</title>
+      <link>https://gitee.com/oakchina/depthai-python</link>
+      <guid isPermaLink="true">https://gitee.com/oakchina/depthai-python</guid>
+      <pubDate>Fri, 11 Dec 2026 04:33:40 +0800</pubDate>
+      <description>DepthAI Python Library | 语言: Python | star 6</description>      <source>oakchina</source>
+    </item>
+    <item>
+      <title>oakchina/depthai</title>
+      <link>https://gitee.com/oakchina/depthai</link>
+      <guid isPermaLink="true">https://gitee.com/oakchina/depthai</guid>
+      <pubDate>Fri, 11 Dec 2026 04:33:29 +0800</pubDate>
+      <description>DepthAI Python API utilities, examples, and tutorials. | star 10</description>      <source>oakchina</source>
+    </item>
+    <item>
+      <title>bozoyan/Comfyui_bozopose</title>
+      <link>https://gitee.com/bozoyan/Comfyui_bozopose</link>
+      <guid isPermaLink="true">https://gitee.com/bozoyan/Comfyui_bozopose</guid>
+      <pubDate>Sat, 05 Dec 2026 12:55:38 +0800</pubDate>
+      <description>Bozo Pose · 机位与姿态 *给 Qwen Image 2.1 用的姿势与机位编辑插件：拖一拖 3D 人偶，或者点一张 OpenPose 骨架图，人物就摆成你要的样子。 | 语言: Python | star 22</description>
+      <content:encoded><![CDATA[BozoPose: Bozo Pose · 机位与姿态
+*给 Qwen Image 2.1 用的姿势与机位编辑插件：拖一拖 3D 人偶，或者点一张 OpenPose 骨架图，人物就摆成你要的样子。
+代码拉取完成，页面将自动刷新
+开源项目
+>
+程序开发
+>
+图像处理
+&&
+Watch
+不关注
+关注所有动态
+仅关注版本发行动态
+关注但不提醒动态
+2
+Star
+19
+Fork
+8
+BOZOYAN / BozoPose
+代码
+Issues
+0
+Pull Requests
+0
+Wiki
+统计
+流水线
+服务
+质量分析
+Jenkins for Gitee
+腾讯云托管
+腾讯云 Serverless
+悬镜安全
+阿里云 SAE
+Codeblitz
+SBOM
+开发画像分析
+加入 Gitee
+与超过 1400万 开发者一起发现、参与优秀开源项目，私有仓库也完全免费 ：）
+免费加入
+已有帐号？
+立即登录
+返回
+master
+分支 (1)
+管理
+管理
+master
+克隆/下载
+克隆/下载
+HTTPS
+SSH
+SVN
+SVN+SSH
+下载ZIP
+提示
+下载代码请复制以下命令到终端执行
+为确保你提交的代码身份被 Gitee 正确识别，请执行以下命令完成配置
+git config --global user.name userName
+git config --global user.email userEmail
+初次使用 SSH 协议进行代码克隆、推送等操作时，需按下述提示完成 SSH 配置
+1
+生成 RSA 密钥
+2
+获取 RSA 公钥内容，并配置到 SSH公钥 中
+在 Gitee 上使用 SVN，请访问 使用指南
+使用 HTTPS 协议时，命令行会出现如下账号密码验证步骤。基于安全考虑，Gitee 建议 配置并使用私人令牌 替代登录密码进行克隆、推送等操作
+Username for 'https://gitee.com': userName
+Password for 'https://userName@gitee.com':
+#
+私人令牌
+新建文件
+新建 Diagram 文件
+新建子模块
+上传文件
+分支 1
+标签 0
+贡献代码
+同步代码
+创建 Pull Request
+了解更多
+对比差异
+通过 Pull Request 同步
+同步更新到分支
+通过 Pull Request 同步
+将会在向当前分支创建一个 Pull
+Request，合入后将完成同步
+BOZOYAN
+单
+bde496a
+10 次提交
+API
+Bozo 姿势编辑器.app/Contents
+FISHER小彩蛋
+bozo
+docs
+tests
+tools
+web
+workflows
+.gitignore
+LICENSE
+README.md
+__init__.py
+env_check.py
+fisher_anyangle.py
+free_pose.py
+gguf_clip.py
+nodes.py
+openpose_library.py
+pe_rewrite.py
+pose_core.py
+pose_reference.py
+prompt_format.py
+qwen_bridge.py
+saved_poses.py
+system_prompt_edit.txt
+Loading...
+README
+未知许可证
+<div align="center">
+# Bozo Pose · 机位与姿态
+**给 Qwen Image 2.1 用的姿势与机位编辑插件：拖一拖 3D 人偶，或者点一张 OpenPose 骨架图，人物就摆成你要的样子。**
+*A ComfyUI pose & camera studio for Qwen Image 2.1 — pose a 3D mannequin (or pick an OpenPose skeleton) and redraw your character in that pose.*
+![骨架 → 人偶 → 成图](docs/images/hero.jpg)
+</div>
+## 能做什么
+| 模式 | 节点 | 一句话 |
+|---|---|---|
+| **自由姿势** | `Fisher Qwen2.1 自由姿势` | 单人/双人任意摆姿：真人比例 3D 人偶 + VNCCS PoseStudio LoRA，把参考图里的人物重画成新姿势 |
+| **自由视角** | `Fisher Qwen2.1 人物与姿态编码` | 1–3 人共用机位：转镜头、改站位与动作，中文编辑指令，可接 PE 扩写（[详细说明](docs/自由视角详细说明.md)） |
+| **云端出图** | `Bozo Qwen2.1 云端姿态出图` | 不吃本地显卡：提示词交给 VLM 扩写，出图走 ModelScope 云端 API，人偶图直接来自自由姿势编辑器 |
+### 云端出图亮点（BozoQwenPose）
+- **本地零显存**：不做 CLIP/VAE 编码，整条出图链路在云端完成，CPU 机器也能用。
+- **VLM 扩写提示词**：先用多模态大模型（默认 `Qwen/Qwen3.8-Flash-Next`）把你的补充要求按 `edit.md`（属性解耦编辑）或 `t2i.md`（八步观察者法）标准写成正式提示词。
+- **最多 6 个 LoRA**：默认带 `bozoyan/Q-FEIFEI`（触发词 `q-feifei`），多 LoRA 权重自动归一化。
+- **自动换 key**：`bozo/ModelScope_Token.txt` 里一行一个 ModelScope Token（`#` 开头是注释），遇到 401/429 自动轮换到下一把。
+- **images 不连线就不出图**：只输出实际提示词和人偶姿态图，省时省钱。
+- **提示词显示在节点上**：跑完在节点面板的「实际提示词」只读框里直接看到本次发给云端的完整提示词，不用外接文本节点，也不用翻控制台日志。
+### 自由姿势亮点
+- **真人比例人偶**：采用 [VNCCS Pose Studio](https://github.com/AHEKOT/ComfyUI_VNCCS_Utils) 的 MakeHuman 人偶，和 LoRA 训练时用的人偶一致，模型认得出。
+- **OpenPose 一键摆姿**：点一张彩色骨架图就能摆好。2D 骨架没有前后信息，插件按骨长缩短量推算深度；估错时，躯干和四肢各段都能一键在前后之间翻转。
+- **FISHER小彩蛋**：内置 209 张骨架图，涵盖站、坐、跪、蹲、躺、劈叉、悬空等姿势，打开就能点。
+- **我的图库**：自己的骨架图选一次就会保存下来，下次打开自动载入。
+- **我的姿势**：摆好的姿势一键保存，连同体型、比例、画面位置和手势一起存下来，下次点缩略图就能恢复，换工作流也能用。保存在 `ComfyUI/user/default/fisher_pose/poses/`，每个姿势一个 JSON 文件，可以直接拷给别人。
+- **自由视角编辑，正面输出**：拖空白处随意转视角、拖关节摆姿（手、脚、髋部可 IK）、Shift+拖动移动人物；输出固定为 VNCCS 的正面相机。
+- **手势预设**：张开、并拢、握拳，外加握紧程度滑杆。
+- **比例调整**：头部大小、脖子、肩宽、躯干、上臂、小臂、大腿、小腿都可以单独拉长或缩短，姿势保持不变。
+- **两个尺寸互不影响**：人偶图尺寸在编辑器里设；输出尺寸由节点的 width/height 决定，可以直接接分辨率节点。
+- **应用即预览**：点「应用到节点」后，人偶图立刻显示在节点上，不用先跑一遍工作流。
+**同步自 Fisher 上游的新功能（v1.3.0）：**
+- **双人姿势**：编辑器里「＋ 第二个人」加第二个、第三个……人偶，两张单人照或一张合照都能当参考，人物与照片一一对应，可一键交换对应关系。
+- **照片识别姿势**：上传一张人物照片，DWPose（多人合照）/ SDPose（单人推荐）自动识别骨骼并摆到人偶上，不用再找骨架图。
+- **常用姿势库**：内置 30 个常用姿势缩略图（站、坐、跪、跑、挥手等），点一下直接套用。
+- **摆姿势 → 定镜头 两步流程**：先摆动作，再切「定镜头」模式用 XYZ 三轴箭头精确移动人物、设置拍摄镜头；观察视角不再误伤镜头。
+- **换镜头生成（AnyAngle）**：镜头面板可开启「换镜头生成」，用 AnyAngle LoRA 直接出侧面/背面机位；新节点 `Fisher AnyAngle 机位` / `Fisher 换机位编码` / `Fisher 镜头` / `Fisher 最终图像` 支持完整 AnyAngle 工作流（见 `workflows/【Work-Fisher】无限姿势+无限视角（支持双人）.json`）。
+- **生成历史与对照**：节点上新增「生成历史与对照」按钮，随时回看历次生成结果。
+- **通用人偶姿态图节点**：`Fisher 人偶姿态图（通用）`（FisherPoseImage）可以脱离出图流程单独生成人偶姿态图。
+- **环境自检**：启动时自动检查 ComfyUI 版本与插件文件完整性，缺文件会在编辑器里直接提示原因；启动器脚本 `env_check.py` 也可单独运行。
+- **身体预设**：保存当前人物身材为预设，一键恢复。
+## 效果
+![效果展示](docs/images/showcase-v2.jpg)
+<sub>示例人物图为 AI 生成。人偶图是 image1，人物图是 image2，提示词固定为 `Draw character from image2`。</sub>
+## 云端出图（BozoQwenPose）
+节点搜 `Bozo` 就能找到。它和自由姿势节点共用同一套人偶编辑器：`pose_json` 来自编辑器，人偶姿态图固定作为 image1，人物参考图可选接入作为 image2。
+**使用前先配 Token**：把一个或多个 ModelScope API Token 按「一行一个」写进 `bozo/ModelScope_Token.txt`（`#` 开头的行为注释）。取 [ModelScope 访问令牌](https://modelscope.cn/my/myaccesstoken)，账号需开通模型推理服务。
+**主要参数：**
+| 参数 | 说明 |
+|---|---|
+| `width` / `height` | 输出尺寸，64–3072，建议 64 的倍数 |
+| `extra_prompt` | 画面需求（中英文都行），交给 VLM 扩写 |
+| `prompt_mode` | `编辑模式 (edit.md)` / `文生图模式 (t2i.md)` |
+| `vlm_model` | 扩写用的多模态模型 |
+| `trigger` | LoRA 触发词，自动拼到提示词最前，留空不拼 |
+| `lora_1`–`lora_6` + `weight_1`–`weight_6` | 云端 LoRA 及相对权重 |
+| `token_file` | Token 文件路径，默认 `./ModelScope_Token.txt`（找不到时回落到 bozo 目录下那份） |
+| `seed` | -1 为随机 |
+输出：`实际提示词`（STRING）、`人偶姿态图`（IMAGE）、`images`（IMAGE，云端结果，可多张）。云端出图约 30–90 秒，日志打印在 ComfyUI 控制台。
+每次跑完，最终提示词会自动写进节点面板底部的「实际提示词」只读框（靠后端回传的 `ui.text`，实现见 `web/bozo_pose_prompt.js`）。把 `实际提示词` 输出口接到文本框/预览节点仍然可用，但 ComfyUI 的图元控件被连线顶替后不显示上游值，想边看边改请用节点自带的这个框。改完代码需重启 ComfyUI 才生效。
+## 独立网页版 · Bozo 姿势编辑器
+不想开 ComfyUI 也能用：仓库自带 `Bozo 姿势编辑器.app`（macOS），或直接运行：
+```bash
+python bozo/run.py
+```
+启动后会起一个本地服务（默认 <http://127.0.0.1:8765>，被占用自动后移），并打开两个页面：
+| 页面 | 说明 |
+|---|---|
+| `freepose.html` 自由姿势 | 3D 人偶摆单人姿势；左侧「云端出图」页签可上传人物参考图直接云端出图 |
+| `studio.html` 多人机位与姿态 | 最多 3 人摆姿势；上传原图 + 自动合成骨架图，走云端出图 |
+网页版云端出图的特点：
+- **批量并发**：连点「在线生成」就是多个独立任务，每个任务有自己的进度卡片和完成提示，互不阻塞；多把 key 自动轮换。
+- **自动保存**：出好的图按云端原文件名存到 `~/Downloads/downloaded_images/`，任务卡里也能点击预览。
+- **日志可见**：生成过程逐条打印到浏览器控制台（按 F12 查看）。
+- **数据隔离**：图库和姿势存在 `bozo/run_data/` 下，与 ComfyUI 的 `input`/`user` 目录互不影响。
+> 网页版同样读取 `bozo/ModelScope_Token.txt` 里的 Token，与节点共用一份。
+## 编辑器
+![自由姿势编辑器](docs/images/editor.jpg)
+- **左侧**：「摆姿势 / 云端出图」选项卡（云端出图是 Bozo 新增功能）；摆姿势页里有常用姿势 / FISHER小彩蛋 / 我的图库、姿势参考图识别、我的身材、我的姿势、深度修正、手势。
+- **中间**：3D 视口。橙色框是输出画面，右下角小图是实际的正面输出。
+- **右侧**：人物在画面中的大小、位置和转身，人偶图尺寸，关节微调，体型，头颈与四肢比例。
+## 安装
+```bash
+cd ComfyUI/custom_nodes
+git clone https://gitee.com/bozoyan/Comfyui_bozopose.git
+```
+装好后重启 ComfyUI 并刷新浏览器。插件不需要额外安装]]></content:encoded>
+      <source>bozoyan</source>
+    </item>
+    <item>
+      <title>paddlepaddle/PaddleOCR</title>
+      <link>https://gitee.com/paddlepaddle/PaddleOCR</link>
+      <guid isPermaLink="true">https://gitee.com/paddlepaddle/PaddleOCR</guid>
+      <pubDate>Sat, 05 Dec 2026 12:45:05 +0800</pubDate>
+      <description>基于飞桨的OCR和文档解析工具库，包含文字识别PP-OCR系列模型、文档解析PaddleOCR-VL、PP-Structure系列方案和关键信息抽取PP-ChatOCR系列方案 | 语言: Python | star 4372</description>
+      <content:encoded><![CDATA[PaddleOCR: 基于飞桨的OCR和文档解析工具库，包含文字识别PP-OCR系列模型、文档解析PaddleOCR-VL、PP-Structure系列方案和关键信息抽取PP-ChatOCR系列方案
+代码拉取完成，页面将自动刷新
+开源项目
+>
+人工智能
+>
+计算机视觉/人脸识别
+&&
+Watch
+不关注
+关注所有动态
+仅关注版本发行动态
+关注但不提醒动态
+530
+Star
+4.4K
+Fork
+1.1K
+GVPPaddlePaddle / PaddleOCR
+代码
+Issues
+230
+Pull Requests
+7
+Wiki
+统计
+流水线
+服务
+质量分析
+Jenkins for Gitee
+腾讯云托管
+腾讯云 Serverless
+悬镜安全
+阿里云 SAE
+Codeblitz
+SBOM
+开发画像分析
+加入 Gitee
+与超过 1400万 开发者一起发现、参与优秀开源项目，私有仓库也完全免费 ：）
+免费加入
+已有帐号？
+立即登录
+返回
+main
+分支 (63)
+标签 (36)
+管理
+管理
+main
+gh-pages
+release/3.8
+lishiyin0126-patch-1
+release/3.7
+dependabot/npm_and_yarn/paddleocr-js/multi-e50eacec07
+dependabot/npm_and_yarn/paddleocr-js/protobufjs-7.6.1
+dependabot/npm_and_yarn/paddleocr-js/protobufjs/utf8-1.1.1
+dependabot/uv/langchain-paddleocr/aiohttp-3.14.0
+dependabot/uv/langchain-paddleocr/starlette-1.0.1
+dependabot/uv/langchain-paddleocr/ujson-5.12.1
+dependabot/uv/langchain-paddleocr/langsmith-0.8.0
+dependabot/uv/langchain-paddleocr/idna-3.15
+dependabot/github_actions/github-actions-dfa215e5a9
+dependabot/pip/setuptools-78.1.1
+release/3.6
+release/3.5
+dependabot/uv/langchain-paddleocr/urllib3-2.7.0
+dependabot/npm_and_yarn/paddleocr-js/postcss-8.5.12
+dependabot/uv/langchain-paddleocr/pillow-12.2.0
+v3.8.0
+api_sdk/go/v0.2.0
+v3.7.0
+v3.6.0
+api_sdk/go/v0.1.0
+v3.5.0
+v3.4.1
+v3.4.0
+v3.3.3
+v3.3.2
+v3.3.1
+v3.3.0
+v3.2.0
+v3.1.1
+v3.1.0
+v3.0.3
+v3.0.2
+v3.0.1
+v3.0.0
+v2.10.0
+克隆/下载
+克隆/下载
+HTTPS
+SSH
+SVN
+SVN+SSH
+下载ZIP
+提示
+下载代码请复制以下命令到终端执行
+为确保你提交的代码身份被 Gitee 正确识别，请执行以下命令完成配置
+git config --global user.name userName
+git config --global user.email userEmail
+初次使用 SSH 协议进行代码克隆、推送等操作时，需按下述提示完成 SSH 配置
+1
+生成 RSA 密钥
+2
+获取 RSA 公钥内容，并配置到 SSH公钥 中
+在 Gitee 上使用 SVN，请访问 使用指南
+使用 HTTPS 协议时，命令行会出现如下账号密码验证步骤。基于安全考虑，Gitee 建议 配置并使用私人令牌 替代登录密码进行克隆、推送等操作
+Username for 'https://gitee.com': userName
+Password for 'https://userName@gitee.com':
+#
+私人令牌
+新建文件
+新建子模块
+上传文件
+分支 63
+标签 36
+贡献代码
+同步代码
+创建 Pull Request
+了解更多
+对比差异
+通过 Pull Request 同步
+同步更新到分支
+通过 Pull Request 同步
+将会在向当前分支创建一个 Pull
+Request，合入后将完成同步
+Bvicii
+vl 1.8 (#18444)
+5cf9233
+6928 次提交
+.github
+api_sdk
+applications
+benchmark
+configs
+deploy
+doc/fonts
+docs
+langchain-paddleocr
+mcp_server
+overrides
+paddleocr-js
+paddleocr
+ppocr
+ppstructure
+readme
+skills
+test_tipc
+tests
+tools
+.clang_format.hook
+.gitignore
+.lycheeignore
+.pre-commit-config.yaml
+.style.yapf
+CNAME
+LICENSE
+MANIFEST.in
+README.md
+RELEASING.md
+RELEASING_cn.md
+TEST_REPORT.md
+awesome_projects.md
+mkdocs-ci.yml
+mkdocs.yml
+pyproject.toml
+requirements.txt
+setup.py
+train.sh
+Loading...
+README
+Apache-2.0
+<div align="center">
+<p>
+<img width="800" src="https://raw.githubusercontent.com/cuicheng01/PaddleX_doc_images/main/images/paddleocr/README/Banner.png" alt="Star-history">
+</p>
+<h3>Global Leading OCR Toolkit & Document AI Engine</h3>
+English | [简体中文](./readme/README_cn.md) | [繁體中文](./readme/README_tcn.md) | [日本語](./readme/README_ja.md) | [한국어](./readme/README_ko.md) | [Français](./readme/README_fr.md) | [Русский](./readme/README_ru.md) | [Español](./readme/README_es.md) | [العربية](./readme/README_ar.md)
+<!-- icon -->
+[![PyPI Downloads](https://static.pepy.tech/badge/paddleocr)](https://pepy.tech/projects/paddleocr)
+[![Used by](https://img.shields.io/badge/Used%20by-6k%2B%20repositories-blue)](https://github.com/PaddlePaddle/PaddleOCR/network/dependents)
+![python](https://img.shields.io/badge/python-3.9~3.13-aff.svg)
+![os](https://img.shields.io/badge/os-linux%2C%20win%2C%20mac-pink.svg)
+![hardware](https://img.shields.io/badge/hardware-cpu%2C%20gpu%2C%20xpu%2C%20npu-yellow.svg)
+[![AI Studio](https://img.shields.io/badge/PaddleOCR-_Offiical_Website-1927BA?logo=data:image/png;base64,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]]></content:encoded>
+      <source>paddlepaddle</source>
+    </item>
+    <item>
+      <title>mirrors/gImageReader</title>
+      <link>https://gitee.com/mirrors/gImageReader</link>
+      <guid isPermaLink="true">https://gitee.com/mirrors/gImageReader</guid>
+      <pubDate>Sat, 05 Dec 2026 01:47:37 +0800</pubDate>
+      <description>gImageReader 是一个简单的 Gtk/Qt 平台上的 tesseract-ocr 图形化前端工具 | 语言: C++ | star 4</description>      <source>mirrors</source>
+    </item>
+    <item>
+      <title>laixhe/goimg</title>
+      <link>https://gitee.com/laixhe/goimg</link>
+      <guid isPermaLink="true">https://gitee.com/laixhe/goimg</guid>
+      <pubDate>Tue, 24 Nov 2026 11:17:59 +0800</pubDate>
+      <description>Golang 轻量级的图片服务器 | 语言: Go | star 68</description>      <source>laixhe</source>
+    </item>
+    <item>
+      <title>mirrors/EasyOCR</title>
+      <link>https://gitee.com/mirrors/EasyOCR</link>
+      <guid isPermaLink="true">https://gitee.com/mirrors/EasyOCR</guid>
+      <pubDate>Sat, 21 Nov 2026 03:45:26 +0800</pubDate>
+      <description>EasyOCR 支持 40+ 种语言和本地运行，可以轻松搞定光学字符识别 | 语言: Python | star 78</description>      <source>mirrors</source>
+    </item>
+    <item>
+      <title>fushoujiang/easy-ai-face</title>
+      <link>https://gitee.com/fushoujiang/easy-ai-face</link>
+      <guid isPermaLink="true">https://gitee.com/fushoujiang/easy-ai-face</guid>
+      <pubDate>Wed, 18 Nov 2026 11:52:57 +0800</pubDate>
+      <description>国内首款纯java算法内核开源社区级人脸识别项目，项目基于EasyAi，人脸识别服务！ | 语言: Java | star 231</description>      <source>fushoujiang</source>
+    </item>
+    <item>
+      <title>liuruoze/EasyPR</title>
+      <link>https://gitee.com/liuruoze/EasyPR</link>
+      <guid isPermaLink="true">https://gitee.com/liuruoze/EasyPR</guid>
+      <pubDate>Thu, 12 Nov 2026 12:49:52 +0800</pubDate>
+      <description>EasyPR是一个中文的开源车牌识别系统，其目标是成为一个简单、高效、准确的车牌识别引擎。相比于其他的车牌识别系统，EasyPR有如下特点：* 它基于openCV这个开源库。这意味着你可以获取全部源代码，并且移植到java等平台。* 它能够识别中文。例如车牌为苏EUK722的图片，它可以准确地输出std:string类型的&quot;苏EUK722&quot;的结果。* 它的识别率较高。图片清晰情况下，车牌检测与字符识别可以达到80%以上的精度。 | 语言: C++ | star 4482</description>      <source>liuruoze</source>
+    </item>
+    <item>
+      <title>baixuecheng/CollabOD</title>
+      <link>https://gitee.com/baixuecheng/CollabOD</link>
+      <guid isPermaLink="true">https://gitee.com/baixuecheng/CollabOD</guid>
+      <pubDate>Wed, 04 Nov 2026 17:20:35 +0800</pubDate>
+      <description>The official code for &quot;CollabOD: Collaborative Multi-Backbone with Cross-scale Vision for UAV Small Object Detection&quot; | 语言: Python | star 1</description>      <source>baixuecheng</source>
+    </item>
+    <item>
+      <title>onDeviceAI/FaceAISDK_Android</title>
+      <link>https://gitee.com/onDeviceAI/FaceAISDK_Android</link>
+      <guid isPermaLink="true">https://gitee.com/onDeviceAI/FaceAISDK_Android</guid>
+      <pubDate>Wed, 04 Nov 2026 10:35:12 +0800</pubDate>
+      <description>Android On_device 1:1 Face Recognition And Liveness detection；1:N &amp; M:N Face Search SDK 。 🧒 离线版设备端Android1:1人脸识别 动作活体、静默活体、近红双目外活体检测 以及1:N M:N 人脸搜索 SDK 封装 | 语言: Java | star 34</description>      <source>onDeviceAI</source>
+    </item>
+    <item>
+      <title>agricultureiot/rknn-yolo</title>
+      <link>https://gitee.com/agricultureiot/rknn-yolo</link>
+      <guid isPermaLink="true">https://gitee.com/agricultureiot/rknn-yolo</guid>
+      <pubDate>Sun, 01 Nov 2026 01:05:21 +0800</pubDate>
+      <description>yolov8 yolov11 yolo 移植到国产 瑞芯微 npu rknn 3568 3588 项目，可以进行AI目标检测，分割等，教科书般的代码案例 | 语言: Python | star 234</description>      <source>agricultureiot</source>
+    </item>
+    <item>
+      <title>mirrors/minimind-v</title>
+      <link>https://gitee.com/mirrors/minimind-v</link>
+      <guid isPermaLink="true">https://gitee.com/mirrors/minimind-v</guid>
+      <pubDate>Wed, 28 Oct 2026 14:26:47 +0800</pubDate>
+      <description>此项目旨在从0开始，仅用1.3块钱成本 + 1小时！即可训练出26M参数的超小多模态视觉语言模型MiniMind-V | 语言: Python | star 9</description>      <source>mirrors</source>
+    </item>
+    <item>
+      <title>chanting-beauty/hello-face</title>
+      <link>https://gitee.com/chanting-beauty/hello-face</link>
+      <guid isPermaLink="true">https://gitee.com/chanting-beauty/hello-face</guid>
+      <pubDate>Mon, 26 Oct 2026 01:37:26 +0800</pubDate>
+      <description>Windows锁屏人脸识别系统，基于普通 RGB 摄像头工作，无需红外/深度摄像头，无需 Windows Hello 注册，笔记本自带摄像头或任意 USB 摄像头即可使用。锁屏刷脸秒进桌面、离开自动锁屏。人脸万象终端-在终端上完成一切人脸可以完成的事。 | 语言: C++ | star 1</description>      <source>chanting-beauty</source>
+    </item>
+    <item>
+      <title>mirrors/InsightFace</title>
+      <link>https://gitee.com/mirrors/InsightFace</link>
+      <guid isPermaLink="true">https://gitee.com/mirrors/InsightFace</guid>
+      <pubDate>Tue, 20 Oct 2026 01:29:22 +0800</pubDate>
+      <description>InsightFace 是一个 2D/3D 人脸分析项目 | 语言: Python | star 46</description>      <source>mirrors</source>
+    </item>
+  </channel>
+</rss>

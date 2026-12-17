@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>daheng-imaging - web2rss</title>
+    <link>https://www.daheng-imaging.com/</link>
+    <description>工业相机:大恒图像相机/成像产品发布、行业动态与视觉检测案例</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:15:15 GMT</lastBuildDate>
+    <item>
+      <title>MVTec HALCON 26.11 全新发布｜AI检测、形状匹配与3D视觉迎来多项升级</title>
+      <link>https://www.daheng-imaging.com/show-43-511-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-511-1.html</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0800</pubDate>
+      <description>大恒图像合作伙伴，德国知名机器视觉软件供应商MVTec公司于今日正式发布HALCON26.11版本。本次版本在基于人工智能的物体检测、基于形状的匹</description>
+      <content:encoded><![CDATA[大恒图像合作伙伴，德国知名机器视觉软件供应商MVTec公司于今日正式发布HALCON26.11版本。本次版本在基于人工智能的物体检测、基于形状的匹配、3D 视觉和边缘部署等方面进行了重大增强，重点在于打造更稳健、更高效的机器视觉工作流。
+大恒图像将带您快速了解 HALCON 26.11 的核心更新。
+AI 物体检测升级：定位更精准，边缘部署更高效
+精确定位旋转物体，并在基于 Arm® 的边缘设备上更高效地运行深度学习模型
+HALCON 26.11 为 AI 物体检测增加了旋转边界框，可更精确地定位旋转、细长或紧密排列的物体。旋转边界框不仅表示物体的位置和大小，还表示其方向，因此可减少无关背景，并支持考虑物体方向的评估。针对每个类别分别设置置信度阈值，可让用户单独调整各物体类别的检出率与误报之间的平衡。在边缘端部署方面，新的 ONNX Runtime AI² 接口可在采用 64位 Arm® 架构的 Linux 边缘设备上实现更高效的深度学习推理。
+自动轮廓优化：轻微形变也能实现稳定匹配
+即使物体形状略有变化，也能创建稳健的形状模型。
+HALCON 26.11 将自动轮廓优化扩展至轻微形变的物体。对于在不同图像中外观不完全相同的真实工件，用户因此可以更轻松地创建稳健的形状模型。例如，金属或塑料部件可能因生产公差、透视效应或轻微形变而略有差异。
+以往，这些差异可能限制自动轮廓优化的使用，用户需要将其关闭、手动编辑模型轮廓，或仔细挑选几何差异尽可能小的训练图像。现在，HALCON 26.11 可以考虑预期的局部形状变化，同时识别并去除真正不稳定的轮廓。借助多张具有代表性的训练图像，用户可以减少手动编辑轮廓的工作量，创建紧凑而稳健的模型，并将自动轮廓优化用于更广泛的实际匹配任务。
+3D 视觉处理升级：操作更灵活，结果更可靠
+简化常见的 3D 任务，并获得更可靠的处理结果。
+HALCON 26.11 简化了常见的 3D 视觉任务，并能从实际数据中获得更可靠的结果。拟合几何形状时，用户现在可以纳入尺寸或方向等已知的物体属性。这有助于减少歧义，例如物体仅部分可见或测量数据含有噪声时。
+其他改进让日常 3D 处理流程更加便捷。新算子简化了直线与平面交点的计算。HALCON 26.11 还可在对采用 XYZ 映射的 3D 数据进行采样时保留邻域信息，在合并 3D 对象模型时更一致地处理 XYZ 映射，并让用户能够更灵活地控制表面法线的计算。
+软件安全性增强：助力应对欧盟网络弹性法案
+透明的软件组件信息和明确的安全流程有助于保障产品整个生命周期的安全。
+网络安全和法规合规性在联网产品的整个生命周期中日益重要。MVTec 在 HALCON 26.11 中加强了支持漏洞处理和安全更新的流程。结合已为 HALCON 提供的软件物料清单（SBOM），这些措施使客户能够清楚了解所包含的软件组件，并为处理安全问题提供更明确的依据。这有助于制造商评估依赖关系、维护产品，并以更少的工作量准备相关文档。因此，HALCON 有助于制造商应对欧盟 CRA （即欧盟《网络弹性法案》）的要求。
+HDevelopEVO 26.11：探索新一代视觉开发体验
+随着 HALCON 26.11 版本发布，HDevelopEVO 将以早期体验版形式，开放给希望提前探索最新开发功能的客户。新版本内置默认集成的 MCP 服务器，可支持对接外部大语言模型（LLM，例如 DeepSeek等），让 AI Agent 能够调取更丰富的 HALCON 专业知识库；同时新增 HALCON Script Engine 多线程支持、Runtime Graphics Windows 等能力。HDevelopEVO 后续还会持续迭代，重点方向包含 AI 智能体辅助软件开发以及其他核心功能优化。
+联系我们
+以上就是此次 HALCON 26.11 所有新功能，目前，新版本软件可以在大恒图像官网www.daheng-imaging.com下载，下载路径：“下载中心”→“MVTec 及深度学习专区”。本次新版本上线同步准备了优惠及促销活动，欢迎向我们咨询了解。大恒图像愿与合作伙伴 MVTec 一起，为您提供更具性价比的机器视觉软件。大恒图像客户服务热线：400 999 7595，我们将为您提供一站式本土化服务，为您解除后顾之忧，助力您的产业升级！]]></content:encoded>
+      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>Teledyne DALSA 新一代 32K 线阵相机，为高精度电子检测而生</title>
+      <link>https://www.daheng-imaging.com/show-43-493-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-493-1.html</guid>
+      <pubDate>Tue, 08 Sep 2026 00:00:00 +0800</pubDate>
+      <description>随着电子制造向高密度、高集成度方向发展，PCB 线路及封装特征尺寸不断缩小，产线对视觉检测的分辨率、速度与成像能力提出了更高要求。Lin</description>
+      <content:encoded><![CDATA[随着电子制造向高密度、高集成度方向发展，PCB 线路及封装特征尺寸不断缩小，产线对视觉检测的分辨率、速度与成像能力提出了更高要求。
+Linea ML 32K 线阵相机正是面向这一需求推出的新一代产品，具备32K 高分辨率、2.5μm 像元与分时频闪成像三大核心能力，可为电子制造提供更高精度的在线检测方案。
+01 原生32K分辨率，获取更多有效细节
+Linea ML 32K 是 Teledyne DALSA 产品线中首款原生态32K 大靶面线阵相机。其 32K 分辨率基于真实感光单元实现，而非通过算法插值合成，相比传统的插值方案，原生高分辨率在面对高密度线路、微小缺陷以及复杂纹理等检测对象时，可以获得更加丰富的原始图像细节。对于工业检测来说，真正的高分辨率，不只是把图像“放大”，而是从源头获得更多有效信息。
+02 2.5μm 像元与传感器架构，Mono 与 HDR 双模式成像
+面对不断缩小的线路、间距与微小缺陷，传统大像元方案可能难以兼顾检测精度与视野范围。ML-HM-32K15H 采用2.5μm 像元设计，通过更加紧凑的像素布局，在传感器尺寸不变的情况下，将分辨率提升一倍。
+检测中微小的划痕、细密的焊点、几乎看不见的线路缺陷，都能被清晰呈现，适合对细节要求极高的检测场景。
+同时，Linea ML-HM-32K15H 采用 2 行 TDI 阵列架构，支持 Mono（单色）与 HDR（高动态范围）两种成像模式。
+其中，单色模式使用 1 行 TDI，最高行频可达 150kHz，适合高速产线检测；HDR 模式使用 2 行 TDI，兼顾高分辨率与宽动态范围。
+03 分时频闪，一台相机实现多场成像
+不同缺陷对光照条件有不同要求。正面光可用于表面划痕检测，侧面光能够突出凹凸特征，背光则适用于透光性等特征的判断。通过组合不同光源，可以获取更加丰富的缺陷信息。
+Linea ML 32K 支持分时频闪成像，基于 TDI 阵列的独立控制能力，通过 GPIO 信号同步多路光源，在一次扫描过程中依次完成不同光源条件下的曝光，实现序列曝光与多场成像。在无需重复扫描的情况下，即可获取不同光源下的多组图像，在提升检测信息丰富度的同时，有效提高在线检测效率。
+04 配套镜头
+Linea ML 32K 可搭配 Schneider KREUZNACH（施耐德）PYRITE 5.6/120/0.5x V38 镜头使用。该镜头焦距 120mm，建议放大倍率 0.5 倍（支持 0.375–0.675 倍），建议工作距离 269–411mm，可在不同安装距离下保持清晰成像，与相机的高分辨率、高行频特性配合，满足多种产线布局与检测场景的需求。
+05 应用领域
+Linea ML 32K 可广泛应用于 PCB 电路板、柔性板、电池、倒装芯片等电子产品的在线检测。
+从更高分辨率的细节获取，到更灵活的多光源成像，Linea ML 32K 将高精度成像能力融入在线检测流程，为电子制造带来更清晰、更高效的视觉检测方案，满足新一代精密制造对检测精度与效率的更高要求。
+如果您对文中提到的产品感兴趣，想要购买或试测，欢迎联系我们：400 999 7595，9月9号，产品会在深圳光博会同步展出，欢迎您莅临现场参观。]]></content:encoded>
+      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>上新｜大恒图像CXP2.0 工业相机两大系列型号扩充</title>
+      <link>https://www.daheng-imaging.com/show-43-487-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-487-1.html</guid>
+      <pubDate>Wed, 12 Aug 2026 00:00:00 +0800</pubDate>
+      <description>为了满足行业及客户针对高速、高帧率、低延迟的工业检测需求，大恒图像水星三代 MER3-X2系列、火星 MARS-X2系列两大系列迎来重要型号更新</description>
+      <content:encoded><![CDATA[为了满足行业及客户针对高速、高帧率、低延迟的工业检测需求，大恒图像水星三代 MER3-X2系列、火星 MARS-X2系列两大系列迎来重要型号更新。MER3-X2 系列新增单口 CXP 相机，主打小巧机身与高帧率；MARS-X2 系列扩充双口、四口 CXP 高性能机型，带来更高带宽、可选 TEC 制冷散热方案。
+1 MER3-X2系列更新
+产品概述
+大恒图像水星三代MER3-X2系列新增单口CXP相机，分别搭载索尼 IMX540/541/542/545/546 全局曝光 CMOS 芯片，分辨率覆盖 800W‑2400W，该相机具备低噪声、低功耗、高成像质量优势。CXP2.0 接口实现 12.5Gbit/s 高速传输，支持 PoCXP 供电，环境适应性强、运行可靠，适用于半导体行业、锂电行业、消费电子行业等需要高帧率、低延迟的客户。
+参数信息
+光谱图
+2 MARS-X2系列更新
+产品简介
+大恒图像火星 MARS-X2系列新增双口/四口CoaXPress2.0工业相机，搭载SONY IMX532/531/530/935/936小像元芯片，镜头选型适配性强。CXP2.0 接口单通道速率 12.5Gbit/s，传输高速稳定。支持 TEC 制冷、风扇主动 / 被动多种散热模式，有效抑制热噪声；部分型号兼容C、M58双镜头接口，适配3D AOI检测。可满足电子SMT行业、半导体行业、3D应用行业等有高分辨率、高帧率要求的客户。
+MARS-X2系列双口工业相机
+参数信息
+光谱响应
+MARS-X2系列四口工业相机
+参数信息
+光谱响应
+如果您对文中提到的产品感兴趣，想要购买或试测，欢迎联系我们：400 999 7595，我们将为您提供：前期专业的技术咨询及项目评估、中期产品选型及定向开发、后期系统部署及技术培训，一站式服务为您解除后顾之忧，助力您的产业升级！]]></content:encoded>
+      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>小视野3D检测，毫厘之间开启质检新纪元</title>
+      <link>https://www.daheng-imaging.com/show-43-485-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-485-1.html</guid>
+      <pubDate>Tue, 04 Aug 2026 00:00:00 +0800</pubDate>
+      <description>在消费电子、半导体与精密光学制造领域，器件正加速向微型化、高密度、高复杂度发展。小视野3D检测面临着前所未有的严苛挑战，制造质检更加强调局部极致精度，需要在毫米级视野内实现微米级甚至纳米级重复精度和高速采集。</description>
+      <content:encoded><![CDATA[在消费电子、半导体与精密光学制造领域，器件正加速向微型化、高密度、高复杂度发展。小视野3D检测面临着前所未有的严苛挑战，制造质检更加强调局部极致精度，需要在毫米级视野内实现微米级甚至纳米级重复精度和高速采集。
+一、小视野3D检测：为什么这么难？
+微纳米级精度难以稳定保证，标定难度高
+高反光金属、透明玻璃等复杂材质成像干扰大
+高速检测与高精度检测难兼顾
+二、四大技术方案，满足多元需求
+大恒图像小视野3D检测方案，以“更小视野、更高精度、更快速度”，覆盖微米级检测到大批量高速检测的多元化需求。
+光谱共聚焦方案
+一体式线激光扫描方案
+高速分体式3D相机+远心激光器方案
+高速面阵相机+3D算法+远心激光器方案
+三、典型应用场景
+1. Bump高度测量
+难点：Bump尺寸仅几十至几百微米，表面高反光，阵列密集易产生光学干涉
+方案：光谱共聚焦相机Gocator 4010
+效果：清晰呈现Bump立体轮廓，直接输出高度、平整度等量化数据
+2. 镀铜填孔检测
+难点：盲孔孔径小、深径比高，缺陷隐蔽性强，铜层表面反光严重，微米级填充偏差难捕捉
+方案：光谱共聚焦相机Gocator 4011
+效果：有效识别填孔前后状态，形貌完整呈现，对比清晰
+填孔前
+填孔后
+3. 芯片表面划痕检测
+难点：微米级划痕宽度，浅划痕（深度仅几微米），芯片表面材质多样，反射特性差异大
+方案：一体式线激光扫描相机Gocator 6310
+效果：精准捕捉微米级划痕缺陷，不受芯片表面复杂材质干扰
+4. BGA焊球质量检测
+难点：半球形高反光曲面阵列高密度排布，球体尺寸微小，检测精度和效率要求极高
+方案1：光谱共聚焦相机Gocator 4021
+效果：高精度测量，形貌无失真，可用于焊球高度、形貌及一致性检测
+方案2：一体式线激光扫描相机C6-4090-XCS
+效果：高速扫描下焊球轮廓稳定，无拖影，无失真，满足自动化产线需求
+5. 手机玻璃划伤检测
+难点：透明材质，划伤宽度仅微米级且随机分布，系统分辨率和缺陷识别能力要求高
+方案：光谱共聚焦相机Gocator 4011
+效果：可精准量化划痕深度，确保划痕轮廓真实还原，实现缺陷分级与工艺追溯。
+下期我们将重点针对光谱共聚焦、一体式线激光扫描、高速分体式3D相机+远心激光器、高速面阵相机+远心激光器这四类小视野3D检测方案，解析多维度下不同检测方案的优劣势，帮助您快速匹配最适配自身需求的小视野3D检测方案。
+如果您正在寻找适用于半导体、消费电子、精密光学等领域的小视野3D检测方案，欢迎联系我们：400 999 7595，我们将为您提供：前期专业的技术咨询及项目评估、中期产品选型及定向开发、后期系统部署及技术培训，一站式服务为您解除后顾之忧，助力您的产业升级！]]></content:encoded>
+      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>一次扫描，三重视界！HS2超高速彩色多场相机重磅发布</title>
+      <link>https://www.daheng-imaging.com/show-43-486-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-486-1.html</guid>
+      <pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>
+      <description>在半导体制造工艺不断向高精度、高效率发展的趋势下，在高速检测场景中，传统方案通常面临三方面挑战：多光源、多次扫描导致检测效率下降；</description>
+      <content:encoded><![CDATA[在半导体制造工艺不断向高精度、高效率发展的趋势下，在高速检测场景中，传统方案通常面临三方面挑战：多光源、多次扫描导致检测效率下降；彩色成像中的光谱串扰影响缺陷识别；多相机组合增加设备复杂度和维护成本。
+为应对先进制造领域对高速、高分辨率、多维信息获取的需求，大恒图像携手Teledyne DALSA为您带来当前检测领域的重大技术突破产品——HS2 16K 超高速彩色多场线阵相机（型号：H2-HF-16K33T-00-B），以多场成像技术为核心，实现高速彩色成像与多光场同步采集，为半导体检测带来全新解决方案。
+突破性彩色多场技术
+区别于传统分时频闪、外置棱镜分光、普通Bayer彩色成像方案，HS2系列搭载三层独立128阶TDI感光阵列，并通过晶圆级二向色滤光镀膜技术，实现RGB光谱在芯片内部原生分离。
+1、光线进入相机后自动拆分红、绿、蓝三路光谱，被测物仅通过一次扫描，即可同步生成互不干扰的单通道图像，无需多工位分段拍摄。
+2、相机内置分光膜隔离效果极强，大幅降低通道间光谱串扰，单通道画面背景干净、信噪比优异，微弱划痕、氧化小点、微小异物不会被基材反光掩盖。也可使用白光源进行彩色成像，且颜色效果更优于普通的彩色相机。
+3、三色通道独立成像，不同材质、不同缺陷的光学特征完全分离，机器视觉算法可分别提取每一类缺陷特征，漏检、误检率显著下降。
+超高速性能
+■ 支持330KHz×3 超高行频，16K 5μm 高分辨率成像，被测物高速输送无拖影、无模糊；
+■ 原生双向扫描设计，物料正反输送均可稳定成像，适配各类自动化上下料机构；
+■ CameraLink HS 光纤传输接口，支持产线长距离布线，高速图像稳定传输不丢帧；
+■ 多层 TDI 感光架构暗光环境灵敏度优异，可降低配套光源功率，减少产线发热。
+应用案例—引线框架检测
+针对半导体封测核心检测需求，相机搭配红光 + 蓝光组合光源，单次扫描同步输出两组专用检测图像，一套设备搞定尺寸检测 + 外观瑕疵筛查：
+■ 红光通道：金属引脚反光特征突出，精准识别引脚缺料、偏移、尺寸变形；
+■ 蓝光通道：放大微米级划痕、微小脏点、氧化瑕疵，肉眼难以分辨的细微缺陷清晰显现；
+应用领域
+该图片来自网络
+■ 平板显示器、印刷电路板 (PCB) 和半导体晶片检测
+■ 薄膜、金属检测
+■ 通用机器视觉和生命科学应用]]></content:encoded>
+      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>画质跃升！大恒图像内置TEC短波红外相机，解锁纯净高清红外成像</title>
+      <link>https://www.daheng-imaging.com/show-43-482-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-482-1.html</guid>
+      <pubDate>Wed, 08 Jul 2026 00:00:00 +0800</pubDate>
+      <description>想要突破成像瓶颈，核心在于硬件温控优化与算法画质校正。大恒图像短波红外相机搭载芯片内置TEC精准制冷系统，凭借极速控温能力，搭配智能热像素校正、坏点校正双算法优化，从硬件+软件双重维度彻底解决成像痛点，带来高清、纯净、稳定的红外成像体验。</description>
+      <content:encoded><![CDATA[在工业精密检测、科研光谱分析、户外夜视探测等场景中，短波红外成像的清晰度、稳定性直接决定检测精度与观测效果。多数普通短波红外相机，极易受环境温度、芯片热噪声、像素坏点干扰，出现画面噪点密布、明暗不均、固定斑点等问题，大幅降低成像质量。
+想要突破成像瓶颈，核心在于硬件温控优化与算法画质校正。大恒图像短波红外相机搭载芯片内置TEC精准制冷系统，凭借极速控温能力，搭配智能热像素校正、坏点校正双算法优化，从硬件+软件双重维度彻底解决成像痛点，带来高清、纯净、稳定的红外成像体验。
+01 内置TEC极速控温，从源头抑制成像噪声
+很多人忽略：短波红外芯片的成像误差，大多源于温度波动。环境温度变化、芯片长时间工作产生的热量，会引发暗电流激增、温度漂移，进而产生大量热噪点，导致画面模糊、信噪比下降，尤其在低照度、长曝光场景下，画质缺陷会被无限放大。
+区别于外置制冷、无制冷的普通机型，大恒图像这款短波红外相机搭载芯片级内置TEC半导体制冷模块，依托珀耳帖效应（Peltier）实现精准温控，最大优势就是响应速度快、控温精度高。开机即可快速启动制冷，无需长时间预热，短时间内即可将芯片温度稳定在设定区间，温度波动控制在±0.5℃以内，快速抵消工作温升与环境温差。
+极速控温的核心价值，是从硬件源头压制暗电流与热噪声，将探测器读出噪声大幅降低，让芯片始终处于最佳工作状态。无论是高温工业车间、户外复杂环境，还是长时间连续作业，都能杜绝温度漂移导致的画面失真，保障成像画质全程稳定。
+02 智能热像素校正开关：一键告别画面噪点，细节拉满
+硬件TEC制冷奠定纯净成像基础，搭配智能热像素校正算法，实现画质二次升级。我们通过实景对比，直观展现热像素校正功能的核心效果。
+热像素校正关闭状态
+受残余热噪声、环境杂光干扰，画面布满细碎噪点，整体观感模糊、层次感差。针对细微缺陷检测、微弱光源观测场景，噪点会掩盖目标细节，极易出现漏检、误判问题，无法满足精密成像需求。
+热像素校正开启状态
+算法精准区分有效成像信号与无效噪点信号，在不丢失画面细节的前提下，过滤绝大多数随机噪点。画面通透度大幅提升，灰度层次均匀、边界清晰，原本被噪点覆盖的细微纹理、微小目标清晰呈现，信噪比显著提升，完美适配精密检测、弱光成像等高要求场景。
+03 坏点校正加持，告别固定斑点，画面更纯净
+红外芯片长期使用后，受工艺损耗、环境干扰影响，难免产生固定坏点、暗点、亮点，在成像画面中形成固定斑点，长期遮挡观测区域，严重影响画面完整性与检测准确性，这也是多数红外相机越用画质越差的核心原因。
+针对这一痛点，设备搭载智能坏点校正算法，开启前后画质差异一目了然。未开启校正时，画面存在多处固定亮暗斑点，分布无规律，持续干扰目标观测与数据采集；开启坏点校正功能后，相机可自动识别芯片无效坏点像素，通过周边有效像素数据智能补偿修复。
+坏点矫正对比图
+未开启坏点校正
+已开启坏点校正
+大恒图像短波红外相机从硬件温控到软件算法的全方位升级，不止是画质的提升，更是检测精度、作业效率的全面突破，为短波红外成像应用提供更可靠的技术支撑。
+如果您对我们的产品感兴趣，想要购买或试测，欢迎您拨打大恒图像客户服务热线：400 999 7595进行咨询。大恒图像深耕机器视觉行业30余年，在消费电子、新能源、医疗、科研、高校等领域都有深厚的经验积累。除了提供全套的机器视觉核心部件，我们也致力于为客户提供一站式机器视觉解决方案，助力客户产业升级！]]></content:encoded>
+      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>最直接、最不绕弯子带您读懂 HALCON Deep OCR！</title>
+      <link>https://www.daheng-imaging.com/show-43-479-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-479-1.html</guid>
+      <pubDate>Thu, 18 Jun 2026 00:00:00 +0800</pubDate>
+      <description>什么是HALCON Deep OCRHALCON Deep OCR是一种基于深度学习的光学字符识别技术，它让机器视觉向人类的阅读能力又迈进了一步。相较于传统</description>
+      <content:encoded><![CDATA[什么是HALCON Deep OCR
+HALCON Deep OCR是一种基于深度学习的光学字符识别技术，它让机器视觉向人类的阅读能力又迈进了一步。相较于传统OCR识别算法，Deep OCR不受文字方向、字体以及明暗反差的影响，同时兼顾字符定位能力，使识别结果更为稳定和可靠。
+Deep OCR的核心优势
+文本定位+识别：可直接输入整张图片，实现文本定位和识别的结果同时输出
+字符自动分组，实现完整词汇识别
+全场景鲁棒性：支持任意方向、任意极性（黑底白字 / 白底黑字）、变形文字等
+提供基于海量图像数据的预训练模型；针对特殊应用场景，也可通过使用自定义数据重新训练Deep OCR模型，对检测能力和识别效果进行进一步提升
+HALCON 26.05进一步提升 Deep OCR落地能力&易用性
+在许多OCR应用中，空格除了单纯的视觉分隔符，很多时候还能够承载重要信息。例如，读取有效期、批次编码或格式规范的产品标签时，都需要保留正确的空格。
+在HALCON 26.05 版本优化了空格适配能力，识别结果会在对应位置保留空格，为用户呈现更完整、贴合原始样式的文本内容。
+代码解析
+以半导体行业最常见的 SEMI Font字符识别为例：
+参考代码：
+* AI²加速
+UseFastAI2Devices := 'false'
+get_inference_dl_device (UseFastAI2Devices, DLDevice)
+* 创建句柄
+create_deep_ocr ([], [], DeepOcrHandle)
+* 设置硬件
+set_deep_ocr_param (DeepOcrHandle, 'device', DLDevice)
+* 读图
+read_image (Image, './Image/SEMI')
+* 识别文本内容
+apply_deep_ocr (Image, DeepOcrHandle, 'auto', DeepOcrResult)
+* 获取结果
+get_dict_tuple (DeepOcrResult, 'words', Words)
+get_dict_tuple (Words, 'word', RecognizedWord)
+输出结果包含：完整字符串、带方向的文本框、单个字符置信度、关联得分热度图，方便后续结果校验和异常处理。
+常见疑问
+Q：Deep OCR是否需要额外购买深度学习模块？
+A：Deep OCR属于OCR模块，不需要额外加订深度学习模块；
+Q：必须用 GPU 才能运行吗？
+A： CPU也可正常运行；GPU可进一步加速推理速度，适合对速度要求更高的场景；
+Q：支持识别中文字符吗？
+A：默认支持拉丁字母、数字及常见标点，如需中文可通过Deep Learning Tool进行自定义训练实现；
+实例效果图]]></content:encoded>
+      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>多镜适配，画质出众 | 一文看懂自动对焦相机&amp;镜头选型！</title>
+      <link>https://www.daheng-imaging.com/show-43-474-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-474-1.html</guid>
+      <pubDate>Mon, 08 Jun 2026 00:00:00 +0800</pubDate>
+      <description>大恒图像水星三代一体化自动对焦相机，从软硬件底层打通相机与对焦镜头，能够一站式解决行业集成难题。</description>
+      <content:encoded><![CDATA[在 3C、半导体、锂电、电子元器件视觉检测场景中，频繁更换工件高度、多规格产品检测，让自动对焦成为刚需。但传统分体式相机 + 电动镜头组合，长期困扰设备集成商。需要面对双厂商 SDK 对接、算法自研耗成本、布线杂乱、开发周期漫长等问题。
+大恒图像水星三代一体化自动对焦相机，从软硬件底层打通相机与对焦镜头，能够一站式解决行业集成难题。下面就和大恒图像一起探索全新升级的水星三代自动对焦相机的相关内容吧。
+一、传统自研对焦四大痛点
+1. 双 SDK 开发，对接繁琐
+相机、镜头分属两个厂家，需要对接两套开发包，开发语言、通讯协议各不相同，研发人员需要对接两家技术支持，前期对接周期动辄数周。
+2. 对焦算法从零自研
+没有现成对焦算法可用，企业需招聘算法工程师开发清晰度评价、对焦搜索逻辑，算法调试、场景适配少则 1-3 个月，研发人力成本居高不下。
+3. 双线布线，机柜杂乱
+图像传输线 + 镜头驱动控制线分开走线，设备内部线束繁多，装配耗时，还易出现接线松动、电磁干扰故障，后期售后维护麻烦。
+4. 整体集成难度高
+软件开发 + 硬件装配双重工作量，项目交付周期不可控，赶单旺季极易出现延期。
+二、大恒图像水星三代四大核心优势
+1. 单套原厂 SDK，统一控制✅️
+一套 SDK 搞定图像采集 + 镜头对焦驱动，无需对接镜头供应商，只用大恒图像一套开发接口，消除多厂家协议适配难题，软件开发工作量直接减半。研发工程师不用兼顾两套代码，缩短项目前期开发周期。
+2. 内置成熟对焦算法，上电即用✅️
+大恒图像将经过各种工况验证的自动对焦算法内嵌相机固件，无需客户自主开发对焦算法。上电调用接口即可启动自动对焦，省去调试、场景优化成本，新项目快速落地。
+3. 单线缆一体化走线，装配极简✅
+相机与电动对焦镜头内部集成通讯、供电链路，整机仅一根线缆连接工控主机，省去镜头单独控制线，设备内部布线整洁，组装效率提升 60%，大幅降低生产装配的工时与接线故障概率。
+1. 超高集成度，项目落地更轻松✅
+软硬件一体化定型，从软件编程、整机装配到现场设备调试全链路减负，不管是新品非标项目，还是老设备自动化升级，都能快速落地，压缩项目交付周期。
+三、相机搭配方案及对焦模式
+1. 相机与镜头的三种搭配方案
+图片可点击放大查看，具体方案搭建实操欢迎您点击文末视频查看。️
+2. 相机的两种对焦模式
+相机还搭载了两种智能对焦模式，全面适配各类工业工况。
+模式1：预置位定点对焦（定点标定方案）
+适用：产品规格固定、工件高度标准化的批量产线
+1.前期调试：提前标定不同物料对应的对焦位置坐标，将焦距点位存储至相机预置位列表。
+2.生产调用：产线换型时，软件直接下发预置位编号，镜头一键跳转至预设焦距，瞬间完成对焦。
+3.优点：对焦响应极快、无反复搜索行程，适合大批量标准化元器件、固定规格 PCB 检测。
+模式2：ONCE在线时实自动对焦（动态寻焦方案）
+适用：工件高度波动大、来料厚度不一致、多规格混检产线
+工作逻辑：每拍一帧 / 每个产品触发一次 ONCE 指令，相机内置算法实时采集画面清晰度，驱动电机动态搜索最优成像焦距；
+优点：无需提前标定点位，来料高度随机变化也能精准对焦，适配半导体晶圆、异形零配件、多型号 3C 混线检测。
+如您想要借测或对方案感兴趣，有购买需求，欢迎您联系我们！大恒图像热线电话：400 999 7595，我们将为您提供：前期专业的技术咨询及项目评估、中期产品选型及定向开发、后期系统部署及技术培训，一站式服务为您解除后顾之忧，助力您的产业升级！]]></content:encoded>
+      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>中国“芯”成像，sCMOS带你走进弱光世界</title>
+      <link>https://www.daheng-imaging.com/show-43-473-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-473-1.html</guid>
+      <pubDate>Thu, 04 Jun 2026 00:00:00 +0800</pubDate>
+      <description>荧光信号微弱、噪声干扰严重，关键信息难以提取？半导体暗场检测微小缺陷难以清晰辨识？大恒图像专为半导体AOI、生命科学、微光成像领域设</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>新版来袭｜HALCON 26.05 核心亮点汇总！</title>
+      <link>https://www.daheng-imaging.com/show-43-472-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-472-1.html</guid>
+      <pubDate>Mon, 25 May 2026 00:00:00 +0800</pubDate>
+      <description>大恒图像合作伙伴，德国知名机器视觉软件供应商MVTec公司于2026年5月20日正式发布HALCON26.05版本。</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>误检率减半！HALCON深度学习，重新定义动力电池质检标准</title>
+      <link>https://www.daheng-imaging.com/show-43-467-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-467-1.html</guid>
+      <pubDate>Tue, 21 Apr 2026 00:00:00 +0800</pubDate>
+      <description>随着新能源行业对动力电池安全性与一致性要求不断提高，传统机器视觉检测在实际生产中逐渐显露出局限性，导致误检、漏检、过度复检等问题频发。如何在庞大的生产数据中精准区分良品与瑕疵品，并杜绝因过度检测造成的巨大资源浪费，成为锂电制造企业共同关注的问题。结合传统算法与HALCON深度学习的混合视觉检测方案，为行业提供了一种值得借鉴的智能化质检思路。</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>Linea HS2 8K TDI相机，背照式紫外超高速成像新选择</title>
+      <link>https://www.daheng-imaging.com/show-43-466-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-466-1.html</guid>
+      <pubDate>Mon, 13 Apr 2026 00:00:00 +0800</pubDate>
+      <description>在半导体晶圆检测、高密度封装、平板显示等高精度工业检测场景中，弱光环境下的超高速成像一直是技术痛点。近日，Teledyne DALSA拓展其Linea HS2系列，推出Linea HS2 8K线阵相机，延续了该系列新一代TDI技术的核心优势，专为弱光超高速成像设计，可适配更多工业应用需求。</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>告别CPU过载！RDMA相机让多相机并行更稳定，降本增效看得见</title>
+      <link>https://www.daheng-imaging.com/show-43-465-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-465-1.html</guid>
+      <pubDate>Thu, 02 Apr 2026 00:00:00 +0800</pubDate>
+      <description>高分辨率、高帧率、多相机并行采集已经逐步成为当下机器视觉的主流需求，但传统方案通常会遇到CPU占用高、延迟高、易丢包等问题，对整个系</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>大恒图像合作伙伴MVTec发布MERLIC 26.03版本！</title>
+      <link>https://www.daheng-imaging.com/show-43-462-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-462-1.html</guid>
+      <pubDate>Tue, 24 Mar 2026 00:00:00 +0800</pubDate>
+      <description>大恒图像合作伙伴机器视觉软件提供商德国MVTec将于2026年3月26日发布旗下软件MERLIC 26.03新版本！从该版本开始，MERLIC将与MVTec 旗下软件HALCON的版本格式 (YY.MM) 统一，该版本的发布让机器视觉应用程序的开发和运行更加一致且可扩展。</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>高性能拉满 | 水星三代ME3P-U3D系列产品震撼发布！</title>
+      <link>https://www.daheng-imaging.com/show-43-461-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-461-1.html</guid>
+      <pubDate>Thu, 19 Mar 2026 00:00:00 +0800</pubDate>
+      <description>大恒图像近期全新推出水星三代ME3P-U3D系列产品！此次发布型号包括ME3P-2621-38U3DM/C，ME3P-2621-38U3DM-NIR及对应的高性价比版本ME3P-2622-38U3DM/C，ME3P-2622-38U3DM-NIR。详细特性及参数请您向下滑动了解。</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>HALCON 25.11新版本正式发布！</title>
+      <link>https://www.daheng-imaging.com/show-43-458-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-458-1.html</guid>
+      <pubDate>Fri, 14 Nov 2025 00:00:00 +0800</pubDate>
+      <description>2025年11月12日，大恒图像合作伙伴德国MVTec公司 正式发布HALCON 25.11版本。秉承 MVTec 创新的短周期发布策略，HALCON 25.11 带来了</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>等国庆不如等它发布——大恒图像多光谱相机！</title>
+      <link>https://www.daheng-imaging.com/show-43-455-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-455-1.html</guid>
+      <pubDate>Fri, 26 Sep 2025 00:00:00 +0800</pubDate>
+      <description>多光谱相机相比普通工业相机具有光谱信息维度丰富，物质识别能力更强，分析精度更高等优势，因此备受食品检测、汽车制造、半导</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>新品上市丨标题基础，产品就不基础</title>
+      <link>https://www.daheng-imaging.com/show-43-454-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-454-1.html</guid>
+      <pubDate>Mon, 01 Sep 2025 00:00:00 +0800</pubDate>
+      <description>大恒图像金星二代Super系列千兆网接口相机家族迎来新产品！VE2S-303-37GM/C-P、VE2S-501-23GM/C-P和VE2S-630-18GM/C-P三款相机近日正式发布</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>大恒图像PALLAS Vision视觉平台软件正式发布！</title>
+      <link>https://www.daheng-imaging.com/show-43-453-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-453-1.html</guid>
+      <pubDate>Thu, 24 Jul 2025 00:00:00 +0800</pubDate>
+      <description>近日，大恒图像正式发布了全新的PALLAS Vision视觉软件平台，该软件不仅契合客户对机器视觉软件的预期，更在拖拽式编程、个性化UI等方</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>新品发布 | CBC高分辨率MPX 系列镜头再发7款新型号！</title>
+      <link>https://www.daheng-imaging.com/show-43-452-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-452-1.html</guid>
+      <pubDate>Wed, 23 Jul 2025 00:00:00 +0800</pubDate>
+            <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>新品发布 | PhoXi 3D SCanner Gen 3 高分辨率高精度扫描仪正式发布！</title>
+      <link>https://www.daheng-imaging.com/show-43-451-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-451-1.html</guid>
+      <pubDate>Mon, 21 Jul 2025 00:00:00 +0800</pubDate>
+      <description>Photoneo PhoXi 3D第三代扫描仪带来顶级三维点云质量与集成式色彩数据，专为精度敏感的工业场景设计。先进的蓝色激光技术可捕捉金属反光</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>新版本HALCON 25.05来了！</title>
+      <link>https://www.daheng-imaging.com/show-43-448-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-448-1.html</guid>
+      <pubDate>Wed, 28 May 2025 00:00:00 +0800</pubDate>
+      <description>2025年5月27日，大恒图像合作伙伴德国MVTec公司正式发布HALCON 25.05版本。作为MVTec在中国唯一的合作伙伴暨授权培训机构，大恒图像将在本</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>水星三代CXP2.0单口相机+单口&amp;双口CXP采集卡，赋能工业视觉检测新标准！</title>
+      <link>https://www.daheng-imaging.com/show-43-447-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-447-1.html</guid>
+      <pubDate>Thu, 08 May 2025 00:00:00 +0800</pubDate>
+      <description>近日，大恒图像正式发布了水星三代CXP2.0单口相机MER3-514-235X2x，同时推出了与该相机适配的单口CXP图像采集卡POLS-C12-1T-G34 和 双口CXP图像采集卡POLS-C12-2T-G34，赋能工业视觉检测新标准！</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>Deep Learning Tool 深度学习工具25.04版本性能汇总</title>
+      <link>https://www.daheng-imaging.com/show-43-446-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-446-1.html</guid>
+      <pubDate>Tue, 29 Apr 2025 00:00:00 +0800</pubDate>
+      <description>近日，大恒图像合作伙伴德国机器视觉软件提供商MVTec公司旗下Deep Learning Tool 深度学习工具25.04将于明天（4月30日）如期发布。自最初版本发布之日起，Deep Learning Tool便不断精进，已经持续多年为全球机器视觉行业用户提供专业的工具和服务。</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>大恒图像合作伙伴MVTec即将发布MERLIC5.7版本！</title>
+      <link>https://www.daheng-imaging.com/show-43-444-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-444-1.html</guid>
+      <pubDate>Wed, 02 Apr 2025 00:00:00 +0800</pubDate>
+      <description>大恒图像合作伙伴MVTec即将发布MERLIC5.7版本！</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>Teledyne DALSA 震撼发布全新 Tetra系列线阵相机</title>
+      <link>https://www.daheng-imaging.com/show-43-445-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-445-1.html</guid>
+      <pubDate>Fri, 21 Mar 2025 00:00:00 +0800</pubDate>
+      <description>在机器视觉领域不断追求卓越与创新的征程中，Teledyne DALSA 隆重推出其备受瞩目的最新力作 &amp;mdash;&amp;mdash;Tetra 系列线阵相机。这一系列相机的问</description>      <source>大恒图像·产品动态</source>
+    </item>
+    <item>
+      <title>半导体行业 | 3D线共聚焦行业应用案例分享</title>
+      <link>https://www.daheng-imaging.com/show-43-442-1.html</link>
+      <guid isPermaLink="true">https://www.daheng-imaging.com/show-43-442-1.html</guid>
+      <pubDate>Thu, 23 Jan 2025 00:00:00 +0800</pubDate>
+      <description>线共焦传感器应用&amp;mdash;&amp;mdash;半导体行业半导体生产包括设计、机械加工、化学处理、光刻和封装等复杂的过程，加工过程中芯片均在由纯半导体材料制成</description>      <source>大恒图像·产品动态</source>
+    </item>
+  </channel>
+</rss>

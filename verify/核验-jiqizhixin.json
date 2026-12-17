@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-jiqizhixin",
+  "interest": "AI行业媒体:视觉大模型、机器视觉、多模态算法的行业动态、观点趋势与产品发布",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:58:36.549Z",
+  "done": true,
+  "sites": {
+    "jiqizhixin": {
+      "done": true,
+      "items": [
+        {
+          "title": "纯视觉模型能做文本推理吗？",
+          "link": "https://www.jiqizhixin.com/articles/2026-12-05-8",
+          "label": "PASS",
+          "reason": "视觉模型统一模态探讨"
+        },
+        {
+          "title": "谷歌12万美元狂跑47万次机器人实验，得出7条黄金法则！具身Harness工程来了",
+          "link": "https://www.jiqizhixin.com/articles/2026-12-05",
+          "label": "PASS",
+          "reason": "视觉语言模型机器人应用"
+        },
+        {
+          "title": "视线突然被挡，抓取成功率暴跌！BAVO-Bench与A-FAR让机器人学会主动找视野",
+          "link": "https://www.jiqizhixin.com/articles/2026-12-04-8",
+          "label": "PASS",
+          "reason": "机器视觉主动感知研究"
+        },
+        {
+          "title": "把世界模型倒过来用：一段第一视角视频，6.7秒读出人的两只手在干什么",
+          "link": "https://www.jiqizhixin.com/articles/2026-12-04-4",
+          "label": "PASS",
+          "reason": "视觉模型解析手部动作"
+        },
+        {
+          "title": "GameScaling",
+          "link": "https://sota.jiqizhixin.com/sota/gamescaling",
+          "label": "PASS",
+          "reason": "视觉理解驱动智能体控制"
+        }
+      ]
+    }
+  }
+}

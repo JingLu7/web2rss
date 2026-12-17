@@ -1,0 +1,21 @@
+{
+  "id": "omron",
+  "url": "https://www.omron.com.cn/",
+  "interest": "工业自动化:欧姆龙机器视觉/传感器/控制器产品发布、行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:10:17.700Z",
+  "updatedAt": "2026-12-16T16:10:05.400Z",
+  "title": "欧姆龙",
+  "category": {
+    "l1": "工业自动化",
+    "l2": "智能制造"
+  },
+  "sessionId": "session-fe74240e-7700-4cfd-b200-75c67f164ba5",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T08:08:10.325Z",
+    "agentResult": "ok: 分支B静态HTML解析，抓取新闻中心前3页（WebForms postback分页），关键词过滤后产出18条工业自动化相关条目，rss.xml生成且XML校验通过"
+  }
+}

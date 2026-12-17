@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-adlink",
+  "interest": "3D视觉/边缘部署:嵌入式视觉/边缘计算与机器视觉行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:44:23.173Z",
+  "done": true,
+  "sites": {
+    "adlink": {
+      "done": true,
+      "items": [
+        {
+          "title": "ADLINK Showcases Next-Generation Railway Edge AI, Onboard PIDS, and Smart Station Displays at InnoTrans 2026",
+          "link": "https://www.adlinktech.com/en/news/adlink-innotrans-2026",
+          "label": "PASS",
+          "reason": "铁路边缘AI部署展示"
+        },
+        {
+          "title": "ADLINK Powers Formula Student Team Delft's Next‑Generation Autonomous Race Car, DUT26",
+          "link": "https://www.adlinktech.com/en/news/formula-student-team-delft-autonomous-race-car-sbc35-arl",
+          "label": "PASS",
+          "reason": "自动驾驶赛车边缘计算"
+        },
+        {
+          "title": "ADLINK Unleashes Physical AI at COMPUTEX 2026",
+          "link": "https://www.adlinktech.com/en/news/adlink-computex-2026",
+          "label": "PASS",
+          "reason": "边缘AI计算产品展示"
+        },
+        {
+          "title": "ADLINK Unveils Next-Generation Edge AI Platforms Powered by NVIDIA Jetson Thor and NVIDIA IGX Thor to Accelerate Physical AI",
+          "link": "https://www.adlinktech.com/en/news/adlink-edge-ai-platforms-nvidia-thor",
+          "label": "PASS",
+          "reason": "边缘AI平台新品"
+        },
+        {
+          "title": "ADLINK Edge AI Platform Supports Noble Machines’ General-Purpose Robots for Heavy Industry",
+          "link": "https://www.adlinktech.com/en/news/adlink-partners-with-Noble-Machines",
+          "label": "PASS",
+          "reason": "边缘AI平台机器人应用"
+        }
+      ]
+    }
+  }
+}

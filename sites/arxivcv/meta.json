@@ -1,0 +1,21 @@
+{
+  "id": "arxivcv",
+  "url": "https://arxiv.org/list/cs.CV/recent",
+  "interest": "视觉研究与基准:计算机视觉(CV/多模态)最新论文、模型算法与基准进展",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T11:03:04.633Z",
+  "updatedAt": "2026-12-16T15:26:05.180Z",
+  "title": "arXiv视觉版",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "论文与基准"
+  },
+  "sessionId": "session-423e8706-da28-4701-8596-81d1daa0dfd5",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-14T03:05:46.347Z",
+    "agentResult": "ok: entries=50 withContent=8(前 8 条全覆盖,7 条 LaTeXML 全文 6000 字符 + 1 条摘要兜底 1519 字符,XML 良构)"
+  }
+}

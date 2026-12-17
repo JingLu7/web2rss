@@ -1,0 +1,21 @@
+{
+  "id": "gitee",
+  "url": "https://gitee.com/",
+  "interest": "开源代码社区:机器视觉开源项目、视觉算法库的开源动态与教程",
+  "exclude": "广告软文、商城、招聘、灌水、非视觉热点",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:51.930Z",
+  "updatedAt": "2026-12-16T21:55:11.752Z",
+  "title": "Gitee",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "开源社区"
+  },
+  "sessionId": "session-72ccf5ee-e8e1-4195-82e4-454d0f50c069",
+  "lastRun": {
+    "ok": false,
+    "exitCode": 1,
+    "finishedAt": "2026-12-09T00:51:03.505Z",
+    "error": "dsh headless exited 1"
+  }
+}

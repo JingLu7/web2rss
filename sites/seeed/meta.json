@@ -1,0 +1,21 @@
+{
+  "id": "seeed",
+  "url": "https://www.seeedstudio.com/",
+  "interest": "开源硬件与边缘视觉部署:树莓派/视觉传感器/嵌入式机器视觉的教程实践与产品发布",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T09:42:01.505Z",
+  "updatedAt": "2026-12-16T16:15:16.005Z",
+  "title": "Seeed Studio",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "开源硬件"
+  },
+  "sessionId": "session-ebc553f7-3926-486e-a715-2f54ec385e3f",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T09:00:05.584Z",
+    "agentResult": "ok: 抓取 Seeed Studio 官方 WordPress 博客 /blog/ 的 wp-json REST API(分支A),按\"开源硬件/边缘AI/机器视觉/机器人实践与产品发布\"过滤后产出 19 条,已生成合法 rss.xml"
+  }
+}

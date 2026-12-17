@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>arduino - web2rss</title>
+    <link>https://www.arduino.cc/</link>
+    <description>开源硬件:Arduino视觉/传感器入门教程与项目实践</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:16:02 GMT</lastBuildDate>
+    <item>
+      <title>AI-Powered Autonomous Human-Following Robot</title>
+      <link>https://projecthub.arduino.cc/tronghan/ai-powered-autonomous-human-following-robot-b5f427/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/tronghan/ai-powered-autonomous-human-following-robot-b5f427/</guid>
+      <pubDate>Tue, 24 Nov 2026 12:00:00 +0800</pubDate>
+      <description>An autonomous mobile robot that uses a smartphone camera and AI-powered human detection to search for people and automatically move toward them using an ESP32-based control system.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Touchless Wrist Steering Car using QIM SDK</title>
+      <link>https://projecthub.arduino.cc/rajanmistry/touchless-wrist-steering-car-using-qim-sdk-956fa3/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/rajanmistry/touchless-wrist-steering-car-using-qim-sdk-956fa3/</guid>
+      <pubDate>Fri, 23 Oct 2026 15:56:00 +0800</pubDate>
+      <description>Turn your hands into a steering wheel and control a racing game without touching a controller. This project uses a USB camera and the Qualcomm Intelligent Multimedia (QIM) SDK to track wrist movements in real time, converting hand gestures into steering commands. Running on Dragonwing™ IQ8 or IQ9 platforms with AI acceleration on the Hexagon™ NPU, the application demonstrates how computer vision and AI can enable interactive, touchless user experiences.</description>
+      <content:encoded><![CDATA[Touchless Wrist Steering Car using QIM SDK | Arduino Project Hub
+Touchless Wrist Steering Car using QIM SDK
+Turn your hands into a steering wheel and control a racing game without touching a controller. This project uses a USB camera and the Qualcomm Intelligent Multimedia (QIM) SDK to track wrist movements in real time, converting hand gestures into steering commands. Running on Dragonwing™ IQ8 or IQ9 platforms with AI acceleration on the Hexagon™ NPU, the application demonstrates how computer vision and AI can enable interactive, touchless user experiences.
+Oct 23, 2026
+•2430 views
+•1 respects
+•3-Clause BSD License
+Dragonwing Robotics
+Edge AI
+Games
+Devices & Components
+1
+Qualcomm Dragonwing™ IQ-8275 EVK
+1
+Qualcomm Dragonwing™ IQ-9075 EVK
+Software & Tools
+1
+Ubuntu on Qualcomm® IoT platforms
+1
+Qualcomm® Linux
+Project description
+In this project, you'll build a touchless driving game that uses hand tracking to control a virtual car. A camera captures the player's movements while the QIM SDK performs real-time palm detection and hand landmark estimation. The position and angle of the player's wrists are treated as a virtual steering wheel, allowing the car to move left and right naturally without physical controls.
+The application showcases how AI-generated metadata from the QIM SDK can be transformed into interactive application input, opening opportunities for gesture-controlled gaming, kiosks, robotics, and smart interfaces.
+Step 1: Set Up Your Hardware
+You'll need:
+Dragonwing™ IQ8 EVK or IQ9 EVK
+USB camera
+HDMI monitor
+Keyboard and mouse (optional for development)
+Connect the camera and display to your development platform and verify that the camera is detected by the operating system.
+﻿
+﻿
+Step 2: Prepare the Software Environment
+Install and configure the QIM SDK development environment following the official installation instructions.
+Required software components include:
+QIM SDK
+Python 3
+GStreamer
+Python GObject bindings (python3-gi)
+The project relies on QNN acceleration through the Qualcomm® AI Engine and Hexagon™ processing architecture for efficient hand-tracking inference.
+Step 3: Download the Hand Tracking Models
+The application uses a two-stage AI pipeline:
+Palm Detection Model
+Hand Landmark Model
+Download the MediaPipe gesture recognizer assets and extract:
+palm_detection_full.tflite
+hand_landmark_full.tflite
+Also download the associated labels and configuration files:
+palmd_labels.json
+palmd_settings.json
+hlandmarks.json
+hlandmark_settings.json
+These provide the metadata needed for palm detection and landmark post-processing.
+Step 4: Understand the AI Pipeline
+﻿
+The project uses a multi-stage computer vision pipeline:
+Palm Detection
+The first model detects hands within the camera frame.
+Hand Landmark Estimation
+Each detected hand is cropped and processed to identify key landmarks, including the wrist position.
+Metadata Processing
+The SDK synchronizes landmark coordinates with each video frame.
+Steering Calculation
+The line between the two wrists acts as a virtual steering wheel.
+Game Control
+The steering angle is converted into smooth left/right car movement.
+Rendering
+A split-screen display shows:
+Live camera view with overlays
+The racing game interface with obstacles and scoring
+Step 5: Run the Application
+Launch the demo application included with the QIM SDK.
+The application:
+Captures video from the USB camera
+Detects palms and hand landmarks
+Extracts wrist coordinates
+Calculates steering angles
+Updates vehicle position in real time
+Displays game state and score
+When obstacles collide with the player's vehicle, the game automatically resets for continuous play.
+Step 6: Experiment and Extend
+After confirming the demo works, try extending the project:
+Add acceleration and braking gestures
+Track additional hand landmarks
+Support multi-player gameplay
+Add custom graphics and sound effects
+Integrate additional AI-powered interactions
+This project serves as a practical example of combining edge AI inference, computer vision, and multimedia processing into a complete interactive application.
+Resources
+QIM SDK Tutorial
+﻿$ Building a Wrist-Controlled Car Game Using QIM SDK $ ﻿
+Source Code
+﻿$ https://github.com/qualcomm/qimsdk/blob/main/cpp/examples/demo-apps/demo_car_game/main.cc $ ﻿
+QIM SDK Documentation
+﻿$ https://imsdkdocs.qualcomm.com $ ﻿
+Installation Guide
+﻿$ https://imsdkdocs.qualcomm.com/installation $ ﻿
+Related Tutorial
+﻿$ https://imsdkdocs.qualcomm.com/blogs/smart-hand-gesture-recognition $ ﻿
+Code
+QIMSDK Sample apps
+QIMSDK Sample app Github repository
+qualcomm/
+qimsdk
+2
+3
+no description/ Read More
+Latest commit to the master branch on 04-12-2026
+Download as a zip
+Documentation
+Dragonwing Tutorials
+Tutorial to implement the project
+https://imsdkdocs.qualcomm.com/blogs/touchless-wrist-steering-car-game
+Comments
+Only logged in users can leave comments
+QIMSKD Team
+Posted by
+•rajanmistry
+Table of contents
+Intro
+Devices & Components
+Software & Tools
+Project description
+Code
+Documentation
+1
+0
+Notice
+With your consent, we use cookies, pixels, and similar tools ("cookies"), some provided by third parties, to operate, improve, and personalize our site; serve ads; collect visitor data; and record user sessions and interactions. We and our third-party vendors may monitor, record, and access information and data, including device data, IP address and online identifiers, for these and similar purposes. By clicking Accept, you agree to such purposes. If you continue to browse our site without clicking Accept, or if you click Reject, only cookies strictly necessary to operate and enable default website features and functionalities will be deployed.
+More info: PRIVACY POLICY and COOKIE POLICY.
+By clicking "Accept," "Reject," or "Manage Preferences" you agree to our TERMS OF USE, to the fullest extent permitted by law.
+Press again to continue 0/1]]></content:encoded>
+      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>EleTect X: Detect, Deter, Learn</title>
+      <link>https://projecthub.arduino.cc/abhinav_krishna_n/eletect-x-detect-deter-learn-4b7846/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/abhinav_krishna_n/eletect-x-detect-deter-learn-4b7846/</guid>
+      <pubDate>Sun, 04 Oct 2026 15:05:00 +0800</pubDate>
+      <description>A solar guardian that senses elephants and boar through the ground, confirms them on camera, and deters them with sound and light.</description>
+      <content:encoded><![CDATA[GEOPHONE ANALOG FRONT-END SCHEMATIC
+Testing it before it ever went in the ground. Before committing the geophone to a hole in the ground, we ran it through a deliberate bench test, worst case first. A person walking near the sensor, footstep by footstep, showed up cleanly as a spike in the STA/LTA ratio described below. A person jumping next to it, a much sharper, heavier impact, registered just as clearly and gave a useful second data point on the high end. Then, to actually push what the sensor could do rather than just confirm the obvious, we tried something far smaller than either: writing on a wooden table near the mount. It picked that up too. That result matters more than it sounds: if a pen moving across a table, one of the smallest vibration sources there is, registers as a clear signal, an elephant or a wild boar's footfall, with orders of magnitude more mass and force behind it, should register clearly at a real field distance, not just at point-blank range. That is what "perfect for an animal" actually means here: margin to spare, not a sensor working right at the edge of its own detection floor.]]></content:encoded>
+      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>AI Room Tracker with Arduino UNO Q – Footsteps, Alarm Zone &amp; Motion Access Control</title>
+      <link>https://projecthub.arduino.cc/Hamza88/ai-room-tracker-with-arduino-uno-q-footsteps-alarm-zone-motion-access-control-009977/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/Hamza88/ai-room-tracker-with-arduino-uno-q-footsteps-alarm-zone-motion-access-control-009977/</guid>
+      <pubDate>Tue, 08 Sep 2026 18:32:00 +0800</pubDate>
+      <description>A fully local AI vision project using Arduino UNO Q that tracks a person from a top-view camera, visualizes movement as animated footsteps on a custom room map, triggers a restricted-area alarm, and unlocks a solenoid lock using a walking pattern.</description>
+      <content:encoded><![CDATA[Cover image
+The Project Video: $ https://www.instagram.com/reels/DZkfBFBpHrI/ $
+2. What the System Does
+Tracks a person from above: A USB webcam is mounted in a top-view position and feeds the AI detector.
+Converts detection into room coordinates: The center of the detected person bounding box is converted to normalized X/Y coordinates between 0 and 1.
+Draws animated footsteps: The browser uses the coordinates, movement direction, and smoothing logic to create alternating footprint animations on a custom room map.
+Shows the last known position: When movement stops, the footsteps fade and a marker remains at the last accepted position.
+Detects a restricted zone: Entering a predefined area highlights the alarm zone and activates a physical relay.
+Recognizes a movement password: Walking through five checkpoints arranged as a small “h” is treated as an access-control password.
+Controls real hardware: The UNO Q uses relay outputs to activate an alarm sounder/flasher and a solenoid lock.
+Runs locally: The AI inference and project logic run locally on the Arduino UNO Q; no cloud AI processing is required.
+The project uses Arduino App Lab as the application environment. Python handles camera capture, AI inference, and communication with the frontend. HTML/CSS/JavaScript build the local web interface, while the Arduino sketch exposes safe bridge functions for the physical relay outputs.
+3. Project Setup
+Hardware
+Arduino® UNO™ Q
+EMEET C960 USB webcam (main top-view camera)
+Logitech C930e USB webcam (optional second-camera stress test)
+USB C hub
+2-channel relay module
+Alarm sounder / flasher with its appropriate external power supply
+12 V solenoid lock with external 12 V power supply
+Flyback diode across the solenoid lock
+Jumper wires and mounting hardware]]></content:encoded>
+      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Give Your Treadmill Eyes with Edge AI</title>
+      <link>https://projecthub.arduino.cc/raulrm/give-your-treadmill-eyes-with-edge-ai-15e10a/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/raulrm/give-your-treadmill-eyes-with-edge-ai-15e10a/</guid>
+      <pubDate>Wed, 26 Aug 2026 01:50:00 +0800</pubDate>
+      <description>Turn any treadmill into a Bluetooth smart treadmill using a camera and Edge AI running locally on the Arduino VENTUNO Q.</description>
+      <content:encoded><![CDATA[Give Your Treadmill Eyes with Edge AI | Arduino Project Hub
+Give Your Treadmill Eyes with Edge AI
+Turn any treadmill into a Bluetooth smart treadmill using a camera and Edge AI running locally on the Arduino VENTUNO Q.
+Aug 26, 2026
+•2366 views
+•1 respects
+•MPL-2.0
+Communication
+Embedded
+Health
+Internet Of Things
+Tracking
+Dragonwing Robotics
+Devices & Components
+1
+Arduino®️ VENTUNO™ Q
+1
+C960 Web Camera
+Software & Tools
+1
+Qualcomm AI Runtime (QAIRT)
+ONNX Runtime
+Project description
+AI Treadmill: Turn a Regular Treadmill into a Bluetooth Smart Treadmill
+Full blog and detailed reproduction notes:
+https://github.com/munoz0raul/treadmill/blob/main/docs/PROJECT_HUB.md
+Introduction
+I work from home, and getting out of the house to exercise has become harder than it should be. After a few doctors reminded me that I needed to take exercise more seriously, my wife rented a treadmill.
+That helped, but only a little. The treadmill was useful, but walking in place was still boring. After a few weeks, my 3D printer was still more interesting than spending an hour on the treadmill.
+So I tried to make the treadmill more fun.
+I had seen people connect bikes and treadmills to virtual training games, and I wondered: could I do the same without modifying the treadmill?
+That constraint mattered a lot. The treadmill was rented. I could not open it, drill it, add magnets, wire into the motor controller, or attach anything permanent. I needed something completely external.
+The idea became this project: use a camera and local AI to watch the treadmill, estimate the walking speed, and broadcast that speed over Bluetooth as if the treadmill were smart.
+What this project does
+AI Treadmill turns a regular belt treadmill into a virtual smart treadmill without modifying the treadmill.
+A USB camera looks at the treadmill from the side. An Arduino VENTUNO Q runs a local video AI model that estimates treadmill speed from a rolling one-second video clip. The board then advertises itself over Bluetooth Low Energy using FTMS, the Bluetooth Fitness Machine Service.
+FTMS is the standard Bluetooth profile used by many fitness apps and games to talk to treadmills, bikes, rowers, and other fitness machines. By speaking FTMS, the VENTUNO Q can appear to compatible apps as a normal smart treadmill.
+The flow is:
+rented treadmill
+-> USB camera
+-> local CNN speed estimator
+-> Bluetooth FTMS
+-> fitness game or app
+No treadmill modification. No magnets. No optical encoder. No belt sensor. Just a camera, local AI, and a standard Bluetooth fitness profile.
+Why local AI?
+A camera pointed at a treadmill is still a camera pointed inside my home. I did not want images or video going to the Internet just to estimate speed.
+This project keeps the video local. The camera frames stay on the VENTUNO Q, inference runs on the board, and only the final speed value is sent over Bluetooth.
+What you will build
+By the end of the project, you will have:
+A web app that shows a live camera feed and estimated treadmill speed.
+A local video model running on the VENTUNO Q.
+A Bluetooth FTMS treadmill peripheral named AI Treadmill .
+A way for compatible fitness apps and games to read speed from a non-smart treadmill.
+A reproducible dataset and training path if you want to rebuild or adapt the model.
+An optional NPU acceleration path using Qualcomm AI Runtime.
+Software
+The default runtime path uses:
+Python 3
+OpenCV
+NumPy
+ONNX Runtime
+BlueZ Bluetooth stack
+bless for BLE peripheral support
+bleak for the optional FTMS diagnostic probe
+The optional training path uses:
+PyTorch
+torchvision
+Kinetics-400 pretrained mc3_18 video backbone
+The optional NPU path uses:
+Qualcomm AI Runtime SDK, QAIRT
+A16W8 quantization
+Hexagon HTP V75 context binary
+qnn-net-run
+Camera placement
+Camera placement matters more than camera quality.
+Use a side view:
+Put the webcam on the side of the treadmill.
+Keep the belt and the walker visible.
+Use stable lighting.Keep the camera fixed.
+Avoid moving background objects.
+The training and live inference code use a central crop of the camera image. If you change the camera angle or framing, make sure the crop used for training and live inference matches.
+How to read the commands
+Commands in this tutorial run in one of two places:
+VENTUNO Q : the board connected to the USB camera and Bluetooth.
+HOST machine : your workstation, used only for training or the optional NPU build.
+For the main runtime path, you only need the VENTUNO Q.
+VENTUNO Q setup
+Run on: VENTUNO Q
+Clone the repository:
+git clone https://github.com/munoz0raul/treadmill.git treadmill
+cd treadmill
+export REPO="$PWD"
+Install system packages:
+sudo apt update
+sudo apt install -y python3-venv python3-opencv bluez v4l-utils
+sudo systemctl status bluetooth
+Create a Python virtual environment inside the repo:
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements-board.txt
+Find your USB camera:
+v4l2-ctl --list-devices
+In the examples below I use /dev/video0 . Replace it with your actual camera device if needed.
+Download the trained model
+Run on: VENTUNO Q
+The fastest path is to use the trained ONNX model from the release:
+cd "$REPO"
+source venv/bin/activate
+mkdir -p models
+curl -L -o models/speed_cnn.onnx \
+"https://github.com/munoz0raul/treadmill/releases/download/model-v1/speed_cnn.onnx"
+The model is about 44 MB.
+Run live AI speed estimation
+Run on: VENTUNO Q
+Start the live inference app:
+cd "$REPO"
+source venv/bin/activate
+python3 2-live-inference/live_speed.py \
+--camera /dev/video0 \
+--port 8090 \
+--cnn-model models/speed_cnn.onnx
+Open a browser at:
+http://<board-ip>:8090
+You should see the live camera feed and a large speed readout. The estimator samples a rolling one-second video clip, runs the model with ONNX Runtime, applies a small motion gate for stopped-belt behavior, and smooths the result with a short rolling average.
+Demo video:
+https://youtu.be/9cKK7bAIcvc
+Run the Bluetooth treadmill app
+Run on: VENTUNO Q
+Stop the live inference app and start the Bluetooth FT]]></content:encoded>
+      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Wi-Fi HaLow Explained! Long-Range Camera Test up to 300m (ESP32 + ThinkNode G4 from ELECROW)</title>
+      <link>https://projecthub.arduino.cc/mircemk/wi-fi-halow-explained-long-range-camera-test-up-to-300m-esp32-thinknode-g4-from-elecrow-72dd14/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/mircemk/wi-fi-halow-explained-long-range-camera-test-up-to-300m-esp32-thinknode-g4-from-elecrow-72dd14/</guid>
+      <pubDate>Thu, 20 Aug 2026 07:36:00 +0800</pubDate>
+      <description>Wi-Fi HaLow successfully bridges the gap between traditional Wi-Fi and LoRaWAN by combining long range, low power consumption, and enough bandwidth for real-time video streaming. It is a promising technology for the next generation of IoT and smart surveillance systems.</description>
+      <content:encoded><![CDATA[Wi-Fi HaLow Explained! Long-Range Camera Test up to 300m (ESP32 + ThinkNode G4 from ELECROW) | Arduino Project Hub
+Wi-Fi HaLow Explained! Long-Range Camera Test up to 300m (ESP32 + ThinkNode G4 from ELECROW)
+Wi-Fi HaLow successfully bridges the gap between traditional Wi-Fi and LoRaWAN by combining long range, low power consumption, and enough bandwidth for real-time video streaming. It is a promising technology for the next generation of IoT and smart surveillance systems.
+Aug 20, 2026
+•670 views
+•0 respects
+•LGPL3+
+Communication
+Embedded
+Monitoring
+Devices & Components
+1
+LiPoly Battery, 3.7v 500 mAh (LP503035)
+1
+ELECROW ThinkNode G4
+1
+ESP32 Wi-Fi HaLow Module with 2MP Camera
+Hardware & Tools
+1
+Soldering Iron Kit
+Software & Tools
+Arduino IDE
+Project description
+I recently needed to install a security camera at a relatively large distance from my home, more precisely at about 300m. Unfortunately, although there was power there, I could not physically install a network cable and also the distance is too large for a Wi-Fi connection. LoRaWAN cannot be used due to very low transfer speed which is not sufficient for multimedia transmission So, while searching for a solution, I came across information about Wi-Fi HaLow technology. Wi-Fi HaLow is a long-range, low-power version of Wi-Fi designed specifically for the Internet of Things (IoT).
+Operating in the sub-1 GHz spectrum, it delivers connections up to 1 km away while passes through walls and obstacles much better than traditional 2.4 GHz or 5 GHz Wi-Fi. Wi-Fi HaLow fills the gap between classic Wi-Fi and LoRaWAN – it offers significantly greater range and lower power consumption than Wi-Fi, but at the same time provides high enough speed for IP communication, audio, and video, something that LoRaWAN cannot provide. So I decided to purchase hardware (camera and router) that would best meet these needs.
+Specifically, these are the ThinkNode G4 Wi-Fi HaLow Gateway and ESP32 Wi-Fi HaLow Module with 2MP Camera, products from Elecrow. ThinkNode G4 Wi-Fi HaLow gateway is a long-range, high-speed wireless communication device designed for IoT applications. It is equipped with a high-performance MCU and advanced RF front-end, supporting dual-band design for both Wi-Fi HaLow and 2.4GHz Wi-Fi, and provides an Ethernet interface for flexible integration into existing network infrastructure. The product also contains two antennas, one for halow wi-fi, and one for standard 2.4GHz wi-fi. It is powered via a USB-C port. The ESP32 WiFi Halow module consist of several parts.
+The camera module PCB with ESP32-S3 MCU, a wi-fi halo module, a TF card slot, and a 2MP camera. On the top side of the PCB there is a connector where a small antenna is connected, which is included in the kit along with the USB cable. There is also a a Type-C interface and triple wireless connectivity (Wi-Fi + Bluetooth + Wi-Fi HaLow) and small antenna. On the PCB there is a connector for a lithium battery with a charging chip and an indicator LED as well as many I/O ports for connecting various external devices and sensors.
+﻿
+Now I will focus on the main task from the beginning of this project, which is to find the simplest possible way to put this small camera module + gateway into operation, i.e. to set up wireless transmission of a video signal over a long distance of up to 1 km. Let's start by setting up the gateway. For this purpose, the PC Ethernet card should be set to Automatic (DHCP), i.e. in the TCP/IP properties, should be checked the "Obtain an IP address automatically" box. Now I connect the gateway to the power supply and to the PC with a LAN cable. I hold down the CFG button for 3 seconds, and wait for the green LED to start blinking, which is a sign that the gateway is in configuration mode. I type the address 10.42.0.1 in a web browser. In this way I enter the configuration web interface.
+For presentation purposes, I will not enter passwords now, except where necessary. Otherwise, in real use, of course, you need to use strong passwords for protection. Now we are on the "select wizard" page and here we need to select "Standard WiFi Halow".
+Next, then again password and now we need to choose between Access point and client. We select Access point and Next.
+Here is the name and password that should be used by a device that needs to connect to this gateway, in this case it is the camera module.
+Now Next, and on upstream network display, need to select "none".
+In this mode the Gateway will create its own HaLow network and the ESP32 Camera will connect to it. No home router and internet is required. This is ideal for initial testing. The next page is the 2.4Ghz wifi access point (enable or disable), the default is disable, and I have left it in case you don't need standard Wi-Fi. Next, here we press "Apply" and the green LED should go out and here we have finished setting up the Gateway. With these settings, the router gets a different static address that we can find out by typing IPCONFIG in the CMD window.
+In my case it is 192.168.12.1. Now we type that address into the web browser, then login and the status display appears.
+Now, we need to connect the Halow device to this AP and that's the camera halo module. Next is the setup of the ESP32 WiFi Halow Module with Camera: First of all, let me mention that this module comes factory pre-installed with the camera web server firmware needed for this particular example. However, if we connect the module, we will notice that the blue LED on the gateway remains off, which means that it is not connecting to the gateway. We will see the reason for this below.
+I connect the device with a USB cable to the PC. In the Device Manager, I look at which port the device is connected to (in my case it is COM6). Now I start Arduino IDE and select COM6, then activate the serial monitor with Baudrate 115200.
+There appears a longer text that shows that the camera is trying to connect to the Gateway with the name: "ThinkNode-G4_2a94" and passwo]]></content:encoded>
+      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Simple Object Recognition with the UNIHIKER K10 – No TensorFlow, No Internet, No Cloud AI</title>
+      <link>https://projecthub.arduino.cc/mircemk/simple-object-recognition-with-the-unihiker-k10-no-tensorflow-no-internet-no-cloud-ai-898025/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/mircemk/simple-object-recognition-with-the-unihiker-k10-no-tensorflow-no-internet-no-cloud-ai-898025/</guid>
+      <pubDate>Fri, 14 Aug 2026 11:06:00 +0800</pubDate>
+      <description>This project demonstrates that practical object recognition does not always require complex machine learning frameworks. Using only the built-in camera, display, and processing power of the UNIHIKER K10, it is possible to create a simple, fast, and effective object recognition system that can be trained directly by the user.</description>
+      <content:encoded><![CDATA[1//by mircemk, June 2026
+2
+3#include "unihiker_k10.h"
+4#include <TFT_eSPI.h>
+5#include "esp_camera.h"
+6#include <Preferences.h>
+7
+8#define Serial0 Serial
+9
+10UNIHIKER_K10 k10;
+11TFT_eSPI tft = TFT_eSPI();
+12Preferences prefs;
+13
+14uint8_t screen_dir = 2;
+15
+16#define XCLK_GPIO_NUM 7
+17#define SIOD_GPIO_NUM 47
+18#define SIOC_GPIO_NUM 48
+19#define Y9_GPIO_NUM 6
+20#define Y8_GPIO_NUM 15
+21#define Y7_GPIO_NUM 16
+22#define Y6_GPIO_NUM 18
+23#define Y5_GPIO_NUM 9
+24#define Y4_GPIO_NUM 11
+25#define Y3_GPIO_NUM 10
+26#define Y2_GPIO_NUM 8
+27#define VSYNC_GPIO_NUM 4
+28#define HREF_GPIO_NUM 5
+29#define PCLK_GPIO_NUM 17
+30
+31#define FEAT_SIZE 64
+32#define NUM_CLASSES 7
+33
+34uint8_t currentFeat[FEAT_SIZE];
+35uint8_t refs[NUM_CLASSES][FEAT_SIZE];
+36bool hasRef[NUM_CLASSES];
+37
+38const char commands[NUM_CLASSES] = {'e', 'c', 't', 'i', 's', 'b', 'r'};
+39
+40const char* labels[NUM_CLASSES] = {
+41 "EMPTY",
+42 "CAPACITOR",
+43 "TRANSISTOR",
+44 "IC CHIP",
+45 "STM32",
+46 "BATTERY",
+47 "RESISTOR"
+48};
+49
+50const char* keys[NUM_CLASSES] = {
+51 "empty",
+52 "cap",
+53 "trans",
+54 "ic",
+55 "stm32",
+56 "bat",
+57 "res"
+58};
+59
+60void drawStatus(String text, uint16_t color) {
+61 tft.fillRect(0, 280, 240, 40, TFT_BLACK);
+62 tft.drawRect(0, 280, 240, 40, TFT_YELLOW);
+63 tft.setTextColor(color, TFT_BLACK);
+64 tft.setTextSize(2);
+65 tft.drawString(text, 8, 292);
+66}
+67
+68void saveReference(int index) {
+69 prefs.putBytes(keys[index], refs[index], FEAT_SIZE);
+70}
+71
+72bool loadReference(int index) {
+73 size_t len = prefs.getBytesLength(keys[index]);
+74 if (len != FEAT_SIZE) return false;
+75 prefs.getBytes(keys[index], refs[index], FEAT_SIZE);
+76 return true;
+77}
+78
+79void setupCamera() {
+80 camera_config_t config;
+81
+82 config.ledc_channel = LEDC_CHANNEL_0;
+83 config.ledc_timer = LEDC_TIMER_0;
+84
+85 config.pin_d0 = Y2_GPIO_NUM;
+86 config.pin_d1 = Y3_GPIO_NUM;
+87 config.pin_d2 = Y4_GPIO_NUM;
+88 config.pin_d3 = Y5_GPIO_NUM;
+89 config.pin_d4 = Y6_GPIO_NUM;
+90 config.pin_d5 = Y7_GPIO_NUM;
+91 config.pin_d6 = Y8_GPIO_NUM;
+92 config.pin_d7 = Y9_GPIO_NUM;
+93
+94 config.pin_xclk = XCLK_GPIO_NUM;
+95 config.pin_pclk = PCLK_GPIO_NUM;
+96 config.pin_vsync = VSYNC_GPIO_NUM;
+97 config.pin_href = HREF_GPIO_NUM;
+98
+99 config.pin_sscb_sda = SIOD_GPIO_NUM;
+100 config.pin_sscb_scl = SIOC_GPIO_NUM;
+101
+102 config.pin_pwdn = -1;
+103 config.pin_reset = -1;
+104
+105 config.xclk_freq_hz = 20000000;
+106 config.pixel_format = PIXFORMAT_RGB565;
+107 config.frame_size = FRAMESIZE_QVGA;
+108
+109 config.fb_count = 1;
+110 config.fb_location = CAMERA_FB_IN_PSRAM;
+111 config.grab_mode = CAMERA_GRAB_LATEST;
+112
+113 if (esp_camera_init(&config) != ESP_OK) {
+114 drawStatus("CAM ERROR", TFT_RED);
+115 while (1) delay(1000);
+116 }
+117
+118 sensor_t *s = esp_camera_sensor_get();
+119 s->set_vflip(s, 1);
+120 s->set_hmirror(s, 0);
+121}
+122
+123void extractFeatures(camera_fb_t *fb, uint8_t *feat) {
+124 uint16_t *pix = (uint16_t *)fb->buf;
+125
+126 int roiX = 40;
+127 int roiY = 60;
+128 int roiW = 160;
+129 int roiH = 180;
+130
+131 int index = 0;
+132
+133 for (int gy = 0; gy < 8; gy++) {
+134 for (int gx = 0; gx < 8; gx++) {
+135 long sum = 0;
+136 int count = 0;
+137
+138 int x0 = roiX + gx * roiW / 8;
+139 int x1 = roiX + (gx + 1) * roiW / 8;
+140 int y0 = roiY + gy * roiH / 8;
+141 int y1 = roiY + (gy + 1) * roiH / 8;
+142
+143 for (int y = y0; y < y1; y += 3) {
+144 for (int x = x0; x < x1; x += 3) {
+145 uint16_t c = pix[y * fb->width + x];
+146
+147 uint8_t r = ((c >> 11) & 0x1F) << 3;
+148 uint8_t g = ((c >> 5) & 0x3F) << 2;
+149 uint8_t b = (c & 0x1F) << 3;
+150
+151 uint8_t gray = (r + g + b) / 3;
+152 sum += gray;
+153 count++;
+154 }
+155 }
+156
+157 feat[index++] = sum / count;
+158 }
+159 }
+160}
+161
+162int distanceTo(uint8_t *a, uint8_t *b) {
+163 long d = 0;
+164
+165 for (int i = 0; i < FEAT_SIZE; i++) {
+166 int diff = (int)a[i] - (int)b[i];
+167 if (diff < 0) diff = -diff;
+168 d += diff;
+169 }
+170
+171 return d / FEAT_SIZE;
+172}
+173
+174int commandToIndex(char cmd) {
+175 for (int i = 0; i < NUM_CLASSES; i++) {
+176 if (cmd == commands[i]) return i;
+177 }
+178 return -1;
+179}
+180
+181String classifyObject() {
+182 int best = 9999;
+183 int bestIndex = -1;
+184
+185 for (int i = 0; i < NUM_CLASSES; i++) {
+186 if (!hasRef[i]) continue;
+187
+188 int d = distanceTo(currentFeat, refs[i]);
+189
+190 if (d < best) {
+191 best = d;
+192 bestIndex = i;
+193 }
+194 }
+195
+196 Serial0.print("BEST distance=");
+197 Serial0.println(best);
+198
+199 if (bestIndex < 0) return "NO REFS";
+200 if (best > 25) return "UNKNOWN";
+201
+202 return String(labels[bestIndex]);
+203}
+204
+205void learnReference(char cmd) {
+206 int index = commandToIndex(cmd);
+207
+208 if (index < 0) return;
+209
+210 memcpy(refs[index], currentFeat, FEAT_SIZE);
+211 hasRef[index] = true;
+212 saveReference(index);
+213
+214 String msg = "SAVED ";
+215 msg += labels[index];
+216
+217 drawStatus(msg, TFT_GREEN);
+218
+219 Serial0.print("Learned and saved: ");
+220 Serial0.println(labels[index]);
+221}
+222
+223void setup() {
+224 Serial0.begin(115200);
+225 delay(1000);
+226
+227 k10.begin();
+228 k10.initScreen(screen_dir);
+229
+230 tft.init();
+231 tft.setRotation(2);
+232 tft.setSwapBytes(false);
+233 tft.fillScreen(TFT_BLACK);
+234
+235 prefs.begin("refs7", false);
+236
+237 int loaded = 0;
+238 for (int i = 0; i < NUM_CLASSES; i++) {
+239 hasRef[i] = loadReference(i);
+240 if (hasRef[i]) loaded++;
+241 }
+242
+243 setupCamera();
+244
+245 String startMsg = "LOADED ";
+246 startMsg += String(loaded);
+247 startMsg += "/7";
+248 drawStatus(startMsg, TFT_GREEN);
+249
+250 Serial0.println("Commands:");
+251 Serial0.println("e = learn EMPTY");
+252 Serial0.println("c = learn CAPACITOR");
+253 Serial0.println("t = learn TRANSISTOR");
+254 Serial0.println("i = learn IC CHIP");
+255 Serial0.println("s = learn STM32");
+256 Serial0.println("b = learn BATTERY");
+257 Serial0.println("r = learn RESISTOR");
+258}
+259
+260void loop() {
+261 camera_fb_t *fb = esp_camera_fb_get();
+262
+263 if (!fb) {
+264 delay(200);
+265 return;
+266 }
+267
+268 tft.pushImage(0, 0, 240, 280, (uint16_t *)fb->buf);
+269
+270 extractFeatures(fb, current]]></content:encoded>
+      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>REFLEXES MACHINE — A Reaction Game That Starts When It Sees You (Arduino UNO Q &amp; 12 Modulinos)</title>
+      <link>https://projecthub.arduino.cc/lucadilo/reflexes-machine-a-reaction-game-that-starts-when-it-sees-you-arduino-uno-q-12-modulinos-f859c2/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/lucadilo/reflexes-machine-a-reaction-game-that-starts-when-it-sees-you-arduino-uno-q-12-modulinos-f859c2/</guid>
+      <pubDate>Fri, 24 Jul 2026 10:07:00 +0800</pubDate>
+      <description>An arcade reaction game that challenges you the moment you walk up to it. A USB camera detects your face and the countdown begins on its own — or you hit Start, if you prefer. Four illuminated arcade buttons, eight Modulino LED Matrix displays running a live stopwatch, and sound effects on the Linux side. Built entirely on the Arduino UNO Q, using both of its brains at once.</description>
+      <content:encoded><![CDATA[Gane example
+How it works
+Four large illuminated buttons light up in a random sequence. In single mode one button lights at a time; in double mode two light up together and you have to hit both. The sequence never repeats the same button twice in a row, so you can't anticipate it. Options switches between the two modes, and the selected one is shown as a small digit on the last display. Six vertical Modulino LED Matrix form a live stopwatch — minutes, seconds, milliseconds — running while you play. Two more, mounted horizontally at each end, show room temperature and humidity from the Modulino Thermo. Four Modulino Pixels frame the whole thing and flash green or red when you win or lose. All twelve Modulinos share a single I2C bus. Since modules of the same type ship with the same default address, each was reassigned to its own address in the 0x50–0x5B range using the Modulino address changer — one module at a time, since two identical modules on the bus would receive the same command.
+Building the buttons
+Each of the four arcade buttons is actually four microswitches wired in parallel, so a press registers no matter which edge you hit — important when people are slamming them at speed. Each button holds 9 LEDs. That's 160 mA per button, far more than a GPIO can source, so each channel is switched by an S8050 NPN transistor on the low side: base through a 470Ω resistor to the pin, collector to the LED cathodes, emitter to ground. The LEDs run from a separate 5V rail with a 100Ω resistor each. Because the wiring of four buttons and thirty-two LEDs inside a 3D printed enclosure never comes out in a predictable order, the firmware has a calibration mode: on first boot each LED lights in turn and you press the button underneath it. The mapping is stored and printed over serial — no rewiring, no guesswork.
+Using both brains
+This is where the UNO Q gets interesting. The game logic lives entirely on the microcontroller as a state machine — intro, calibration, ready, countdown, play, win, lose — so timing is precise and never affected by what Linux is doing. The Linux side handles what a microcontroller can't: the camera and the audio. Face detection runs through App Lab's video object detection brick, and when it sees a face it calls a function on the sketch through the Bridge. Sound effects and background music play through the speaker. The important design choice: the camera is a shortcut, not a dependency. Face detection starts the game hands-free, but Start, Reset and Options are physical buttons on the panel and everything works exactly the same without a camera plugged in. If the brick fails or the webcam is missing, the app still runs — you just press Start.
+What's included
+Everything you need to build your own is attached:
+- Assembly guide (PDF) — step-by-step, from wiring the transistors to mounting the Modulinos + BOM.
+- The full App — the Arduino sketch and the Python side, ready to run in App Lab.
+- Test sketches — to check each part on its own: all twelve Modulinos, the buttons and LEDs, temperature and humidity.
+- Address changer — the utility used to give each Modulino its own I2C address in the 0x50–0x5B range.
+- 3D files — the printable enclosure and panel.
+Start with the address changer to set up the Modulinos, print the enclosure, follow the PDF for the wiring, then load the App. The calibration on first boot takes care of matching each button to its LED.
+Notes on the build
+The LED matrix are monochrome 12×8 and the library only exposes a full frame buffer unless ArduinoGraphics is present, so the digits are drawn with a custom 3×5 font scaled 2× and packed into a 12-byte frame. The six stopwatch modules are mounted rotated 90°, so their frames are rotated in software before being sent. The whole thing runs standalone: the app is set as default in App Lab, so on power-up the board boots, the sketch starts, and the game is ready — no computer attached.]]></content:encoded>
+      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Smart IoT Waste Classification System</title>
+      <link>https://projecthub.arduino.cc/hieurury/smart-iot-waste-classification-system-c279b6/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/hieurury/smart-iot-waste-classification-system-c279b6/</guid>
+      <pubDate>Tue, 16 Jun 2026 15:52:00 +0800</pubDate>
+      <description>An IoT smart bin that uses computer vision and ESP32-S3 Camera to classify waste automatically.</description>
+      <content:encoded><![CDATA[Board
+After the upload is complete, the green LED should turn on. When an object or hand is placed near the sensor, the buzzer should sound.
+On the server side, navigate to the `/server` directory and run:
+python server.py
+You should now see the server listening for incoming data from the ESP32 device.
+Test the system by placing your hand near the sensor and verify whether the device captures an image and uploads it to the server.
+If the server downloads the image and returns a classification result, or if a new image appears inside the `images` directory, the system is working correctly.
+Step 5: Database Customization
+The application stores collected data in either a local database or your own database server.
+Using the stored data, you can further develop and customize a client dashboard application for easier data management, monitoring, and statistical analysis.
+The database can be extended to support additional features such as:
+Real-time monitoring of waste classification results
+Historical data tracking and reporting
+Waste collection statistics and analytics
+Device status monitoring
+Location-based waste management insights
+Exporting reports for further analysis
+By building a dedicated dashboard, administrators can efficiently manage the system and gain valuable insights from the collected data.
+Important Notes
+1. Ensure that the server IP address configured on the ESP32 is correct.
+2. Make sure the device allows location access for third-party applications if location data collection is required.
+3. Verify that the configuration in `platformio.ini` matches your hardware specifications. The current configuration is designed for the ESP32-S3 N16R8 variant.]]></content:encoded>
+      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>[AfA2026-PhysicalAI] - Vehicle Safety System</title>
+      <link>https://projecthub.arduino.cc/harprosad_mandal/afa2026-physicalai-vehicle-safety-system-c5dcdb/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/harprosad_mandal/afa2026-physicalai-vehicle-safety-system-c5dcdb/</guid>
+      <pubDate>Mon, 02 Feb 2026 17:55:00 +0800</pubDate>
+      <description>The Vehicle Safety System is a real-time, embedded safety solution designed to enhance road safety by monitoring both vehicle behavior and driver alertness. The system combines: 1. Accelerometer-based motion classification using a pre-trained ML model 2. Camera-based drowsiness detection by analyzing eye closure 3. When abnormal vehicle motion or driver fatigue is detected, the system sends instant Telegram 4. alerts, helping prevent accidents caused by driver drowsiness or unsafe vehicle conditions. This project is ideal for: 1. Smart vehicle safety systems 2. Embedded AI applications 3. Research and academic projects 4. Long-distance driving safety monitoring</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Socks Classification with Arduino UNO Q and Edge Impulse</title>
+      <link>https://projecthub.arduino.cc/marc-edgeimpulse/socks-classification-with-arduino-uno-q-and-edge-impulse-07f2bc/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/marc-edgeimpulse/socks-classification-with-arduino-uno-q-and-edge-impulse-07f2bc/</guid>
+      <pubDate>Fri, 28 Nov 2025 13:02:00 +0800</pubDate>
+      <description>Deploy an image classifier model on the Arduino UNO Q with a USB Camera. It’s AI to track your socks 🧦🧦!</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Arduino ESP32 Camera State Machine with ESP-NOW</title>
+      <link>https://projecthub.arduino.cc/marcogalli72/arduino-esp32-camera-state-machine-with-esp-now-d37f60/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/marcogalli72/arduino-esp32-camera-state-machine-with-esp-now-d37f60/</guid>
+      <pubDate>Sat, 01 Nov 2025 09:13:00 +0800</pubDate>
+      <description>Alvik executes a 2-second timed movement, triggered by a non-blocking state machine counting five ESP-NOW messages from an ESP32 camera.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>ESP32-Cam CCTV IP-Camera</title>
+      <link>https://projecthub.arduino.cc/mvtdesign/esp32-cam-cctv-ip-camera-bacbf7/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/mvtdesign/esp32-cam-cctv-ip-camera-bacbf7/</guid>
+      <pubDate>Mon, 26 May 2025 14:51:00 +0800</pubDate>
+      <description>With this source code, and the suggested circuit, you can make a WiFi IP Camera to record the video with an “ESP32-CAM” module. Also this project has a WebApp (Web UI) which lets the user to see the streams, explore the memory and simply configure the system and WiFi connections.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Smart Birdhouse</title>
+      <link>https://projecthub.arduino.cc/Arduino_Genuino/smart-birdhouse-35320a/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/Arduino_Genuino/smart-birdhouse-35320a/</guid>
+      <pubDate>Tue, 13 May 2025 23:54:00 +0800</pubDate>
+      <description>Build your very own smart birdhouse with the plug and make kit and Arducam! With a motion activated camera that sends a picture of the birdhouse visitor to the cloud where you can turn on the lights!</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Camera security system with noise detection controlled by Arduino Cloud</title>
+      <link>https://projecthub.arduino.cc/dbeamonte_arduino/camera-security-system-with-noise-detection-controlled-by-arduino-cloud-0c8b3b/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/dbeamonte_arduino/camera-security-system-with-noise-detection-controlled-by-arduino-cloud-0c8b3b/</guid>
+      <pubDate>Tue, 06 Aug 2024 15:27:00 +0800</pubDate>
+      <description>This project shows how to create a security system using the camera of an Arduino Nicla Vision board. The system automatically triggers a camera snapshot when presence is detected. Presence is detected when the system detects a sound level that exceeds a configurable threshold. The whole system is controlled by an Arduino Cloud dashboard.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Photo capture with esp32-cam, SD card with motion detection</title>
+      <link>https://projecthub.arduino.cc/carlosvolt/photo-capture-with-esp32-cam-sd-card-with-motion-detection-afa326/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/carlosvolt/photo-capture-with-esp32-cam-sd-card-with-motion-detection-afa326/</guid>
+      <pubDate>Wed, 12 Jun 2024 15:40:00 +0800</pubDate>
+      <description>In this exciting tutorial, we will show you how to build your own security camera using an ESP32-CAM and an AM312 PIR sensor to detect motion. Best of all, photos will be saved directly to an SD card!</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Wifi Controlled Surveillance Car</title>
+      <link>https://projecthub.arduino.cc/jobitjoseph/wifi-controlled-surveillance-car-8ddf96/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/jobitjoseph/wifi-controlled-surveillance-car-8ddf96/</guid>
+      <pubDate>Mon, 29 Apr 2024 13:36:00 +0800</pubDate>
+      <description>Smart phone controlled car equipped with an ESP32 camera!</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Grove Smart IR Gesture Sensor (PAJ7660) Arduino Project</title>
+      <link>https://projecthub.arduino.cc/mircemk/grove-smart-ir-gesture-sensor-paj7660-arduino-project-22e831/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/mircemk/grove-smart-ir-gesture-sensor-paj7660-arduino-project-22e831/</guid>
+      <pubDate>Fri, 29 Sep 2023 11:32:00 +0800</pubDate>
+      <description>Practical Arduino project with this intelligent gesture recognition module equipped with an infrared camera sensor and applied AI algorithm.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Smart Home Clock</title>
+      <link>https://projecthub.arduino.cc/my_arduinolab/smart-home-clock-c6f7a7/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/my_arduinolab/smart-home-clock-c6f7a7/</guid>
+      <pubDate>Fri, 27 Jan 2023 04:58:00 +0800</pubDate>
+      <description>See the time, set timers, charge your device, live stream camera video, all in one home base - compact</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Braccio++, AI Camera (Huskylens), Arduino IoT Cloud</title>
+      <link>https://projecthub.arduino.cc/kokkeong/braccio-ai-camera-huskylens-arduino-iot-cloud-ccbce3/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/kokkeong/braccio-ai-camera-huskylens-arduino-iot-cloud-ccbce3/</guid>
+      <pubDate>Wed, 11 Jan 2023 09:37:00 +0800</pubDate>
+      <description>AI Camera (DFRobot Huskylens) is used to identify Pest vs Vege, it will then activate Braccio++ arm to move the object to the respective container.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>4 DOF Mobile Arm Robot with on-board camera</title>
+      <link>https://projecthub.arduino.cc/aadhuniklabs/4-dof-mobile-arm-robot-with-on-board-camera-78fab3/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/aadhuniklabs/4-dof-mobile-arm-robot-with-on-board-camera-78fab3/</guid>
+      <pubDate>Mon, 17 Oct 2022 14:58:00 +0800</pubDate>
+      <description>Arduino Nano RP2040 or Raspberry Pi Pico W based mobile arm robot that can be controlled remotely from a host PC through WiFi.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Self Balancing WiFi Controlled Robot with PanTilt Camera</title>
+      <link>https://projecthub.arduino.cc/aadhuniklabs/self-balancing-wifi-controlled-robot-with-pantilt-camera-4f41f5/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/aadhuniklabs/self-balancing-wifi-controlled-robot-with-pantilt-camera-4f41f5/</guid>
+      <pubDate>Fri, 16 Sep 2022 14:04:00 +0800</pubDate>
+      <description>This self balancing mobile robot with pan &amp; tilt camera can be navigated remotely from host PC without the need to be in line of sight.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>A Simple WiFi controlled mobile robot with pan &amp; tilt camera</title>
+      <link>https://projecthub.arduino.cc/aadhuniklabs/a-simple-wifi-controlled-mobile-robot-with-pan-tilt-camera-3eb4a9/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/aadhuniklabs/a-simple-wifi-controlled-mobile-robot-with-pan-tilt-camera-3eb4a9/</guid>
+      <pubDate>Wed, 24 Aug 2022 14:29:00 +0800</pubDate>
+      <description>Arduino RP2040 or Raspberry Pi Pico W or ESP32 based mobile robot with on-board pan &amp; tilt camera can be controlled remotely from host PC.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Arduino based WiFi mobile robot with pan &amp; tilt camera</title>
+      <link>https://projecthub.arduino.cc/aadhuniklabs/arduino-based-wifi-mobile-robot-with-pan-tilt-camera-efbb25/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/aadhuniklabs/arduino-based-wifi-mobile-robot-with-pan-tilt-camera-efbb25/</guid>
+      <pubDate>Wed, 24 Aug 2022 14:29:00 +0800</pubDate>
+      <description>This mobile robot with on-board pan &amp; tilt camera can be controlled remotely from a host PC without the need to follow it.</description>      <source>Arduino Project Hub</source>
+    </item>
+    <item>
+      <title>Ultrasonic Home Security System (Cameran)</title>
+      <link>https://projecthub.arduino.cc/theridgeguy/ultrasonic-home-security-system-cameran-a127cf/</link>
+      <guid isPermaLink="true">https://projecthub.arduino.cc/theridgeguy/ultrasonic-home-security-system-cameran-a127cf/</guid>
+      <pubDate>Sat, 09 Jul 2022 21:15:00 +0800</pubDate>
+      <description>A simple security system using an ultrasonic sensor to sound an alarm when an &quot;intruder&quot; is detected, A valid passcode disables the alarm.</description>      <source>Arduino Project Hub</source>
+    </item>
+  </channel>
+</rss>

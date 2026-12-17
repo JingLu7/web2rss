@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-tztek",
+  "interest": "工业视觉:定位与测量、机器视觉、缺陷检测的行业动态、落地案例与产品发布",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:09:37.451Z",
+  "done": true,
+  "sites": {
+    "tztek": {
+      "done": true,
+      "items": [
+        {
+          "title": "天准星智入选全国信标委人工智能分委会单位委员",
+          "link": "https://www.tztek.com/news/105",
+          "label": "BLOCK",
+          "reason": "AI标准化荣誉，非机器视觉内容"
+        },
+        {
+          "title": "天准科技入选2026年江苏省先进级智能工厂名单",
+          "link": "https://www.tztek.com/news/102",
+          "label": "PASS",
+          "reason": "高端视觉装备制造体系动态"
+        },
+        {
+          "title": "天准科技荣获2026年 \"数据要素×\" 大赛江苏分赛二等奖",
+          "link": "https://www.tztek.com/news/101",
+          "label": "PASS",
+          "reason": "工业视觉检测大模型项目"
+        },
+        {
+          "title": "天准CME三坐标：破解电机支架复杂结构测量难题",
+          "link": "https://www.tztek.com/news/131",
+          "label": "PASS",
+          "reason": "精密测量产品落地案例"
+        },
+        {
+          "title": "天准VMU影像仪：引线框架二维尺寸与三维高度复合测量",
+          "link": "https://www.tztek.com/news/130",
+          "label": "PASS",
+          "reason": "影像仪测量产品案例"
+        }
+      ]
+    }
+  }
+}

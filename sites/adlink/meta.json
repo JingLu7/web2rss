@@ -1,0 +1,21 @@
+{
+  "id": "adlink",
+  "url": "https://www.adlinktech.com/",
+  "interest": "3D视觉/边缘部署:嵌入式视觉/边缘计算与机器视觉行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:40.050Z",
+  "updatedAt": "2026-12-16T17:55:18.568Z",
+  "title": "凌华科技",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "AI芯片"
+  },
+  "sessionId": "session-7879def0-2763-46f3-926c-50685410eefd",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T02:34:05.639Z",
+    "agentResult": "ok: entries=15, withContent=8 —— 前 8 条原文全文全覆盖,已写入 content:encoded。"
+  }
+}

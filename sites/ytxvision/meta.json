@@ -1,0 +1,21 @@
+{
+  "id": "ytxvision",
+  "url": "https://www.ytxvision.cn/",
+  "interest": "光源与光学:机器视觉产品与行业动态(颖图电子)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:30.897Z",
+  "updatedAt": "2026-12-16T16:15:04.664Z",
+  "title": "颖图电子",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "光源与光学"
+  },
+  "sessionId": "session-f2f1bf30-0c14-4c40-a0fb-076743f2013f",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T13:25:41.506Z",
+    "agentResult": "ok: 站点为静态产品目录、无新闻栏目,已按视觉产品 6 个产品栏目页抓取,产出 6 条(RSS 合法)"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-chuandong",
+  "interest": "工业自动化与机器视觉行业资讯:机器视觉、视觉检测、机器人视觉引导的产品发布、行业动态与观点趋势",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:48:06.615Z",
+  "done": true,
+  "sites": {
+    "chuandong": {
+      "done": true,
+      "items": [
+        {
+          "title": "机器视觉不空谈，实地落地才是硬实力",
+          "link": "https://www.chuandong.com/news/news268311.html",
+          "label": "BLOCK",
+          "reason": "服务商自我宣传软文"
+        },
+        {
+          "title": "十余家头部终端的共赞，OPT以硬核技术赋能工业智造",
+          "link": "https://www.chuandong.com/news/news267931.html",
+          "label": "PASS",
+          "reason": "机器视觉企业培训动态"
+        },
+        {
+          "title": "共赴具身智能未来 | Optibot光智具身工业解决方案全新发布",
+          "link": "https://www.chuandong.com/news/news267850.html",
+          "label": "PASS",
+          "reason": "视觉感知机器人方案发布"
+        },
+        {
+          "title": "【产品解读】精度不妥协 视野大突破 | OPT FPC1系列3D相机",
+          "link": "https://www.chuandong.com/tech/tech51351.html",
+          "label": "PASS",
+          "reason": "3D工业相机产品解读"
+        },
+        {
+          "title": "Vision China 2026 | OPT全栈技术引爆展台热度 双轮驱动锚定智造未来",
+          "link": "https://www.chuandong.com/news/news267484.html",
+          "label": "PASS",
+          "reason": "机器视觉展会行业动态"
+        }
+      ]
+    }
+  }
+}

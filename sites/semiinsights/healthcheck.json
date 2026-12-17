@@ -1,0 +1,8 @@
+{
+  "id": "semiinsights",
+  "at": "2026-12-08T13:48:00.824Z",
+  "status": "failed",
+  "items": 0,
+  "error": "scraper exit 1: [semiinsights] page title = 雨燕在线观看NBA_雨燕体育直播NBA直播免费看_雨燕NBA在线直播-雨燕高清直播 | [semiinsights] 新闻列表共解析 40 条,排除栏目(招聘/商城/广告/论坛) 0 条,命中兴趣(半导体制造与检测/AOI/视觉检测) 0 条 | [semiinsights] FAIL: www.semiinsights.com 已重新停放/改用途为中文体育直播站(雨燕体育直播), 全站仅有 足球/篮球/直播/录像/集锦/赛事/球队/球员 栏目,无任何「半导体制造与检测/AOI缺陷检测/半导体视觉检测」栏目或条目(关键词扫描 0 命中)。",
+  "durationMs": 43494
+}

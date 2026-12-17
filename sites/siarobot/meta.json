@@ -1,0 +1,20 @@
+{
+  "id": "siarobot",
+  "url": "https://www.siasun.com/news1.html",
+  "interest": "机器人产业:沈阳新松工业机器人、视觉引导机器人产品发布、行业动态与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:51:01.859Z",
+  "updatedAt": "2026-12-16T16:10:06.687Z",
+  "title": "新松",
+  "category": {
+    "l1": "工业自动化",
+    "l2": "机器人"
+  },
+  "sessionId": "session-ce523c43-65d5-428e-bc46-9ddc09fada8a",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T04:30:32.308Z"
+  }
+}

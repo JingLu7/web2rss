@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-sophgo",
+  "interest": "边缘AI芯片:算能边缘视觉部署、边缘AI视觉应用产品发布与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:09:37.450Z",
+  "done": true,
+  "sites": {
+    "sophgo": {
+      "done": true,
+      "items": [
+        {
+          "title": "共建RISC-V生态，算能获双项荣誉",
+          "link": "https://www.sophgo.com/post/503.html",
+          "label": "BLOCK",
+          "reason": "开源生态荣誉，非边缘AI视觉"
+        },
+        {
+          "title": "算能新一代融合服务器亮相第六届RISC-V中国峰会",
+          "link": "https://www.sophgo.com/post/513.html",
+          "label": "BLOCK",
+          "reason": "服务器与本地大模型，非边缘视觉"
+        },
+        {
+          "title": "第六届 RISC-V 中国峰会｜算能两代 RISC-V 服务器 CPU 已量产，邀您共话高性能未来",
+          "link": "https://www.sophgo.com/post/507.html",
+          "label": "BLOCK",
+          "reason": "峰会邀约软文，主题为服务器CPU"
+        },
+        {
+          "title": "算力无界，智伴同行｜算能携全栈智算产品亮相WAIC 2026",
+          "link": "https://www.sophgo.com/post/514.html",
+          "label": "BLOCK",
+          "reason": "云端智算展示，非边缘视觉部署"
+        },
+        {
+          "title": "算能携手苏州RISC-V创新中心，加速RISC-V场景落地",
+          "link": "https://www.sophgo.com/post/502.html",
+          "label": "BLOCK",
+          "reason": "RISC-V产业生态合作，非边缘AI视觉"
+        }
+      ]
+    }
+  }
+}

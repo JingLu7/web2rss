@@ -1,0 +1,21 @@
+{
+  "id": "cvf-openaccess",
+  "url": "https://openaccess.thecvf.com/",
+  "interest": "视觉研究与基准:CVPR/ICCV/ECCV 等顶会论文与基准",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T11:03:06.671Z",
+  "updatedAt": "2026-12-16T16:16:10.403Z",
+  "title": "CVF Open Access",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "论文与基准"
+  },
+  "sessionId": "session-2451ab66-67a0-4e38-9d07-eafb64464777",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T11:34:16.245Z",
+    "agentResult": "ok: 抓取成功,产出 60 条(CVPR 2026 与 ICCV 2025 各最新报告日前 30 篇,含摘要与作者),rss.xml 生成且 XML 校验通过"
+  }
+}

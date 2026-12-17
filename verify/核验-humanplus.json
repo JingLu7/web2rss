@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-humanplus",
+  "interest": "物流仓储/机器人视觉:3D相机与机器视觉、仓储机器人行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:56:59.079Z",
+  "done": true,
+  "sites": {
+    "humanplus": {
+      "done": true,
+      "items": [
+        {
+          "title": "探索规模化落地新路径，人加智能携机器人感知与具身数据采集亮相高工人形机器人年会",
+          "link": "https://www.humanplustech.com/NewsShow.aspx?id=34",
+          "label": "PASS",
+          "reason": "机器人感知行业会议动态"
+        },
+        {
+          "title": "新品发布 | 让人类操作数据规模化：人加智能发布头戴式第一人称数采设备 EgoCap-S1",
+          "link": "https://www.humanplustech.com/NewsShow.aspx?id=35",
+          "label": "PASS",
+          "reason": "机器人数据采集新品发布"
+        },
+        {
+          "title": "内置 AI 算力，一个平台覆盖全场景：X95 Mini 系列立体深度相机正式发布",
+          "link": "https://www.humanplustech.com/NewsShow.aspx?id=33",
+          "label": "PASS",
+          "reason": "3D深度相机新品发布"
+        },
+        {
+          "title": "Human+人加®️3D视觉+AI，赋能中国割草机器人走向全球",
+          "link": "https://www.humanplustech.com/NewsShow.aspx?id=32",
+          "label": "PASS",
+          "reason": "3D视觉机器人落地案例"
+        },
+        {
+          "title": "Human+人加®️AI安全员，用3D视觉+AI打造制造业下一代安全屏障",
+          "link": "https://www.humanplustech.com/NewsShow.aspx?id=31",
+          "label": "PASS",
+          "reason": "3D视觉工业落地应用"
+        }
+      ]
+    }
+  }
+}

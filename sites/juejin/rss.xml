@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>juejin - web2rss</title>
+    <link>https://juejin.cn/</link>
+    <description>开发者社区:机器视觉、视觉算法、CV模型部署的技术教程与实践</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:10:16 GMT</lastBuildDate>
+    <item>
+      <title>手写 20 个 ARM64 汇编核把 RK3588 YOLO 干到 306.6 FPS：几乎零掉点，检测头真 FP32</title>
+      <link>https://juejin.cn/post/7719776017950621730</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7719776017950621730</guid>
+      <pubDate>Wed, 16 Dec 2026 23:39:44 +0800</pubDate>
+      <description>在瑞芯微 RK3588 上跑官方 rknn_model_zoo 的 640×640 INT8 YOLOv6n 模型，常规 rknn_init + rknn_outputs_get(want_float</description>      <source>chenxilol</source>
+    </item>
+    <item>
+      <title>基于YOLOv8、v10、v11、v12与YOLO26深度学习的安全锥识别检测系统-网页端、小程序端与UI桌面端协同实现</title>
+      <link>https://juejin.cn/post/7719725334858399754</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7719725334858399754</guid>
+      <pubDate>Wed, 16 Dec 2026 17:11:32 +0800</pubDate>
+      <description>工程技术研究 基于YOLOv8、v10、v11、v12与YOLO26的 安全锥识别检测系统 网页端、小程序端与 PyQt 桌面端协同实现 多模型目标检测 · 在线训练 · 数据集自动标注 · AI 辅</description>      <source>斌擎科技</source>
+    </item>
+    <item>
+      <title>万唯图界YOLO目标检测模型转ONNX算子不兼容？教你快速排查解决</title>
+      <link>https://juejin.cn/post/7719500628791672859</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7719500628791672859</guid>
+      <pubDate>Wed, 16 Dec 2026 14:07:32 +0800</pubDate>
+      <description>YOLO目标检测转ONNX算子兼容怎么查，有个比导出后看报错更省事的办法：导出之前先把模型里的算子扫一遍，对照目标环境的支持列表，提前发现不兼容项。 先把算子集合列出来 遍历计算图，把每个节点的算子类</description>      <source>AI算法小侦探</source>
+    </item>
+    <item>
+      <title>YOLO目标检测模型转ONNX导出参数逐项拆解</title>
+      <link>https://juejin.cn/post/7719481863740473382</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7719481863740473382</guid>
+      <pubDate>Wed, 16 Dec 2026 14:03:39 +0800</pubDate>
+      <description>YOLO目标检测转ONNX导出参数逐项拆，目的是把那几个常被随手点过去的开关讲清楚。每一项都对应一类部署需求，选错不会让导出失败，却会让运行时的行为不一样。 opset 决定算子集合 opset 是导</description>      <source>AI算法小侦探</source>
+    </item>
+    <item>
+      <title>YOLO智能标注混标衔接：手动与自动同一批图如何操作</title>
+      <link>https://juejin.cn/post/7719378244327931913</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7719378244327931913</guid>
+      <pubDate>Tue, 15 Dec 2026 18:06:06 +0800</pubDate>
+      <description>YOLO智能标注混标衔接，指的是同一批图里一部分用智能标注、一部分手工标。两种来源要合成一份数据，字段和编号必须严丝合缝，否则训练集读到一半就会报错。 先定统一字段 不管结果从哪来，最终文件只保留一套</description>      <source>AI算法小侦探</source>
+    </item>
+    <item>
+      <title>YOLO智能标注业务场景分析：首先看这三类需求！</title>
+      <link>https://juejin.cn/post/7719099904967540745</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7719099904967540745</guid>
+      <pubDate>Tue, 15 Dec 2026 14:37:44 +0800</pubDate>
+      <description>YOLO智能标注业务场景，适合与不适合的分界线其实很清楚。目标固定、批量大、画面稳定，这三条占全了，自动标注才能省出时间。缺一条，收益就会被返工吃掉。 场景一：固定目标盘点 货架清点、库存盘点这类任务</description>      <source>AI算法小侦探</source>
+    </item>
+    <item>
+      <title>YOLO智能标注分数分布：需要看整体而不是单张！</title>
+      <link>https://juejin.cn/post/7719099904967491593</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7719099904967491593</guid>
+      <pubDate>Tue, 15 Dec 2026 14:37:03 +0800</pubDate>
+      <description>YOLO智能标注分数分布，是定阈值之前值得先看一眼的东西。盯着某一张图的分数调参数，容易以偏概全。把整批结果拉出来统计，才能看出模型在这批数据上的实际表现。 单张分数不可靠 一张图里分数低，可能是目标</description>      <source>AI算法小侦探</source>
+    </item>
+    <item>
+      <title>YOLO智能标注实操误区：四个常见点和对应做法</title>
+      <link>https://juejin.cn/post/7718987446289924134</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7718987446289924134</guid>
+      <pubDate>Mon, 14 Dec 2026 17:45:15 +0800</pubDate>
+      <description>智能标注接入项目时，出问题的位置往往不在模型，而在流程。四个常见的点，按出现顺序记下来。 一、阈值照抄别的项目 别的项目合适的值，拿到你这里不一定合适。目标尺度、画面质量、类别数量都会改变边界。 做法</description>      <source>AI算法小侦探</source>
+    </item>
+    <item>
+      <title>yolo智能标注工程化：批量跑的三个注意点！</title>
+      <link>https://juejin.cn/post/7718987446289907750</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7718987446289907750</guid>
+      <pubDate>Mon, 14 Dec 2026 17:44:49 +0800</pubDate>
+      <description>把智能标注接到批处理流水线里，能跑通和能稳定跑是两回事。差别集中在三个地方。 一、失败重试要按单张做 整批请求里只要有一张失败，就让整批重来，是最常见的浪费。图片数量一多，重跑的成本会翻倍。 按单张记</description>      <source>AI算法小侦探</source>
+    </item>
+    <item>
+      <title>万唯图界yolo自动标注工具教程：预标注流水线与人工复核</title>
+      <link>https://juejin.cn/post/7717267820493701129</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7717267820493701129</guid>
+      <pubDate>Thu, 10 Dec 2026 13:45:19 +0800</pubDate>
+      <description>预标注的工具不少，能直接用的流水线不多。差别在工程细节：批量怎么跑、阈值怎么配、结果怎么和手标合并、复核怎么排优先级。 这篇按四段拆开说。 第一段：批量推理 把待标图片分批送进模型，拿到每个目标的类别</description>      <source>AI算法小侦探</source>
+    </item>
+    <item>
+      <title>万唯图界yolo在线训练平台实践：数据组织与任务提交流程</title>
+      <link>https://juejin.cn/post/7717267820493668361</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7717267820493668361</guid>
+      <pubDate>Thu, 10 Dec 2026 13:44:10 +0800</pubDate>
+      <description>挑标注工具，先问一句数据最后存在哪，比看界面顺不顺手更要紧。数据的位置决定了协作怎么开、换工具要重来多少、导出时能带走什么。 数据落点决定换工具的代价 同样叫标注工具，数据可能放在三个地方：浏览器里的</description>      <source>AI算法小侦探</source>
+    </item>
+    <item>
+      <title>JAVA 程序员转行上位机机器视觉实战效果展示</title>
+      <link>https://juejin.cn/post/7717111310627291177</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7717111310627291177</guid>
+      <pubDate>Wed, 09 Dec 2026 20:11:53 +0800</pubDate>
+      <description>很多从传统软件开发转行做机器视觉的工程师，最容易踩的坑就是觉得“算法调通了项目就成了”。实际上，在实验室里跑通一个 Demo 和在嘈杂、震动、光照变化的产线上稳定运行，中间隔着巨大的工程鸿沟。我见过不</description>      <source>大林上位机机器视觉</source>
+    </item>
+    <item>
+      <title>基于YOLOv8、v10、YOLOv11、YOLOv12与YOLO26的教师行为检测系统-网页端-微信小程序端-UI端</title>
+      <link>https://juejin.cn/post/7716545457065541683</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7716545457065541683</guid>
+      <pubDate>Tue, 08 Dec 2026 13:50:48 +0800</pubDate>
+      <description>技术研究与系统实现 基于YOLOv8、YOLOv10、YOLOv11、YOLOv12与YOLO26的 教师行为检测系统 三端协同、AI分析与数据集自动标注的一体化实践 网页端 · 微信小程序端</description>      <source>斌擎科技</source>
+    </item>
+    <item>
+      <title>C# 上位机与工业相机通讯实战指南</title>
+      <link>https://juejin.cn/post/7716720046026276915</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7716720046026276915</guid>
+      <pubDate>Tue, 08 Dec 2026 12:50:08 +0800</pubDate>
+      <description>在工业视觉检测产线上，经常遇到这样的场景：相机明明连接正常，但软件一运行就报错“设备未找到”；或者图像采集了几帧后突然卡死，内存占用飙升却找不到原因。这些问题往往不是硬件故障，而是开发阶段对相机 SD</description>      <source>大林上位机机器视觉</source>
+    </item>
+    <item>
+      <title>程序员转行上位机机器视觉实战落地指南</title>
+      <link>https://juejin.cn/post/7716491160890916902</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7716491160890916902</guid>
+      <pubDate>Tue, 08 Dec 2026 10:18:37 +0800</pubDate>
+      <description>很多从互联网行业转行过来的开发者，最初面对工业现场时都会有一种强烈的“水土不服”。在 Web 开发中，我们习惯了高并发、快速迭代和容错机制，请求失败了可以重试，服务挂了可以重启。但当你真正站在自动化产</description>      <source>大林上位机机器视觉</source>
+    </item>
+    <item>
+      <title>工业视觉AI算法的五大工程约束</title>
+      <link>https://juejin.cn/post/7715471466233774089</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7715471466233774089</guid>
+      <pubDate>Sat, 05 Dec 2026 17:00:02 +0800</pubDate>
+      <description>随着嵌入式AI智能相机的普及，AI视觉检测已成为精密制造质检的主流方案，广泛落地于3C电子、精密五金、医疗零配件、食品包装等各类产线。但行业长期存在一个共性落地难题：多数视觉算法在实验室试样、静态打样</description>
+      <content:encoded><![CDATA[工业视觉AI算法的五大工程约束
+视觉检测刘师傅
+2026-12-05
+0
+阅读9分钟
+随着嵌入式AI智能相机的普及，AI视觉检测已成为精密制造质检的主流方案，广泛落地于3C电子、精密五金、医疗零配件、食品包装等各类产线。但行业长期存在一个共性落地难题：多数视觉算法在实验室试样、静态打样阶段精度表现优异，一旦接入真实连续量产产线，就会出现稳定性跳水，误报、漏检频发，成为项目量产卡点。
+现场调试中，多数工程师的惯性优化思路是扩充训练样本、调整网络结构、迭代模型参数。但大量工程案例证明：单纯优化算法模型，很难彻底解决产线波动问题。核心根源在于，工业AI模型的泛化能力不存在无限提升空间，存在明确、可量化的工程上限。模型最终效果，始终受数据样本、光学成像、端侧算力、生产工艺、检测任务属性五大维度共同制约。读懂这五层约束，是视觉项目稳定量产的核心前提。
+一、静态试样与动态量产的本质泛化差距
+所谓算法泛化能力，指模型对从未见过的边界工况、细微波动样本，保持稳定识别判定的核心能力。实验室试样属于受控封闭场景：光源亮度、角度恒定，工件摆放位置规整，测试样本经过人工筛选，无复杂干扰工况，模型极易跑出高准确率的漂亮数据。
+而工业量产是非受控开放场景，全程充满不可控变量：工件摆放偏移、车间光照波动、原材料批次色差、长期生产带来的模具磨损、喷码油墨浓淡不均等，各类细微工况波动层出不穷，大量边界工况无法在前期训练样本中完全覆盖。
+从工程落地角度，工业视觉需要区分两类泛化能力：一是类内泛化，即针对同款产品的正常工艺波动实现兼容，可通过数据增强、难例样本回流迭代优化，属于可落地的能力范围；二是跨域泛化，即模型直接迁移至材质、纹理、成像环境完全不同的工件检测，这是轻量化端侧AI设备的天然短板，即便升级网络模型，在精密质检的高要求下，也很难实现零适配成本、零失误的量产迁移。
+二、制约AI视觉量产泛化能力的五大核心工程约束
+2.1 数据约束：样本质量与分布锁定模型上限
+AI模型的识别逻辑是学习样本的统计特征，并非真正理解生产工艺与质检标准，这就导致模型能力完全受制于训练数据集。如果训练阶段缺少临界缺陷样本——轻微色差、淡印、微小飞边、隐性污渍、弱划痕等边缘不良工况，模型在量产遇到同类问题时，必然出现判定失效。
+这一问题在新品小批量产线尤为突出：新品缺陷发生率低、不良样本稀缺，样本数量与多样性不足，从根源限制了模型泛化效果。除此之外，标注标准不统一是极易被忽略的隐性问题，不同质检人员对瑕疵的容忍阈值存在主观偏差，标签标准混乱的前提下，单纯堆砌样本数量，也无法让模型稳定收敛，反而会加剧判定混乱。
+2.2 成像约束：光学稳定性是算法发挥的基础前提
+所有AI算法的推理判定，都依托于前置的图像成像质量，成像稳定度直接决定算法上限。同一处工件缺陷，在环形光、同轴光、斜射光源下呈现的视觉特征差异极大，识别效果完全不同。
+量产场景中，光源老化、供电电压波动、高反光金属的镜面反射、透明塑胶件的光线折射等问题，都会导致图像特征持续漂移。很多设备上线运行一段时间后，误报率、漏检率莫名上升，问题根源并非算法退化，而是成像环境发生了不可逆变化。
+从工程逻辑来讲，依靠算法强行补偿成像波动，不仅算力开销大，且稳定性极差。光学方案选型、工装安装位置、对焦景深控制、光源固化，才是保障算法稳定运行的前置核心条件，脱离光学优化谈算法泛化，属于本末倒置。
+2.3 硬件约束：嵌入式端侧算力的取舍短板
+一体化AI智能相机属于嵌入式端侧设备，算力、运行内存、功耗都有硬性工业级限制。为适配产线高速生产节拍、保证实时推理时延，部署到相机的模型必须经过裁剪、量化、轻量化压缩处理。
+模型轻量化本身是一种取舍博弈：优化后推理速度更快、硬件资源占用更低、适配产线节拍，但模型对复杂细微特征的提取能力会被削弱，直接导致复杂工况下的泛化能力下降。
+高泛化能力的高精度模型，对算力、内存的需求极高，无法直接部署在小型一体化相机上。行业通用落地方式是：在PC端完成完整模型的训练与域自适应微调，轻量化压缩后再下发至端侧相机部署，以此在推理速度、硬件开销和识别精度之间寻找平衡，这也是端侧设备泛化能力存在天然上限的核心原因。
+2.4 工艺约束：算法无法覆盖超范围的生产漂移
+注塑、冲压、塑胶、医疗配件等工件，本身存在合理的工艺公差与批次波动。模具长期使用磨损、原料批次切换、印刷设备状态变化，都会让工件外观纹理、颜色、形态产生细微偏移。
+AI算法仅能适配、兼容预设范围内的工艺波动，一旦生产工艺漂移超出前期样本覆盖、工况评估的包络范围，模型识别逻辑就会失效。以常见的喷码OCR检测为例，油墨浓度变化、喷头堵塞、喷压波动都会造成字符变形、浓淡不一，超出训练样本覆盖区间后，识别准确率会断崖式下滑。简言之，算法可以适配工艺公差，但无法修复工艺缺陷。
+2.5 任务约束：不同检测场景的泛化门槛差异显著
+检测任务的类型，直接决定了算法泛化的难度门槛。工件整体分类、有无判定等基础任务，特征辨识度高、泛化难度低，模型适配性更强；而微小划痕检测、精密色差甄别、字符细节识别等场景，对局部细微特征极度敏感，任何微小工况波动都会干扰判定，泛化落地难度大幅提升。
+同时，依托纯良品样本训练的异常检测模型，虽然可以识别未知缺陷，但容错率更低，极易将工件正常纹理、正常工艺纹路误判为不良品，误报风险居高不下，同样存在明确的场景适用边界，无法全场景通用。
+三、量产级落地的泛化能力管控策略
+明确五大约束边界后，视觉工程的核心目标不再是盲目追求极致泛化指标，而是精准量化模型适用边界，建立可落地、可迭代、可管控的量产机制。
+第一，开展全工况包络验证。在POC试样阶段，主动收集极限工况样本，覆盖光照明暗极值、工件最大偏移量、临界色差、轻微不良等边界场景，全面验证模型极限性能，明确标注设备可稳定适配的工况范围，从源头规避量产风险。
+第二，搭建增量学习迭代闭环。依托产线持续回流的难例样本、误判样本，周期性微调优化模型，在硬件与工艺的约束范围内，逐步拓宽模型适配边界，完美适配多SKU混产、高频换型的柔性生产场景。
+第三，坚持光学与机械优化优先。固化光源参数、安装角度、工装夹具位置，最大限度降低成像域波动，从物理层面减少工况变量。该优化思路在狭小工位技改、老旧产线升级场景中，降误判、稳效果的收益最为显著。
+第四，实行分层落地策略。标准化程度高、工艺波动小的常规产品，可采用通用预训练模型快速上线，降本提效；医疗精密配件、高端电子元器件等高风险、高精度场景，主动收缩泛化边界，采用定向样本训练的专属模型，同时配套前端来料质量管控，严控工艺漂移。
+规范化的视觉项目落地，必须将泛化边界评估纳入前期测试流程，同步输出光学适配、机械工装、模型迭代的全套方案，提前预判、规避量产中的不稳定风险。
+四、总结
+AI视觉算法是制造业质检提效的核心工具，但绝非万能方案，其泛化能力受数据分布、光学成像、端侧算力、生产工艺、检测任务五大维度严格约束，存在无法突破的工程上限。
+绝大多数视觉项目量产翻车，核心原因都是前期高估了算法泛化能力，同时低估了现场成像干扰、工艺波动、硬件算力的客观约束。真正的工业级视觉工程能力，不是无限优化算法，而是精准识别模型边界，通过光学固化、工艺管控、样本迭代、轻量化部署等手段，让算法长期稳定运行在安全工况区间内，实现真正可持续的量产落地。
+声明：本文为一线工程实践技术总结，仅用于行业技术交流，不涉及任何品牌、产品采购推荐。
+视觉检测刘师傅
+8
+文章
+255
+阅读
+0
+粉丝]]></content:encoded>
+      <source>视觉检测刘师傅</source>
+    </item>
+    <item>
+      <title>边缘 AI 开发实战 01｜YOLOX 目标检测、多目标追踪与过线计数</title>
+      <link>https://juejin.cn/post/7714893392325738523</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7714893392325738523</guid>
+      <pubDate>Thu, 03 Dec 2026 16:28:45 +0800</pubDate>
+      <description>两只杯子经过一条线。上面那只向右越线，又沿原路返回，下面那只只向左过了一次。看一眼就能数出三次，同一段画面交给程序，却一度数出了十五次。多出来的十二次是从哪儿来的？ 我用 YOLOX 给杯子画框，把相</description>
+      <content:encoded><![CDATA[边缘 AI 开发实战 01｜YOLOX 目标检测、多目标追踪与过线计数
+刘马想放假
+2026-12-03
+0
+阅读8分钟
+两只杯子经过一条线。上面那只向右越线，又沿原路返回，下面那只只向左过了一次。看一眼就能数出三次，同一段画面交给程序，却一度数出了十五次。多出来的十二次是从哪儿来的？
+我用 YOLOX 给杯子画框，把相邻帧里的框接成轨迹，再看每条轨迹有没有穿过指定线段。最后数到正向一次、反向两次。排查时最有用的一步，是把视频停在只有一只杯子的第 5 帧。
+图 1　固定相机的位置，观察物体怎样穿过计数线。
+01｜先知道这段画面里该发生什么
+为了能逐帧核对，我用 Rachel Michetti 以 CC0 提供的咖啡杯照片做了一段 6 秒的短片。两只杯子沿上下两条路线移动，开头和结尾各留四帧空画面。杯碟和勺子都留在图里，只数杯子。这样就能事先写下答案，标清哪只杯子折返、哪只一出场就在右区。
+实测画面 A　第 28 帧。黄色竖线是计数线，浅蓝折线记录两个检测框底边中点最近走过的位置。
+检测器每见到一次杯子就给出一个框。上排的杯子连续出现 64 帧，下排出现 32 帧，一共对应 96 个框。要从中数出三次通过，还得知道每个框接续哪条轨迹，以及这条轨迹上次在线的哪一侧。
+图 2　单帧给出位置，连续位置组成轨迹，跨过门段才产生过线事件。
+我把两种模型都接到同一个追踪器上，统一交给它原图坐标中的框、类别和分数。两次计数不一致时，可以从同一帧的检测结果查起，再决定要不要动追踪器。
+图 3　视频帧经过预处理、推理和框关联，浏览器显示叠加画面。
+02｜第 5 帧，一只杯子有八个框
+主实验选用 OpenCV Zoo 的 YOLOX-S（2022nov，Apache-2.0）。它输出 8400 个候选，每个候选带位置、目标分数和 80 个类别分数。用目标分数乘以最高类别分数，再对同类框执行一次非极大值抑制（NMS）。两个框的交并比（IoU）是交集面积除以并集面积。这里优先保留高分框，抑制与它 IoU 超过 0.50 的同类候选。
+这些框还得和画面上的线对齐。OpenCV 读入 BGR 图像，转成 RGB 后，按原比例贴在 640 × 640 输入的左上角，空白填 114。这种补边方式叫 letterbox。对于 640 × 360 的视频，底下 280 行都是填充。有效画面的中心是 (320, 180)，归一化后应为 (0.5, 0.5)。如果纵坐标也除以 640，就会算成 0.28125，杯子的位置和区域边界便对不上了。
+图 4　还原检测框时，按有效画面的宽和高换算坐标。
+换到 TI 的 OD-8200（YOLOX-Nano-Lite）时，输入变为 416 × 416，模型直接给出框坐标、分数和类别，图内已经做过 NMS。可第 5 帧明明只有一只杯子，原始 ONNX 在桌面 CPU 上却给出了 8 个超过分数阈值的杯框。分数最高的两个框还原到画面后，IoU 达到 0.938。图内的抑制阈值只有 0.65，它们怎么会一起留下来？
+顺着坐标往前查，问题出在 NMS 用的那份坐标上。按类别平移候选框，本来能让不同类别互不干扰。这份图却用每个框自己的坐标最大值计算偏移，连同一只杯子的两个候选也被移开了。NMS 在平移后的位置比较它们，等框回到原图上，又叠在了一起。
+我在单独的 CPU 副本中改用全部候选的坐标最大值，让同类框共享偏移。模型权重、视频、NMS 阈值和追踪参数照旧。用这 72 帧重做对照，误检框从 535 个降到 0 个，正向、反向计数也从 5 次、10 次回到了 1 次、2 次。如果从追踪阈值开始调，就错过了最直接的线索。视频刚出现第一只杯子，单帧检测就已经出错了。
+03｜框可以短暂丢失，过线要有前后两点
+同一只杯子被挡住一部分时，检测分数可能突然变低。轻量追踪器借用 ByteTrack 的两阶段关联思路，先用高分框匹配已有轨迹，再给落单的轨迹一次匹配低分框的机会。只有高分框能新建编号，低分框只能接续已有编号。
+具体到这个场景，分数达到 0.45 进入第一轮，介于 0.15 和 0.45 之间进入第二轮。用最近的位移预测下一帧的位置，只在同类框之间按 IoU 从大到小配对，至少达到 0.22 才接受。这比完整 ByteTrack 的卡尔曼预测和线性分配简单。两个同类物体挤在一起时，贪心匹配可能把编号对调。
+图 5　同帧的重叠框要消除，跨帧的低分框有时值得留下。
+给每条轨迹选一个代表点。这里取框底边中点 P = ((x1+x2)/2, y2)，横纵坐标分别按原图宽、高归一化。区域（ROI）判断看 P 是否落在右侧多边形内。下排杯子第一次出现时已经在右区，所以它贡献一个当前在区数，却没有发生一次从外进入。这个区别决定了报表里该加哪一栏。
+过线还多一个条件。把计数线从上端 A 指向下端 B，点 P 到直线的带符号距离为 d = cross(B−A, P−A) / |B−A|。这个方向下，左侧为正，右侧为负。在线两侧各留 0.016 的归一化距离作为死区，点落在里面时沿用上次稳定侧别。等它在另一侧站稳，还要检查前后两个稳定点的连线是否与 A、B 之间的有限线段相交。这样，沿线轻轻抖动、从线段端点外绕过去，都不会多记一次。
+图 6　端点限定了门宽。两个杯子都能过这道门，方向相反时分别记账。
+如果中途漏检，程序保留临时编号，连续失配超过 3 帧才回收，但会立即清除上一次稳定侧别和进区状态。再次见到杯子时，从新位置开始判断。这会漏掉遮挡期间真正发生的通过，却也避免把看不见的一段路补成过线。实时源断开再连接时，则从新会话开始计数。
+04｜为什么有四条事件，却只过了三次线？
+我把近期事件放在 Web 画面旁边，按事件记录里的帧号回看。第 22 帧，上排杯子 A 向右过线，同时从外面进入右区。一次运动，触发了两条规则。第 30 帧，下排杯子 B 向左通过。第 54 帧，A 折返，也向左通过。到末帧画面已空，整段视频留下 2 条轨迹、3 次过线、1 次进区。
+图 7　左侧看杯子的位置，右侧查同一时刻触发的事件。
+实测画面 B　第 23 帧的观察台。正向计数和累计进入数都已变成 1，下面两条记录来自第 22 帧。
+逐帧核对时，先手工框出原照片里的杯身和杯柄，再按已知运动生成真值。以同类 IoU ≥ 0.50 一对一匹配，YOLOX-S 检出了全部 96 个杯框，误检、漏检和 ID 切换均为 0。这些框来自同一张照片的平移，两只杯子在画面里上下分开。换成挤在一起的物料，就需要重新标注、重新核对。
+速度和计数也值得分开看。在 Ryzen 7 8845HS 上，ONNX Runtime 1.27.0 的 CPUExecutionProvider 使用 FP32 和 4 个算子内线程。文件不按播放速度限速，剔除前 5 帧预热后，67 帧用时 5.973 秒，处理速度为 11.22 帧/秒。从读帧到 JPEG 就绪，平均 88.83 ms，P95 为 111.23 ms。其中推理平均用去 82.69 ms，关联与计数合计仅 0.05 ms。想在这台机器上提速，优先查推理耗时。
+图 8　软件计时止于 JPEG 就绪。镜头曝光、传输和屏幕显示属于更长的时间段。
+迁移到 TI AM68A 时，桌面耗时只能作为对照。TIDL 编译需要用代表性图像做量化校准，板上的 BSP、固件和推理库也要与编译产物配套。要确认 C7x/MMA 实际承担了哪些计算，得把编译分区与板端子图计时、CPU 回退节点对起来。
+在分拣工位，可以用光电门独立核对视觉过线数。跨工位汇总时，只需传递带方向的过线事件，接收端按事件的唯一编号去重后再入账。当前观察台使用 HTTP 和 JSONL，消息代理可以作为后续扩展。
+图 9　按事件编号分发和汇总，各工位可以共用同一笔通过记录。
+刘马想放假
+技术支持
+38
+文章
+14k
+阅读
+4
+粉丝]]></content:encoded>
+      <source>刘马想放假</source>
+    </item>
+    <item>
+      <title>构建实时视频流AI安全监控：多目标检测与告警落地实践</title>
+      <link>https://juejin.cn/post/7714720425896738852</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7714720425896738852</guid>
+      <pubDate>Thu, 03 Dec 2026 14:21:17 +0800</pubDate>
+      <description>背景与挑战 工业现场、建筑工地及仓储物流等场景对安全生产要求极高。传统依赖人工盯防或简单红外报警的方式存在明显瓶颈：人力成本高昂、疲劳作业导致漏报率居高不下，且难以精准识别复杂违规行为（如未佩戴安全帽</description>
+      <content:encoded><![CDATA[构建实时视频流AI安全监控：多目标检测与告警落地实践
+上海拔俗网络_
+2026-12-03
+1
+阅读5分钟
+背景与挑战
+工业现场、建筑工地及仓储物流等场景对安全生产要求极高。传统依赖人工盯防或简单红外报警的方式存在明显瓶颈：人力成本高昂、疲劳作业导致漏报率居高不下，且难以精准识别复杂违规行为（如未佩戴安全帽、违规闯入电子围栏、明火烟雾）。随着算力下沉与开源视觉大模型的成熟，将AI推理嵌入视频流分析管道已成为降本增效的必然选择。然而，如何将实验室级的检测算法转化为稳定、低延迟的生产系统，仍面临帧率波动、背景噪声干扰、多路并发调度等工程化挑战。
+方案设计
+本系统采用“端侧采集+边侧推理+云端管理”的分层架构。前端摄像头通过RTSP协议持续输出H.264编码流；边侧网关负责解码并送入轻量化YOLOv8n模型进行逐帧推理。为降低无效计算，系统在画面中预先标定多个ROI（感兴趣区域），仅对关键通道执行目标检测。推理结果经非极大值抑制（NMS）去重后，进入规则引擎。当特定类别（如未戴头盔）的置信度超过阈值且连续命中时，触发本地告警事件，并通过MQTT或HTTP回调推送至集中管控平台。整体链路设计追求毫秒级响应，支持动态阈值调整与硬件加速适配。
+实现步骤
+环境准备：安装opencv-python、ultralytics及基础依赖，配置CUDA或ONNX Runtime环境以保障推理吞吐。
+模型加载与校准：下载预训练权重或微调自有PPE数据集，初始化Detect对象，验证mAP指标达标。
+流媒体接入：使用VideoCapture打开RTSP流，设置cv2.CAP_PROP_BUFFERSIZE为1，防止网络抖动引发播放卡顿。
+推理与后处理：逐帧提取BGR图像，执行forward pass，解析返回的Bounding Box、Class ID与Confidence Score。
+业务规则判定：将检测结果映射至安全规则库，结合空间坐标判断是否越界，统计违规数量，满足条件则标记告警事件。
+可视化与持久化：在原图绘制框体与状态文本，按需截取关键帧存入本地磁盘或同步至对象存储。
+核心代码示例
+import cv2
+from ultralytics import YOLO
+# 1. 加载轻量级检测模型
+model = YOLO("yolov8n.pt") # 生产环境建议替换为自定义PPE数据集训练权重
+# 2. 定义安全规则映射表与阈值
+VIOLATION_CLASSES = {0: "helmet_not_worn", 2: "no_safety_vest"}
+ALERT_THRESHOLD = 1
+CONF_THRESHOLD = 0.6
+CAPTURE_URL = "rtsp://admin:pass@192.168.1.100:554/stream1"
+cap = cv2.VideoCapture(CAPTURE_URL)
+if not cap.isOpened():
+raise RuntimeError("无法建立视频流连接")
+while True:
+ret, frame = cap.read()
+if not ret:
+break
+# 3. 执行推理
+results = model(frame, verbose=False)[0]
+violations_found = []
+# 4. 解析检测结果
+for box in results.boxes:
+class_id = int(box.cls[0])
+conf = float(box.conf[0])
+xyxy = box.xyxy[0].cpu().numpy()
+if class_id in VIOLATION_CLASSES and conf > CONF_THRESHOLD:
+cls_name = VIOLATION_CLASSES[class_id]
+x1, y1, x2, y2 = map(int, xyxy)
+cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 0, 255), 2)
+cv2.putText(frame, f"{cls_name} ({conf:.2f})", (x1, y1 - 10),
+cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
+violations_found.append(cls_name)
+# 5. 规则判定与告警模拟
+if len(violations_found) >= ALERT_THRESHOLD:
+print(f"[ALERT] 检测到违规: {violations_found} | 时间戳: {cv2.getTickCount()}")
+# 此处可对接 MQTT 推送、声光报警器或数据库写入
+# 6. 渲染输出
+fps_text = f"FPS: {cap.get(cv2.CAP_PROP_FPS):.1f}"
+cv2.putText(frame, fps_text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+cv2.imshow("Safety Monitor", frame)
+if cv2.waitKey(1) & 0xFF == ord('q'):
+break
+cap.release()
+cv2.destroyAllWindows()
+注意事项
+光照与环境适应性：现场常遇逆光、阴影或雨雾干扰，建议在数据增强阶段加入随机亮度/对比度扰动，或在推理前增加CLAHE（限制对比度自适应直方图均衡化）预处理，提升特征鲁棒性。
+性能优化策略：单路视频在CPU上跑YOLOv8n约需20-30 FPS。多路并发时务必引入TensorRT量化加速或采用异步队列解耦解码与推理模块，利用queue.Queue实现生产者-消费者模式，避免内存泄漏与线程阻塞。
+误报控制机制：小目标检测易产生碎片化框，需精细调优NMS IoU阈值。结合时序平滑滤波（如连续N帧命中才触发告警）可有效消除瞬时遮挡导致的抖动误报。
+隐私与合规要求：涉及人脸、车牌或敏感作业区域数据时，需在边缘端完成特征脱敏或高斯模糊处理，严格遵循《个人信息保护法》与行业数据安全规范后再上行云端。
+总结
+将AI视觉能力植入现场安全监控，本质是工程化落地能力的比拼。通过标准化视频流接入、模块化推理管线与可配置的规则引擎，研发团队可在较短时间内交付稳定可用的初版系统。后续迭代可逐步融合姿态估计（如跌倒/打架检测）、ReID跨镜追踪与数字孪生三维看板，形成从感知到决策的闭环治理体系。技术选型应坚持“够用即最优”原则，以可控成本实现高可靠性的自动化值守，真正释放AI在安全生产中的长期价值。
+上海拔俗网络_
+11
+文章
+933
+阅读
+0
+粉丝]]></content:encoded>
+      <source>上海拔俗网络_</source>
+    </item>
+    <item>
+      <title>构建高精度AI数字形态分析系统：从图像分割到特征量化落地实践</title>
+      <link>https://juejin.cn/post/7714861520051945513</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7714861520051945513</guid>
+      <pubDate>Thu, 03 Dec 2026 13:27:58 +0800</pubDate>
+      <description>背景与问题 在材料科学、生物医学及工业质检领域，数字形态分析（如颗粒尺寸、细胞形状、缺陷轮廓等）是核心环节。传统方法多依赖全局阈值分割或人工游标测量，不仅效率低下，且在光照不均、背景复杂或目标粘连场景</description>
+      <content:encoded><![CDATA[构建高精度AI数字形态分析系统：从图像分割到特征量化落地实践
+上海拔俗网络_
+2026-12-03
+3
+阅读4分钟
+背景与问题
+在材料科学、生物医学及工业质检领域，数字形态分析（如颗粒尺寸、细胞形状、缺陷轮廓等）是核心环节。传统方法多依赖全局阈值分割或人工游标测量，不仅效率低下，且在光照不均、背景复杂或目标粘连场景下极易失效。随着深度学习的发展，利用语义或实例分割网络替代规则算法成为行业趋势。然而，如何将模型输出的概率掩码转化为稳定、可审计的几何指标，并无缝集成至现有业务流水线，仍是多数研发团队面临的工程瓶颈。
+方案设计
+本系统采用“感知-计算-服务”三层解耦架构。底层选用轻量化分割骨干（如EfficientNet-B0搭配U-Net解码器），实现像素级目标掩码提取；中层结合OpenCV轮廓追踪与计算几何公式，自动计算面积、周长、长宽比、圆度及等效直径；顶层基于FastAPI封装REST接口，支持批量图像上传与异步结构化返回。整体流程模块化设计，便于后续替换注意力机制模块或接入视频流推理管道。
+实现步骤
+数据准备：收集带精确标注的PNG掩码图，实施随机仿射变换、色彩抖动与CutMix增强，按8:1:1划分训练集、验证集与测试集。
+模型训练：使用PyTorch搭建网络，损失函数采用Dice Loss与Binary Cross Entropy加权组合，学习率调度采用Cosine Annealing Warm Restarts，配合早停策略控制过拟合。
+后处理与量化：对推理张量执行Sigmoid激活与0.5阈值截断，进行形态学闭运算消除孔洞，提取外部轮廓并遍历计算几何参数。
+服务化部署：将推理与计算逻辑封装为独立Pipeline类，集成Gunicorn生产服务器，配置健康检查端点与请求限流中间件。
+核心代码示例
+以下为形态特征计算与API接口的关键实现，已剥离环境依赖，可直接嵌入项目主干：
+import cv2
+import numpy as np
+from fastapi import FastAPI
+from pydantic import BaseModel
+from typing import List
+app = FastAPI(title="MorphologyAnalyzer")
+class ShapeMetrics(BaseModel):
+area: float
+perimeter: float
+circularity: float
+aspect_ratio: float
+equivalent_diameter: float
+def extract_morphology(mask: np.ndarray) -> List[ShapeMetrics]:
+contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+results = []
+for cnt in contours:
+if cv2.contourArea(cnt) < 50: continue
+area = cv2.contourArea(cnt)
+perimeter = cv2.arcLength(cnt, True)
+if perimeter == 0: continue
+circularity = 4 * np.pi * (area / (perimeter ** 2))
+x, y, w, h = cv2.boundingRect(cnt)
+aspect_ratio = float(w) / float(h) if h > 0 else 0.0
+eq_diam = 2 * np.sqrt(area / np.pi)
+results.append(ShapeMetrics(area, perimeter, circularity, aspect_ratio, eq_diam))
+return results
+@app.post("/analyze")
+async def analyze_shape(image_bytes: bytes):
+nparr = np.frombuffer(image_bytes, np.uint8)
+img = cv2.imdecode(nparr, cv2.IMREAD_GRAYSCALE)
+_, mask = cv2.threshold(img, 127, 255, cv2.THRESH_BINARY)
+metrics = extract_morphology(mask)
+return {"status": "success", "count": len(metrics), "data": [m.model_dump() for m in metrics]}
+注意事项
+阈值敏感：固定阈值难以适应跨批次成像差异，建议在生产环境中替换为Otsu自动阈值或基于直方图的自适应裁剪。
+粘连分离：密集目标会导致轮廓合并，需在分割前引入距离变换与分水岭算法，或在后处理阶段执行形态学腐蚀膨胀。
+性能优化：高分辨率图像直接推理显存压力大，建议先无损缩放至512×512输入，推理结束后将坐标乘缩放比例还原。
+指标边界：圆度理论最大值为1，离散化网格会使其偏低，需结合应用场景设定容差；非凸结构建议补充凸包面积占比作为辅助特征。
+总结
+AI数字形态分析系统的核心价值在于将主观经验转化为可复现、可追溯的量化标准。通过深度学习攻克复杂背景下的感知难题，借助经典计算机视觉完成精准几何计算，最终依托标准化接口实现业务侧快速集成。实际落地过程中，需持续监控数据分布漂移，建立定期微调机制，并完善异常样本回流闭环。该架构具备良好的横向扩展能力，可平滑演进至三维点云分析或边缘端实时监测场景，为智能化质检与前沿科研提供高可用底座。
+上海拔俗网络_
+71
+文章
+924
+阅读
+0
+粉丝]]></content:encoded>
+      <source>上海拔俗网络_</source>
+    </item>
+    <item>
+      <title>YOLO 项目上线检查表：数据、训练、部署 20 项</title>
+      <link>https://juejin.cn/post/7714567094885564431</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7714567094885564431</guid>
+      <pubDate>Thu, 03 Dec 2026 08:29:22 +0800</pubDate>
+      <description>YOLO 在验证集上 mAP 很高，上线后却漏检、误检、节拍超，问题通常不在模型结构，而在数据划分、预处理对齐、后处理和验收口径。这份清单按数据、训练、部署、验收四段列出 20 项检查。 一、数据 序</description>
+      <content:encoded><![CDATA[YOLO 项目上线检查表：数据、训练、部署 20 项
+星辰大海与人工智能
+2026-12-03
+1
+阅读2分钟
+YOLO 在验证集上 mAP 很高，上线后却漏检、误检、节拍超，问题通常不在模型结构，而在数据划分、预处理对齐、后处理和验收口径。这份清单按数据、训练、部署、验收四段列出 20 项检查。
+一、数据
+序号检查项通过标准
+1缺陷定义每种缺陷有文字定义和边界样例，标注员理解一致
+2标注一致性双人标注 IoU 低于 0.7 的样本有复核
+3训练/验证划分按批次、场景或产品划分，不按随机帧划分
+4难例覆盖小目标、遮挡、反光、罕见缺陷都有样本
+5增强边界增强不改变缺陷语义，不引入训练集没有的形态
+二、训练
+序号检查项通过标准
+6基线先用默认参数跑一个 baseline，记录指标
+7超参学习率、batch、epoch 有记录，改动可复现
+8过拟合训练/验证曲线都看，验证集连续多轮不升就停
+9指标不只看 mAP，分看小目标召回、误检率、每类 AP
+10版本数据、配置、权重、代码版本一一对应
+三、导出与部署
+序号检查项通过标准
+11导出格式ONNX 能通过 checker，输出节点和 shape 正确
+12动态 shapeprofile 覆盖实际分辨率，留有余量
+13量化校准集覆盖工况，量化后指标下降在允许范围
+14预处理对齐letterbox、颜色、归一化与训练完全一致
+15后处理NMS、坐标还原、阈值与验证时一致
+四、验收
+序号检查项通过标准
+16固定回归集不参与训练，每次更新都跑同一批图
+17分场景指标各工位、各光照、各缺陷类型分别统计
+18节拍P95 低于工位节拍，留 20% 余量
+19灰度小流量跑够 24 小时，成功率与耗时无明显劣化
+20回滚模型和配置能切回上一版，演练过
+验收只写“效果良好”没有意义，四项指标要能复测：漏检率、过检率、P95 耗时、重复性。
+星辰大海与人工智能
+技术总监
+7
+文章
+120
+阅读
+0
+粉丝]]></content:encoded>
+      <source>星辰大海与人工智能</source>
+    </item>
+    <item>
+      <title>18868张表格检测数据集：用目标检测定位文档中的表格</title>
+      <link>https://juejin.cn/post/7714331213531922474</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7714331213531922474</guid>
+      <pubDate>Wed, 02 Dec 2026 11:33:49 +0800</pubDate>
+      <description>18868张表格检测数据集：用目标检测定位文档中的表格 数据集简介 这是一个面向文档版面分析的目标检测数据集。它包含 18,868 张文档页面图像，并用矩形框标注表格、插图、标志、自然图像和签名，可用</description>      <source>铁塔梦</source>
+    </item>
+    <item>
+      <title>Amini Soma-1X Lite：2B开放权重文档视觉模型、单GPU部署与低资源语言评测</title>
+      <link>https://juejin.cn/post/7714149956780605466</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7714149956780605466</guid>
+      <pubDate>Tue, 01 Dec 2026 14:53:17 +0800</pubDate>
+      <description>首发日期：2026年11月25日。Amini 官方发布稿称 Soma-1X Lite 当天发布并在 Hugging Face 提供权重。以下参数、吞吐、成本与基准均为 Amini 官方披露，不是本号实</description>      <source>巴黎香谢</source>
+    </item>
+    <item>
+      <title>万物｜炼器：从零手搓工业级旋转目标检测网络·卷7 —— OBB检测头与DFL解码（四）</title>
+      <link>https://juejin.cn/post/7713808801787215881</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7713808801787215881</guid>
+      <pubDate>Mon, 30 Nov 2026 19:08:50 +0800</pubDate>
+      <description>完成 OBB 检测头与 YAML 模型构建流程的集成，实现 stride 自动测量，并利用 DOTA8 真实数据验证训练与推理流程，通过预测框可视化检查模型输出。 YOLO，目标检测，深度学习</description>
+      <content:encoded><![CDATA[万物｜炼器：从零手搓工业级旋转目标检测网络·卷7 —— OBB检测头与DFL解码（四）
+江润舟
+2026-11-30
+8
+阅读14分钟
+重塑视界 ------ OBB检测头与DFL解码（四）
+7.6 接进 YAML
+前面已经实现了 Detect 和 OBB，但它们还只是独立的模块。要让网络真正使用 OBB 检测头，还需要把它接入模型构建流程，并在 YAML 中具体指定使用哪个检测头。
+7.6.1 修改 parse_model 方法
+ch07/model.py 中的 parse_model 负责根据 YAML 逐层创建网络。现在 YAML 里会出现 OBB 这个新模块的名字，因此需要先确保模型构建代码能够导入并识别它。
+打开ch07/nn/__init__.py文件，再次确认已经导出了新写的检测头。
+打开 ch07/model.py，在文件顶部补充导入。原来的 SimpleHead暂时保留，旧配置仍可能用到它：
+from nn import Conv, DWConv, Bottleneck, C2f, C3k2, SPPF, Concat, DFL
+# SimpleHead 保留；Detect 和 OBB 是本卷新增的检测头
+from nn import SimpleHead, Detect, OBB
+然后，在 parse_model 的主循环中找到处理模块类型的 if / elif 代码，在 Concat 对应的分支后面加入：
+elif m in {Detect, OBB}:
+# 根据 YAML 中的 from，读取各个输入尺度的通道数
+args.append([ch[x] for x in f])
+# OBB 比基础 Detect 多接收一个参数 ne，表示额外预测的通道数
+if m is OBB:
+args.insert(1, 1) # 当前每个锚点预测 1 个角度
+这几行代码的关键，是让 parse_model 函数自动把输入特征图的通道数传给检测头，而不是要求我们在 YAML 中手动填写。以 YAML 中的最后一行为例：
+- [[15, 18, 21], 1, OBB, [nc]]
+其中，[15, 18, 21] 表示将第 15、18、21 层的输出作为 OBB 的输入。[nc] 是传给检测头的初始参数。假设 nc=15，三个输入尺度的通道数分别是 64、128、256，参数就会经历以下变化：
+初始 args：
+[15]
+追加各尺度通道数：
+[15, [64, 128, 256]]
+如果模块是 OBB，在第 2 个位置插入 ne=1：
+[15, 1, [64, 128, 256]]
+最终相当于调用：
+OBB(nc=15, ne=1, ch=[64, 128, 256])
+这里的 args.insert(1, 1) 是因为 OBB 的初始化方法接收 nc、ne、ch 三个参数。 Detect检测头 不需要 ne，所以不执行这一步。
+因为输入通道数由 parse_model 根据 YAML 中的 from自动推算。所以即便以后调整了 Backbone 或 Neck 的通道配置，只要对应的层索引和模型结构仍然正确，就不必再手动修改检测头的 ch 参数。
+7.6.2 修改 cfg/yolo-obb.yaml
+上一卷使用的配置文件是 cfg/yolo-obb-mini.yaml，本卷统一使用 cfg/yolo-obb.yaml。先在 ch07/cfg/ 下复制一份 yolo-obb-mini.yaml，将副本改名为 yolo-obb.yaml。原文件保留，方便后续对照。
+打开新的 cfg/yolo-obb.yaml 文件，修改两个地方。
+第一，将类别数设为 DOTA 的 15 类：nc: 15，第二，将最后一层的 SimpleHead 替换为 OBB：
+# OBB 旋转框检测头
+- [[15, 18, 21], 1, OBB, [nc]]
+这里的 [15, 18, 21] 对应当前 YAML 中 Neck 输出的三个尺度 P3、P4、P5，其通道数分别是 64、128、256。这些层索引与通道数都依赖当前的网络配置；如果以后调整了 YAML 的层结构，就需要重新核对。
+修炼提示： 后面构造模型时，我们会使用 nc=len(class_names)，基于数据集配置获取类别数，而不是在代码中写死。YAML 中的 nc: 15 仍然保留，作为当前模型配置的默认值。对于本卷使用的 DOTA 配置，len(class_names) 应当为 15。
+7.6.3 自动测量 stride
+前面已经介绍过，make_anchors() 不仅需要特征图的尺寸，还需要每个尺度对应的stride。当前网络的三个尺度通常分别为8、16、32，但与其把这些值直接写死，不如在完成模型构建之后，根据模型的实际结构自动把stride测量出来。
+如何自动测量呢？构造一个张量，在模型里跑一遍前向传播，拿到特征图输出层的输出张量形状，自然就可以算出stride了。
+打开 ch07/model.py，在 DetectionModel.__init__ 中，完成 self.model 构建之后，加入以下代码：
+# 自动测量检测头各个尺度的 stride
+m = self.model[-1] # 当前配置的最后一层是检测头
+if isinstance(m, (Detect, OBB)):
+s = 256 # 用于测量的虚拟输入尺寸
+def _forward_feat(x):
+# 此时模型处于训练模式，检测头会返回训练阶段的输出
+result = self.forward(x)
+# OBB 训练时返回 (各尺度预测列表, angle)，这里只取预测列表
+# Detect 训练时直接返回各尺度预测列表
+return result[0] if isinstance(result, tuple) else result
+# 用一个 256×256 的虚拟输入跑一次前向传播
+feats = _forward_feat(torch.zeros(1, ch, s, s))
+# 输入尺寸除以各尺度特征图的高度，得到对应的 stride
+m.stride = torch.tensor([s / feat.shape[-2] for feat in feats])
+# 保存到 DetectionModel，供模型其他部分读取
+self.stride = m.stride
+# 必须在 stride 设置完成后，再初始化检测头偏置
+m.bias_init()
+stride 表示输入图像与特征图在空间尺寸上的缩小比例。假设输入尺寸为 256×256，某个特征图的高度为 32，那么该尺度的步长就是 256 / 32 = 8。
+自动计算 stride 的好处不言而喻，如果以后调整了网络的结构，步长可以随实际特征图尺寸变化，不必继续沿用错误的手写值，也不必去手动修改。
+这里使用高度计算，是因为当前特征图在高、宽两个方向采用相同的下采样比例。
+代码的执行顺序也要留心一下：我们是先计算出 stride，再调用 bias_init()。 因为分类分支的偏置初始化会使用 stride；如果仍然使用初始化时的全零占位值，就会导致初始化计算不正确。
+这里的 _forward_feat() 是一个内部方法，他能够统一两种检测头的训练输出形式。Detect 训练时返回各尺度预测列表，而 OBB 返回 (预测列表, angle)。我们只需要预测列表来读取特征图尺寸，因此在 OBB 的情况下取 result[0] 即可。
+7.6.4 在 main.py 中验证模型结构
+修改完成后，不要急着接入真实数据。先确认 YAML 已经正确解析，模型的最后一层确实是 OBB，且步长与输出通道数符合预期。
+这里我们让函数返回模型，后续真实数据验证可以直接复用它，避免重复构建模型。
+在 ch07/main.py 中添加独立的验证函数：
+import torch
+from model import DetectionModel
+def validate_model_structure():
+"""检查 YAML 是否成功构建 OBB 检测头，以及关键配置是否正确。"""
+model = DetectionModel(
+"cfg/yolo-obb.yaml",
+nc=15,
+verbose=True)
+# 模型最后一层应当是 OBB
+head = model.model[-1]
+print(f"\n检测头类型：{type(head).__name__}")
+print(f"检测头 stride：{model.stride.tolist()}")
+print( f"nc={head.nc}, reg_max={head.reg_max}, "
+f"nl={head.nl}, no={head.no}")
+return model
+运行后，重点检查三项：
+检测头类型是 OBB，而不是 Detect 或 SimpleHead。
+stride 是 [8, 16, 32]。
+no=79，因为 15 + 4 × 16 = 79。这个数值表示回归分支与分类分支拼接后的原始输出通道数，不包含OBB 单独预测的角度。
+如果这三项都符合预期，说明新的检测头已经接入模型构建流程。接下来，我们再用真实数据检查它在训练模式和推理模式下的输出。
+7.7 用真实的 DOTA8 跑通端到端
+模型结构已经接通，接下来使用上一卷写好的 build_dota8_loader()，检查真实图片能否顺利通过整个网络。
+在 ch07/main.py 中加入以下函数。它会读取一个真实 batch，先检查训练模式的输出，再切换到推理模式检查解码后的结果。
+from dataset import build_dota8_loader
+from model import DetectionModel
+def run_real_data_inference(model):
+"""使用真实图片检查 OBB 的训练输出和推理输出。"""
+# 加载准备好的数据
+loader, dataset, class_names = build_dota8_loader(batch_size=2)
+# DOTA 使用 15 类配置，确保数据集类别名与模型配置一致
+assert len(class_names) == 15, (f"当前类别名数量为 {len(class_names)}，预期应为 15")
+# 取一个 batch；targets 和 paths 在本次形状检查中暂时用不到
+images, targets, paths = next(iter(loader))
+print(f"输入图片：{list(images.shape)}")
+# ---------- 训练模式 ----------
+model.train()
+outputs = model(images)
+# OBB 训练时返回两个部分：1. 各尺度的回归分数与类别分数； 2. 展平并拼接后的角度预测
+feats_list, angle = outputs
+for i, feat in enumerate(feats_list):
+print(f" P{i + 3}：{list(feat.shape)}")
+print(f" angle：{list(angle.shape)}")
+# ---------- 推理模式 ----------
+model.eval()
+with torch.no_grad():
+preds = model(images)
+print(f"推理输出：{list(preds.shape)}")
+# 返回给后续的可视化函数使用
+return images, preds, class_names
+这里的 feats_list 是一个列表，里面保存三个尺度的预测结果。每个尺度的输出都由回归分支 cv2
+和分类分支 cv3 沿通道维拼接而成。当前 nc=15、reg_max=16，所以每个尺度的原始输出通道数是 79，预期输出为：
+输入图片：[2, 3, 640, 640]
+P3：[2, 79, 80, 80]
+P4：[2, 79, 40, 40]
+P5：[2, 79, 20, 20]
+angle：[2, 1, 8400]
+这里的 angle 已经经过 sigmoid 和线性映射，成为约定角度区间 (-π/4, 3π/4) 内的角度值。
+训练模式下，检测头保留三个尺度的回归与分类预测，并把角度作为独立张量返回。后续的损失函数需要根据真实标签处理这些预测，因此这里不提前执行 DFL 和边界框解码。
+切换到 eval() 后，检测头会执行推理解码：回归分数经过 DFL 得到四个距离，再结合锚点与角度计算旋转框；类别分数经过 sigmoid 转换为概率。预期输出形状为：[2, 20, 8400]。这 20个通道分别是：4个位置数据 cx、cy、w、h; 15 个类别概率；1个角度。8400 是三个尺度的锚点总数。
+到这里，检测头已经可以接收真实图片并输出符合预期形状的旋转框预测。
+7.8 随机权重下的预测结果
+尚未经过训练的模型会预测出什么？为了直观看到检测头输出的框，可以把推理结果画在输入图片上。
+在 ch07/main.py 中加入以下函数。这里继续复用上一卷的
+xywhr2xyxyxyxy()，将旋转框参数转换成四个顶点，再用 Matplotlib 绘制。
+在 ch07/main.py 文件顶部补充绘图相关的导入：
+import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon
+from ops import xywhr2xyxyxyxy
+然后加入 visualize_untrained_predictions函数：
+def visualize_untrained_predictions(images, preds, top_k=20):
+"""将未经训练的模型预测框绘制在第一张输入图片上。"""
+# 第一张输入图片，形状为 (H, W, 3)，像素值在 [0, 1] 附近
+image = images[0].detach().cpu().permute(1, 2, 0).numpy()
+# 取这]]></content:encoded>
+      <source>江润舟</source>
+    </item>
+    <item>
+      <title>免编程 AI 智能相机：降低工业视觉落地门槛，原理、参数、场景与选型全指南</title>
+      <link>https://juejin.cn/post/7713766131500843017</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7713766131500843017</guid>
+      <pubDate>Mon, 30 Nov 2026 15:07:39 +0800</pubDate>
+      <description>在制造业智能化升级的浪潮下，AI 视觉检测正从头部标杆大厂，逐步下沉到中小自动化产线。过往想要落地深度学习外观质检，门槛并不低：需要配置专职视觉工程师，依托工控机、独立工业相机搭建整套视觉系统，编写推</description>      <source>老苏讲视觉</source>
+    </item>
+    <item>
+      <title>图像画质算法底层视觉技术</title>
+      <link>https://juejin.cn/post/7713108202700521510</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7713108202700521510</guid>
+      <pubDate>Sun, 29 Nov 2026 17:56:55 +0800</pubDate>
+      <description>光照与成像 视觉与光学成像 - 光照度和光通量 对于光照的衡量有很多概念，在成像和图像处理领域常用的</description>      <source>用户202818676192</source>
+    </item>
+    <item>
+      <title>YOLOv11 部署到国产 NPU：先算子，后量化，再谈回退</title>
+      <link>https://juejin.cn/post/7712786049794424866</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7712786049794424866</guid>
+      <pubDate>Fri, 27 Nov 2026 23:14:56 +0800</pubDate>
+      <description>一、算子覆盖率决定这条路能不能走 YOLOv11 放到国产 NPU 上，第一件事不是调参，而是确认哪些算子能跑、哪些必须回退。同一份 yolo11n.pt，在 PyTorch 里是一串带名字的 mod</description>      <source>星辰大海与人工智能</source>
+    </item>
+    <item>
+      <title>机器视觉｜铝箔银色包装袋反光检测的工程难点与选型评估思路</title>
+      <link>https://juejin.cn/post/7711319812090527798</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7711319812090527798</guid>
+      <pubDate>Tue, 24 Nov 2026 15:16:52 +0800</pubDate>
+      <description>在食品、日化包装产线，铝箔复合银色包装袋视觉检测是典型难题。反光过曝、褶皱形变、多检测项合并、狭小工位集成，都是现场调试高频踩坑点。本文梳理痛点，建立一套可复用的评估框架，给自动化视觉工程师做方案评估</description>      <source>趣味看点</source>
+    </item>
+    <item>
+      <title>机器视觉光学选型：窗口片、滤光片、衰减片什么时候该加？</title>
+      <link>https://juejin.cn/post/7710282992079470619</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7710282992079470619</guid>
+      <pubDate>Sun, 22 Nov 2026 03:17:05 +0800</pubDate>
+      <description>做机器视觉光路调试时，很多研发习惯先把镜头、相机、光源配齐，上机之后才发现反光、杂光过曝、信噪比差、镜头容易被粉尘冷却液污染等问题。窗口片、滤光片、衰减片看似不起眼，却是低成本优化光路、提升成像稳定性</description>      <source>光电小白</source>
+    </item>
+    <item>
+      <title>机器视觉入门 - 海康（一）</title>
+      <link>https://juejin.cn/post/7710163530100801587</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7710163530100801587</guid>
+      <pubDate>Sat, 21 Nov 2026 18:01:11 +0800</pubDate>
+      <description>一、硬件方案 1.1 系统形态 PC-Base系统 硬件: 相机、镜头、光源、线缆、工控机、PLC、电源模块、1/O模块、执行机构等; 软件:图像软件、操作软件(人机交互、通信交互)、运动控制软件等;</description>      <source>水墨长天</source>
+    </item>
+    <item>
+      <title>基于 YOLOv8 与 CRNN 的车牌识别 Web 系统</title>
+      <link>https://juejin.cn/post/7708657724620488744</link>
+      <guid isPermaLink="true">https://juejin.cn/post/7708657724620488744</guid>
+      <pubDate>Mon, 16 Nov 2026 21:17:35 +0800</pubDate>
+      <description>本项目把车牌识别拆成定位与解码两段：YOLOv8 先在整幅图像中框出车牌区域，裁出的区域送入 CRNN + CTC 逐字符解码，一次请求即返回车牌边界框、置信度与完整号牌字符串。两个模型都使用 PyT</description>      <source>Jay8059</source>
+    </item>
+  </channel>
+</rss>

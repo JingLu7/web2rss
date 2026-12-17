@@ -1,0 +1,21 @@
+{
+  "id": "optmv",
+  "url": "https://www.optmv.com/",
+  "interest": "机器视觉硬件:奥普特光源/相机产品发布、行业动态与视觉检测案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:49.897Z",
+  "updatedAt": "2026-12-16T16:00:08.970Z",
+  "title": "奥普特OPT",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "光源与光学"
+  },
+  "sessionId": "session-ace2797d-8d47-471a-b0f2-faca7516b090",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T23:43:21.176Z",
+    "agentResult": "ok: 基于静态 HTML 分页列表（新闻活动栏目前 3 页），过滤后产出 23 条相关条目，rss.xml XML 校验通过"
+  }
+}

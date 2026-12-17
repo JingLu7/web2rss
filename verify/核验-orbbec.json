@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-orbbec",
+  "interest": "3D视觉:奥比中光深度相机/3D传感器产品发布、行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:03:40.422Z",
+  "done": true,
+  "sites": {
+    "orbbec": {
+      "done": true,
+      "items": [
+        {
+          "title": "Orbbec Showcases Data Collection Solutions at Bengaluru Tech Summit 2026, Supporting India's Physical AI Ecosystem",
+          "link": "https://www.orbbec.com/news/orbbec-showcases-data-collection-solutions-at-bengaluru-tech-summit-2026-supporting-indias-physical-ai-ecosystem/",
+          "label": "PASS",
+          "reason": "数据采集硬件平台参展动态"
+        },
+        {
+          "title": "Orbbec Featured at ROBOTWORLD 2026, Supporting Robotics Innovation in South Korea",
+          "link": "https://www.orbbec.com/news/orbbec-featured-at-robotworld-2026-supporting-robotics-innovation-in-south-korea/",
+          "label": "PASS",
+          "reason": "机器人视觉产品展示动态"
+        },
+        {
+          "title": "Orbbec and ACE Robotics Forge Comprehensive Strategic Partnership to Advance Scalable Physical AI Data Collection",
+          "link": "https://www.orbbec.com/news/orbbec-and-ace-robotics-forge-comprehensive-strategic-partnership-to-advance-scalable-physical-ai-data-collection/",
+          "label": "PASS",
+          "reason": "机器人视觉合作动态"
+        },
+        {
+          "title": "Orbbec Unveils the New Pulsar MH24 3D LiDAR at the 140th Canton Fair",
+          "link": "https://www.orbbec.com/news/orbbec-unveils-the-new-pulsar-mh24-3d-lidar-at-the-140th-canton-fair/",
+          "label": "PASS",
+          "reason": "3D激光雷达新品发布"
+        },
+        {
+          "title": "Orbbec Showcases Advanced Robotic Perception and Data Collection Solutions at Logis-Tech Tokyo 2026",
+          "link": "https://www.orbbec.com/news/orbbec-showcases-advanced-robotic-perception-and-data-collection-solutions-at-logis-tech-tokyo-2026/",
+          "label": "PASS",
+          "reason": "3D机器人感知方案展示"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "humanplus",
+  "url": "http://www.humanplustech.com/",
+  "interest": "物流仓储/机器人视觉:3D相机与机器视觉、仓储机器人行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:10:35.974Z",
+  "updatedAt": "2026-12-16T17:55:13.969Z",
+  "title": "人加智能",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "3D视觉"
+  },
+  "sessionId": "session-f9309b84-d70f-4a49-841b-0336150c4a0d",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-07T23:27:05.573Z",
+    "agentResult": "ok: 前8条正文全覆盖,entries=18 withContent=8"
+  }
+}

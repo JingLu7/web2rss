@@ -1,0 +1,21 @@
+{
+  "id": "github",
+  "url": "https://github.com/",
+  "interest": "开源代码平台:机器视觉、CV算法、视觉检测开源项目动态与教程(trending)",
+  "exclude": "广告软文、商城、招聘、灌水、非视觉热点",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:03:47.138Z",
+  "updatedAt": "2026-12-16T16:12:05.776Z",
+  "title": "GitHub",
+  "category": {
+    "l1": "学术与开源",
+    "l2": "开源社区"
+  },
+  "sessionId": "session-77bb4ceb-9def-4646-892d-58f5ea8d7751",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T06:18:25.362Z",
+    "agentResult": "ok: 产出 30 条 CV/机器视觉开源项目动态(trending 3 页 + 5 个 topic API，rss.xml XML 合法)"
+  }
+}

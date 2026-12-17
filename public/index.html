@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>web2rss · 订阅</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; }
+  .layout { display: flex; height: 100vh; overflow: hidden; }
+
+  /* ---- 侧边栏 ---- */
+  aside {
+    width: 250px; flex: none; border-right: 1px solid rgba(128,128,128,.25);
+    display: flex; flex-direction: column; padding: 16px 12px; gap: 4px;
+    overflow-y: auto; background: rgba(128,128,128,.04);
+  }
+  .brand { font-size: 17px; font-weight: 700; padding: 2px 8px 10px; }
+  .brand small { display: block; font-size: 11px; color: #888; font-weight: 400; }
+  .nav-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 8px; font-size: 14px; cursor: pointer; user-select: none;
+  }
+  .nav-item:hover { background: rgba(74,125,255,.08); }
+  .nav-item.active { background: rgba(74,125,255,.15); color: #4a7dff; font-weight: 600; }
+  .nav-item .n { color: #999; font-size: 12px; }
+  .nav-item.active .n { color: #4a7dff; }
+  .nav-l2 { padding-left: 24px; font-size: 13px; }
+  .nav-section { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: .5px; padding: 12px 10px 4px; }
+  .tag-chip {
+    display: inline-block; margin: 2px; padding: 2px 10px; border-radius: 12px; font-size: 12px;
+    border: 1px solid rgba(128,128,128,.35); cursor: pointer; user-select: none;
+  }
+  .tag-chip:hover { border-color: #4a7dff; color: #4a7dff; }
+  .tag-chip.active { background: #4a7dff; border-color: #4a7dff; color: #fff; }
+  .tag-chip .n { opacity: .65; margin-left: 3px; }
+  aside .foot { margin-top: auto; padding: 10px 8px 0; font-size: 12px; color: #888; }
+  aside .foot a { color: #4a7dff; text-decoration: none; }
+
+  /* ---- 主区 ---- */
+  main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    display: flex; gap: 10px; align-items: center; padding: 14px 20px;
+    border-bottom: 1px solid rgba(128,128,128,.2); flex-wrap: wrap;
+  }
+  .topbar h1 { font-size: 17px; margin: 0; }
+  .search { flex: 1; max-width: 420px; position: relative; }
+  .search input {
+    width: 100%; padding: 8px 12px 8px 32px; border-radius: 8px;
+    border: 1px solid rgba(128,128,128,.4); font: inherit; background: transparent;
+  }
+  .search::before { content: "🔍"; position: absolute; left: 9px; top: 7px; font-size: 13px; opacity: .6; }
+  select.filter {
+    padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(128,128,128,.4);
+    font: inherit; background: transparent;
+  }
+  button, a.button {
+    display: inline-block; padding: 8px 16px; border-radius: 8px; border: 1px solid #4a7dff;
+    background: #4a7dff; color: #fff; text-decoration: none; font-size: 14px; cursor: pointer;
+  }
+  a.ghost, button.ghost { background: transparent; color: #4a7dff; }
+  .content { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .count-note { font-size: 12px; color: #888; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(128,128,128,.18); vertical-align: top; }
+  th { color: #888; font-weight: 500; font-size: 12px; position: sticky; top: 0; background: var(--bg, #fff); }
+  tr:hover { background: rgba(74,125,255,.05); }
+  .site-name { font-weight: 600; }
+  .site-name a { color: inherit; text-decoration: none; }
+  .site-name a:hover { color: #4a7dff; }
+  .host { color: #888; font-size: 12px; }
+  .interest-cell { max-width: 380px; }
+  .interest-cell .txt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
+  .tag.queued { background: #5a67d633; color: #5a67d6; }
+  .tag.ready { background: #1f8a4c33; color: #1f8a4c; }
+  .tag.generating { background: #b7791f33; color: #b7791f; }
+  .tag.failed { background: #c5303033; color: #c53030; }
+  .tag.archived { background: rgba(128,128,128,.2); color: #888; }
+  .cat-tag { display: inline-block; background: rgba(128,128,128,.15); border-radius: 6px; padding: 0 7px; font-size: 12px; cursor: pointer; margin: 1px 2px 1px 0; }
+  .cat-tag:hover { background: rgba(74,125,255,.2); }
+  .cat-tag.uncat { opacity: .55; }
+  .mini-tag { display: inline-block; background: rgba(74,125,255,.12); color: #4a7dff; border-radius: 6px; padding: 0 6px; font-size: 11px; margin: 1px 2px 1px 0; }
+  .err { color: #c53030; font-size: 12px; margin-top: 3px; word-break: break-all; }
+  .row-actions { white-space: nowrap; }
+  .row-actions a, .row-actions button {
+    font-size: 12px; color: #4a7dff; background: none; border: none; cursor: pointer;
+    padding: 2px 6px; text-decoration: none;
+  }
+  .row-actions a:hover, .row-actions button:hover { text-decoration: underline; }
+  .empty { color: #888; padding: 40px 0; text-align: center; }
+
+  /* ---- 详情抽屉 ---- */
+  .drawer-mask { position: fixed; inset: 0; background: rgba(0,0,0,.3); display: none; z-index: 40; }
+  .drawer-mask.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 92vw); z-index: 50;
+    background: var(--bg, #fff); border-left: 1px solid rgba(128,128,128,.3);
+    transform: translateX(100%); transition: transform .18s ease; overflow-y: auto; padding: 20px 22px;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer h2 { font-size: 17px; margin: 0 0 2px; }
+  .drawer .close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 18px; cursor: pointer; color: #888; }
+  .kv { display: grid; grid-template-columns: 88px 1fr; gap: 4px 10px; font-size: 13px; margin: 12px 0; }
+  .kv .k { color: #888; }
+  .kv .v { word-break: break-all; }
+  .drawer section { margin-top: 16px; }
+  .drawer section h3 { font-size: 13px; color: #888; margin: 0 0 6px; font-weight: 500; }
+  .runs-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .runs-table td, .runs-table th { padding: 4px 6px; border-bottom: 1px solid rgba(128,128,128,.15); text-align: left; }
+  .logbox { max-height: 220px; overflow: auto; background: rgba(128,128,128,.1); padding: 8px; border-radius: 6px; font-size: 11px; white-space: pre-wrap; word-break: break-all; }
+  .drawer .actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .drawer .actions button, .drawer .actions a { font-size: 13px; padding: 6px 14px; }
+
+  dialog { border: 1px solid rgba(128,128,128,.4); border-radius: 12px; padding: 20px 22px; min-width: 340px; font: inherit; }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  dialog h3 { margin: 0 0 14px; font-size: 15px; }
+  dialog label { display: block; margin: 10px 0 4px; font-size: 13px; color: #888; }
+  dialog input, dialog textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(128,128,128,.4); font: inherit; background: transparent; }
+  dialog textarea { min-height: 52px; resize: vertical; }
+  dialog .btns { margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end; }
+  dialog .btns button { padding: 7px 16px; border-radius: 8px; border: 1px solid #4a7dff; background: #4a7dff; color: #fff; font-size: 13px; cursor: pointer; }
+  dialog .btns button.ghost { background: transparent; color: #4a7dff; }
+
+  @media (max-width: 860px) {
+    .layout { flex-direction: column; height: auto; overflow: visible; }
+    aside { width: 100%; border-right: none; border-bottom: 1px solid rgba(128,128,128,.25); }
+    .content { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">web2rss<small>URL + 关注点 → agent 生成 RSS</small></div>
+      <div class="nav-section">视图</div>
+      <div id="viewNav"></div>
+      <div class="nav-section">分类</div>
+      <div id="catNav"></div>
+      <div class="nav-section">标签</div>
+      <div id="tagNav" style="padding:0 6px"></div>
+      <div class="foot">
+        <a href="/verify.html">🔍 网站核验</a><br>
+        <a href="/add.html">＋ 添加订阅</a>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <h1 id="viewTitle">全部站点</h1>
+        <div class="search"><input id="q" type="text" placeholder="搜索 id / 域名 / 关注内容 / 标签…"></div>
+        <select class="filter" id="statusFilter">
+          <option value="">全部状态</option>
+          <option value="ready">ready</option>
+          <option value="generating">generating</option>
+          <option value="queued">queued</option>
+          <option value="failed">failed</option>
+          <option value="archived">archived</option>
+        </select>
+        <span class="count-note" id="countNote"></span>
+        <button class="ghost" id="taskBtn" style="margin-left:auto">任务</button>
+        <a class="button" href="/add.html">＋ 添加</a>
+      </div>
+      <div class="content">
+        <table>
+          <thead>
+            <tr><th>站点</th><th>关注内容</th><th>分类 / 标签</th><th>状态</th><th>RSS</th><th></th></tr>
+          </thead>
+          <tbody id="rows"><tr><td colspan="6" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- 详情抽屉 -->
+  <div class="drawer-mask" id="drawerMask"></div>
+  <div class="drawer" id="drawer">
+    <button class="close" id="drawerClose">✕</button>
+    <div id="drawerBody"></div>
+  </div>
+
+  <!-- 任务列表抽屉 -->
+  <div class="drawer-mask" id="taskMask"></div>
+  <div class="drawer" id="taskDrawer">
+    <button class="close" id="taskClose">✕</button>
+    <div id="taskBody"></div>
+  </div>
+
+  <!-- 分类/标签编辑弹窗 -->
+  <dialog id="metaDlg">
+    <h3>编辑元信息 · <span id="dlgId"></span></h3>
+    <form id="dlgForm" method="dialog">
+      <label>分类(每行一个,格式:一级/二级,二级可省)</label>
+      <textarea id="dlgCats" placeholder="工业视觉/3D视觉&#10;工业自动化"></textarea>
+      <label>标签(逗号分隔)</label>
+      <input id="dlgTags" placeholder="新闻站,中文,头部">
+      <div class="btns">
+        <button type="button" class="ghost" id="dlgCancel">取消</button>
+        <button type="submit" id="dlgSave">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+<script>
+const $ = (s) => document.querySelector(s)
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const UNCAT = '未分类'
+
+// 当前过滤状态
+let view = { type: 'all' }   // all | status:<s> | cat:<l1>[/<l2>] | tag:<name>
+let query = ''
+let statusFilter = ''
+let sites = []               // 全量(客户端过滤)
+let catData = { tree: [], uncat: 0 }
+let tagData = []
+let drawerSite = null
+
+// ---------- 数据加载 ----------
+let health = null
+let alerts = []
+
+async function loadAll() {
+  const [sRes, cRes, tRes, hRes, aRes] = await Promise.all([
+    fetch('/api/subscriptions'), fetch('/api/categories'), fetch('/api/tags'),
+    fetch('/api/health').catch(() => null), fetch('/api/alerts').catch(() => null),
+  ])
+  sites = await sRes.json()
+  catData = await cRes.json()
+  tagData = await tRes.json()
+  health = hRes && hRes.ok ? await hRes.json() : null
+  alerts = aRes && aRes.ok ? (await aRes.json()).alerts ?? [] : []
+  renderSidebar()
+  renderTable()
+  renderTaskBtn()
+}
+
+function renderTaskBtn() {
+  const btn = $('#taskBtn')
+  if (!btn) return
+  const running = health?.queue?.running ?? 0
+  const pending = health?.queue?.pending ?? 0
+  const alertN = alerts.length
+  let label = '任务'
+  if (running || pending) label = `任务 ${running ? '▶' + running : ''}${pending ? ' ·' + pending : ''}`
+  btn.textContent = label
+  btn.style.position = 'relative'
+  if (alertN) {
+    btn.insertAdjacentHTML('beforeend', ` <span style="color:#e53e3e;font-weight:700">⚠${alertN}</span>`)
+  }
+}
+
+// ---------- 侧边栏 ----------
+function renderSidebar() {
+  const statusCounts = {}
+  for (const s of sites) statusCounts[s.status] = (statusCounts[s.status] ?? 0) + 1
+  const viewItem = (label, count, vkey, active) =>
+    `<div class="nav-item ${active ? 'active' : ''}" data-view="${vkey}"><span>${label}</span><span class="n">${count}</span></div>`
+  let html = viewItem('全部', sites.length, 'all', view.type === 'all')
+  for (const st of ['ready', 'generating', 'queued', 'failed', 'archived']) {
+    if (statusCounts[st]) html += viewItem(st, statusCounts[st], 'status:' + st, view.type === 'status:' + st)
+  }
+  $('#viewNav').innerHTML = html
+
+  let catHtml = viewItem('全部站点', sites.length, 'all', view.type === 'all' && !query)
+  const l1s = new Map()
+  for (const row of catData.tree) {
+    if (!l1s.has(row.l1)) l1s.set(row.l1, [])
+    l1s.get(row.l1).push(row)
+  }
+  for (const [l1, rows] of l1s) {
+    const total = rows.reduce((a, r) => a + r.count, 0)
+    const key = 'cat:' + l1
+    catHtml += `<div class="nav-item ${view.type === key ? 'active' : ''}" data-view="${esc(key)}"><span>${esc(l1)}</span><span class="n">${total}</span></div>`
+    for (const r of rows) {
+      if (!r.l2) continue
+      const k2 = 'cat:' + l1 + '/' + r.l2
+      catHtml += `<div class="nav-item nav-l2 ${view.type === k2 ? 'active' : ''}" data-view="${esc(k2)}"><span>${esc(r.l2)}</span><span class="n">${r.count}</span></div>`
+    }
+  }
+  if (catData.uncat) {
+    catHtml += `<div class="nav-item ${view.type === 'cat:__uncat' ? 'active' : ''}" data-view="cat:__uncat"><span>${UNCAT}</span><span class="n">${catData.uncat}</span></div>`
+  }
+  $('#catNav').innerHTML = catHtml
+
+  $('#tagNav').innerHTML = tagData.length
+    ? tagData.map((t) => `<span class="tag-chip ${view.type === 'tag:' + t.name ? 'active' : ''}" data-view="${esc('tag:' + t.name)}">${esc(t.name)}<span class="n">${t.count}</span></span>`).join('')
+    : '<div style="font-size:12px;color:#888;padding:4px 8px">暂无标签</div>'
+
+  for (const el of document.querySelectorAll('[data-view]')) {
+    el.addEventListener('click', () => { view = { type: el.dataset.view }; renderSidebar(); renderTable() })
+  }
+}
+
+// ---------- 过滤 ----------
+function matches(s) {
+  if (statusFilter && s.status !== statusFilter) return false
+  if (view.type.startsWith('status:')) { if (s.status !== view.type.slice(7)) return false }
+  else if (view.type.startsWith('cat:')) {
+    const spec = view.type.slice(4)
+    if (spec === '__uncat') { if (s.categories.length) return false }
+    else {
+      const [l1, l2] = spec.split('/')
+      const ok = s.categories.some((c) => c.l1 === l1 && (!l2 || c.l2 === l2))
+      if (!ok) return false
+    }
+  } else if (view.type.startsWith('tag:')) {
+    const name = view.type.slice(4)
+    if (!(s.tags || []).includes(name)) return false
+  }
+  if (query) {
+    const q = query.toLowerCase()
+    const hay = [s.id, s.url, s.title, s.host, s.interest, s.exclude, s.notes, ...(s.tags || [])].join('\n').toLowerCase()
+    if (!hay.includes(q)) return false
+  }
+  return true
+}
+
+// ---------- 表格 ----------
+function renderTable() {
+  const list = sites.filter(matches)
+  $('#countNote').textContent = `${list.length} / ${sites.length} 个站点`
+  const tb = $('#rows')
+  if (!list.length) {
+    tb.innerHTML = `<tr><td colspan="6" class="empty">没有匹配的站点。${sites.length ? '试试清除过滤或搜索词。' : '<a href="/add.html">添加第一个站点 →</a>'}</td></tr>`
+    return
+  }
+  tb.innerHTML = list.map(rowHtml).join('')
+  for (const el of tb.querySelectorAll('[data-cat-edit]')) el.addEventListener('click', () => openMetaDlg(el.dataset.catEdit))
+  for (const el of tb.querySelectorAll('[data-detail]')) el.addEventListener('click', () => openDrawer(el.dataset.detail))
+  for (const el of tb.querySelectorAll('[data-maintain]')) el.addEventListener('click', async () => {
+    if (!confirm(`对 ${el.dataset.maintain} 触发维护任务?`)) return
+    await fetch(`/api/subscriptions/${encodeURIComponent(el.dataset.maintain)}/maintain`, { method: 'POST' })
+    loadAll()
+  })
+  for (const el of tb.querySelectorAll('[data-del]')) el.addEventListener('click', async () => {
+    const id = el.dataset.del
+    if (!confirm(`删除站点 ${id}?将同时删除 sites/${id} 目录(scraper/rss/日志)。此操作不可逆。`)) return
+    const res = await fetch(`/api/subscriptions/${encodeURIComponent(id)}`, { method: 'DELETE' })
+    if (res.ok) loadAll()
+    else alert((await res.json().catch(() => ({}))).error || '删除失败')
+  })
+}
+
+function rowHtml(s) {
+  const cats = (s.categories || [])
+  const catsHtml = cats.length
+    ? cats.map((c) => `<span class="cat-tag" data-cat-edit="${esc(s.id)}" title="点击编辑">${esc(c.l1)}${c.l2 ? ' / ' + esc(c.l2) : ''}</span>`).join('')
+    : `<span class="cat-tag uncat" data-cat-edit="${esc(s.id)}" title="点击编辑">${UNCAT}</span>`
+  const tags = (s.tags || []).map((t) => `<span class="mini-tag">${esc(t)}</span>`).join('')
+  const err = s.lastRun && !s.lastRun.ok && s.lastRun.error ? `<div class="err">${esc(s.lastRun.error.slice(0, 120))}</div>` : ''
+  const rss = s.hasRss
+    ? `<a href="${esc(s.rssUrl)}" target="_blank">rss</a> · <a href="/preview.html?id=${esc(s.id)}" target="_blank">预览</a> · ${s.rssItems ?? '?'} 条`
+    : (s.status === 'generating' ? '<span style="color:#888">生成中…</span>' : '<span style="color:#888">未生成</span>')
+  return `<tr>
+    <td>
+      <div class="site-name"><a href="javascript:void(0)" data-detail="${esc(s.id)}">${esc(s.title || s.id)}</a></div>
+      <div class="host"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.host || s.url)}</a> · ${esc(s.id)}</div>
+    </td>
+    <td class="interest-cell"><div class="txt" title="${esc(s.interest)}">${esc(s.interest)}</div></td>
+    <td>${cats} ${tags}</td>
+    <td><span class="tag ${s.status}">${s.status}</span>${err}</td>
+    <td style="font-size:12px">${rss}</td>
+    <td class="row-actions">
+      <a href="javascript:void(0)" data-detail="${esc(s.id)}">详情</a>
+      <a href="javascript:void(0)" data-cat-edit="${esc(s.id)}">编辑</a>
+      ${s.hasRss ? `<a href="javascript:void(0)" data-maintain="${esc(s.id)}">维护</a>` : ''}
+      <a href="javascript:void(0)" data-del="${esc(s.id)}" style="color:#c53030">删</a>
+    </td>
+  </tr>`
+}
+
+// ---------- 详情抽屉 ----------
+async function openDrawer(id) {
+  drawerSite = id
+  const res = await fetch(`/api/subscriptions/${encodeURIComponent(id)}`)
+  if (!res.ok) return
+  const s = await res.json()
+  const runsHtml = (s.runs || []).length
+    ? `<table class="runs-table"><tr><th>时间</th><th>模式</th><th>结果</th><th>耗时</th><th>任务</th><th>信息</th></tr>` +
+      s.runs.map((r) => `<tr>
+        <td>${esc((r.startedAt || '').slice(0, 16).replace('T', ' '))}</td>
+        <td>${esc(r.mode)}</td>
+        <td>${r.status === 'ok' ? '✓ ok' : '✗ ' + esc(r.status)}</td>
+        <td>${r.durationMs != null ? Math.round(r.durationMs / 1000) + 's' : '-'}</td>
+        <td>${r.taskId != null ? '#' + r.taskId : '-'}</td>
+        <td title="${esc(r.error || r.agentResult || '')}">${esc((r.error || r.agentResult || '-').slice(0, 60))}</td>
+      </tr>`).join('') + '</table>'
+    : '<div style="color:#888;font-size:13px">暂无运行记录(迁移自 meta.json 的历史运行已补录)</div>'
+  $('#drawerBody').innerHTML = `
+    <h2>${esc(s.title || s.id)}</h2>
+    <div style="color:#888;font-size:12px">${esc(s.id)} · uid ${esc(s.uid)}</div>
+    <div class="kv">
+      <span class="k">网站</span><span class="v"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></span>
+      <span class="k">状态</span><span class="v"><span class="tag ${s.status}">${s.status}</span></span>
+      <span class="k">关注</span><span class="v">${esc(s.interest)}</span>
+      <span class="k">排除</span><span class="v">${esc(s.exclude || '-')}</span>
+      <span class="k">分类</span><span class="v">${(s.categories || []).length ? s.categories.map((c) => esc(c.l1) + (c.l2 ? ' / ' + esc(c.l2) : '')).join('、') : UNCAT}</span>
+      <span class="k">标签</span><span class="v">${(s.tags || []).length ? s.tags.map((t) => `<span class="mini-tag">${esc(t)}</span>`).join('') : '-'}</span>
+      <span class="k">备注</span><span class="v">${esc(s.notes || '-')}</span>
+      <span class="k">RSS</span><span class="v">${s.hasRss ? `${s.rssItems} 条 · <a href="${esc(s.rssUrl)}" target="_blank">rss.xml</a> · <a href="/preview.html?id=${esc(s.id)}" target="_blank">预览</a>` : '未生成'}</span>
+      <span class="k">创建</span><span class="v">${esc((s.createdAt || '').slice(0, 19).replace('T', ' '))}</span>
+      <span class="k">更新</span><span class="v">${esc((s.updatedAt || '').slice(0, 19).replace('T', ' '))}</span>
+      <span class="k">最近写入</span><span class="v">${s.lastFeedWrite ? `${esc(s.lastFeedWrite.writer)} · ${esc((s.lastFeedWrite.at || '').slice(0, 19).replace('T', ' '))} · ${s.lastFeedWrite.items != null ? s.lastFeedWrite.items + ' 条' : '-'}` : '-'}</span>
+      ${s.sessionId ? `<span class="k">会话</span><span class="v" style="font-size:11px">${esc(s.sessionId)}</span>` : ''}
+    </div>
+    <div class="actions">
+      <button data-dlg-edit="${esc(s.id)}">编辑分类/标签</button>
+      ${s.hasRss ? `<button data-maintain-drawer="${esc(s.id)}">触发维护</button>` : ''}
+      <a class="ghost" href="/verify.html">核验此站</a>
+    </div>
+    <section><h3>运行历史</h3>${runsHtml}</section>
+    <section><h3>agent 日志(尾部)</h3><div class="logbox">${esc(s.logTail || '')}</div></section>
+  `
+  $('#drawerBody').querySelector('[data-dlg-edit]')?.addEventListener('click', (e) => openMetaDlg(e.currentTarget.dataset.dlgEdit))
+  $('#drawerBody').querySelector('[data-maintain-drawer]')?.addEventListener('click', (e) => maintainSite(e.currentTarget.dataset.maintainDrawer))
+  $('#drawer').classList.add('open')
+  $('#drawerMask').classList.add('open')
+}
+function closeDrawer() {
+  $('#drawer').classList.remove('open')
+  $('#drawerMask').classList.remove('open')
+  drawerSite = null
+}
+async function maintainSite(id) {
+  if (!confirm(`对 ${id} 触发维护任务?`)) return
+  await fetch(`/api/subscriptions/${encodeURIComponent(id)}/maintain`, { method: 'POST' })
+  closeDrawer(); loadAll()
+}
+$('#drawerClose').addEventListener('click', closeDrawer)
+$('#drawerMask').addEventListener('click', closeDrawer)
+
+// ---------- 分类/标签编辑 ----------
+let dlgTarget = null
+function openMetaDlg(id) {
+  dlgTarget = id
+  const s = sites.find((x) => x.id === id)
+  $('#dlgId').textContent = id
+  $('#dlgCats').value = (s?.categories || []).map((c) => c.l2 ? `${c.l1}/${c.l2}` : c.l1).join('\n')
+  $('#dlgTags').value = (s?.tags || []).join(',')
+  $('#metaDlg').showModal()
+}
+$('#dlgForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault()
+  const cats = $('#dlgCats').value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+    const [l1, l2] = l.split('/')
+    return { l1: l1.trim(), l2: (l2 || '').trim() }
+  }).filter((c) => c.l1)
+  const tags = $('#dlgTags').value.split(/[,，]/).map((t) => t.trim()).filter(Boolean)
+  const id = dlgTarget
+  const [r1, r2] = await Promise.all([
+    fetch(`/api/subscriptions/${encodeURIComponent(id)}/category`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ categories: cats }),
+    }),
+    fetch(`/api/subscriptions/${encodeURIComponent(id)}/tags`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ tags }),
+    }),
+  ])
+  if (!r1.ok || !r2.ok) { alert('保存失败'); return }
+  $('#metaDlg').close()
+  if (drawerSite === id) openDrawer(id)
+  loadAll()
+})
+$('#dlgCancel').addEventListener('click', () => $('#metaDlg').close())
+
+// ---------- 搜索 ----------
+let qTimer = null
+$('#q').addEventListener('input', (e) => {
+  clearTimeout(qTimer)
+  qTimer = setTimeout(() => { query = e.target.value.trim(); renderTable() }, 200)
+})
+$('#statusFilter').addEventListener('change', (e) => { statusFilter = e.target.value; renderTable() })
+
+// ---------- 任务抽屉 ----------
+async function renderTaskDrawer() {
+  const res = await fetch('/api/tasks?limit=50').catch(() => null)
+  const data = res && res.ok ? await res.json() : { tasks: [] }
+  const rows = (data.tasks ?? []).map((t) => {
+    const st = { pending: '排队', running: '运行中', ok: '完成', failed: '失败', cancelled: '已撤销' }[t.status] ?? t.status
+    const color = { ok: '#38a169', failed: '#e53e3e', running: '#4a7dff', pending: '#a0aec0', cancelled: '#a0aec0' }[t.status] ?? '#888'
+    return `<tr><td>${esc(t.slug)}</td><td>${esc(t.mode)}</td><td style="color:${color}">${st}</td><td>${esc((t.enqueuedAt ?? '').slice(5, 16).replace('T', ' '))}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${esc((t.error ?? '').slice(0, 60))}</td></tr>`
+  }).join('')
+  const alertRows = alerts.map((a) =>
+    `<tr><td>${esc(a.kind)}</td><td>${esc(a.detail ?? '')}</td><td>${esc((a.createdAt ?? '').slice(5, 16).replace('T', ' '))}</td></tr>`
+  ).join('')
+  $('#taskBody').innerHTML = `
+    <h3>任务队列 <small style="font-weight:400;color:#888">pending ${health?.queue?.pending ?? 0} · running ${health?.queue?.running ?? 0}</small></h3>
+    <table><thead><tr><th>站点</th><th>模式</th><th>状态</th><th>入队时间</th><th>错误</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="5" class="empty">无任务</td></tr>'}</tbody></table>
+    ${alerts.length ? `<h3>告警 <small style="font-weight:400;color:#888">${alerts.length} 条未解决</small></h3>
+    <table><thead><tr><th>类型</th><th>详情</th><th>时间</th></tr></thead><tbody>${alertRows}</tbody></table>` : ''}
+  `
+}
+$('#taskBtn').addEventListener('click', () => {
+  renderTaskDrawer().catch(() => {})
+  $('#taskMask').classList.add('show')
+  $('#taskDrawer').classList.add('show')
+})
+const closeTask = () => { $('#taskMask').classList.remove('show'); $('#taskDrawer').classList.remove('show') }
+$('#taskClose').addEventListener('click', closeTask)
+$('#taskMask').addEventListener('click', closeTask)
+
+loadAll().catch(() => { $('#rows').innerHTML = '<tr><td colspan="6" class="empty">服务不可用?</td></tr>' })
+setInterval(() => loadAll().catch(() => {}), 8000)
+</script>
+</body>
+</html>

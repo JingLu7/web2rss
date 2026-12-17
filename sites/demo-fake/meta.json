@@ -1,0 +1,16 @@
+{
+  "id": "demo-fake",
+  "url": "https://example.com/",
+  "interest": "测试宿主链路:观察 example.com,页面只有一个标题和链接,尽量产出条目,产不出就如实报 fail",
+  "exclude": "",
+  "status": "ready",
+  "createdAt": "2026-12-04T08:14:21.178Z",
+  "updatedAt": "2026-12-16T16:20:07.388Z",
+  "sessionId": "session-d78254b5-5cbf-4752-8ad1-b12d843b7ce9",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-04T08:24:43.148Z",
+    "agentResult": "ok: example.com 为 JS 渲染页(内容经 /s.js 注入),走分支 C chromium headless dump-dom 解析,成功产出 8 条并生成合法 rss.xml"
+  }
+}

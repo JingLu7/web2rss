@@ -1,0 +1,21 @@
+{
+  "id": "sophgo",
+  "url": "https://www.sophgo.com/",
+  "interest": "边缘AI芯片:算能边缘视觉部署、边缘AI视觉应用产品发布与案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:41.755Z",
+  "updatedAt": "2026-12-16T16:00:11.405Z",
+  "title": "算能",
+  "category": {
+    "l1": "AI平台与芯片",
+    "l2": "AI芯片"
+  },
+  "sessionId": "session-ed0763ad-be85-4808-9c1c-495f9bc44614",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-05T20:50:27.106Z",
+    "agentResult": "ok: 算能官网「新闻与活动」栏目静态HTML抓取成功(分支B,前3页共15条),过滤招聘/节日祝福/邀请函后保留7条边缘AI芯片/视觉产品发布与部署案例,已生成合法RSS(sites/sophgo/rss.xml,7 items)"
+  }
+}

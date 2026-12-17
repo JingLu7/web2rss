@@ -1,0 +1,21 @@
+{
+  "id": "d1ev",
+  "url": "https://www.d1ev.com/",
+  "interest": "新能源汽车:智能驾驶视觉感知、车载相机、视觉检测的行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T05:18:45.823Z",
+  "updatedAt": "2026-12-16T16:25:12.063Z",
+  "title": "第一电动网",
+  "category": {
+    "l1": "汽车与新能源",
+    "l2": "智能驾驶"
+  },
+  "sessionId": "session-0fd03ca3-79e7-48a1-be15-4e40295778b7",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-14T04:07:34.053Z",
+    "agentResult": "ok: entries=13, withContent=8(前 8 条全文全覆盖,XML 良构,content:encoded=8 块)"
+  }
+}

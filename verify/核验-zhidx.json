@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-zhidx",
+  "interest": "智能产业媒体中机器视觉与AI方向内容:视觉大模型、智能视觉落地案例的行业动态与观点趋势",
+  "exclude": "企业招聘、广告软文、产品商城、灌水水文",
+  "model": "subagent",
+  "createdAt": "2026-12-08T04:12:11.352Z",
+  "done": true,
+  "sites": {
+    "zhidx": {
+      "done": true,
+      "items": [
+        {
+          "title": "AI时代大前端研发向何处去？快手、蚂蚁、京东七位一线专家这么想",
+          "link": "https://www.zhidx.com/p/617637.html",
+          "label": "BLOCK",
+          "reason": "前端研发，与机器视觉无关"
+        },
+        {
+          "title": "《姜子牙》导演新作首映！19个月拍出海战大片，用可灵AI做了超10万个镜头",
+          "link": "https://www.zhidx.com/p/617573.html",
+          "label": "BLOCK",
+          "reason": "影视AI生成，非视觉方向"
+        },
+        {
+          "title": "8B模型，11项视觉能力超GPT-6 Astra，化身看猫神器",
+          "link": "https://www.zhidx.com/p/617536.html",
+          "label": "PASS",
+          "reason": "视觉大模型动态"
+        },
+        {
+          "title": "重回牌桌，手握王炸，MiniMax用M4打了翻身仗",
+          "link": "https://www.zhidx.com/p/617183.html",
+          "label": "BLOCK",
+          "reason": "通用大模型，非视觉"
+        },
+        {
+          "title": "刚刚，又一家2000亿AI Infra独角兽诞生！黄仁勋投了",
+          "link": "https://www.zhidx.com/p/617311.html",
+          "label": "BLOCK",
+          "reason": "AI基建融资，非视觉"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "greatbit",
+  "url": "http://www.great-bit.com/",
+  "interest": "光源与光学:机器视觉光源产品与行业技术动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T16:27:08.142Z",
+  "updatedAt": "2026-12-16T17:45:12.236Z",
+  "title": "冠比特光源",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "光源与光学"
+  },
+  "sessionId": "session-ba7cecab-bd12-49bc-a760-054dc27c8a68",
+  "lastRun": {
+    "ok": false,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T01:54:43.865Z",
+    "error": "timeout after 120min"
+  }
+}

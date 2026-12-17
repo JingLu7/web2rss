@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>keyence - web2rss</title>
+    <link>https://www.keyence.com.cn/</link>
+    <description>工业视觉:机器视觉、视觉检测、工业相机/镜头/光源、3D视觉、读码OCR、缺陷检测的相机与成像产品信息与行业动态</description>
+    <generator>web2rss</generator>
+    <lastBuildDate>Wed, 16 Dec 2026 16:00:10 GMT</lastBuildDate>
+    <item>
+      <title>配备AI 图像识别传感器 IV4 系列</title>
+      <link>https://www.keyence.com.cn/products/vision/vision-sensor/iv4/</link>
+      <guid isPermaLink="true">https://www.keyence.com.cn/products/vision/vision-sensor/iv4/</guid>
+      <pubDate>Mon, 07 Sep 2026 00:00:00 +0800</pubDate>
+      <description>“拍摄”也由 AI 完成 | IV 系列可实现的功能 | 轻松安装</description>
+      <content:encoded><![CDATA[series-header#layoutContainer resize@window->series-header#sticky scroll@document->series-header#sticky specs-header-intersection:appear@window->series-header#hideSpecs specs-header-intersection:disappear@window->series-header#showSpecs " data-series-header-fixed-class="is-fixed" style="height: 110px;">
+配备AI 图像识别传感器
+IV4 系列
+目录
+下载目录
+价格咨询
+全新
+配备AI 图像识别传感器
+IV4 系列
+创新性AI
+可实现稳定检测
+下载目录
+价格咨询
+horizontal-scroll-state#setOverflowing scroll->horizontal-scroll-state#setScrolled mousedown->draggable-scrollable-container#startDragging mouseup@document->draggable-scrollable-container#stopDragging mousemove@document->draggable-scrollable-container#updatePointer click->draggable-scrollable-container#preventDefault"
+data-horizontal-scroll-state-overflowing-class="is-overflowing"
+data-horizontal-scroll-state-has-scrolled-class="is-hasScrolled"
+data-scroll-to-coord-target="container"
+data-horizontal-scroll-state-target="container"
+>
+概述
+产品应用
+产品规格
+型号
+下载
+用户支持
+下载目录
+价格咨询
+“拍摄”也由 AI 完成
+IV 系列可实现的功能
+轻松安装
+配备AI 图像识别传感器
+IV4 系列
+配备先进AI 技术的IV4-H，能够轻松进行适合检测的拍摄。此外，检测面无需调整位置即可检测部件，确认指定位置的部件数量是否正确，即使在恶劣环境下也能读取目标并计数。IV4 系列以其简洁性和稳定性而备受推崇，而全新的IV4-H则进一步强化了这些方面。 凭借更高的亮度、宽窄视野选项以及高度优化的内置硬件，IV4-H能够有效抵抗周围照明和表面处理的轻微变化等环境因素的影响，从而提供卓越的稳定性。即使是使用图像识别传感器难以解决的用途，IV4-H及其改良后的AI工具也能轻松解决。
+下载目录
+价格咨询
+询问基恩士
+4007-367-367
+产品特性
+实现适合检测的拍摄 拍摄AI
+可轻松设定理想拍摄
+AI 拍摄 II
+一键推荐适合检测的图像。在内部测试10000种以上（IV4 机型的10倍），自动抽取具有突出特征的图像。由于技术要求高的图像设定部分可以通过AI 实现自动化，能在短时间内轻松制作合适图像。
+删除背景信息，仅抽取检测目标物
+AI 目标锁定
+由于安装条件的影响，背景信息导致误检测的情况有很多，或者由于检测部位以外的影响导致误检测的情况也很多。AI 目标锁定可以通过消除周围的误检测要素来实现“新拍摄”，从而进行稳定检测。
+难度很高的检测也能够完成 丰富的检测工具
+学习工具2
+只需注册一张图像，即可不易受环境变化和工件个体差异的影响实现稳定检测。
+数值输出功能
+通过学习工具2等各工具，可根据X、Y、θ信息来识别目标物的错位。
+学习OCR
+可与传感器内部已学习的字符／日期／数字信息进行核对，自动识别字符。另外，不能用内置字库读取时，可以学习字符。
+学习计数
+从各种角度（形状、颜色、亮度、边缘等）抽取和学习目标物的特征。此外，在“通过模式”中，可以对在线通过的目标物数量进行计数。
+轻松安装
+AI 触发
+无需触发传感器即可安装。
+高柔性连接线／PoE（Power over Ethernet）支持
+有高柔性连接线／小型传感头／支持PoE／支持IP67机型等，可根据现场情况进行安装。
+适用于各种网络
+越来越多的企业要求将从传感器取得的图像、判断结果、统计信息等数据向上级传输，或者保存这些数据。这些涉及多方面的数据的传输方法因客户而异，而 IV4 系列适用于各种网络，可根据现场情况进行选择。]]></content:encoded>
+      <source>KEYENCE 中国官网 · 新产品（视觉系统 / 图像传感器）</source>
+    </item>
+    <item>
+      <title>激光共聚焦单元 BZ-XLC1</title>
+      <link>https://www.keyence.com.cn/products/microscope/fluorescence-microscope/bz-x1000/pr/203783001.jsp</link>
+      <guid isPermaLink="true">https://www.keyence.com.cn/products/microscope/fluorescence-microscope/bz-x1000/pr/203783001.jsp</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 +0800</pubDate>
+      <description>更快：相同时间内处理样本数量达5倍 *与本公司BZ-X800 系列产品的比较 | 更清晰：1000万像素的高分辨率 | 更轻松：提高观测效率的高操作性</description>      <source>KEYENCE 中国官网 · 新产品（显微镜 / 3D显微系统）</source>
+    </item>
+    <item>
+      <title>搭载 AI × 视觉存储器视觉系统 VS-G 系列</title>
+      <link>https://www.keyence.com.cn/products/vision/vision-sys/vs-g/pr/200185001.jsp</link>
+      <guid isPermaLink="true">https://www.keyence.com.cn/products/vision/vision-sys/vs-g/pr/200185001.jsp</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:10 GMT</pubDate>
+      <description>支持高速、高负载检测 | 搭载视觉存储器 | 在短时间内实现最优质* 设置 * 最优质：指根据人工挑选的图片和标记区域，自动调整最优的检测参数</description>
+      <content:encoded><![CDATA[同时实现接近“零”的不良品流出与过检 | 搭载 AI × 视觉存储器视觉系统 VS-G 系列 | 基恩士中国官方网站
+4007-367-367
+同时实现接近“零”的
+不良品流出与过检
+通过全部图像保存与自动调节获得优质设置
+全新
+搭载 AI × 视觉存储器视觉系统 VS-G 系列
+下载目录
+价格咨询
+以往*的问题
+无论尝试多少次都找不到“恰到好处”的设置
+以往*的图像处理，一旦发生不良品流出就严控判定标准，一旦成品率下降就放宽判定标准，反复调整却始终无法找到优质设置。
+与本公司XG-X 系列产品的比较
+发生不良品流出
+想判定为NG的瑕疵，误判为OK而导致不良品流出
+调整
+发生过检
+想判定为OK的污点，误判为NG而导致成品率下降
+下载目录
+价格咨询
+使用VS-G 系列解决此问题
+找到实现接近“零”不良品流出、“零”过检的优质设置
+使用内置存储器中储存的实际应用图像，自动调整至优质设置。
+自动调节功能可学习基恩士专业知识，通过所选图像获取优质设置。
+通过3个步骤进行自动调整
+步骤 1
+选择难以调整的图像
+步骤 2
+指定不良部位和过检部位
+步骤 3
+自动调整至理想设定
+下载目录
+价格咨询
+1台设备满足未来图像检测的各种需求。
+支持高速、高负载检测
+搭载高速处理器，实现相较以往机型最大 13倍* 的超高处理速度。通过新推出的高速化扩展单元，可获得单台设备难以实现的更高处理速度。通过各任务的优化设计实现出众的稳定性，大幅增强内存，提升了程序自由度。具备应对高速、高负载检测的超高处理性能。
+与使用VS-L/S/C 500万像素、AI缺陷工具时比较
+可实现良品的图像也全部保存*
+内置存储器，消除了因设备兼容性或通信拥堵导致的保存遗漏问题。此外，新采用的图像压缩技术实现了高画质与大量图像保存的兼顾。可长期保存包含良品图像在内的大量图像。
+通过公司内部实证试验对预想应用场景进行确认的结果
+在短时间内实现最优质* 设置
+搭载可为规则库工具找出优质参数的“自动参数调节”功能，以及为AI工具找出优质学习图像的“自动图像选择器”。无论是规则库还是AI，均可实现优质设定。
+最优质：指根据人工挑选的图片和标记区域，自动调整最优的检测参数
+详情请参阅产品目录
+下载目录
+价格咨询
+4007-367-367
+tcm:115-2293282-64]]></content:encoded>
+      <source>KEYENCE 中国官网 · 新产品（视觉系统 / 图像传感器）</source>
+    </item>
+    <item>
+      <title>形状测量激光显微系统 VK-X4000 系列</title>
+      <link>https://www.keyence.com.cn/products/microscope/laser-microscope/vk-x4000/pr/201238001.jsp</link>
+      <guid isPermaLink="true">https://www.keyence.com.cn/products/microscope/laser-microscope/vk-x4000/pr/201238001.jsp</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:10 GMT</pubDate>
+      <description>三种测量原理浓缩于一台设备中 | 实现多工件、多位置的全自动化测量 | AI分析功能可瞬间抽取重要的表面形状差异</description>      <source>KEYENCE 中国官网 · 新产品（显微镜 / 3D显微系统）</source>
+    </item>
+    <item>
+      <title>OCR手持终端 BT-A2000/A1000 系列</title>
+      <link>https://www.keyence.com.cn/products/mobile-computers/handheld-computers/bt-a2000_a1000/</link>
+      <guid isPermaLink="true">https://www.keyence.com.cn/products/mobile-computers/handheld-computers/bt-a2000_a1000/</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:10 GMT</pubDate>
+      <description>可从远处读取小尺寸条码 | 出色的难读码读取性能 | 超高速处理，保证顺畅作业</description>
+      <content:encoded><![CDATA[series-header#layoutContainer resize@window->series-header#sticky scroll@document->series-header#sticky specs-header-intersection:appear@window->series-header#hideSpecs specs-header-intersection:disappear@window->series-header#showSpecs " data-series-header-fixed-class="is-fixed" style="height: 110px;">
+OCR手持终端
+BT-A2000/A1000 系列
+目录
+下载目录
+价格咨询
+OCR手持终端
+BT-A2000/A1000 系列
+全新
+OCR字符瞬间读取
+with AndroidTM
+下载目录
+价格咨询
+OCR手持终端
+BT-A2000/A1000 系列
+通过搭载三摄相机和AI核心，不仅能够识别标签，还能瞬间识别金属表面的凹凸OCR字符。
+下载目录
+价格咨询
+询问基恩士
+4007-367-367
+产品特性
+以往*难以读取的字符也能瞬间读取
+凭借升级的字符识别功能，未经条码化的日期和字符也能实现瞬间读取。对于难读字符或直接打印的字符，通过自主研发的AI-OCR算法也能稳定读取。以往*需要人工进行的目视确认、手写记录、手动录入电脑等作业，现在只需对准扫描即可轻松实现数据化，从而在各种现场实现业务改善。
+*与本公司BT-W350/W250 系列产品的比较
+导入前
+以往*：目视确认后记入台账，再手动录入电脑
+*与本公司BT-W350/W250系列产品的比较
+BT-A2000/A1000
+使用字符识别功能：只需对准扫描即可轻松录入
+AI-OCR可读的字符 (BT-OCR2)
+通过自主研发的AI-OCR算法，对各种难读字符的特征和模式进行了充分的学习，不仅是“磨损”、“渗色”等难读字符，就连“DPM (直接部件标识)”也能瞬间读取。
+现货标签
+食品保质期（纸箱）
+作业指示书
+食品使用期限/生产批号
+渗色
+背景图案干扰
+透明薄膜
+文字粘连
+轮胎文字
+金属刻印
+树脂成型文字
+手写体
+七段字符
+晶圆字符
+瞬间读取字符
+搭载了经过深度学习各种难读文字特征和模式的“AI核心”。实现了现场所需的高识别率和稳定性。此外，通过创新算法，在斜向读取、破损、隔着塑料薄膜、污渍、变形等各种现场环境下，都能发挥出色的读取性能。
+可承受3.0 m跌落、2万次反复冲击的坚固性*1
+采用追求坚固性的四重防护结构，实现了可承受3.0 m*2高处跌落、30 cm×2万次反复冲击的性能。*3屏幕部分采用了强化玻璃显示屏“Dragontrail®”*4，保护屏幕免受直接撞击。在防水防尘性能方面，达到了IP67等级。
+*1 从30 cm处发起的冲击
+*2 BT-A2000 = 2.5 m
+安装保护套时：BT-A1000(M) 3.5 m / BT-A2000(M) 3.0 m
+*3 此为测试值，并非保证值。对电池的过度冲击除外
+*4 Dragontrail是AGC Inc.的注册商标或商标
+轻巧机身兼具大屏显示。卓越的“易用性”与“可视性”
+紧凑化机身设计
+BT-A1000在紧凑的机身中搭载了3英寸液晶屏，兼具便利性与可视性。机身轻巧，便于携带，易于使用。
+机身尺寸与以往*相同，却拥有超大屏幕
+BT-A2000通过搭载4英寸液晶屏，在兼顾大画面高可视性的同时，实现了单手操作。
+*与本公司BT-A500GC 系列产品的比较
+配套了无需繁琐编程，“可自行创建”的无代码开发工具 BT-H2A
+无需复杂的编程。手持终端的业务应用程序可以“自行”、“低成本”、“快速”地创建。所需操作仅为：从模板中选择所需程序库，通过简单的拖放鼠标操作，在PC上创建程序，然后一键将创建好的程序传输到手持终端。
+丰富的模板
+可通过丰富的自定义模板，创建适用于各种用途的应用程序。
+防错 (Poka-yoke)
+防止目视检查或填写错误等人为操作失误。
+批次登录
+收集和管理零部件等的出入库数据。也可读取批号字符。
+标签打印
+读取字符或日期后可现场发行标签，并将其条码化。
+拍照→文件传输
+可将商品缺损或货物包装散乱等情况拍照作为证据留存。]]></content:encoded>
+      <source>KEYENCE 中国官网 · 新产品（手持式条码 / 二维码读取器（带屏幕） / 手持终端）</source>
+    </item>
+    <item>
+      <title>全自动影像仪 IM-X1000 系列</title>
+      <link>https://www.keyence.com.cn/products/measure-sys/image-measure/im-x1000/pr/192755001.jsp</link>
+      <guid isPermaLink="true">https://www.keyence.com.cn/products/measure-sys/image-measure/im-x1000/pr/192755001.jsp</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:10 GMT</pubDate>
+      <description>测量结果无人为误差 | 导入图纸自动设定 | 最大500 mm的大型平台</description>
+      <content:encoded><![CDATA[“放置后仅按一键即可测量”测量范围大幅扩大
+可自由组合测量头和平台
+全新
+全自动影像仪
+IM-X1000 系列
+下载目录
+价格咨询
+下载目录
+价格咨询
+全新
+导入图纸并自动设定
+只需点击，3步完成！
+从CAD/PDF/纸质图纸中自动获取测量部位和公差等信息。无需一边翻看图纸一边费力地创建测量设定程序。
+下载目录
+价格咨询
+下载目录
+价格咨询
+全新
+适用于从小件到大件的
+多种应用
+500 mm的超大型平台全新上市
+可测量范围大幅扩大，与以往机型的最大尺寸型号相比，约为3.3倍*。可测量目标物的最大高度也大幅增加，约为以往机型的2.7倍*。之前*无法覆盖的大尺寸目标物也能一次性完成测量。
+*与本公司IM-8000 系列产品的比较
+下载目录
+价格咨询
+下载目录
+价格咨询
+立体物也可准确进行三维测量
+低测量压接触探头可纵向、横向、倾斜地自由活动，因此能灵活接触对象部位进行测量。针对立体工件也可以精准测量。
+不易受材质、形状限制，可瞬间测量高度
+搭载彩色激光，瞬间即可获取目标物的精确高度。
+下载目录
+价格咨询
+全自动影像仪
+IM-X1000 系列
+详情请参阅产品目录
+下载目录
+价格咨询
+可电话咨询
+4008-202-608
+tcm:115-2250255-64]]></content:encoded>
+      <source>KEYENCE 中国官网 · 新产品（全自动影像仪 / 图像尺寸测量仪）</source>
+    </item>
+    <item>
+      <title>高精度三维扫描测量仪 VL-800 系列</title>
+      <link>https://www.keyence.com.cn/products/3d-measure/3d-scanner/vl-800/lp/184017001.jsp</link>
+      <guid isPermaLink="true">https://www.keyence.com.cn/products/3d-measure/3d-scanner/vl-800/lp/184017001.jsp</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:10 GMT</pubDate>
+      <description>采用高水平的一体式结构和3D-AI，可轻松实现高精度3D扫描 | 可灵活测量、分析各种形状 | AI将根据产品的形状，建议测量的方案</description>      <source>KEYENCE 中国官网 · 新产品（三坐标 / 3D扫描仪 / 3D轮廓测量仪 / 激光跟踪仪）</source>
+    </item>
+  </channel>
+</rss>

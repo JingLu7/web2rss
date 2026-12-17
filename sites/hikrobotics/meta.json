@@ -1,0 +1,21 @@
+{
+  "id": "hikrobotics",
+  "url": "https://www.hikrobotics.com/cn/",
+  "interest": "工业视觉:机器人视觉引导、3D视觉、缺陷检测、读码OCR的行业动态、落地案例与产品发布",
+  "exclude": "企业招聘、广告软文、产品商城、论坛灌水、视频花絮",
+  "status": "ready",
+  "createdAt": "2026-12-05T03:42:45.372Z",
+  "updatedAt": "2026-12-16T16:00:09.051Z",
+  "title": "海康机器人",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "3D视觉"
+  },
+  "sessionId": "session-bd2aef37-74d6-4b61-aca9-657968993387",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T14:18:37.352Z",
+    "agentResult": "ok: 真因是 process.exit() 截断管道输出(160KB 载荷只写出 64KB 致 JSON 截断),改用 process.exitCode 并等待 write 排空后 36 条正常、XML 合法。"
+  }
+}

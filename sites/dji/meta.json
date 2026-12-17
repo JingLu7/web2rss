@@ -1,0 +1,21 @@
+{
+  "id": "dji",
+  "url": "https://www.dji.com/",
+  "interest": "大疆:无人机视觉、机器视觉相机、农业/工业视觉方案产品发布与行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:03:45.102Z",
+  "updatedAt": "2026-12-16T16:10:08.368Z",
+  "title": "大疆",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "相机与成像"
+  },
+  "sessionId": "session-e2cef747-ba13-45de-9c33-d03b2cfab702",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T05:15:28.945Z",
+    "agentResult": "ok: 分支B(服务端渲染HTML内嵌__NEXT_DATA__ JSON), 媒体中心公告列表抓取3页合并去重, 输出12条相关条目(行业/农业无人机视觉与产品发布), rss.xml已生成且XML合法"
+  }
+}

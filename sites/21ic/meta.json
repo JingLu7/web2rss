@@ -1,0 +1,21 @@
+{
+  "id": "21ic",
+  "url": "https://www.21ic.com/",
+  "interest": "半导体制造/芯片行业:半导体行业新闻、IC设计与封测技术教程实践、行业动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T14:12:36.579Z",
+  "updatedAt": "2026-12-16T16:15:12.861Z",
+  "title": "21IC电子网",
+  "category": {
+    "l1": "半导体",
+    "l2": "芯片与ICT"
+  },
+  "sessionId": "session-09462b00-9bf8-419b-b619-cb0bd940aa9c",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-09T05:48:49.618Z",
+    "agentResult": "ok: entries=26(原18), withContent=8(前8条全覆盖,686~5057字纯文本)"
+  }
+}

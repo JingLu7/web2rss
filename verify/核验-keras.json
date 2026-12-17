@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-keras",
+  "interest": "深度学习框架:Keras视觉模型教程与模型算法动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:58:36.549Z",
+  "done": true,
+  "sites": {
+    "keras": {
+      "done": true,
+      "items": [
+        {
+          "title": "Image classification from scratch",
+          "link": "https://keras.io/examples/vision/image_classification_from_scratch",
+          "label": "PASS",
+          "reason": "Keras视觉分类教程"
+        },
+        {
+          "title": "Simple MNIST convnet",
+          "link": "https://keras.io/examples/vision/mnist_convnet",
+          "label": "PASS",
+          "reason": "Keras卷积视觉教程"
+        },
+        {
+          "title": "Image classification via fine-tuning with EfficientNet",
+          "link": "https://keras.io/examples/vision/image_classification_efficientnet_fine_tuning",
+          "label": "PASS",
+          "reason": "Keras微调视觉教程"
+        },
+        {
+          "title": "Image classification with Vision Transformer",
+          "link": "https://keras.io/examples/vision/image_classification_with_vision_transformer",
+          "label": "PASS",
+          "reason": "Keras视觉Transformer教程"
+        },
+        {
+          "title": "Classification using Attention-based Deep Multiple Instance Learning",
+          "link": "https://keras.io/examples/vision/attention_mil_classification",
+          "label": "PASS",
+          "reason": "Keras注意力分类示例"
+        }
+      ]
+    }
+  }
+}

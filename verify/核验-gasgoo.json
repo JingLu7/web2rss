@@ -1,0 +1,45 @@
+{
+  "taskId": "核验-gasgoo",
+  "interest": "汽车制造产业链:新能源汽车、智能驾驶、车载视觉/机器视觉的行业动态与落地案例",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "model": "subagent",
+  "createdAt": "2026-12-08T03:55:13.880Z",
+  "done": true,
+  "sites": {
+    "gasgoo": {
+      "done": true,
+      "items": [
+        {
+          "title": "新能源11月销量“战报”：零跑破11万、比亚迪超50万",
+          "link": "https://auto.gasgoo.com/news/202612/2I70479838C501.shtml",
+          "label": "PASS",
+          "reason": "新能源汽车销量行业动态"
+        },
+        {
+          "title": "车卖到130多国后，研发提速与“慢验证”怎么解？",
+          "link": "https://auto.gasgoo.com/news/202612/4I70480125C601.shtml",
+          "label": "PASS",
+          "reason": "车企研发周期行业动态"
+        },
+        {
+          "title": "曹操出行第二代Robotaxi加速落地苏杭，第三代原生车型将率先投放",
+          "link": "https://auto.gasgoo.com/news/202612/4I70480138C601.shtml",
+          "label": "PASS",
+          "reason": "自动驾驶Robotaxi落地"
+        },
+        {
+          "title": "Momenta长沙拿牌，Robotaxi测试业务城市扩至七座",
+          "link": "https://auto.gasgoo.com/news/202612/4I70480116C601.shtml",
+          "label": "PASS",
+          "reason": "自动驾驶测试牌照动态"
+        },
+        {
+          "title": "柯马泰国工程与制造基地启用",
+          "link": "https://auto.gasgoo.com/news/202612/3I70479976C601.shtml",
+          "label": "PASS",
+          "reason": "汽车制造基地产业链动态"
+        }
+      ]
+    }
+  }
+}

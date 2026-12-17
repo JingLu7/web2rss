@@ -1,0 +1,21 @@
+{
+  "id": "smtc",
+  "url": "https://www.smtc.com/",
+  "interest": "半导体制造装备:SMTC晶圆/封装检测(视觉AOI)产品发布与行业动态(海外)",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "ready",
+  "createdAt": "2026-12-05T06:10:18.714Z",
+  "updatedAt": "2026-12-16T16:35:11.048Z",
+  "title": "SMTC",
+  "category": {
+    "l1": "半导体",
+    "l2": "芯片与ICT"
+  },
+  "sessionId": "session-0f32b713-7e20-427c-a088-8fe1ac40a559",
+  "lastRun": {
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-06T08:33:03.725Z",
+    "agentResult": "ok: 抓取SMTC官方RSS(In the News+Press Releases)共16条源条目,按AOI/检测设备/行业动态白名单过滤后产出7条,XML合法"
+  }
+}
