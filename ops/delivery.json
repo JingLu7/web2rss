@@ -1,0 +1,15 @@
+{
+  "repo": "JingLu7/web2rss",
+  "internal": ["docs/**/*.md", "*.md"],
+  "check": {
+    "workflow": "check.yml",
+    "job": "check"
+  },
+  "review": {
+    "points": "AGENTS.md",
+    "status": "agent-review",
+    "command": ["node", "/data/taoming/project/web2rss-work/ops/review-dsh.mjs", "{input}"],
+    "agents": {},
+    "trusted": []
+  }
+}
