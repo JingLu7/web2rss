@@ -48,11 +48,27 @@ meta.json   DB 的兼容镜像,退役中(见下方"已知边界")
 
 ## 快速开始
 
+支持范围:Linux(已在 Ubuntu/Debian 系验证),Node **>=22.5.0**(`node:sqlite` 自该版本引入,见 `package.json` 的 `engines`),pnpm 10(CI 同款;lockfile 是 pnpm 的)。macOS 未验证——`bwrap` 沙箱是 Linux 特性,macOS 上 scraper 会回退无沙箱直跑(功能不受影响)。
+
 ```sh
-pnpm install
-pnpm bootstrap     # 首次:布置可写 DSH_HOME + 模型 patch 冒烟(幂等,可重跑)
-pnpm start:all     # 拉起 api + worker 双进程,日志分流 logs/
+pnpm install           # 运行必需包都在 dependencies,装完即可起服务(无需 devDependencies)
+cp .env.example .env   # 可选:按注释填值;.env 已被忽略,不入库
+pnpm selfcheck         # 自检:五项能力逐项探测(见下),新机器先跑这个
+pnpm bootstrap         # 首次:布置可写 DSH_HOME + 模型 patch 冒烟(幂等,可重跑)
+pnpm start:all         # 拉起 api + worker 双进程,日志分流 logs/
 ```
+
+`pnpm selfcheck` 逐项回答「这台机器能跑到哪一档」,全用临时库 + 隔离副本,不碰真实数据、不访问外部站点:
+
+| 检查项 | 探测什么 | 缺失时的降级 |
+|---|---|---|
+| `api` | 临时库起 server.ts,真实 HTTP 打 `/api/health` | 必选项,失败 = 起不来 |
+| `refresh` | 临时库 + 隔离根跑 `runRefresh`(scraper→gen-rss→rss.xml) | 必选项,失败 = 刷新轨不可用 |
+| `browser` | Chromium / xvfb 是否在 | 缺 = 需渲染的站刷新失败,纯 fetch 站不受影响 |
+| `agent` | dsh bin / DSH_HOME / 模型凭据源 | 缺 = 生成/维护/全文补全不可用,刷新轨不受影响 |
+| `sandbox` | bwrap 是否在 + `node --permission` 实跑 | 缺 = scraper 回退无沙箱直跑(隔离降级) |
+
+必选项(node/deps/api/refresh)任一失败退出码 1;能力项(browser/agent/sandbox)缺失只降级、不翻退出码——与「缺一个依赖只影响对应能力」的产品语义一致。
 
 验证起来没有:
 
@@ -62,6 +78,8 @@ curl http://127.0.0.1:8188/rss/gongkong # 期望返回 RSS 2.0 XML
 ```
 
 前置依赖两个,缺一个 worker 的 agent 轨(生成/维护/欠全文补全)就跑不起来:ollama 服务(默认 `127.0.0.1:11434`,可用 `OLLAMA_URL` 覆盖,但生成链路的模型补丁里写死了内网地址,换机要一并改,见 issue #5),dsh checkout 在 `/data/taoming/project/dsh`(agent 运行时,可用 `W2RSS_DSH_BIN` 覆盖)。刷新轨不依赖这两个,但也不只依赖 node:部分站点的 scraper 要 Chromium(缺失时这些站刷新失败),bwrap 不可用时 scraper 回退为无沙箱直跑(隔离降级,见 `src/scraper-sandbox.ts`)。
+
+外部组件(不在本仓库,独立部署时读不到属预期):`../pipeline/shared-const.json`(双端常量,缺失退回 `src/config.ts` 内置默认)、`pipeline/watchdog.mjs`(外层存活守护)、`reader/import-feeds.mjs`(Miniflux 导入)。边界与降级行为详见 `docs/web2rss-ops.md`「外部组件边界」一节;`pnpm selfcheck` 的 `shared-const` 行会报出当前是否读到。
 
 `pnpm start` 已禁用:它只起 api,任务无人执行,现在会打印指路警告后退出。完整形态只有 `start:all`。
 
@@ -107,7 +125,7 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 
 ## 环境变量
 
-全部常量集中在 `src/config.ts`,env 覆盖优先级高于代码默认值。只列会真正常改的:
+全部常量集中在 `src/config.ts`,env 覆盖优先级高于代码默认值。可填的变量模板见 **`.env.example`**(复制为 `.env`,不含任何凭据;`.env` 已被 `.gitignore` 忽略)。代码不自动加载 `.env`——用 systemd/shell 注入环境,或 Node >=22.7 起 `node --env-file=.env` 启动。只列会真正常改的:
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
