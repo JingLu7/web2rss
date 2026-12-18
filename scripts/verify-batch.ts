@@ -12,8 +12,9 @@ import { fileURLToPath } from 'node:url'
 import { siteMetaFromDb } from './db-read.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SITES_DIR = path.join(ROOT, 'sites')
-const VERIFY_DIR = path.join(ROOT, 'verify')
+// 站点/核验目录与 src/config.ts 同语义:env 可覆盖(issue #2 测试隔离)
+const SITES_DIR = process.env.W2RSS_SITES_DIR || path.join(ROOT, 'sites')
+const VERIFY_DIR = process.env.W2RSS_VERIFY_DIR || path.join(ROOT, 'verify')
 const unesc = (s: unknown) => String(s ?? '')
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
   .replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))

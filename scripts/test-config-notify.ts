@@ -9,15 +9,12 @@
  *  - review#6:notBefore 冷却在 claimTask 生效;autoRequeue 限流语义
  * 跑法:cd web2rss && npx tsx --test scripts/test-config-notify.ts
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-cfg-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { createSite, getDb } = await import('../src/db.js')
 const { enqueueTask, claimTask, finishTask, listTasks } = await import('../src/tasks.js')
@@ -28,11 +25,6 @@ before(() => {
   createSite({ slug: 'cfg-beta', url: 'https://beta.example.com/', interest: '测试' })
 })
 
-after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
 
 // ---------- review#2:并发配置化 ----------
 

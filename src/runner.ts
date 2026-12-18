@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import {
-  ROOT, TEMPLATES_DIR, DSH_HOME, DSH_BIN,
+  ROOT, SITES_DIR, TEMPLATES_DIR, DSH_HOME, DSH_BIN,
   GENERATE_TIMEOUT_MIN, FULLTEXT_TIMEOUT_MIN,
   STDERR_TAIL_BYTES, NDJSON_LINE_MAX_BYTES, AGENT_LOG_MAX_BYTES,
 } from './config.js'
@@ -77,7 +77,7 @@ function renderTemplate(name: string, vars: Record<string, string>): string {
  *   不再事后读库,两表同源
  */
 export async function runAgent(input: RunInput, hooks: RunHooks = {}): Promise<AgentRunResult> {
-  const siteDir = path.join(ROOT, 'sites', input.id)
+  const siteDir = path.join(SITES_DIR, input.id)
   fs.mkdirSync(siteDir, { recursive: true })
   const logPath = path.join(siteDir, 'agent.log')
   // 任务开始时刻(2026-12-09 01-task #5a):rss.xml 新鲜度判定的基准。

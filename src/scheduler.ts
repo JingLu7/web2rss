@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { getDb, countRssItems, countFulltextItems, latestFeedWrite } from './db.js'
 import { enqueueTask, listTasks, finishTask } from './tasks.js'
-import { ROOT, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN } from './config.js'
+import { ROOT, SITES_DIR, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN } from './config.js'
 import { recordDegraded } from './diag.js'
 import { notify } from './notify.js'
 // autoRequeue 接入(2026-12-11 03-task 步骤 1.3):清扫标 failed 后接自动重排,
@@ -65,7 +65,7 @@ export function sweepStaleTasks(): { swept: number } {
     // 误标后 recordAlert(site_uid=NULL) 撞 alerts.site_uid NOT NULL 约束抛异常、
     // verify 又不在任何 autoRequeue 路径里。跳过 verify 同时堵住这三条连带伤害。
     if (t.mode === 'refresh' || t.mode === 'verify') continue
-    const logPath = path.join(ROOT, 'sites', t.slug, 'agent.log')
+    const logPath = path.join(SITES_DIR, t.slug, 'agent.log')
     let idleMs = Infinity
     try {
       idleMs = Date.now() - fs.statSync(logPath).mtimeMs
@@ -124,7 +124,7 @@ function recordAlert(siteUid: string, kind: string, detail: string): void {
  */
 export function classifyRefreshFailure(slug: string): string | null {
   try {
-    const p = path.join(ROOT, 'sites', slug, 'refresh.log')
+    const p = path.join(SITES_DIR, slug, 'refresh.log')
     const t = fs.readFileSync(p, 'utf8')
     // 取最后一个非空段(与 appendRefreshLog 的段头格式一致)
     const segs = t.split(/(?==== refresh )/).filter((s) => s.trim())

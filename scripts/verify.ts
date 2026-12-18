@@ -20,8 +20,11 @@ import { fileURLToPath } from 'node:url'
 import { listScriptSites } from './db-read.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SITES_DIR = path.join(ROOT, 'sites')
-const VERIFY_DIR = path.join(ROOT, 'verify')
+// 站点/核验目录与 src/config.ts 的 SITES_DIR 同语义:env 可覆盖
+// (issue #2 测试隔离;server.ts / worker.ts import 本模块,生产进程也受同一
+// 覆盖控制)。生产不设变量,行为与旧版一致。
+const SITES_DIR = process.env.W2RSS_SITES_DIR || path.join(ROOT, 'sites')
+const VERIFY_DIR = process.env.W2RSS_VERIFY_DIR || path.join(ROOT, 'verify')
 // 2026-12-11 06-task 执行书问题五#2/问题二:ollama 地址收口到 pipeline/.env
 // (OLLAMA_URL),env 显式传入优先;.env 读不到用内置默认。
 try { process.loadEnvFile(path.join(ROOT, '..', 'pipeline', '.env')) } catch { /* 无 .env 用默认 */ }

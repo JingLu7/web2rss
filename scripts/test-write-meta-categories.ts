@@ -7,15 +7,12 @@
  *
  * 跑法:W2RSS_DB_FILE=/tmp/w2rss-cat-test.db npx tsx --test scripts/test-write-meta-categories.ts
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-cat-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { createSite, setSiteCategories, listCategoriesOf, patchSite } = await import('../src/db.js')
 const { writeMeta, patchMeta, getMeta, getSiteFull, listSites } = await import('../src/store.js')
@@ -26,11 +23,6 @@ before(() => {
   setSiteCategories('multi-cat', [{ l1: '人工智能', l2: '大模型' }, { l1: '工业', l2: '机器视觉' }])
 })
 
-after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
 
 test('基线:站点确实有 2 个分类', () => {
   const cats = listCategoriesOf('multi-cat')

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { getDb, getSiteBySlug, writeMetaMirror, resolveAlerts, recordFeedWrite } from './db.js'
-import { ROOT, REFRESH_TIMEOUT_MS, STDERR_TAIL_BYTES, REFRESH_STDOUT_MAX_BYTES } from './config.js'
+import { ROOT, SITES_DIR, REFRESH_TIMEOUT_MS, STDERR_TAIL_BYTES, REFRESH_STDOUT_MAX_BYTES } from './config.js'
 import { TailBuffer } from './proc-buf.js'
 import { scraperSandboxCmd } from './scraper-sandbox.js'
 
@@ -63,7 +63,7 @@ const REFRESH_LOG_KEEP = 200 // 1MB 上限截断时至少保留的最近段数
  */
 function appendRefreshLog(slug: string, taskId: string, enqueuedAt: string, out: string, err: string, code: number, errTruncated = false): void {
   try {
-    const dir = path.join(ROOT, 'sites', slug)
+    const dir = path.join(SITES_DIR, slug)
     // 目录可能不存在(scraper.ts 都不存在的站),先确保目录在再写日志
     fs.mkdirSync(dir, { recursive: true })
     const p = path.join(dir, 'refresh.log')
@@ -198,7 +198,7 @@ export async function runRefresh(slug: string, taskId?: string, enqueuedAt?: str
   if (!getSiteBySlug(slug)) {
     return { ok: false, items: 0, error: '站点不在 DB,拒绝刷新' }
   }
-  const siteDir = path.join(ROOT, 'sites', slug)
+  const siteDir = path.join(SITES_DIR, slug)
   const scraper = path.join(siteDir, 'scraper.ts')
   const logTime = enqueuedAt ?? new Date().toISOString()
   if (!fs.existsSync(scraper)) {
@@ -213,7 +213,9 @@ export async function runRefresh(slug: string, taskId?: string, enqueuedAt?: str
   // (主方案)+ node --permission(第二道),内层执行器从 tsx 换 node
   // --experimental-strip-types。bwrap 不可用 / W2RSS_SCRAPER_SANDBOX=0 时
   // scraperSandboxCmd 返回 null,回退原 tsx 形态(安全开关,排障用)。
-  const relScraper = path.join('sites', slug, 'scraper.ts')
+  // SITES_DIR 可被重定向(issue #2 测试隔离):scraper 路径随 SITES_DIR 拼绝对路径;
+  // 默认 SITES_DIR=ROOT/sites 时与旧版相对路径等价(cwd=ROOT,解析结果相同)。
+  const relScraper = path.join(SITES_DIR, slug, 'scraper.ts')
   const sandboxed = scraperSandboxCmd(slug, relScraper)
   const [scraperCmd_, scraperArgs] = sandboxed ?? scraperCmd(relScraper)
   const s1 = await run(scraperCmd_, scraperArgs)

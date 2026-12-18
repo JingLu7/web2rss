@@ -38,7 +38,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT } from './config.js'
+import { ROOT, SITES_DIR } from './config.js'
 
 /** bwrap 二进制(系统装,非特权可用;深度研究书实证 0.6.1)。 */
 export const BWRAP_BIN = '/usr/bin/bwrap'
@@ -95,12 +95,16 @@ export function bwrapMountArgs(siteDir: string): string[] {
     '--ro-bind', '/etc/alternatives', '/etc/alternatives',
     // 项目只读:scraper 源码 + content.mjs + scripts/chromium-bin.ts + node_modules
     '--ro-bind', ROOT, ROOT,
-    // 站点目录可写:chromium profile / basler mkdtemp 落点
-    '--bind', siteDir, siteDir,
     // 运行时伪文件系统
     '--proc', '/proc',
     '--dev', '/dev',
     '--tmpfs', '/tmp',
+    // 站点目录可写:chromium profile / basler mkdtemp 落点。
+    // 放在 --tmpfs /tmp 之后(issue #2):站点目录可能被 W2RSS_SITES_DIR 重定向
+    // 进临时目录(测试隔离);若临时目录在 /tmp 下,先挂 tmpfs 再 bind 才能把
+    // 可写区带进沙箱(反过来 bind 会被 tmpfs 盖掉)。默认 SITES_DIR=ROOT/sites
+    // 在 --ro-bind ROOT ROOT 之后 bind,行为与旧版一致(覆盖为可写)。
+    '--bind', siteDir, siteDir,
   ]
 }
 
@@ -114,7 +118,7 @@ export function bwrapMountArgs(siteDir: string): string[] {
  */
 export function scraperSandboxCmd(slug: string, relScraper: string): [string, string[]] | null {
   if (!sandboxEnabled() || !bwrapAvailable()) return null
-  const siteDir = path.join(ROOT, 'sites', slug)
+  const siteDir = path.join(SITES_DIR, slug)
   const args = bwrapMountArgs(siteDir)
 
   // 第二道:node --permission。授权粒度(2026-12-12 实证修正,偏离执行书 2.2
@@ -128,10 +132,15 @@ export function scraperSandboxCmd(slug: string, relScraper: string): [string, st
   //   写边界仍在:只 --allow-fs-write 站点目录(chromium profile / basler mkdtemp
   //   落点),scraper 写不了项目其余任何文件——这才是 2.2 防「沙箱内手滑」的实质。
   //   读授权不含 ~ / reader / dsh-home,bwrap 也没挂它们,凭据双保险不可见。
+  //   2026-12-19 issue #2:站点目录可被 W2RSS_SITES_DIR 重定向到项目外(测试隔离),
+  //   此时补一条站点父目录读授权,否则 --permission 会拦死 scraper 对自身 import
+  //   (./content.mjs 等)的读取。默认 SITES_DIR=ROOT/sites 时该授权被 ROOT 覆盖,
+  //   无行为变化。
   const nodeArgs = [
     '--disable-warning=ExperimentalWarning',
     '--permission',
     `--allow-fs-read=${ROOT}`,
+    `--allow-fs-read=${path.dirname(siteDir)}`,
     `--allow-fs-write=${siteDir}`,
     '--allow-net',
   ]

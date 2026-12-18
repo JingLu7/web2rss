@@ -11,9 +11,10 @@
  * 本测试模拟的是「未来第二个写进程」场景(执行书 #4 定位修正),防退化。
  *
  * 跑法: cd web2rss && npx tsx --test scripts/test-concurrency.ts
- * 注意: 用临时库 /tmp/w2rss-conc-test.db,不碰生产 web2rss.db;子进程经 tsx 启动,
- * 全程约 10-20s。
+ * 注意: test-harness 建随机临时目录(库/站点/日志/核验全隔离),不碰生产
+ * web2rss.db 与真实 sites/;子进程经 tsx 启动,全程约 10-20s。
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
@@ -21,11 +22,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-conc-test.db' // 2026-12-11 06-task 问题五#4:统一 env 兜底风格
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { createSite, getDb, setSiteCategories, listCategoriesOf } = await import('../src/db.js')
 const { enqueueTask } = await import('../src/tasks.js')
@@ -36,9 +33,7 @@ before(() => {
 })
 
 after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
+  // 隔离目录由 test-harness 在进程退出时整体清理,这里不再手动删库文件
 })
 
 /** 起一个 tsx 子进程跑内联脚本(.mts 临时文件,支持 top-level await),
@@ -46,7 +41,8 @@ after(() => {
 function runChild(code: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const tsx = path.join(ROOT, 'node_modules', '.bin', 'tsx')
-    const tmp = path.join(ROOT, 'scripts', `.conc-child-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.mts`)
+    // 子进程脚本落隔离目录(issue #2),不写真实 scripts/
+    const tmp = path.join(process.env.W2RSS_SITES_DIR!, `.conc-child-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.mts`)
     fs.writeFileSync(tmp, code)
     const p = spawn(tsx, [tmp], {
       cwd: ROOT,

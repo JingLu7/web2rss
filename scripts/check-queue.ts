@@ -28,7 +28,8 @@ try { process.loadEnvFile(path.join(ROOT, '..', 'pipeline', '.env')) } catch { /
 const BASE = process.env.W2RSS_BASE ?? process.env.W2RSS_API ?? 'http://127.0.0.1:8188'
 // 快照落 web2rss/logs/(2026-12-11 06-task 执行书问题五#1):跨重启不丢、
 // 每轮新文件不互相覆盖;目录不存在则建(logs 被 .gitignore 覆盖)。
-const CHECK_DIR = path.join(ROOT, 'logs')
+// 目录与 src/config.ts 的 LOGS_DIR 同语义:env 可覆盖(issue #2 测试隔离)。
+const CHECK_DIR = process.env.W2RSS_LOGS_DIR || path.join(ROOT, 'logs')
 fs.mkdirSync(CHECK_DIR, { recursive: true })
 const ARCHIVE_FILE = path.join(CHECK_DIR, 'check-' + new Date().toISOString().slice(0, 16).replace(/[-:]/g, '') + '.json')
 const LAST_FILE = path.join(CHECK_DIR, 'last-check.json') // 固定指针,供下次对比

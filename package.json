@@ -10,7 +10,9 @@
     "bootstrap": "tsx scripts/bootstrap-dsh-home.ts",
     "start:api": "tsx src/server.ts",
     "start:worker": "tsx src/worker.ts",
-    "start:all": "tsx scripts/start-both.ts"
+    "start:all": "tsx scripts/start-both.ts",
+    "test": "bash scripts/run-tests.sh",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fastify/static": "^8.0.0",

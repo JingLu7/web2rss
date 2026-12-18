@@ -1,15 +1,10 @@
 /** autoRequeue 集成测试:临时库 + stub 环境,验证失败->重排->冷却->上限全链路。 */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-// 2026-12-11 06-task 执行书问题五#4:与其它测试脚本统一——DB 路径用
-// W2RSS_DB_FILE env 兜底 /tmp(原来写死 /tmp/w2-requeue-test.db)。
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2-requeue-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 process.env.W2RSS_AUTO_RETRY_MAX = '2'
 process.env.W2RSS_AUTO_RETRY_COOLDOWN_MIN = '1'
 
@@ -18,11 +13,6 @@ const { enqueueTask, claimTask, finishTask, listTasks } = await import('../src/t
 
 before(() => {
   createSite({ slug: 'rq', url: 'https://rq.example.com/', interest: 'x' })
-})
-after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
 })
 
 test('失败任务重排:payload 带 retry/notBefore,冷却期内不可领', () => {

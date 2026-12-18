@@ -15,6 +15,9 @@ import { DatabaseSync } from 'node:sqlite'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DB_FILE = process.env.W2RSS_DB_FILE || path.join(ROOT, 'web2rss.db')
+// 站点目录与 src/config.ts 的 SITES_DIR 同语义:W2RSS_SITES_DIR 可覆盖
+// (issue #2 测试隔离)。生产不设该变量,行为与旧版一致。
+const SITES_ROOT = process.env.W2RSS_SITES_DIR || path.join(ROOT, 'sites')
 
 let db: InstanceType<typeof DatabaseSync> | null = null
 let dbFailed = false
@@ -108,7 +111,7 @@ export function allSitesFromDb(): SiteRow[] {
 export function listScriptSites(requireFiles: string[] = []): string[] {
   return allSitesFromDb()
     .filter((s) => s.status !== 'archived' && !s.id.startsWith('test-'))
-    .filter((s) => requireFiles.every((f) => fs.existsSync(path.join(ROOT, 'sites', s.id, f))))
+    .filter((s) => requireFiles.every((f) => fs.existsSync(path.join(SITES_ROOT, s.id, f))))
     .map((s) => s.id)
     .sort()
 }
