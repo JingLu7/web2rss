@@ -24,7 +24,7 @@ web2rss 是源工厂:丢一个网址 + 一句"关注什么",产出一条稳定�
 |---|---|---|
 | 生成 | 提交站点自动入队 | agent 观察 + 写 scraper + 自跑,10–30min/站 |
 | 维护 | `POST .../maintain` | 续会话修 bug,gongkong 实战验证过 |
-| 全文优化 | `POST /api/subscriptions/fulltext` | 补 content:encoded |
+| 全文优化 | `POST /api/subscriptions/fulltext`(人工) | 补 content:encoded;另有自动承接:worker 每 10min backfill 扫欠全文站自动入队(预算/冷却见 `web2rss-ops.md` 第 6 节) |
 | 手动刷新 | `POST .../refresh`(v2 新增) | 重跑 scraper + gen-rss,零 token |
 | 队列视图 | `GET /api/queue`(v1)/ `GET /api/tasks`(v2) | busy + 排队列表 |
 | 撤销任务 | `POST /api/tasks/:id/cancel`(v2 新增) | 只撤 pending |

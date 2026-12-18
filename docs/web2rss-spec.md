@@ -101,7 +101,9 @@ task.status:  pending -> running -> ok
 |---|---|---|
 | scheduler.tick | 每 5min | 扫 `next_fetch_at <= now()` 且 status=ready 的站 -> 入队 refresh(每站 singleton,同站不重复入队) |
 | health.sweep | 每 10min | 扫 tasks 表 running 超龄(> 对应 mode 超时 + 10min)行 -> 标 failed;另按 agent.log 静默(>20min)判半截任务 -> 标 failed 并接 autoRequeue 自动重排(限流,≤2 次/站)。自动续会话已于 2026-12-09 退役,续会话只人工;半截任务告警在静默 20min 即发,pipeline watchdog 的 90min warning 只是二次留痕,20–90min 无告警空窗(2026-12-11 07-task M8 同步) |
+| backfill.fulltext | 每 10min | 挂在 sweep 同一定时器并列调用(各自 try/catch)。扫 status=ready 站,rss.xml 内 content:encoded < 3 即欠全文 -> 入队 fulltext;每站预算 ≤3 次 + 冷却 60min + singleton;排除 demo*/test-cat-flow/rss.xml 缺失站;全文补齐自愈复位计数;烧满预算仍欠全文记 degraded。口径细节见 `web2rss-ops.md` 第 6 节(2026-12-14 落地) |
 | alert.sweep | 每 30min | fail_count >= 3 或 feed 连续 2 次 0 条目 -> 写告警(日志 + 首页红点数据) |
+| reconcile | 每 1h(启动时先全量) | tasks 终态(仅 generate/maintain/fulltext)与 runs 状态对账,不一致记 state_mismatch 告警 + notify(2026-12-14 落地,事后审计低频周期) |
 
 重启后错过的刷新补跑一次(仿 AIHOT `missed: once`):`next_fetch_at` 已过期直接入队,不堆积。
 
