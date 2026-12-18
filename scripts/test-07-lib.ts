@@ -168,3 +168,52 @@ test('fetchWithBackoff:退避封顶(大 Retry-After 被 maxBackoffMs 截)', asyn
   assert.equal(r.ok, true)
   assert.ok(Date.now() - t0 < 500, '退避应被封顶到 ~1ms,不真等 9999s')
 })
+
+// ---------- cdata(issue #7:无损分段编解码 + 发布校验) ----------
+
+const { wrapCdata, joinCdataSegments, extractContentEncoded, checkRssXml } = await import('../lib/cdata.ts')
+const { DOMParser } = await import('linkedom')
+
+test('wrapCdata:正文含 ]]> 无损分段,linkedom 真解析逐字还原', () => {
+  const p = new DOMParser()
+  const cases = [
+    '普通正文',
+    'a]]>b',           // 单次出现(旧版在此截断丢内容)
+    ']]>开头',          // 开头
+    '结尾]]>',          // 末尾
+    'a]]>b]]>c',       // 多次出现
+    ']]]]>b',          // 连续 ] 边界
+    ']]>',             // 整段就是结束符
+    '中文正文,含换行\ntab\t与引号"单引号\'尖括号<t>&符号',
+    '伪 <![CDATA[ 标记也在正文里',
+  ]
+  for (const t of cases) {
+    const xml = `<?xml version="1.0"?><r><i><content:encoded>${wrapCdata(t)}</content:encoded></i></r>`
+    const doc = p.parseFromString(xml, 'text/xml')
+    const got = doc.getElementsByTagName('content:encoded')[0]?.textContent
+    assert.equal(got, t, `往返应无损: ${JSON.stringify(t)}`)
+  }
+})
+
+test('joinCdataSegments:单段/多段/无 CDATA 三种形态都取完整文本', () => {
+  assert.equal(joinCdataSegments('<![CDATA[abc]]>'), 'abc')
+  // 多段(gen-rss 对含 ]]> 正文的产物形态):两段拼接还原
+  // 'a]]>b' 的分段形态:段1='a]]' 段2='>b',拼接 = 'a]]>b'
+  assert.equal(joinCdataSegments('<![CDATA[a]]]]><![CDATA[>b]]>'), 'a]]>b')
+  // 段外普通文本(宽容形态)原样返回
+  assert.equal(joinCdataSegments('plain text'), 'plain text')
+})
+
+test('extractContentEncoded:从整份 XML 取 content:encoded 内文(多段拼接)', () => {
+  const xml = `<rss version="2.0"><channel><item><content:encoded><![CDATA[x]]]]><![CDATA[>y]]></content:encoded></item></channel></rss>`
+  assert.equal(extractContentEncoded(xml), 'x]]>y')
+  assert.equal(extractContentEncoded('<rss/>'), null)
+})
+
+test('checkRssXml:良构 + RSS 2.0 根 + 有效 item 三关', () => {
+  const good = `<?xml version="1.0"?><rss version="2.0"><channel><item><title>t</title></item></channel></rss>`
+  assert.equal(checkRssXml(good), null)
+  assert.match(checkRssXml(good.replace('</rss>', '')) ?? '', /未闭合|标签不配对/)
+  assert.match(checkRssXml(good.replace('version="2.0"', 'version="1.0"')) ?? '', /RSS 2\.0/)
+  assert.match(checkRssXml(`<rss version="2.0"><channel></channel></rss>`) ?? '', /item/)
+})
