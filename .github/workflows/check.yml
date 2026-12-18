@@ -1,0 +1,54 @@
+# 完整检查：delivery 交付流水线在合并前等待的工作流（ops/delivery.json 的 check 段指向它）。
+# 触发类型必须带 ready_for_review：delivery 会把草稿 PR 转正式来触发检查，
+# 只接受转正式之后新跑的检查（见 agent-autoloop plugins/delivery/delivery.ts fullCheck）。
+name: check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # tsconfig 是 noEmit + strict：类型检查即编译检查，web2rss 无独立 build 产物。
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+
+      # 默认测试集：纯本地 / 本地假服务，零外部依赖（测试书原则：不访问外部站点）。
+      # 每个测试用独立临时库（W2RSS_DB_FILE），互不污染。
+      # 显式排除（不进默认集，原因见 AGENTS.md 审查要点 2）：
+      #   - test-refresh.ts / test-backfill-fulltext.ts：真实联网抓站点（gongkong/mvision），属集成测试
+      #   - test-12-b1.ts：依赖仓库外的 pipeline/watchdog.mjs，干净检出下不存在
+      #   - test-05g1.ts：真跑 worker 子进程 + 日志级别断言，时序敏感不稳定
+      - name: Test
+        run: |
+          set -e
+          TESTS="test-05g3 test-07-lib test-07-m6 test-07-m7 test-11-reconcile test-11-worker test-12-b2 test-api test-concurrency test-config-notify test-feed-writes test-gate-03 test-proc-buf test-requeue-03 test-requeue test-scheduler test-tasks test-worker test-write-meta-categories test-07-hang-server"
+          for t in $TESTS; do
+            echo "::group::$t"
+            W2RSS_DB_FILE="$RUNNER_TEMP/w2rss-$t.db" npx tsx --test "scripts/$t.ts"
+            echo "::endgroup::"
+          done
