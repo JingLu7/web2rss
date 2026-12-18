@@ -16,7 +16,7 @@ import {
 import { enqueue, queueSnapshot } from './queue.js'
 import { listTasks, taskCounts, cancelTask, enqueueTask } from './tasks.js'
 import { recordDegraded } from './diag.js'
-import { listTasks as listVerifyTasks, loadTask, rejudgeItem, DEFAULT_MODEL, TASK_ID_RE } from '../scripts/verify.js'
+import { listTasks as listVerifyTasks, loadTask, rejudgeItem, verifyModel, TASK_ID_RE } from '../scripts/verify.js'
 
 // 日志(2026-12-09 意见书#3):pino-roll transport 持续轮转。
 // 此前只有 start-both/watchdog 启动时轮转,长跑期间日志无界增长
@@ -473,7 +473,9 @@ async function waitForAgentIdle(tag: string): Promise<void> {
 }
 
 app.get('/api/verify/tasks', async () => listVerifyTasks())
-app.get('/api/verify/model', async () => ({ model: DEFAULT_MODEL }))
+// 2026-12-18 issue #5 收口:返回调用时解析的核验模型(原来返回 import 时定格
+// 的模块级常量,env 后设不生效)。
+app.get('/api/verify/model', async () => ({ model: verifyModel() }))
 
 app.get('/api/verify/tasks/:taskId', async (req, reply) => {
   const taskId = String((req.params as any).taskId)

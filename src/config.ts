@@ -42,7 +42,7 @@ export const DSH_BIN =
 /**
  * 单站生成任务的总超时(分钟)。agent 观察+写码+自跑,本地小模型一轮几十秒,
  * 整个任务可能 10–30 分钟,个别深站点更久;给 2h 封顶,宁可慢杀不要误杀。
- * (注意:这是"整任务总闸",与 ollama-model.patch 里的 2h"单 LLM 流空闲超时"不同层——
+ * (注意:这是"整任务总闸",与 dsh/ollama-model.patch.tmpl 里的 2h"单 LLM 流空闲超时"不同层——
  * 后者防止慢模型单次请求断流,正常不应先于总闸触发。)
  */
 export const GENERATE_TIMEOUT_MIN = Number(process.env.W2RSS_GENERATE_TIMEOUT_MIN || 120)

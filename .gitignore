@@ -28,6 +28,9 @@ sites/*/agent.log
 *.env
 *.credentials*
 
+# ---- 运行时产物(模型补丁按配置渲染,2026-12-18 issue #5) ----
+runtime/
+
 # ---- 系统杂项 ----
 *.swp
 .DS_Store

@@ -69,7 +69,7 @@ web2rss 是源工厂:丢一个网址 + 一句"关注什么",产出一条稳定�
 ### 运维视角
 
 - 服务:api 与 worker 两个进程;api 可随意重启,worker 重启会打断在跑任务(先看 `GET /api/health`)
-- 换模型:改 `dsh/ollama-model.patch`,重启 worker
+- 换模型:改 env(`W2RSS_MODEL`,可选 `W2RSS_VERIFY_MODEL`/`OLLAMA_URL`),重启 worker;运行时补丁由 `src/model-config.ts` 按 env 渲染,不改仓库文件
 - 看门狗:`pipeline/watchdog.mjs`(cron 每 10min,纯确定性,不调 LLM)
 
 ## 边界(现在不做,将来也不做)
