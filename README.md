@@ -28,6 +28,7 @@ web2rss 是源工厂:丢一个网址 + 一句"关注什么",产出一条稳定�
 | `src/runner.ts` | spawn dsh headless 跑 agent,NDJSON 事件落 `agent.log` |
 | `src/refresh.ts` | 零 token 刷新:重跑 `scraper.ts` + `gen-rss.ts` |
 | `src/scheduler.ts` | 定时模块:到期刷新、超龄清扫、告警扫描、欠全文补数据 |
+| `src/site-config.ts` | 站点配置导出/校验/导入(DB ↔ sites-config.json 快照,带版本号;部署恢复用) |
 | `src/config.ts` | 全部超时/并发/周期常量的单一事实源,env 可覆盖 |
 | `lib/` | 抓取与解析公共库(backoff、decode、extract) |
 | `templates/` | agent 任务模板(generate/maintain/fulltext),`{{var}}` 渲染 |
@@ -179,6 +180,7 @@ CI(`.github/workflows/check.yml`)跑的 20 个测试即默认集全集。**必�
 
 - 刷新间隔固定 720 分钟。自适应间隔(按产出台调整)推迟到固定间隔跑稳之后
 - `meta.json` 镜像退役中:消费方已全部改读 DB,镜像默认仍单向刷出一个版本周期。确认稳定后设 `W2RSS_META_MIRROR=0` 重启,再跑 `npx tsx scripts/retire-meta-mirror.ts --yes` 清存量
+- 数据库被 Git 忽略,全新部署的配置来源是站点配置快照:`npx tsx scripts/site-config.ts export` 导出 `sites-config.json`(可入库),新环境 `import` 恢复;运行历史与会话另做数据库备份。`migrateFromMeta()` 启动时仍从目录 meta.json 补齐(字段保真:标题/备注/标签/多分类/刷新间隔都导,issue #1 已修)
 - 半截任务与失败任务:agent 轨失败自动重排(每站 ≤2 次、冷却 30 分钟),达上限转人工(续会话或重新生成)
 - 单站超时不做 per-site 配置:现有"整任务总闸 + 自动重排"已覆盖两个方向的痛点,等真实误杀案例再加
 - 搜索走 LIKE 子串匹配(中文友好),FTS5 已弃用(unicode61 不分中文词)。百级站点无性能问题,扩到千级再考虑 jieba 分词
