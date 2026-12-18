@@ -22,7 +22,7 @@ export type QueueName = 'agent' | 'refresh' | 'verify'
  * - refresh:重跑 scraper + gen-rss,纯网络 IO 无状态。主机压测(8 核)CPU 饱和点
  *           在 16 并发附近,且对目标站克制(同站同时只有 1 个 refresh),定 16。
  * - verify: 核验判定碰模型(ollama),串行防抢模型,定 1。
- * 并发数来源:docs/superpowers/plans 压测记录;2026-12-09 review#2 起可用
+ * 并发数来源:v2 架构实施计划的压测记录(已归档 docs/archive/2026-12-09-v2-architecture.md);2026-12-09 review#2 起可用
  * W2RSS_QC_* 环境变量覆盖(见 src/config.ts),改值需重测。
  */
 export const QUEUES: Record<QueueName, { concurrency: number }> = {

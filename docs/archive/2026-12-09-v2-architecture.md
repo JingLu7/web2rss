@@ -1,5 +1,7 @@
 # web2rss v2 架构落地实施计划
 
+> ⚠️ 历史快照(2026-12-09,已执行完毕)。本文件只作过程留档,当前行为以 `docs/web2rss-design.md`、`docs/web2rss-spec.md` 与代码为准;文中行号/提交号/任务编号对应 2026-12-09 前后的仓库状态。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 把 web2rss 从"单进程 + JSON 队列文件"改成"api/worker 双进程 + SQLite tasks 表 + 定时刷新",让 api 可随意重启而不打断长任务,并让 feed 定时保鲜。

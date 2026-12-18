@@ -249,6 +249,6 @@ watchdog 只兜单进程,不兜 start-both 进程对。worker 被 OOM 杀(退出
 
 - meta.json 镜像退役(流程见坑 4),退役后 `sites/<id>/` 只剩三件套
 - tasks/runs 状态矛盾的历史数据(arxivcv/d1ev 等 runs=failed 而 tasks=ok)修法另立意见书;结构性错位已由 `AgentRunResult` 返回值化堵住,存量矛盾行待 reconcile 对账后人工清
-- 欠全文站(circuitnet 等 100 条目从未补过全文)的代码化补数据挂起,当前人工 `POST /api/subscriptions/fulltext`
+- 欠全文自动补全已落地(`scheduler.backfillFulltext`,worker 每 10min 扫,判据/限流见上表与 `docs/web2rss-ops.md` 第 6 节);人工补数据仍是 `POST /api/subscriptions/fulltext`。烧满预算仍欠全文的站记 degraded 等人处置
 - 自适应刷新间隔推迟到固定 720min 跑稳之后
 - pino-roll 孤儿文件(跨重启遗留的编号文件)清理策略待拍板
