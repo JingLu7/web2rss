@@ -8,6 +8,10 @@
  *
  * 站点 scraper.ts/content.mjs 迁移时 import 本库;agent 写入边界仍在 sites/<id>/,
  * lib/ 由人工维护(执行书 M4/H2 拍板:lib/ 由人工建、模板引导 import)。
+ *
+ * feedcheck(2026-12-18 issue #8):feed 确定性检查与统计,消费方是刷新链路
+ * (refresh/gen-rss/scheduler/validate-feed),不进本入口——站点 scraper 用不到,
+ * 避免误导 scraper 作者把发布侧检查当抓取侧工具。直接 import lib/feedcheck.ts。
  */
 export * from './decode.ts'
 export * from './extract.ts'

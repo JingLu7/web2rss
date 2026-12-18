@@ -61,6 +61,15 @@ pnpm start:all     # 一条命令拉起 api + worker 双进程
 5. **`ss -ltnp` 格式依赖**:watchdog 的 port8188Pids 依赖 ss 输出的 `pid=` 字段(watchdog.mjs),换发行版/版本时注意。
 6. **pino-roll 孤儿文件**:limit.count 只清本进程创建的文件,跨重启遗留的孤儿(如 api.1.log 4.4MB,12-10 旧进程遗留)永不清理——与日志清理策略拍板相关(已开卡片等本人决定:保留天数/单文件上限/是否允许定时删),那边拍板后此处补一句。
 7. **tasks/runs 状态矛盾已有对账巡检承接**(2026-12-14 落地,`scheduler.reconcileRuns`):worker 启动时全量对账一次,之后每 1h(独立低频周期,避免对不会再变的历史行重复告警)对 tasks 终态与 runs 状态对账,不一致记 `state_mismatch` 告警 + notify。历史矛盾行(arxivcv/d1ev 实例 runs=failed 而 tasks=ok)由此暴露,**清理修法仍另立意见书**,本文只记巡检存在与口径。
+8. **feed 健康巡检已承接「刷新成功≠内容正常」缺口**(2026-12-18 issue #8 落地,`scheduler.sweepFeedHealth`):刷新末端此前只数 `<item>` 字符串,50→1 骤减、栏目漂移、长期重复都可能被当正常;ready 站缺 rss.xml(mvision/semiinsights 类)也没有明确诊断。口径与代码(`src/scheduler.ts` sweepFeedHealth、`lib/feedcheck.ts`、`src/config.ts` FEED_*)一致:
+   - **三层区分**:脚本就绪(status)/ 最近执行结果(tasks 表)/ Feed 实际可读性(rss.xml 文件+内容)——sweepFeedHealth 判的是第三层;
+   - **扫描**:worker 每 10min(sweepTimer 内与 backfill 并列,各自 try/catch)扫 `status=ready` 的站;排除 `demo*`/`test-cat-flow`/非 ready 站;
+   - **feed_missing**:rss.xml 不存在/读取失败/严重格式错误(XML 良构+RSS 2.0,`lib/feedcheck.checkRssXml`,与 validate-feed 同一份实现),告警 detail 带最近一次刷新结果(诊断「缺什么文件、为什么」);rss.xml 恢复可读即自动解除;
+   - **feed_drop/feed_drift/feed_stale**:对着 `sites/<id>/feed-stats.json` 基线判(基线=最近一次无告警状态,由本巡检独占写入;refresh 不写基线——每轮成功都重锚会让骤减永远检测不到)。骤减=本次 < 基线×比例(默认 0.5)且绝对减少 ≥5(双条件防小站波动误报);漂移=来源集合变化(双方都有来源才判,老格式 feed 不判);无更新=最近文章时间距今 > 阈值(按站点 interval_minutes 派生 ×4、下限 24h,**低频站天然放宽,不强制停用**;无 pubDate 不判);
+   - **告警闭环**:骤减/漂移/无更新只告警待核验,不自动停用站点;内容恢复(不再满足判据)后告警自动解除并重新锚定基线;同站同 kind 未解决不重复记;
+   - **阈值 env 可调**:`W2RSS_FEED_DROP_RATIO`(0.5)/`W2RSS_FEED_DROP_MIN_ITEMS`(5)/`W2RSS_FEED_STALE_FACTOR`(4)/`W2RSS_FEED_STALE_MIN_HOURS`(24);
+   - **发布侧防线**:gen-rss 产出先过 checkRssXml,严重格式错误拒绝发布(旧 rss.xml 不动)+ 原子替换(写临时文件再 rename,审查要点 5);
+   - **与既有告警关系**:feed_missing 与 refresh_fail/empty_feed 是不同 kind(不同层的问题),同站可能同时挂多条,属预期(诊断视角不同,处置出口也不同)。
 
 ## 7. 观察项(不改代码,翻活时重审)
 

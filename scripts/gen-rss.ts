@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { siteMetaFromDb } from './db-read.js'
+import { checkRssXml } from '../lib/feedcheck.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const id = process.argv[2]
@@ -132,8 +133,23 @@ process.stdin.on('end', () => {
     items.join('\n') +
     `\n  </channel>\n</rss>\n`
 
+  // 发布前校验(2026-12-18 issue #8):严重格式错误拒绝发布——XML 良构 +
+  // RSS 2.0 检查(lib/feedcheck,与 validate-feed 同一份实现)。不过校验就
+  // 不落盘,旧 rss.xml 原样保留(坏内容不会顶掉好内容),exit 1 让刷新侧
+  // 记失败并告警。esc() 已做 XML 转义,正常路径不会触发;这是防御层,
+  // 防未来改动引入未转义字符或模板损坏。
+  const xmlErr = checkRssXml(xml)
+  if (xmlErr) {
+    console.error(`gen-rss: 产出 XML 校验失败,拒绝发布(旧 rss.xml 未动): ${xmlErr}`)
+    process.exit(1)
+  }
+
   const dir = path.join(ROOT, 'sites', id)
   fs.mkdirSync(dir, { recursive: true })
-  fs.writeFileSync(path.join(dir, 'rss.xml'), xml)
+  // 原子替换(审查要点 5):写同目录临时文件再 rename。读取接口(/rss/:id、
+  // 静态托管)不会读到半份文件;rename 同目录内是原子操作。
+  const tmp = path.join(dir, `.rss.xml.tmp-${process.pid}`)
+  fs.writeFileSync(tmp, xml)
+  fs.renameSync(tmp, path.join(dir, 'rss.xml'))
   console.error(`gen-rss: wrote ${dir}/rss.xml (${items.length} items)`)
 })
