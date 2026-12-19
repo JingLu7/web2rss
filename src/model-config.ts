@@ -132,7 +132,8 @@ export function writeModelPatch(
 
 /**
  * 打码 URL 里的凭据(userinfo):诊断输出一律先过这里。
- * 不可解析的字符串原样返回(本函数只负责打码,校验在 normalizeOllamaUrl)。
+ * 不可解析的字符串也用正则打码 userinfo 后返回(畸形 URL 里的凭据同样不得进
+ * 错误文案——normalizeOllamaUrl 的报错分支会把这里的结果拼进 tasks.error/日志)。
  */
 export function maskCredentials(url: string): string {
   try {
@@ -141,7 +142,7 @@ export function maskCredentials(url: string): string {
     if (u.username || u.password) return s.replace(/\/\/[^@/]*@/, '//***@')
     return s
   } catch {
-    return url
+    return url.replace(/\/\/[^/@\s]*@/g, '//***@')
   }
 }
 

@@ -1,7 +1,7 @@
 # web2rss headless 模型补丁模板(issue #5 收口)。
 # 本文件是带占位符的模板,不被 dsh 直接使用:
 # 运行时由 src/model-config.ts 按 env(OLLAMA_URL / W2RSS_MODEL)渲染成
-# DSH_HOME/model-patches/ 下的隔离补丁(内容哈希命名、原子写入),
+# <仓库根>/runtime/model-patches/ 下的隔离补丁(内容哈希命名、原子写入),
 # runner / bootstrap 以 --patch 传入。换主机/换模型只改 env,不改本文件;
 # 也不要在本文件里写死任何主机地址。
 # 模型候选列表保持静态,须与模型服务器 /v1/models 返回的 id 一致(带 :latest)。

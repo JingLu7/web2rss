@@ -214,6 +214,19 @@ test('其它非法输入:ftp/空串/不可解析 URL 都抛错', () => {
   assert.throws(() => normalizeOllamaUrl('ftp://127.0.0.1:11434'), /http\/https/)
   assert.throws(() => normalizeOllamaUrl(''), /为空/)
   assert.throws(() => normalizeOllamaUrl('::::'), /不是合法 URL/)
+  // 低风险审查修复:畸形 URL 的报错文案不得原样回显 userinfo 凭据
+  // (错误经 worker catch 落 tasks.error/日志,正是「诊断隐藏凭据」要防的泄漏面)。
+  const err = (() => {
+    try {
+      normalizeOllamaUrl('http://user:pass@host.internal:bad')
+      return ''
+    } catch (e) {
+      return String((e as Error).message)
+    }
+  })()
+  assert.match(err, /不是合法 URL/, '畸形 URL 应抛"不是合法 URL"')
+  assert.ok(!err.includes('user') && !err.includes('pass'), '报错文案不应含凭据')
+  assert.ok(err.includes('***'), '报错文案应留打码标记')
 })
 
 // ---------------------------------------------------------------------------

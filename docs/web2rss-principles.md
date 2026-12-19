@@ -111,7 +111,7 @@ WHERE id = (SELECT id FROM tasks WHERE status='pending' ORDER BY id LIMIT 1)
 - 含义:worker 是"最后停的那个"。SIGTERM 后停止领新任务、等在跑任务收尾;start-both 的语义是任一子进程退出则杀另一个
 - 心跳写 6 个 key:`last_tick_at`/`running_task_ids`/`running_count`/`pid`/`rss_mb`/`heap_used_mb`。watchdog 判死 = `last_tick_at` 超 2min(30s × 4 容错)
 
-### runner(src/runner.ts, 407 行)
+### runner(src/runner.ts, 419 行)
 
 - 位置:`src/runner.ts` 的 `runAgent()`
 - 功能:spawn 一次 dsh headless,stdin 注入渲染后的任务模板,NDJSON 事件流逐行落 `sites/<id>/agent.log`
