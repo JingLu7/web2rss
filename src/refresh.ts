@@ -245,7 +245,13 @@ export async function runRefresh(slug: string, taskId?: string, enqueuedAt?: str
   }
 
   // 2) gen-rss(stdin = 条目 JSON;保留既有全文)
-  const s2 = await run('npx', ['tsx', 'scripts/gen-rss.ts', slug], JSON.stringify(entries))
+  // 2026-12-18 issue #4:gen-rss 也走 TSX_BIN 缓存(复用 scraperCmd 同款 recipe)。
+  // 此前这里硬编码 `npx tsx`,是刷新链路里最后一个 npx 调用——npx 每次都要
+  // 重解析包路径,且 node_modules 缺失时会临时下载(issue #4「避免启动时依赖
+  // npx 临时下载」)。tsx 已移入 dependencies,本地 .bin/tsx 必在;回退 npx
+  // 仅作兜底,行为与旧版一致。
+  const [genCmd, genCmdArgs] = scraperCmd('scripts/gen-rss.ts')
+  const s2 = await run(genCmd, [...genCmdArgs, slug], JSON.stringify(entries))
   appendRefreshLog(slug, taskId ?? '', logTime + ' [gen-rss]', s2.out, s2.err, s2.code, s2.errTruncated)
   if (s2.code !== 0) {
     const result = { ok: false, items: entries.length, error: `gen-rss exit ${s2.code}: ${s2.err.slice(0, 200)};完整输出见 sites/${slug}/refresh.log(${logTime.slice(0, 19).replace('T', ' ')} 段)` }

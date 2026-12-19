@@ -26,7 +26,16 @@ const VERIFY_DIR = path.join(ROOT, 'verify')
 // 2026-12-11 06-task 执行书问题五#2/问题二:ollama 地址收口到 pipeline/.env
 // (OLLAMA_URL),env 显式传入优先;.env 读不到用内置默认。
 try { process.loadEnvFile(path.join(ROOT, '..', 'pipeline', '.env')) } catch { /* 无 .env 用默认 */ }
-export const OLLAMA = process.env.OLLAMA_URL || 'http://127.0.0.1:11434'
+// OLLAMA_URL 归一化(PR #16 审查修复 1):trim、去末尾斜杠、去末尾 /v1。
+// 核验走 ollama 原生 <base>/api/chat;用户常把地址写成带尾斜杠或 OpenAI 兼容
+// 前缀 /v1 的形式(.env.example 注释承诺会归一化),不归一化会拼出
+// host//api/chat 或 host/v1/api/chat 这类错误 URL,核验整轨请求失败。
+export const OLLAMA = (() => {
+  let u = (process.env.OLLAMA_URL || 'http://127.0.0.1:11434').trim()
+  u = u.replace(/\/+$/, '')
+  if (/\/v1$/i.test(u)) u = u.replace(/\/v1$/i, '')
+  return u || 'http://127.0.0.1:11434'
+})()
 // 默认判定模型(2026-12-08 从 qwen3.5-9b 切换:人工核验反馈小模型误判偏多)
 // 2026-12-11 06-task 执行书问题四#3:默认值收 W2RSS_MODEL env(pipeline/.env
 // 有默认),W2RSS_VERIFY_MODEL 仍可覆盖(向后兼容)。
