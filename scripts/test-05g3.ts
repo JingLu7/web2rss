@@ -10,16 +10,13 @@
  *  4. refresh 审计口径:代码注释落地(db.ts/refresh.ts 含口径说明)。
  * 不烧 LLM:DSH_BIN 指向假脚本(按序号输出成功/失败),不真跑 dsh。
  */
+import { isolateTest } from './test-harness.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-05g3-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 // 假 dsh:第 1 次调用输出成功结果行并 exit 0;第 2 次输出失败并 exit 1。
@@ -53,12 +50,16 @@ process.stdin.on('end', () => {
 process.env.W2RSS_DSH_BIN = fakeBin
 process.env.W2RSS_FAKE_COUNT_FILE = COUNT_FILE
 
+// config 必须在 W2RSS_DSH_BIN 设好之后 import:DSH_BIN 是模块加载期常量,
+// 先 import 会把真实 dsh 路径固化,假 dsh 不生效(会真跑 agent 挂死)。
+const { SITES_DIR } = await import('../src/config.js')
 const { createSite, getDb, getSiteBySlug } = await import('../src/db.js')
 const { runAgent } = await import('../src/runner.js')
 const { getMeta } = await import('../src/store.js')
 
 const SLUG = 'test-05g3-agent'
-const siteDir = path.join(ROOT, 'sites', SLUG)
+// issue #2:站点目录走隔离 SITES_DIR(随机临时目录),不写真实 sites/
+const siteDir = path.join(SITES_DIR, SLUG)
 fs.rmSync(siteDir, { recursive: true, force: true })
 
 test('agent.log 追加+分段:连跑两次,两段且段头含 runId/mode/startedAt;红线:第二轮失败不被第一轮结果行带偏', async () => {

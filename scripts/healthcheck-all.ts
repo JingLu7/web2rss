@@ -29,7 +29,8 @@ import { TailBuffer } from '../src/proc-buf.js'
 import { STDERR_TAIL_BYTES } from '../src/config.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SITES_DIR = path.join(ROOT, 'sites')
+// 站点目录与 src/config.ts 同语义:env 可覆盖(issue #2 测试隔离)
+const SITES_DIR = process.env.W2RSS_SITES_DIR || path.join(ROOT, 'sites')
 const SCRAPER_TIMEOUT_MS = 5 * 60_000
 
 /**
@@ -112,8 +113,8 @@ async function checkOne(id: string): Promise<CheckResult> {
   const result: CheckResult = { id, at: new Date().toISOString(), status: 'failed', items: 0, error: null, durationMs: 0 }
   const t0 = Date.now()
 
-  // 1) 跑 scraper
-  const s1 = await run('npx', ['tsx', path.join('sites', id, 'scraper.ts')], { timeoutMs: SCRAPER_TIMEOUT_MS })
+  // 1) 跑 scraper(SITES_DIR 可重定向,issue #2:用绝对路径)
+  const s1 = await run('npx', ['tsx', path.join(SITES_DIR, id, 'scraper.ts')], { timeoutMs: SCRAPER_TIMEOUT_MS })
   if (s1.code !== 0) {
     result.error = `scraper exit ${s1.code}: ${(s1.err || s1.out).split('\n').slice(-3).join(' | ').slice(0, 300)}`
     result.durationMs = Date.now() - t0

@@ -4,17 +4,14 @@
  * empty_feed 判据改读 feed_write(有记录走同源,无记录回退文件判据)。
  * 跑法: cd web2rss && npx tsx --test scripts/test-feed-writes.ts
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-feedwrites-test.db' // 2026-12-11 06-task 问题五#4:统一 env 兜底风格
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { getDb, createSite, getSiteBySlug, recordFeedWrite, latestFeedWrite, listSitesEx } = await import('../src/db.js')
 const { sweepAlerts, listOpenAlerts } = await import('../src/scheduler.js')
@@ -23,11 +20,6 @@ before(() => {
   createSite({ slug: 'fw-a', url: 'https://fw-a.example.com/', interest: 'x' })
 })
 
-after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
 
 test('迁移:feed_writes 表与索引存在(幂等)', () => {
   const d = getDb()

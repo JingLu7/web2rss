@@ -142,7 +142,10 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 | `W2RSS_AUTO_RETRY_COOLDOWN_MIN` | 30 | 自动重排冷却(分钟) |
 | `W2RSS_NOTIFY_WEBHOOK` | 空 | 告警 webhook(钉钉/飞书通用 text 格式);空 = 只落库 + 首页红点 |
 | `W2RSS_NOTIFY_SECRET` | 空 | 钉钉加签密钥,飞书用 keyword 时留空 |
-| `W2RSS_DB_FILE` | web2rss.db | SQLite 路径。**测试必设**,指向临时库 |
+| `W2RSS_DB_FILE` | web2rss.db | SQLite 路径。**测试必设**,指向临时库(测试由 `isolateTest()` 自动设,见「测试」节) |
+| `W2RSS_SITES_DIR` | sites | 站点目录根。测试隔离用;生产不设 |
+| `W2RSS_LOGS_DIR` | logs | 日志目录根。测试隔离用;生产不设 |
+| `W2RSS_VERIFY_DIR` | verify | 核验结果目录根。测试隔离用;生产不设 |
 | `W2RSS_META_MIRROR` | 1 | meta.json 镜像写入开关,退役流程见"已知边界" |
 | `W2RSS_FEED_DROP_RATIO` / `W2RSS_FEED_DROP_MIN_ITEMS` | 0.5 / 5 | feed 骤减判据:本次 < 基线×比例 且绝对减少 ≥ 下限才告(双条件防小站波动误报) |
 | `W2RSS_FEED_STALE_FACTOR` / `W2RSS_FEED_STALE_MIN_HOURS` | 4 / 24 | 长期无更新阈值 = 刷新间隔(小时)× 倍数,下限 24h;低频站阈值天然放宽,不强制停用 |
@@ -161,29 +164,35 @@ agent 的写入边界是模板约束:只允许写 `sites/<id>/`。越界写其�
 
 ## 测试
 
-默认测试集用临时库、零外部站点依赖。跑法(每个测试一个独立临时库):
+默认测试集零外部依赖:不访问真实站点、不读写真实库与真实 `sites/`。统一入口:
 
 ```sh
-W2RSS_DB_FILE=/tmp/w2rss-tasks.db  npx tsx --test scripts/test-tasks.ts      # 数据层与队列
-W2RSS_DB_FILE=/tmp/w2rss-api.db    npx tsx --test scripts/test-api.ts        # api 兼容壳
-W2RSS_DB_FILE=/tmp/w2rss-worker.db npx tsx --test scripts/test-worker.ts     # 清扫/FIFO
-W2RSS_DB_FILE=/tmp/w2rss-sched.db  npx tsx --test scripts/test-scheduler.ts  # 定时模块
-W2RSS_DB_FILE=/tmp/w2rss-cfg.db    npx tsx --test scripts/test-config-notify.ts # 并发配置/webhook
-W2RSS_DB_FILE=/tmp/w2rss-req.db    npx tsx --test scripts/test-requeue.ts   # 失败自动重排契约
+pnpm test          # 默认测试集全集(scripts/run-tests.sh,与 CI 同源)
+pnpm run typecheck # tsc --noEmit(覆盖 src 与 scripts)
 ```
 
-CI(`.github/workflows/check.yml`)跑的 20 个测试即默认集全集。**必须设 `W2RSS_DB_FILE` 指向临时库**:部分测试在库变量缺省时回退到项目库路径,不设变量有误删真实库的风险(见 issue #2,统一隔离入口在修)。
+单个测试:
 
-副作用与集成测试(不属于默认集,不要顺手跑):
+```sh
+npx tsx --test scripts/test-tasks.ts   # 数据层与队列
+npx tsx --test scripts/test-api.ts     # api 兼容壳
+npx tsx --test scripts/test-worker.ts  # 清扫/FIFO
+```
+
+每个测试文件头部 `isolateTest()`(`scripts/test-harness.ts`)在加载任何 src/ 模块**前**建一个随机临时目录,把 DB / 站点 / 日志 / 核验四类运行时目录全部指进去(`W2RSS_DB_FILE` / `W2RSS_SITES_DIR` / `W2RSS_LOGS_DIR` / `W2RSS_VERIFY_DIR`),进程退出时只删本次自建的目录;外部显式传入的路径一律不碰。生产进程不设这些变量,行为不变。`W2RSS_TMP_KEEP=1` 可保留隔离目录供排障。
+
+CI(`.github/workflows/check.yml`)跑的 24 个测试即默认集全集(与 `scripts/run-tests.sh` 同源)。
+
+显式选择的集成测试(不属于默认集,不要顺手跑):
 
 | 测试 | 副作用 | 定位 |
 |---|---|---|
-| `scripts/test-refresh.ts` | 真跑 gongkong 抓真实站点,改写 `sites/gongkong/rss.xml`、真实库的失败计数与调度时间 | 显式选择的集成测试 |
-| `scripts/test-backfill-fulltext.ts` | 主体用临时库 + 在 `sites/` 下建 `bf-*` 临时站目录(after 清理);但 dry-run 用例**只读**真实库与真实 sites/ 做对照断言 | 半集成,真实库缺失时 dry-run 会失败 |
+| `scripts/test-backfill-prod-dryrun.ts` | **只读**真实生产库与真实 sites/ 做对照断言;生产数据变化时断言可能过期,干净检出(无生产库)时失败属预期 | 显式集成测试,只读无写路径 |
 | `scripts/test-12-b1.ts` | 依赖仓库外的 `pipeline/watchdog.mjs` | 干净检出跑不了 |
 | `scripts/test-05g1.ts` | 真拉 worker 子进程 + 日志级别断言 | 时序敏感,不进 CI |
+| `scripts/test-concurrency.ts` | 双进程并发 enqueueTask 偶发 database is locked(并发时序竞态,隔离已修但竞态未修) | 不进 CI,修竞态另立任务 |
 
-测试隔离的已知缺口在 issue #2 修:临时库不隔离 `sites/` 目录、个别测试清理传入的库路径、个别测试用真实站点 slug 建临时数据(实测 `test-write-meta-categories.ts` 跑一次会刷新 `sites/multi-cat/meta.json` 的时间戳——不改内容语义,但确实写了真实 sites/)。修好前跑默认测试集后 `git status` 核一遍,别把 sites/ 下的意外改动带进提交。类型检查:`npx tsc --noEmit`(覆盖 src 与 scripts)。
+`scripts/test-refresh.ts` 已进默认集:issue #2 把它从「真跑 gongkong 抓真实站点」重写为本地假服务全链路(临时库 + 隔离站点目录 + 127.0.0.1 假服务 + gongkong scraper 的逐行副本),零外部站点依赖。
 
 ## 文档索引
 

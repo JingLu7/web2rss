@@ -10,18 +10,16 @@
  *  4. start-both:rotateIfNeeded 已删、stdio 重定向保留。
  * 不烧 LLM:runVerify 的 judge 走假 ollama(本文件内 mock fetch)。
  */
+import { isolateTest } from './test-harness.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-05g1-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
+const { SITES_DIR, LOGS_DIR } = await import('../src/config.js')
 // 假 ollama:所有判定返回 UNKNOWN(不烧 LLM)。verify.ts 模块级常量 OLLAMA
 // 读 process.env.OLLAMA_URL,这里不指向真实服务,靠 mock fetch 拦不住——
 // 所以 runVerify 全链路测试只验证「站点跳过/回调契约」,不触发 judge:
@@ -51,12 +49,12 @@ test('verifyCountsOf: PASS/BLOCK/UNKNOWN 计数与 items 总数', () => {
 })
 
 test('runVerify: 空站点(0 item)全链路 + onSiteDone 每站一次 + 结果文件落盘', async () => {
-  // 站点目录用真实 sites/(verify.ts SITES_DIR 写死 ROOT/sites)。
-  // 选一个无 rss.xml 的站点?——runVerify 会 continue 跳过(rss 不存在),
-  // onSiteDone 不触发。所以必须用有 rss.xml 的站。用 test-05g1-empty:
-  // 临时建一个 test-* 站(verify.ts 显式 sites 参数不受 listScriptSites
-  // 的 test-* 排除影响),rss.xml 空 channel(0 item)。
-  const siteDir = path.join(ROOT, 'sites', 'test-05g1-empty')
+  // issue #2:站点目录走隔离 SITES_DIR(test-harness 指进随机临时目录),
+  // verify.ts 的 SITES_DIR/VERIFY_DIR 同样读 env,结果文件落隔离 verify/。
+  // runVerify 会 continue 跳过无 rss.xml 的站(onSiteDone 不触发),所以必须
+  // 用有 rss.xml 的站:临时建一个 test-* 站(verify.ts 显式 sites 参数不受
+  // listScriptSites 的 test-* 排除影响),rss.xml 空 channel(0 item)。
+  const siteDir = path.join(SITES_DIR, 'test-05g1-empty')
   fs.mkdirSync(siteDir, { recursive: true })
   fs.writeFileSync(path.join(siteDir, 'rss.xml'), '<rss><channel></channel></rss>')
   try {
@@ -85,7 +83,7 @@ test('runVerify: 空站点(0 item)全链路 + onSiteDone 每站一次 + 结果�
 
 test('worker 日志:真跑 worker 子进程,编号文件是 JSON 行、含 level', async () => {
   const { spawn } = await import('node:child_process')
-  const logDir = path.join(ROOT, 'logs')
+  const logDir = LOGS_DIR
   // 用项目本地 tsx 直接跑(不走 npx:npx 包装进程不转发信号,SIGTERM 会卡死)。
   const tsx = path.join(ROOT, 'node_modules', '.bin', 'tsx')
   const child = spawn(tsx, ['src/worker.ts'], { cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe'] })
