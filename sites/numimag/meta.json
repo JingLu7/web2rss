@@ -1,0 +1,20 @@
+{
+  "id": "numimag",
+  "url": "https://m.numimag.com/",
+  "interest": "视觉大模型/缺陷检测:AI视觉检测平台落地案例与行业趋势",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "failed",
+  "createdAt": "2026-12-05T16:27:12.214Z",
+  "updatedAt": "2026-12-08T12:18:01.072Z",
+  "title": "虚数视觉",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "缺陷检测"
+  },
+  "sessionId": "session-29cc7630-86dd-4f83-802a-f3280ebb8119",
+  "lastRun": {
+    "ok": false,
+    "finishedAt": "2026-12-07T17:15:09.627Z",
+    "error": "timeout after 120min"
+  }
+}
