@@ -6,10 +6,10 @@
  *   - 数据库:isolateTest() 临时库(不碰 web2rss.db);
  *   - 站点目录:isolateTest() 的 W2RSS_SITES_DIR(不碰真实 sites/);
  *   - 网络:本地 node:http 假服务(127.0.0.1 随机端口),不访问任何外部站点;
- *   - scraper:sites/gongkong/scraper.ts 的**逐行副本**,只改三处——列表页
- *     URL、文章 URL 校验正则、详情页时间基准;解析逻辑与真实 scraper 同源,
- *     测试的是 refresh 全链路(scraper spawn → gen-rss → rss.xml → DB 记录),
- *     不是 gongkong 站点结构。
+ *   - scraper:sites/gongkong/scraper.ts 的**逐行副本**,只改四处——列表页
+ *     URL、decode import 路径、文章 URL 校验正则、http→https 归一;解析逻辑
+ *     与真实 scraper 同源,测试的是 refresh 全链路(scraper spawn → gen-rss
+ *     → rss.xml → DB 记录),不是 gongkong 站点结构。
  *
  * 沙箱:不关 bwrap,按生产同路径跑(scraperSandboxCmd 真实生效)。隔离站点
  * 目录在 /tmp 下,scraper-sandbox.ts 的 --bind siteDir 放在 --tmpfs /tmp 之后
@@ -128,10 +128,12 @@ before(async () => {
   assert.ok(src.includes(oldNormalize), '真实 scraper 的 http→https 归一行形态变化时需同步本测试')
   src = src.replace(oldNormalize, newNormalize)
   fs.writeFileSync(scraperPath, src)
-  // 三处替换必须都命中,否则测试跑的是半改写 scraper,假绿。
+  // 四处替换必须都命中,否则测试跑的是半改写 scraper,假绿。
   assert.ok(src.includes(`http://127.0.0.1:${port}/news/list/0_1.html`), 'LIST_URL 应已替换为本地假服务')
   assert.ok(src.includes(newDomainCheck), 'URL 校验正则应已放宽')
   assert.ok(!src.includes('www\\.gongkong\\.com'), '副本不应残留真实站域名校验')
+  assert.ok(src.includes(newImport), 'decode import 应已改写为副本内路径')
+  assert.ok(src.includes(newNormalize), 'http→https 归一应已改为保留 http(本地假服务只有 http)')
   assert.ok(realListUrl.startsWith('https://www.gongkong.com/'), '真实 scraper 的 LIST_URL 形态变化时需同步本测试')
 
   createSite({ slug: SLUG, url: `http://127.0.0.1:${port}/`, interest: '测试隔离 fixture' })

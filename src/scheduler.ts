@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { getDb, countRssItems, countFulltextItems, latestFeedWrite, resolveAlerts } from './db.js'
 import { enqueueTask, listTasks, finishTask } from './tasks.js'
-import { ROOT, SITES_DIR, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN, FEED_DROP_RATIO, FEED_DROP_MIN_ITEMS, FEED_DRIFT_RATIO, FEED_STALE_FACTOR, FEED_STALE_MIN_HOURS } from './config.js'
+import { SITES_DIR, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN, FEED_DROP_RATIO, FEED_DROP_MIN_ITEMS, FEED_DRIFT_RATIO, FEED_STALE_FACTOR, FEED_STALE_MIN_HOURS } from './config.js'
 import { recordDegraded } from './diag.js'
 import { notify } from './notify.js'
 import { feedStats, compareFeedStats, readFeedStats, staleHoursOf, checkRssXml, isFeedDrop, isFeedDrift, feedStaleThresholdHours, FEED_STATS_FILE, type FeedStats } from '../lib/feedcheck.ts'
@@ -341,7 +341,10 @@ export function sweepFeedHealth(): { scanned: number; alerts: { kind: string; sl
   let resolved = 0
   for (const s of rows) {
     scanned++
-    const siteDir = path.join(ROOT, 'sites', s.slug)
+    // 站点目录走 config.SITES_DIR(与 sweepStaleTasks/classifyRefreshFailure 同
+    // 口径):生产不设 W2RSS_SITES_DIR 时 = ROOT/sites 行为不变;测试/重定向
+    // 部署时 rss.xml 写哪巡检扫哪,不出现「写重定向目录、扫旧目录」的错位。
+    const siteDir = path.join(SITES_DIR, s.slug)
     const rssPath = path.join(siteDir, 'rss.xml')
     // ---- 第一层:rss.xml 存在性与可读性(明确诊断,区分三种形态) ----
     if (!fs.existsSync(rssPath)) {
@@ -469,7 +472,7 @@ export function sweepFeedHealth(): { scanned: number; alerts: { kind: string; sl
  */
 function writeFeedStatsBaseline(slug: string, xml: string, prev: FeedStats | null): void {
   try {
-    const siteDir = path.join(ROOT, 'sites', slug)
+    const siteDir = path.join(SITES_DIR, slug) // 与 sweepFeedHealth 读取口径一致
     const now = feedStats(xml)
     const cmp = compareFeedStats(prev, now)
     const note = [

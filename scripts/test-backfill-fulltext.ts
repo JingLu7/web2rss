@@ -9,9 +9,10 @@
  *  - 边界四场景:generating 跳过(SQL 排除)、已有 pending 不重复入队(singleton)、
  *    计数达 3 跳过(+记 degraded)、冷却窗内跳过
  *  - 封顶放弃:烧满 3 次仍欠全文 → 记 degraded(放弃信号点)
- *  - dry-run:对生产库只读扫描(backfillFulltextScan 形态)确认只命中 gasgoo 一个候选
  * 跑法:cd web2rss && npx tsx --test scripts/test-backfill-fulltext.ts
- * 注意:测试在 sites/ 下建真实临时站目录(判据读文件),after 里清理,不碰生产站。
+ * 注意:测试在隔离站点目录(W2RSS_SITES_DIR,随机临时目录)下建临时站目录
+ * (判据读文件),退出时随隔离目录整体删除,不碰真实 sites/。
+ * 生产库 dry-run 对照用例已拆到 scripts/test-backfill-prod-dryrun.ts(显式集成测试)。
  */
 import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
@@ -28,7 +29,7 @@ const { enqueueTask } = await import('../src/tasks.js')
 const { backfillFulltext } = await import('../src/scheduler.js')
 const { SITES_DIR } = await import('../src/config.js')
 
-/** 造一个带 rss.xml 的测试站(真实 sites/ 目录,判据读文件)。 */
+/** 造一个带 rss.xml 的测试站(隔离站点目录,判据读文件)。 */
 function makeSiteDir(slug: string, contentCount: number, itemCount = 5): void {
   const dir = path.join(SITES_DIR, slug)
   fs.mkdirSync(dir, { recursive: true })
