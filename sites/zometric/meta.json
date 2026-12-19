@@ -1,0 +1,20 @@
+{
+  "id": "zometric",
+  "url": "https://www.zometric.com/",
+  "interest": "视觉大模型/模型算法:边缘视觉AI模型与工业质检软件动态、研究进展",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "failed",
+  "createdAt": "2026-12-05T16:27:09.168Z",
+  "updatedAt": "2026-12-08T12:18:01.062Z",
+  "title": "Zometric",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "缺陷检测"
+  },
+  "sessionId": "session-9cee7ff1-d4e0-410e-b1c2-bc51a10ad62a",
+  "lastRun": {
+    "ok": false,
+    "finishedAt": "2026-12-07T19:30:09.980Z",
+    "error": "timeout after 120min"
+  }
+}

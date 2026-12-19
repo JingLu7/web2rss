@@ -5,6 +5,7 @@ import { getDb, getSiteBySlug, writeMetaMirror, resolveAlerts, recordFeedWrite }
 import { ROOT, SITES_DIR, REFRESH_TIMEOUT_MS, STDERR_TAIL_BYTES, REFRESH_STDOUT_MAX_BYTES } from './config.js'
 import { TailBuffer } from './proc-buf.js'
 import { scraperSandboxCmd } from './scraper-sandbox.js'
+import { checkRssXml } from '../lib/feedcheck.ts'
 
 /**
  * refresh 执行器(v2):零 token 刷新。
@@ -246,7 +247,13 @@ export async function runRefresh(slug: string, taskId?: string, enqueuedAt?: str
   }
 
   // 2) gen-rss(stdin = 条目 JSON;保留既有全文)
-  const s2 = await run('npx', ['tsx', 'scripts/gen-rss.ts', slug], JSON.stringify(entries))
+  // 2026-12-18 issue #4:gen-rss 也走 TSX_BIN 缓存(复用 scraperCmd 同款 recipe)。
+  // 此前这里硬编码 `npx tsx`,是刷新链路里最后一个 npx 调用——npx 每次都要
+  // 重解析包路径,且 node_modules 缺失时会临时下载(issue #4「避免启动时依赖
+  // npx 临时下载」)。tsx 已移入 dependencies,本地 .bin/tsx 必在;回退 npx
+  // 仅作兜底,行为与旧版一致。
+  const [genCmd, genCmdArgs] = scraperCmd('scripts/gen-rss.ts')
+  const s2 = await run(genCmd, [...genCmdArgs, slug], JSON.stringify(entries))
   appendRefreshLog(slug, taskId ?? '', logTime + ' [gen-rss]', s2.out, s2.err, s2.code, s2.errTruncated)
   if (s2.code !== 0) {
     const result = { ok: false, items: entries.length, error: `gen-rss exit ${s2.code}: ${s2.err.slice(0, 200)};完整输出见 sites/${slug}/refresh.log(${logTime.slice(0, 19).replace('T', ' ')} 段)` }
@@ -254,15 +261,27 @@ export async function runRefresh(slug: string, taskId?: string, enqueuedAt?: str
     return result
   }
 
-  // 3) 验证 XML(轻量:能否解析 + item 数)
+  // 3) 验证 XML(确定性检查:良构 + RSS 2.0 + item 数,lib/feedcheck 共用实现)
   const rssPath = path.join(siteDir, 'rss.xml')
   let items = 0
+  let xml: string
   try {
-    const xml = fs.readFileSync(rssPath, 'utf8')
-    items = (xml.match(/<item>/g) ?? []).length
-    if (items === 0) throw new Error('rss.xml 无 item')
+    xml = fs.readFileSync(rssPath, 'utf8')
   } catch (e) {
-    const result = { ok: false, items: entries.length, error: `rss.xml 验证失败: ${(e as Error).message};完整输出见 sites/${slug}/refresh.log(${logTime.slice(0, 19).replace('T', ' ')} 段)` }
+    // gen-rss 成功但 rss.xml 读不到:发布链路异常(磁盘/权限),按验证失败处理
+    const result = { ok: false, items: entries.length, error: `rss.xml 读取失败: ${(e as Error).message};完整输出见 sites/${slug}/refresh.log(${logTime.slice(0, 19).replace('T', ' ')} 段)` }
+    recordRefresh(slug, false, entries.length, result.error)
+    return result
+  }
+  const xmlErr = checkRssXml(xml)
+  if (xmlErr) {
+    const result = { ok: false, items: entries.length, error: `rss.xml 验证失败: ${xmlErr};完整输出见 sites/${slug}/refresh.log(${logTime.slice(0, 19).replace('T', ' ')} 段)` }
+    recordRefresh(slug, false, entries.length, result.error)
+    return result
+  }
+  items = (xml.match(/<item>/g) ?? []).length
+  if (items === 0) {
+    const result = { ok: false, items: entries.length, error: `rss.xml 无 item;完整输出见 sites/${slug}/refresh.log(${logTime.slice(0, 19).replace('T', ' ')} 段)` }
     recordRefresh(slug, false, entries.length, result.error)
     return result
   }
@@ -275,5 +294,9 @@ export async function runRefresh(slug: string, taskId?: string, enqueuedAt?: str
     const site = getSiteBySlug(slug)
     if (site) recordFeedWrite(site.uid, 'refresh', items, null, `runRefresh ok`)
   }
+  // feed 统计基线(2026-12-18 issue #8):sites/<id>/feed-stats.json 由
+  // scheduler.sweepFeedHealth 独占写入(基线=最近一次无告警状态;刷新成功即
+  // 重锚会让骤减/漂移永远检测不到——每轮成功都把基线刷成当前)。刷新侧只负责
+  // 产出 rss.xml 与 feed_write 记录,不碰基线文件。
   return result
 }

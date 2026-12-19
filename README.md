@@ -27,7 +27,8 @@ web2rss 是源工厂:丢一个网址 + 一句"关注什么",产出一条稳定�
 | `src/tasks.ts` | 队列事实源:入队/认领/完结,任务 payload 的 TS 类型契约 |
 | `src/runner.ts` | spawn dsh headless 跑 agent,NDJSON 事件落 `agent.log` |
 | `src/refresh.ts` | 零 token 刷新:重跑 `scraper.ts` + `gen-rss.ts` |
-| `src/scheduler.ts` | 定时模块:到期刷新、超龄清扫、告警扫描、欠全文补数据 |
+| `src/scheduler.ts` | 定时模块:到期刷新、超龄清扫、告警扫描、欠全文补数据、feed 健康巡检(骤减/漂移/无更新/缺 RSS) |
+| `src/site-config.ts` | 站点配置导出/校验/导入(DB ↔ sites-config.json 快照,带版本号;部署恢复用) |
 | `src/config.ts` | 全部超时/并发/周期常量的单一事实源,env 可覆盖 |
 | `lib/` | 抓取与解析公共库(backoff、decode、extract) |
 | `templates/` | agent 任务模板(generate/maintain/fulltext),`{{var}}` 渲染 |
@@ -48,11 +49,29 @@ meta.json   DB 的兼容镜像,退役中(见下方"已知边界")
 
 ## 快速开始
 
+支持范围:Linux(已在 Ubuntu/Debian 系验证),Node **>=22.5.0**(`node:sqlite` 自该版本引入,见 `package.json` 的 `engines`),pnpm 10(CI 同款;lockfile 是 pnpm 的)。macOS 未验证——`bwrap` 沙箱是 Linux 特性,macOS 上 scraper 会回退无沙箱直跑(功能不受影响)。
+
 ```sh
-pnpm install
-pnpm bootstrap     # 首次:布置可写 DSH_HOME + 模型 patch 冒烟(幂等,可重跑)
-pnpm start:all     # 拉起 api + worker 双进程,日志分流 logs/
+pnpm install           # 运行必需包都在 dependencies,装完即可起服务(无需 devDependencies)
+cp .env.example .env   # 可选:按注释填值;.env 已被忽略,不入库
+pnpm selfcheck         # 自检:五项能力逐项探测(见下),新机器先跑这个
+pnpm bootstrap         # 首次:布置可写 DSH_HOME + 模型 patch 冒烟(幂等,可重跑)
+pnpm start:all         # 拉起 api + worker 双进程,日志分流 logs/
 ```
+
+**`.env` 不会自动生效**:`start:all` 只读 shell 已注入的环境变量,代码不加载 `.env`。填好 `.env` 后必须二选一让它生效——① shell/systemd 注入环境后再 `pnpm start:all`(任何 Node 版本可用);② Node **>=22.7** 用 `node --env-file=.env` 方式启动(该 flag 在 22.5/22.6 不可用,高于本仓库 `engines` 下限 22.5)。都不做则服务按内置默认值跑,`.env` 里的配置是死配置。
+
+`pnpm selfcheck` 逐项回答「这台机器能跑到哪一档」,全用临时库 + 隔离副本,不碰真实数据、不访问外部站点:
+
+| 检查项 | 探测什么 | 缺失时的降级 |
+|---|---|---|
+| `api` | 临时库起 server.ts,真实 HTTP 打 `/api/health` | 必选项,失败 = 起不来 |
+| `refresh` | 临时库 + 隔离根跑 `runRefresh`(scraper→gen-rss→rss.xml) | 必选项,失败 = 刷新轨不可用 |
+| `browser` | Chromium / xvfb 是否在 | 缺 = 需渲染的站刷新失败,纯 fetch 站不受影响 |
+| `agent` | dsh bin / DSH_HOME / 模型凭据源 | 缺 = 生成/维护/全文补全不可用,刷新轨不受影响 |
+| `sandbox` | bwrap 是否在 + `node --permission` 实跑 | 缺 = scraper 回退无沙箱直跑(隔离降级) |
+
+必选项(node/deps/api/refresh)任一失败退出码 1;能力项(browser/agent/sandbox)缺失只降级、不翻退出码——与「缺一个依赖只影响对应能力」的产品语义一致。
 
 验证起来没有:
 
@@ -62,6 +81,8 @@ curl http://127.0.0.1:8188/rss/gongkong # 期望返回 RSS 2.0 XML
 ```
 
 前置依赖两个,缺一个 worker 的 agent 轨(生成/维护/欠全文补全)就跑不起来:ollama 服务(默认 `127.0.0.1:11434`,可用 `OLLAMA_URL` 覆盖,但生成链路的模型补丁里写死了内网地址,换机要一并改,见 issue #5),dsh checkout 在 `/data/taoming/project/dsh`(agent 运行时,可用 `W2RSS_DSH_BIN` 覆盖)。刷新轨不依赖这两个,但也不只依赖 node:部分站点的 scraper 要 Chromium(缺失时这些站刷新失败),bwrap 不可用时 scraper 回退为无沙箱直跑(隔离降级,见 `src/scraper-sandbox.ts`)。
+
+外部组件(不在本仓库,独立部署时读不到属预期):`../pipeline/shared-const.json`(双端常量,缺失退回 `src/config.ts` 内置默认)、`pipeline/watchdog.mjs`(外层存活守护)、`reader/import-feeds.mjs`(Miniflux 导入)。边界与降级行为详见 `docs/web2rss-ops.md`「外部组件边界」一节;`pnpm selfcheck` 的 `shared-const` 行会报出当前是否读到。
 
 `pnpm start` 已禁用:它只起 api,任务无人执行,现在会打印指路警告后退出。完整形态只有 `start:all`。
 
@@ -107,7 +128,7 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 
 ## 环境变量
 
-全部常量集中在 `src/config.ts`,env 覆盖优先级高于代码默认值。只列会真正常改的:
+全部常量集中在 `src/config.ts`,env 覆盖优先级高于代码默认值。可填的变量模板见 **`.env.example`**(复制为 `.env`,不含任何凭据;`.env` 已被 `.gitignore` 忽略)。代码不自动加载 `.env`——用 systemd/shell 注入环境,或 Node **>=22.7**(高于 `engines` 下限 22.5)起 `node --env-file=.env` 启动;`pnpm start:all` 本身不读 `.env`,详见「快速开始」。只列会真正常改的:
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
@@ -126,6 +147,8 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 | `W2RSS_LOGS_DIR` | logs | 日志目录根。测试隔离用;生产不设 |
 | `W2RSS_VERIFY_DIR` | verify | 核验结果目录根。测试隔离用;生产不设 |
 | `W2RSS_META_MIRROR` | 1 | meta.json 镜像写入开关,退役流程见"已知边界" |
+| `W2RSS_FEED_DROP_RATIO` / `W2RSS_FEED_DROP_MIN_ITEMS` | 0.5 / 5 | feed 骤减判据:本次 < 基线×比例 且绝对减少 ≥ 下限才告(双条件防小站波动误报) |
+| `W2RSS_FEED_STALE_FACTOR` / `W2RSS_FEED_STALE_MIN_HOURS` | 4 / 24 | 长期无更新阈值 = 刷新间隔(小时)× 倍数,下限 24h;低频站阈值天然放宽,不强制停用 |
 
 超时/心跳/WAL/日志上限这类双端常量读 `../pipeline/shared-const.json`(watchdog 与 config.ts 同源),改一处两端同变。**该文件与外部 watchdog 都不在本仓库内**:独立部署时读不到就退回 config.ts 内置默认值(服务照常起,只是与 watchdog 失去同源);完整清单见 `config.ts` 的常量区块注释。
 
@@ -188,6 +211,7 @@ CI(`.github/workflows/check.yml`)跑的 22 个测试即默认集全集。
 
 - 刷新间隔固定 720 分钟。自适应间隔(按产出台调整)推迟到固定间隔跑稳之后
 - `meta.json` 镜像退役中:消费方已全部改读 DB,镜像默认仍单向刷出一个版本周期。确认稳定后设 `W2RSS_META_MIRROR=0` 重启,再跑 `npx tsx scripts/retire-meta-mirror.ts --yes` 清存量
+- 数据库被 Git 忽略,全新部署的配置来源是站点配置快照:`npx tsx scripts/site-config.ts export` 导出 `sites-config.json`(可入库),新环境 `import` 恢复;运行历史与会话另做数据库备份。快照谁导、何时入库是运维约定,仓库不强制。`migrateFromMeta()` 启动时仍从目录 meta.json 补齐 DB 缺的站点(行为见 `src/db.ts` 注释)
 - 半截任务与失败任务:agent 轨失败自动重排(每站 ≤2 次、冷却 30 分钟),达上限转人工(续会话或重新生成)
 - 单站超时不做 per-site 配置:现有"整任务总闸 + 自动重排"已覆盖两个方向的痛点,等真实误杀案例再加
 - 搜索走 LIKE 子串匹配(中文友好),FTS5 已弃用(unicode61 不分中文词)。百级站点无性能问题,扩到千级再考虑 jieba 分词

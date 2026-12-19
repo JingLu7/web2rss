@@ -29,6 +29,10 @@ sites/*/xvfb-run.*/
 # ---- 站点运行时日志 ----
 sites/*/refresh.log
 sites/*/agent.log
+# feed 统计基线(2026-12-18 issue #8):运行时产物,由 feed 健康巡检写入
+sites/*/feed-stats.json
+# gen-rss 原子替换临时文件(审查要点 5:写临时再 rename)
+sites/*/.rss.xml.tmp-*
 
 # ---- 凭据与环境文件(防泄漏) ----
 .env

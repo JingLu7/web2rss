@@ -3,15 +3,21 @@
 - 核对日期:2026-12-12(对应提交 2bf8c42;本文所有行号/口径以该提交为准)
 - 来源:09-task 执行书批一 3.1(意见书第三/四节 + 讨论书三处修正 + 深度研究书第四节实测口径)
 - 分工:本文只管「怎么拉起来、怎么安全重启、重启后看什么、站点坏了怎么安全恢复」;规格见 `web2rss-spec.md`,总纲见 `web2rss-design.md`,运行命令清单见 README「日常操作」节。
-- **外部组件边界(独立部署必读)**:本文多处提到的 `pipeline/watchdog.mjs`(cron 拉起)、`pipeline/shared-const.json`(双端常量)、`pipeline/.env`(ollama 地址)、`reader/import-feeds.mjs`(Miniflux 导入)都在**本仓库之外**的原主机目录里。独立检出时它们不存在:config.ts 读不到 shared-const.json 会退回内置默认值,服务照常起,只是没有外层 watchdog 兜底,进程管理靠人工 `pnpm start:all`。
+- **外部组件边界(独立部署必读)**:本文多处提到的 `pipeline/watchdog.mjs`(cron 拉起)、`pipeline/shared-const.json`(双端常量)、`pipeline/.env`(ollama 地址)、`reader/import-feeds.mjs`(Miniflux 导入)都在**本仓库之外**的原主机目录里。独立检出时它们不存在:config.ts 读不到 shared-const.json 会退回内置默认值,服务照常起,只是没有外层 watchdog 兜底,进程管理靠人工 `pnpm start:all`。各外部组件的集成方式单列见下方「9. 外部组件集成说明」。
 
 ## 1. 首次部署
 
 ```sh
-pnpm install
-pnpm bootstrap     # 首次:布置可写 DSH_HOME + 模型 patch 冒烟(幂等)
-pnpm start:all     # 一条命令拉起 api + worker 双进程
+pnpm install           # 运行必需包都在 dependencies,装完即可起服务
+cp .env.example .env   # 可选:按注释填值(.env 已被忽略,不入库)
+pnpm selfcheck         # 自检:五项能力逐项探测,新机器先跑这个(见 README「快速开始」)
+pnpm bootstrap         # 首次:布置可写 DSH_HOME + 模型 patch 冒烟(幂等)
+pnpm start:all         # 一条命令拉起 api + worker 双进程
 ```
+
+**`.env` 不会自动生效**:`start:all` 只读 shell 已注入的环境变量,代码不加载 `.env`。填好 `.env` 后必须二选一让它生效——① shell/systemd 注入环境后再 `pnpm start:all`(任何 Node 版本可用);② Node **>=22.7** 用 `node --env-file=.env` 方式启动(该 flag 在 22.5/22.6 不可用,高于本仓库 `engines` 下限 22.5)。都不做则服务按内置默认值跑,`.env` 里的配置是死配置。
+
+支持范围:Linux(Ubuntu/Debian 系已验证),Node >=22.5.0(`node:sqlite` 引入版本,见 `package.json` engines),pnpm 10。macOS 未验证(bwrap 沙箱是 Linux 特性,macOS 上 scraper 回退无沙箱直跑)。
 
 ## 2. 进程形态(当前终态)
 
@@ -61,6 +67,15 @@ pnpm start:all     # 一条命令拉起 api + worker 双进程
 5. **`ss -ltnp` 格式依赖**:watchdog 的 port8188Pids 依赖 ss 输出的 `pid=` 字段(watchdog.mjs),换发行版/版本时注意。
 6. **pino-roll 孤儿文件**:limit.count 只清本进程创建的文件,跨重启遗留的孤儿(如 api.1.log 4.4MB,12-10 旧进程遗留)永不清理——与日志清理策略拍板相关(已开卡片等本人决定:保留天数/单文件上限/是否允许定时删),那边拍板后此处补一句。
 7. **tasks/runs 状态矛盾已有对账巡检承接**(2026-12-14 落地,`scheduler.reconcileRuns`):worker 启动时全量对账一次,之后每 1h(独立低频周期,避免对不会再变的历史行重复告警)对 tasks 终态与 runs 状态对账,不一致记 `state_mismatch` 告警 + notify。历史矛盾行(arxivcv/d1ev 实例 runs=failed 而 tasks=ok)由此暴露,**清理修法仍另立意见书**,本文只记巡检存在与口径。
+8. **feed 健康巡检已承接「刷新成功≠内容正常」缺口**(2026-12-18 issue #8 落地,`scheduler.sweepFeedHealth`):刷新末端此前只数 `<item>` 字符串,50→1 骤减、栏目漂移、长期重复都可能被当正常;ready 站缺 rss.xml(mvision/semiinsights 类)也没有明确诊断。口径与代码(`src/scheduler.ts` sweepFeedHealth、`lib/feedcheck.ts`、`src/config.ts` FEED_*)一致:
+   - **三层区分**:脚本就绪(status)/ 最近执行结果(tasks 表)/ Feed 实际可读性(rss.xml 文件+内容)——sweepFeedHealth 判的是第三层;
+   - **扫描**:worker 每 10min(sweepTimer 内与 backfill 并列,各自 try/catch)扫 `status=ready` 的站;排除 `demo*`/`test-cat-flow`/非 ready 站;
+   - **feed_missing**:rss.xml 不存在/读取失败/严重格式错误(XML 良构+RSS 2.0,`lib/cdata.checkRssXml`,issue #7 收进 cdata、feedcheck 复用同一份),告警 detail 带最近一次刷新结果(诊断「缺什么文件、为什么」);rss.xml 恢复可读即自动解除;
+   - **feed_drop/feed_drift/feed_stale**:对着 `sites/<id>/feed-stats.json` 基线判(基线=最近一次无告警状态,由本巡检独占写入;refresh 不写基线——每轮成功都重锚会让骤减永远检测不到)。骤减=本次 < 基线×比例(默认 0.5)且绝对减少 ≥5(双条件防小站波动误报);漂移=来源集合变化达占比阈值(差异来源数 ≥ 基线来源数×0.5 才判;双方都有来源才判,老格式 feed 不判——**占比阈值随站点来源规模缩放:单一来源站换 1 个来源即告,csdn/gitee/juejin 类多来源波动站需换掉一半才告,防正常抓取波动常态误报**);无更新=最近文章时间距今 > 阈值(按站点 interval_minutes 派生 ×4、下限 24h,**低频站天然放宽,不强制停用**;无 pubDate 不判);
+   - **告警闭环**:骤减/漂移/无更新只告警待核验,不自动停用站点;内容恢复(不再满足判据)后告警自动解除并重新锚定基线;同站同 kind 未解决不重复记;
+   - **阈值 env 可调**:`W2RSS_FEED_DROP_RATIO`(0.5)/`W2RSS_FEED_DROP_MIN_ITEMS`(5)/`W2RSS_FEED_DRIFT_RATIO`(0.5)/`W2RSS_FEED_STALE_FACTOR`(4)/`W2RSS_FEED_STALE_MIN_HOURS`(24);
+   - **发布侧防线**:gen-rss 产出先过 checkRssXml,严重格式错误拒绝发布(旧 rss.xml 不动)+ 原子替换(写临时文件再 rename,审查要点 5);
+   - **与既有告警关系**:feed_missing 与 refresh_fail/empty_feed 是不同 kind(不同层的问题),同站可能同时挂多条,属预期(诊断视角不同,处置出口也不同)。
 
 ## 7. 观察项(不改代码,翻活时重审)
 
@@ -86,3 +101,21 @@ fulltext-watchdog 若未来翻活,须重审三处(09-task 执行书批一 2.3):
    ```
    ④ 验证同第 3 步;失败回滚:删掉新记录,把备份目录拷回 `sites/<id>/`(DB 行已删,需重新提交或人工恢复)。`?keepDir=1` 只删 DB 行留目录,用于「站点不要了但产物留档」。
 5. **孤儿目录**(目录存在但 DB 无行):api 启动会 warn 并记 degraded;含真实产物的孤儿可人工认领(补 DB 行)或清理,**清理属删数据,需本人确认**。
+
+## 9. 外部组件集成说明(独立部署单列)
+
+以下组件都在**本仓库之外**,不在版本控制里。独立检出时它们不存在——这是预期形态,不是故障。`pnpm selfcheck` 会逐项报出当前是否读到。
+
+| 组件 | 原主机位置 | 作用 | 缺失时的行为 | 独立部署怎么办 |
+|---|---|---|---|---|
+| `pipeline/shared-const.json` | `../pipeline/`(与 web2rss/ 平级) | 双端常量单一事实源:心跳间隔 / WAL 告警阈值 / watchdog 日志上限,`src/config.ts` 与 `watchdog.mjs` 同读 | `config.ts` 退回内置默认值,服务照常起;只是与 watchdog 失去同源 | 不需要。想要同源就把文件放到 `../pipeline/`,否则用 env(`W2RSS_HEARTBEAT_INTERVAL_S` 等)覆盖 |
+| `pipeline/watchdog.mjs` | `../pipeline/`,cron 每 10min | 外层存活守护:api 8188 无响应 / worker 心跳超 2min 判死并拉起 | 无兜底,进程挂了要人工 `pnpm start:all` 重拉 | 不需要。进程管理靠人工或自配 systemd;watchdog 的判死阈值与心跳同源逻辑见本文第 2 节 |
+| `pipeline/.env` | `../pipeline/` | ollama 地址等(旧链路);现模型/端点已收口到 env | `verify.ts`/`check-queue.ts` 读不到用内置默认 | 不需要。用 `OLLAMA_URL` / `W2RSS_MODEL` 等 env 直接注入 |
+| `reader/import-feeds.mjs` | `../reader/` | Miniflux 导入脚本,默认抓 `http://172.17.0.1:8188` | 无阅读器导入 | 不需要。独立部署没有这个消费方;要接阅读器就自行配 Miniflux 抓 `http://<host>:8188/rss/<id>` |
+
+要点:
+
+- **shared-const.json 是唯一的"同源"依赖**,且可缺。它只影响双端常量是否同改一处,不影响服务起停。改常量优先用 env(优先级高于文件),文件只是"改一处两端同变"的便利。
+- **watchdog 不是运行必需**。本服务的存活自愈有内置一层(worker 心跳 + scheduler 清扫 + 超龄任务收敛),watchdog 只是外层兜底。独立部署可以先不要它,跑稳后再决定要不要自配进程守护。
+- **reader 是消费方,不是依赖**。web2rss 只负责产出 `sites/<id>/rss.xml` 与 `GET /rss/:id`,谁来回抓是消费方的事。
+- 这些组件的完整口径(尤其 watchdog 的判死/重启规则、current.log 归属)见本文第 2/5/6 节,那里描述的是原主机的运行形态;独立部署按上表"缺失时的行为"理解即可。

@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "URL + 关注信息 → agent 观察站点生成抓取脚本 → RSS",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "dev": "tsx src/server.ts",
     "start": "echo \"v2 请用 pnpm start:all(双进程);只起 api 用 pnpm start:api,本入口已禁用\" && exit 1",
@@ -12,18 +15,19 @@
     "start:worker": "tsx src/worker.ts",
     "start:all": "tsx scripts/start-both.ts",
     "test": "bash scripts/run-tests.sh",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "selfcheck": "tsx scripts/selfcheck.ts"
   },
   "dependencies": {
     "@fastify/static": "^8.0.0",
-    "fastify": "^5.0.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
+    "fastify": "^5.0.0",
     "linkedom": "^0.18.15",
     "pino": "10.4.0",
     "pino-roll": "^4.0.0",
-    "tsx": "^4.19.0",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
     "typescript": "^5.6.0"
   }
 }
