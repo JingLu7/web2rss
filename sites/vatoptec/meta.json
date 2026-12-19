@@ -1,0 +1,20 @@
+{
+  "id": "vatoptec",
+  "url": "https://www.vatoptec.com/",
+  "interest": "半导体AOI:晶圆/中后道光学检测(AOI)设备与行业信息",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "failed",
+  "createdAt": "2026-12-05T16:10:39.032Z",
+  "updatedAt": "2026-12-08T12:18:01.051Z",
+  "title": "华拓半导体",
+  "category": {
+    "l1": "半导体",
+    "l2": "晶圆检测"
+  },
+  "sessionId": "session-183b581f-8b58-4537-85d6-e58bb32a3713",
+  "lastRun": {
+    "ok": false,
+    "finishedAt": "2026-12-07T22:30:10.536Z",
+    "error": "timeout after 120min"
+  }
+}

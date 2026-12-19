@@ -27,7 +27,8 @@ web2rss 是源工厂:丢一个网址 + 一句"关注什么",产出一条稳定�
 | `src/tasks.ts` | 队列事实源:入队/认领/完结,任务 payload 的 TS 类型契约 |
 | `src/runner.ts` | spawn dsh headless 跑 agent,NDJSON 事件落 `agent.log` |
 | `src/refresh.ts` | 零 token 刷新:重跑 `scraper.ts` + `gen-rss.ts` |
-| `src/scheduler.ts` | 定时模块:到期刷新、超龄清扫、告警扫描、欠全文补数据 |
+| `src/scheduler.ts` | 定时模块:到期刷新、超龄清扫、告警扫描、欠全文补数据、feed 健康巡检(骤减/漂移/无更新/缺 RSS) |
+| `src/site-config.ts` | 站点配置导出/校验/导入(DB ↔ sites-config.json 快照,带版本号;部署恢复用) |
 | `src/config.ts` | 全部超时/并发/周期常量的单一事实源,env 可覆盖 |
 | `lib/` | 抓取与解析公共库(backoff、decode、extract) |
 | `templates/` | agent 任务模板(generate/maintain/fulltext),`{{var}}` 渲染 |
@@ -141,6 +142,8 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 | `W2RSS_NOTIFY_SECRET` | 空 | 钉钉加签密钥,飞书用 keyword 时留空 |
 | `W2RSS_DB_FILE` | web2rss.db | SQLite 路径。**测试必设**,指向临时库 |
 | `W2RSS_META_MIRROR` | 1 | meta.json 镜像写入开关,退役流程见"已知边界" |
+| `W2RSS_FEED_DROP_RATIO` / `W2RSS_FEED_DROP_MIN_ITEMS` | 0.5 / 5 | feed 骤减判据:本次 < 基线×比例 且绝对减少 ≥ 下限才告(双条件防小站波动误报) |
+| `W2RSS_FEED_STALE_FACTOR` / `W2RSS_FEED_STALE_MIN_HOURS` | 4 / 24 | 长期无更新阈值 = 刷新间隔(小时)× 倍数,下限 24h;低频站阈值天然放宽,不强制停用 |
 
 超时/心跳/WAL/日志上限这类双端常量读 `../pipeline/shared-const.json`(watchdog 与 config.ts 同源),改一处两端同变。**该文件与外部 watchdog 都不在本仓库内**:独立部署时读不到就退回 config.ts 内置默认值(服务照常起,只是与 watchdog 失去同源);完整清单见 `config.ts` 的常量区块注释。
 
@@ -197,6 +200,7 @@ CI(`.github/workflows/check.yml`)跑的 20 个测试即默认集全集。**必�
 
 - 刷新间隔固定 720 分钟。自适应间隔(按产出台调整)推迟到固定间隔跑稳之后
 - `meta.json` 镜像退役中:消费方已全部改读 DB,镜像默认仍单向刷出一个版本周期。确认稳定后设 `W2RSS_META_MIRROR=0` 重启,再跑 `npx tsx scripts/retire-meta-mirror.ts --yes` 清存量
+- 数据库被 Git 忽略,全新部署的配置来源是站点配置快照:`npx tsx scripts/site-config.ts export` 导出 `sites-config.json`(可入库),新环境 `import` 恢复;运行历史与会话另做数据库备份。快照谁导、何时入库是运维约定,仓库不强制。`migrateFromMeta()` 启动时仍从目录 meta.json 补齐 DB 缺的站点(行为见 `src/db.ts` 注释)
 - 半截任务与失败任务:agent 轨失败自动重排(每站 ≤2 次、冷却 30 分钟),达上限转人工(续会话或重新生成)
 - 单站超时不做 per-site 配置:现有"整任务总闸 + 自动重排"已覆盖两个方向的痛点,等真实误杀案例再加
 - 搜索走 LIKE 子串匹配(中文友好),FTS5 已弃用(unicode61 不分中文词)。百级站点无性能问题,扩到千级再考虑 jieba 分词

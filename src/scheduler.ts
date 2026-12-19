@@ -1,10 +1,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { getDb, countRssItems, countFulltextItems, latestFeedWrite } from './db.js'
+import { getDb, countRssItems, countFulltextItems, latestFeedWrite, resolveAlerts } from './db.js'
 import { enqueueTask, listTasks, finishTask } from './tasks.js'
-import { ROOT, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN } from './config.js'
+import { ROOT, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN, FEED_DROP_RATIO, FEED_DROP_MIN_ITEMS, FEED_DRIFT_RATIO, FEED_STALE_FACTOR, FEED_STALE_MIN_HOURS } from './config.js'
 import { recordDegraded } from './diag.js'
 import { notify } from './notify.js'
+import { feedStats, compareFeedStats, readFeedStats, staleHoursOf, checkRssXml, isFeedDrop, isFeedDrift, feedStaleThresholdHours, FEED_STATS_FILE, type FeedStats } from '../lib/feedcheck.ts'
 // autoRequeue 接入(2026-12-11 03-task 步骤 1.3):清扫标 failed 后接自动重排,
 // 补「失败自动重排」设计意图(01-task #3)的重试真空。worker.ts 已 import 本
 // 模块,互为引用沿用 diag.ts↔db.ts 先例(双方只在函数体内调用对方导出,
@@ -295,6 +296,191 @@ function flagMismatch(t: { id: number; site_uid: string; mode: string; status: s
       detail: `task ${t.id}(${t.status}) vs run ${r.id}(${r.status});对齐方式:${how};两表各读各的事实源或重排错位,详见 alerts 与 sites/${t.slug}/`,
       extra: { slug: t.slug, mode: t.mode, taskId: t.id, runId: r.id, kind: 'state_mismatch' },
     })
+  }
+}
+
+// ---------- feed.sweep:feed 健康巡检(2026-12-18 issue #8 信源质量) ----------
+
+/**
+ * feed 健康巡检(区分「脚本就绪 / 最近执行结果 / Feed 实际可读性」三层):
+ *  - feed_missing:ready 站没有可用 rss.xml(或 XML 严重损坏)——明确诊断输出,
+ *    按真实数据决定补抓或维护(mvision/semiinsights 类,仓库快照与部署机核对一致);
+ *  - feed_drop:条目骤减(50→1 类)——先告警待核验,不自动停用;
+ *  - feed_stale:长期无更新——阈值按站点 interval_minutes 派生(低频站天然放宽),
+ *    不强制停用;无 pubDate 可判时不告(无法判定不武断);
+ *  - feed_drift:来源栏目变化——先告警待核验;来源基线为空(站点不发 source)不判。
+ *
+ * 事实源与基线(基线写权归本巡检,单一写方):
+ *  - 「本次事实」= 当前 rss.xml 的实时统计(feedStats,确定性解析);
+ *  - 「上次基线」= sites/<id>/feed-stats.json(readFeedStats),语义是「最近一次
+ *    无告警状态」——只在本巡检没有记任何 feed 告警时重写;骤减/漂移/无更新命中
+ *    时基线**保持不动**(旧基线是「上次已知良好状态」的参照,告警持续到内容恢复,
+ *    下轮仍对着它判),内容恢复后基线才重锚、告警自动解除。
+ *  - refresh 侧不写基线(若每轮成功都重锚,骤减永远检测不到——每轮都把基线刷成
+ *    当前;基线由本巡检独占写入,refresh 只负责产出 rss.xml 与 feed_write)。
+ *  - 无基线/基线损坏:首抓站不判骤减/漂移(没有参照点),直接锚到当前。
+ *
+ * 告警闭环(对齐 refresh_fail/empty_feed 惯例):
+ *  - 同站同 kind 未解决不重复记(recordAlert 去重);
+ *  - feed_missing:rss.xml 恢复可读即熄(下轮巡检发现文件在且良构 → resolveAlerts);
+ *  - feed_drop/feed_drift:下轮不再满足判据(内容恢复)即熄——
+ *    「正常恢复后告警可解除」;合法低频站不产生 feed_stale(阈值派生放宽);
+ *  - 骤减/漂移/无更新只告警待核验,不自动停用站点(issue #8 建议修改第 3 条)。
+ *
+ * 排除口径:demo 前缀与 test-cat-flow 测试站不扫(对齐 backfillFulltext);
+ * 非 ready 站不扫(queued/generating/failed/archived 各有生命周期,不属 feed 健康)。
+ */
+export function sweepFeedHealth(): { scanned: number; alerts: { kind: string; slug: string }[]; resolved: number } {
+  const d = getDb()
+  const rows = d.prepare(`
+    SELECT uid, slug, interval_minutes FROM sites
+    WHERE status = 'ready' AND slug NOT LIKE 'demo%' AND slug != 'test-cat-flow'
+  `).all() as { uid: string; slug: string; interval_minutes: number }[]
+  let scanned = 0
+  const alerts: { kind: string; slug: string }[] = []
+  let resolved = 0
+  for (const s of rows) {
+    scanned++
+    const siteDir = path.join(ROOT, 'sites', s.slug)
+    const rssPath = path.join(siteDir, 'rss.xml')
+    // ---- 第一层:rss.xml 存在性与可读性(明确诊断,区分三种形态) ----
+    if (!fs.existsSync(rssPath)) {
+      // ready 站缺 rss.xml:要么 scraper 坏(refresh 失败链),要么从未产出。
+      // 诊断指向最近一次刷新结果(tasks 表),按真实数据决定补抓或维护。
+      const lastFail = d.prepare(`
+        SELECT status, error, finished_at FROM tasks
+        WHERE site_uid = ? AND mode = 'refresh' ORDER BY id DESC LIMIT 1
+      `).get(s.uid) as { status: string; error: string | null; finished_at: string | null } | undefined
+      const hint = lastFail && lastFail.status === 'failed'
+        ? `最近刷新失败(${(lastFail.finished_at ?? '').slice(0, 16).replace('T', ' ')}):${(lastFail.error ?? '').slice(0, 120)}`
+        : lastFail
+          ? `最近刷新 ${lastFail.status},但 rss.xml 仍不存在`
+          : '无刷新记录'
+      const before = countOpenAlerts(s.uid, 'feed_missing')
+      recordAlert(s.uid, 'feed_missing', `${s.slug} 标为 ready 但无可用 rss.xml;${hint};处置:maintain 修脚本后重刷,或换源/归档`)
+      if (countOpenAlerts(s.uid, 'feed_missing') > before) {
+        alerts.push({ kind: 'feed_missing', slug: s.slug })
+        void notify({
+          title: `[web2rss] ${s.slug} 无可用 RSS`,
+          detail: `标为 ready 但 rss.xml 不存在;${hint};可 POST /api/subscriptions/${s.slug}/maintain 触发修复,或核对后换源/归档`,
+          extra: { slug: s.slug, kind: 'feed_missing' },
+        })
+      }
+      continue
+    }
+    let xml: string
+    try {
+      xml = fs.readFileSync(rssPath, 'utf8')
+    } catch {
+      // 存在但读不了(权限/损坏):同样按无可用 RSS 诊断,不重复告(同站同 kind 去重)
+      const before = countOpenAlerts(s.uid, 'feed_missing')
+      recordAlert(s.uid, 'feed_missing', `${s.slug} rss.xml 存在但读取失败;处置:核对文件权限/磁盘,必要时 maintain 重建`)
+      if (countOpenAlerts(s.uid, 'feed_missing') > before) alerts.push({ kind: 'feed_missing', slug: s.slug })
+      continue
+    }
+    const xmlErr = checkRssXml(xml)
+    if (xmlErr) {
+      // 严重格式错误:gen-rss 发布侧已拒绝(坏内容不会落盘),走到这里说明
+      // 文件被外部改写或历史遗留。告警待核验,不自动动文件。
+      const before = countOpenAlerts(s.uid, 'feed_missing')
+      recordAlert(s.uid, 'feed_missing', `${s.slug} rss.xml 严重格式错误(${xmlErr});处置:npx tsx scripts/validate-feed.ts ${s.slug} 核对,必要时 maintain 重建`)
+      if (countOpenAlerts(s.uid, 'feed_missing') > before) alerts.push({ kind: 'feed_missing', slug: s.slug })
+      continue
+    }
+    // rss.xml 可读且良构:feed_missing 若还开着说明已恢复,熄掉(告警闭环)
+    if (countOpenAlerts(s.uid, 'feed_missing') > 0) {
+      resolved += resolveAlerts(s.uid, 'feed_missing')
+    }
+    // ---- 第二层:内容异常判据(对着基线算) ----
+    const nowStats = feedStats(xml)
+    const baseline = readFeedStats(siteDir)
+    // 基线语义 = 「最近一次无告警状态」(见函数头注释),单一写方是本巡检:
+    //  - 骤减/漂移/无更新任一命中:基线**保持不动**(旧基线是参照点,告警持续到
+    //    内容恢复;下轮仍对着它判,不重锚就不存在「告警自我解除」);
+    //  - 全都没命中:基线重锚到当前(内容正常更新后,下轮对着新基线判;骤减告警
+    //    若还开着且新文件不再满足判据 → 下方 else 分支自动解除)。
+    // 无基线/基线损坏:首抓站不判骤减/漂移(没有参照点),直接锚到当前。
+    const dropHit = isFeedDrop(baseline, nowStats, FEED_DROP_RATIO, FEED_DROP_MIN_ITEMS)
+    const driftHit = isFeedDrift(baseline, nowStats, FEED_DRIFT_RATIO)
+    const staleH = staleHoursOf(nowStats)
+    const threshold = feedStaleThresholdHours(Number(s.interval_minutes ?? 720), FEED_STALE_FACTOR, FEED_STALE_MIN_HOURS)
+    const staleHit = staleH !== null && staleH > threshold
+    if (!dropHit && !driftHit && !staleHit) {
+      writeFeedStatsBaseline(s.slug, xml, baseline) // 写盘失败不阻断,下轮再试
+    }
+    // 骤减:本次 < 基线 × 比例 且绝对减少 ≥ 下限(双条件防小站波动误报)
+    if (dropHit) {
+      const before = countOpenAlerts(s.uid, 'feed_drop')
+      recordAlert(s.uid, 'feed_drop', `${s.slug} 条目骤减:${baseline!.items}→${nowStats.items}(阈值 ${FEED_DROP_RATIO}/减幅≥${FEED_DROP_MIN_ITEMS});先核验是否真丢内容,站点安静或改版走 maintain`)
+      if (countOpenAlerts(s.uid, 'feed_drop') > before) {
+        alerts.push({ kind: 'feed_drop', slug: s.slug })
+        void notify({
+          title: `[web2rss] ${s.slug} 条目骤减`,
+          detail: `条目 ${baseline!.items}→${nowStats.items};先核验内容是否真丢(可能站点安静/改版),合法低频或正常收缩可忽略;告警在内容恢复后自动解除`,
+          extra: { slug: s.slug, kind: 'feed_drop', from: baseline!.items, to: nowStats.items },
+        })
+      }
+    } else if (countOpenAlerts(s.uid, 'feed_drop') > 0) {
+      // 不再满足骤减判据(内容恢复):告警自动解除
+      resolved += resolveAlerts(s.uid, 'feed_drop')
+    }
+    // 栏目漂移:来源集合变化(双方都有来源基线才判)
+    if (driftHit) {
+      const before = countOpenAlerts(s.uid, 'feed_drift')
+      const added = nowStats.sources.filter((x) => !baseline!.sources.includes(x))
+      const removed = baseline!.sources.filter((x) => !nowStats.sources.includes(x))
+      recordAlert(s.uid, 'feed_drift', `${s.slug} 来源栏目变化(+${added.join(',') || '-'}/-${removed.join(',') || '-'});先核验是否站点改版,误判可忽略`)
+      if (countOpenAlerts(s.uid, 'feed_drift') > before) {
+        alerts.push({ kind: 'feed_drift', slug: s.slug })
+        void notify({
+          title: `[web2rss] ${s.slug} 来源栏目变化`,
+          detail: `来源集合变化(新增 ${added.join(',') || '无'}/消失 ${removed.join(',') || '无'});核验是否站点改版;告警在来源稳定后自动解除`,
+          extra: { slug: s.slug, kind: 'feed_drift', added, removed },
+        })
+      }
+    } else if (countOpenAlerts(s.uid, 'feed_drift') > 0) {
+      resolved += resolveAlerts(s.uid, 'feed_drift')
+    }
+    // 长期无更新:最近文章时间距今 > 阈值(interval 派生,低频站放宽)。
+    // 无 pubDate 可判(staleH null)不告——无法判定不武断。
+    if (staleHit) {
+      const before = countOpenAlerts(s.uid, 'feed_stale')
+      recordAlert(s.uid, 'feed_stale', `${s.slug} 最近文章已 ${Math.round(staleH!)}h 无更新(阈值 ${Math.round(threshold)}h,按刷新间隔派生);核验站点是否停更,低频站属正常可忽略`)
+      if (countOpenAlerts(s.uid, 'feed_stale') > before) {
+        alerts.push({ kind: 'feed_stale', slug: s.slug })
+        void notify({
+          title: `[web2rss] ${s.slug} 长期无更新`,
+          detail: `最近文章距今 ${Math.round(staleH!)}h,超阈值 ${Math.round(threshold)}h;核验站点是否停更;低频站属正常,告警在恢复更新后自动解除`,
+          extra: { slug: s.slug, kind: 'feed_stale', staleHours: Math.round(staleH!), thresholdHours: Math.round(threshold) },
+        })
+      }
+    } else if (countOpenAlerts(s.uid, 'feed_stale') > 0) {
+      // 恢复更新(或无日期可判):告警自动解除
+      resolved += resolveAlerts(s.uid, 'feed_stale')
+    }
+  }
+  return { scanned, alerts, resolved }
+}
+
+/**
+ * 写 feed 统计基线(sites/<id>/feed-stats.json)。与 refresh 侧写盘同一形态
+ * (readFeedStats 是单一读取方),额外带 prevItems/prevLinks/note 供人看。
+ * 写失败只记日志(基线丢了下轮重建,不阻断巡检)。
+ */
+function writeFeedStatsBaseline(slug: string, xml: string, prev: FeedStats | null): void {
+  try {
+    const siteDir = path.join(ROOT, 'sites', slug)
+    const now = feedStats(xml)
+    const cmp = compareFeedStats(prev, now)
+    const note = [
+      `items ${prev ? prev.items : '?'}→${now.items}`,
+      `链接 ${prev ? prev.validLinks : '?'}→${now.validLinks}(新增 ${cmp.newLinks}/丢失 ${cmp.lostLinks})`,
+      cmp.sourcesChanged ? `来源变化(+${cmp.addedSources.join(',') || '-'}/-${cmp.removedSources.join(',') || '-'})` : '来源无变化',
+    ].join(';')
+    const payload = { ...now, prevItems: prev?.items ?? null, prevLinks: prev?.validLinks ?? null, note }
+    fs.writeFileSync(path.join(siteDir, FEED_STATS_FILE), JSON.stringify(payload, null, 2) + '\n')
+  } catch (e) {
+    console.error(`[scheduler] feed-stats 基线落盘失败 ${slug}:`, e)
   }
 }
 
