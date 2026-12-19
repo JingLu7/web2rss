@@ -120,15 +120,17 @@ test('selfcheck 脚本存在、有 selfcheck 入口、可被解析', () => {
 // ---------- 5. 审查修复回归(PR #16 第 1 轮) ----------
 
 test('OLLAMA_URL 归一化:尾斜杠与 /v1 后缀被收敛(审查修复 1)', () => {
-  // verify.ts 模块级常量 OLLAMA 在 import 时读 env,必须在子进程里带 env 验证。
-  // 隔离副本(只复制 verify.ts 的 import 链)+ 临时库,不碰真实库/真实站点。
-  // 用 tsx 跑:裸 node 不解析 verify.ts 里 './db-read.js' → .ts 的映射。
+  // 2026-12-18 issue #5 收口后,OLLAMA_URL 归一化从 verify.ts 的模块级常量 OLLAMA
+  // 挪到 src/model-config.ts 的 resolveModelConfig()(调用时现读 env,单一事实源);
+  // verify.ts 不再导出 OLLAMA。这里在子进程里带 env 验证收敛行为。
+  // 隔离副本只复制 model-config 的 import 链(model-config.ts + config.ts)+ 临时库,
+  // 不碰真实库/真实站点。用 tsx 跑:裸 node 不解析 './config.js' → .ts 的映射。
   const tsxBin = path.join(ROOT, 'node_modules', '.bin', 'tsx')
   const iso = fs.mkdtempSync(path.join(os.tmpdir(), 'w2r-deploy-ollama-'))
   const probe = path.join(iso, 'probe.ts')
   fs.writeFileSync(probe, [
-    `const { OLLAMA } = await import('./scripts/verify.ts')`,
-    `console.log(JSON.stringify({ ollama: OLLAMA }))`,
+    `const { resolveModelConfig } = await import('./src/model-config.ts')`,
+    `console.log(JSON.stringify({ ollama: resolveModelConfig().ollamaUrl }))`,
   ].join('\n'))
   const run = (url: string | null) => {
     const r = spawnSync(tsxBin, [probe], {
@@ -139,11 +141,9 @@ test('OLLAMA_URL 归一化:尾斜杠与 /v1 后缀被收敛(审查修复 1)', ()
     return JSON.parse(r.stdout).ollama
   }
   try {
-    fs.mkdirSync(path.join(iso, 'scripts'), { recursive: true })
-    fs.mkdirSync(path.join(iso, 'lib'), { recursive: true })
-    fs.copyFileSync(path.join(ROOT, 'scripts', 'verify.ts'), path.join(iso, 'scripts', 'verify.ts'))
-    fs.copyFileSync(path.join(ROOT, 'scripts', 'db-read.ts'), path.join(iso, 'scripts', 'db-read.ts'))
-    fs.copyFileSync(path.join(ROOT, 'lib', 'cdata.ts'), path.join(iso, 'lib', 'cdata.ts'))
+    fs.mkdirSync(path.join(iso, 'src'), { recursive: true })
+    fs.copyFileSync(path.join(ROOT, 'src', 'model-config.ts'), path.join(iso, 'src', 'model-config.ts'))
+    fs.copyFileSync(path.join(ROOT, 'src', 'config.ts'), path.join(iso, 'src', 'config.ts'))
     fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(iso, 'node_modules'))
     fs.copyFileSync(path.join(ROOT, 'package.json'), path.join(iso, 'package.json'))
     // 模板注释承诺的行为:末尾斜杠、末尾 /v1 都被归一化,拼 /api/chat 不再出错 URL。

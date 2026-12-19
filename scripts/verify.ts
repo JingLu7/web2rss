@@ -18,28 +18,21 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { listScriptSites } from './db-read.js'
+import { resolveModelConfig } from '../src/model-config.js'
 import { joinCdataSegments } from '../lib/cdata.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SITES_DIR = path.join(ROOT, 'sites')
 const VERIFY_DIR = path.join(ROOT, 'verify')
-// 2026-12-11 06-task 执行书问题五#2/问题二:ollama 地址收口到 pipeline/.env
-// (OLLAMA_URL),env 显式传入优先;.env 读不到用内置默认。
-try { process.loadEnvFile(path.join(ROOT, '..', 'pipeline', '.env')) } catch { /* 无 .env 用默认 */ }
-// OLLAMA_URL 归一化(PR #16 审查修复 1):trim、去末尾斜杠、去末尾 /v1。
-// 核验走 ollama 原生 <base>/api/chat;用户常把地址写成带尾斜杠或 OpenAI 兼容
-// 前缀 /v1 的形式(.env.example 注释承诺会归一化),不归一化会拼出
-// host//api/chat 或 host/v1/api/chat 这类错误 URL,核验整轨请求失败。
-export const OLLAMA = (() => {
-  let u = (process.env.OLLAMA_URL || 'http://127.0.0.1:11434').trim()
-  u = u.replace(/\/+$/, '')
-  if (/\/v1$/i.test(u)) u = u.replace(/\/v1$/i, '')
-  return u || 'http://127.0.0.1:11434'
-})()
-// 默认判定模型(2026-12-08 从 qwen3.5-9b 切换:人工核验反馈小模型误判偏多)
-// 2026-12-11 06-task 执行书问题四#3:默认值收 W2RSS_MODEL env(pipeline/.env
-// 有默认),W2RSS_VERIFY_MODEL 仍可覆盖(向后兼容)。
-export const DEFAULT_MODEL = process.env.W2RSS_VERIFY_MODEL || process.env.W2RSS_MODEL || 'qwen4-35b-a3b:latest'
+// 2026-12-18 issue #5 收口:ollama 地址与核验模型改从 src/model-config.ts 解析
+// (OLLAMA_URL/W2RSS_MODEL/W2RSS_VERIFY_MODEL;pipeline/.env 的加载也收口到
+// model-config 模块顶层,此处不再各读各的)。核验模型 = W2RSS_VERIFY_MODEL ||
+// W2RSS_MODEL || 默认(qwen4-35b-a3b:latest,2026-12-08 用户指令)。
+
+/** 当前生效的核验模型(W2RSS_VERIFY_MODEL 覆盖,未设回落 W2RSS_MODEL/默认)。 */
+export function verifyModel(): string {
+  return resolveModelConfig().verifyModel
+}
 
 export interface VerifyItem {
   title: string
@@ -202,7 +195,10 @@ function buildPrompt(interest: string, exclude: string, item: ParsedItem): strin
 interface JudgeLabel { label: 'PASS' | 'BLOCK' | 'UNKNOWN'; reason: string }
 
 async function judge(model: string, interest: string, exclude: string, item: ParsedItem): Promise<JudgeLabel> {
-  const res = await fetch(`${OLLAMA}/api/chat`, {
+  // 2026-12-18 issue #5 收口:ollama 地址调用时现解析(resolveModelConfig 每次
+  // 读 env;非法 OLLAMA_URL 在这里抛错,发生在任何请求发出之前)。
+  const ollama = resolveModelConfig().ollamaUrl
+  const res = await fetch(`${ollama}/api/chat`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
@@ -257,7 +253,10 @@ export async function rejudgeItem(
       item = rec
     }
   }
-  const label = await judge(validModel(model) || validModel(state.model) || DEFAULT_MODEL,
+  // 2026-12-18 issue #5 收口:回落链改为 显式 --model/opts.model > 任务文件记录
+  // 的 model > 当前 env 解析出的核验模型(verifyModel();原模块级 DEFAULT_MODEL
+  // 常量在 import 时定格,env 后设不生效,现改调用时解析)。
+  const label = await judge(validModel(model) || validModel(state.model) || verifyModel(),
     interest || state.interest, exclude ?? state.exclude ?? '', item as ParsedItem)
   const updated: VerifyItem = { ...rec, ...label, judgedAt: new Date().toISOString() }
   st.items[st.items.indexOf(rec)] = updated
@@ -293,7 +292,10 @@ export async function runVerify(
   onProgress: (taskId: string, siteId: string, rec: VerifyItem) => void = () => {},
   onSiteDone: (taskId: string, siteId: string, items: VerifyItem[]) => void = () => {},
 ): Promise<VerifyState> {
-  const { taskId, interest, exclude = '', sites, limit = 0, model = DEFAULT_MODEL } = opts
+  const { taskId, interest, exclude = '', sites, limit = 0 } = opts
+  // 2026-12-18 issue #5 收口:缺省模型调用时解析(verifyModel():W2RSS_VERIFY_MODEL
+  // > W2RSS_MODEL > 默认),不再用 import 时定格的模块级常量。
+  const model = opts.model?.trim() || verifyModel()
   if (!taskId || !interest) throw new Error('taskId 与 interest 必填')
   // 2026-12-11 10-task 批一 1.1:校验走共享 assertTaskId(与 taskPath 同一收口,
   // 正则不变,行为不变;不再各自一份)。
@@ -354,7 +356,7 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'verify.ts') {
     exclude: arg('exclude', ''),
     sites,
     limit,
-    model: arg('model', DEFAULT_MODEL),
+    model: arg('model', '') || verifyModel(),
   }, (_t, sid, rec) => {
     console.log(`  ${rec.label.padEnd(7)} ${sid} | ${rec.title.slice(0, 30)} | ${rec.reason ?? ''}`)
   })

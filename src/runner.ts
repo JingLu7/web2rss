@@ -8,9 +8,7 @@ import {
 } from './config.js'
 import { TailBuffer, LineAccumulator } from './proc-buf.js'
 import { recordDegraded } from './diag.js'
-
-/** ollama 模型补丁(与 web profile 保持一致,见 dsh/ollama-model.patch)。 */
-const MODEL_PATCH = path.join(ROOT, 'dsh', 'ollama-model.patch')
+import { resolveModelConfig, writeModelPatch, describeModelConfig } from './model-config.js'
 import { getMeta, writeMeta, type SiteMeta } from './store.js'
 import { getSiteBySlug, startRun, finishRun, recordFeedWrite } from './db.js'
 
@@ -80,6 +78,12 @@ export async function runAgent(input: RunInput, hooks: RunHooks = {}): Promise<A
   const siteDir = path.join(ROOT, 'sites', input.id)
   fs.mkdirSync(siteDir, { recursive: true })
   const logPath = path.join(siteDir, 'agent.log')
+  // 模型配置集中解析(2026-12-18 issue #5 收口):env(OLLAMA_URL/W2RSS_MODEL)
+  // → 解析 → 模板渲染成 runtime/model-patches/ 隔离补丁(内容哈希命名、原子写)。
+  // 放在 startRun/日志段头之前:非法 OLLAMA_URL 在这里抛错——DB 与 agent.log
+  // 都未动,worker catch 落 failed,不留半截审计记录。
+  const modelCfg = resolveModelConfig()
+  const modelPatch = writeModelPatch({ cfg: modelCfg })
   // 任务开始时刻(2026-12-09 01-task #5a):rss.xml 新鲜度判定的基准。
   // 优先用调用方传入的任务 started_at(claimTask 时刻),缺省用此刻兜底。
   const taskStartMs = input.startedAtMs ?? Date.now()
@@ -100,7 +104,12 @@ export async function runAgent(input: RunInput, hooks: RunHooks = {}): Promise<A
   // 会被误当段头(概率极低,接受),误切只影响分段美观,不影响判定正确性
   // (判定只扫「最后一个段头之后」,段头误切最多让本段更短)。
   const segHeader = `=== run ${runId ?? 'manual'} ${input.mode} ${new Date(taskStartMs).toISOString()} ===`
+  // 段头第二行带脱敏后的模型配置(2026-12-18 issue #5 收口):排障时不用翻 env
+  // 就知道这轮用的哪个端点/模型;describeModelConfig 对 URL userinfo 打码,
+  // 不落凭据。另起一行,保持「=== run」段头格式不变(分段/结果行扫描/测试断言
+  // 都依赖它)。
   fs.appendFileSync(logPath, segHeader + '\n')
+  fs.appendFileSync(logPath, 'model ' + describeModelConfig(modelCfg) + '\n')
   // 超上限:截掉最旧段(AGENT_LOG_MAX_BYTES=2MB,依据实测最大单段 423KB,
   // 约容 4-5 段;截断只保留最近段,与 refresh.log 同语义)。
   try {
@@ -128,7 +137,10 @@ export async function runAgent(input: RunInput, hooks: RunHooks = {}): Promise<A
   // 顺序有讲究:launcher 的 flag(--profile/--patch)必须在首个 app 参数之前,
   // 之后的 token 被原样转给 headless app,它只认 --json/--session-id。
   const args: string[] = ['--profile', 'headless']
-  if (fs.existsSync(MODEL_PATCH)) args.push('--patch', MODEL_PATCH)
+  // 模型补丁恒传(2026-12-18 issue #5):补丁由 writeModelPatch 按实际配置运行时
+  // 生成,写盘失败已抛错,不会走到这里;此前"补丁文件不存在就不传"的兜底随
+  // 收口移除——宁可任务失败,也不让 agent 用错模型/错端点跑。
+  args.push('--patch', modelPatch.path)
   // 仅 maintain 续用旧会话;generate/fulltext 都是自包含新任务,不带 session-id
   // (避免把上一轮的整段上下文带进来膨胀 prompt)。
   if (input.mode === 'maintain' && input.sessionId) args.push('--session-id', input.sessionId)

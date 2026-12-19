@@ -114,7 +114,7 @@ task.status:  pending -> running -> ok
 - 并发:三队列并发——agent 1 / refresh 16 / verify 1(`config.ts QUEUE_CONCURRENCY` + `tasks.ts QUEUES`),ollama 单模型约束仍在,形态是 agent 轨锁 1 + verify 错峰闸门(回写日期 2026-12-11,依据 v2 初始提交 9274eae 即有此形态,02/03-task 并发批次 fb7fc4e 收尾;原「worker 串行单任务」描述是旧形态,已删)。
 - 超时:generate/maintain 120min 总闸,fulltext 45min,refresh 10min(scraper 重跑不需要观察期)
 - 停机:SIGTERM -> 停止领新任务 -> 等在跑任务收尾,各任务截止 = startedAt + mode 超时 + 10min 宽限(refresh 20min / fulltext 55min / generate 130min);到点未收尾的交给 runner 总闸(generate 120min / fulltext 45min)收尾(依据 worker.ts:513-540、runner.ts:129,fb7fc4e)。api 无优雅停机,SIGTERM 即走(Fastify 默认)。(回写日期 2026-12-11,原统一上限旧口径已删)
-- 模型:`dsh/ollama-model.patch` 默认 qwen4-35b-a3b(2026-12-08 用户指令)
+- 模型:`W2RSS_MODEL`(默认 qwen4-35b-a3b,2026-12-08 用户指令);运行时由 `src/model-config.ts` 渲染 `dsh/ollama-model.patch.tmpl` 成隔离补丁(2026-12-18 issue #5 收口)
 - 进程形态:人工 `pnpm start:all`(api + worker 双进程,scripts/start-both.ts),生产/日常即此形态;外层由 pipeline/watchdog.mjs(cron 10min)兜底拉起单进程(api 挂→重启、worker 心跳超 2min→拉起)。无隐藏的单命令拉 worker 开关(旧规格里的 worker 环境变量从未实现);systemd 双 unit 已被 01-task 评估否决,暂不引入(依据 01-task 执行书 :36-37、fb7fc4e;09-task 执行书批一 1.2 认领回写)。(回写日期 2026-12-11)
 
 ## 存量迁移规格
