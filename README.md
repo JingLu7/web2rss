@@ -158,7 +158,7 @@ npx tsx --test scripts/test-worker.ts  # 清扫/FIFO
 
 每个测试文件头部 `isolateTest()`(`scripts/test-harness.ts`)在加载任何 src/ 模块**前**建一个随机临时目录,把 DB / 站点 / 日志 / 核验四类运行时目录全部指进去(`W2RSS_DB_FILE` / `W2RSS_SITES_DIR` / `W2RSS_LOGS_DIR` / `W2RSS_VERIFY_DIR`),进程退出时只删本次自建的目录;外部显式传入的路径一律不碰。生产进程不设这些变量,行为不变。`W2RSS_TMP_KEEP=1` 可保留隔离目录供排障。
 
-CI(`.github/workflows/check.yml`)跑的 21 个测试即默认集全集。
+CI(`.github/workflows/check.yml`)跑的 22 个测试即默认集全集。
 
 显式选择的集成测试(不属于默认集,不要顺手跑):
 
