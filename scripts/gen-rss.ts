@@ -5,16 +5,31 @@
 // stdin 约定: 数组,每个元素 {title, url, pubDate?, summary?, source?, content?}
 //   content: 原文全文(纯文本,建议 ≤6KB);存在时写入 <content:encoded>(CDATA)
 //   pubDate: "YYYY/MM/D HH:mm:ss" 或 RFC822 均可;缺省用当前时间
+//
+// 发布语义(2026-12-18 issue #7):
+//   1. 正文含 ]]> 不再截断——按无损分段写成多段 CDATA(lib/cdata.wrapCdata),
+//      解析器拼接段文本即还原原文;
+//   2. 旧全文合并按「完整节点文本」读(lib/cdata:单段/多段 CDATA 都拼接),
+//      仍按 link 匹配;
+//   3. 先写同目录唯一临时文件,XML 良构 + RSS 2.0 根 + 有效条目校验全过
+//      才 rename 原子替换;任何失败清理临时文件、保留旧版、exit 1。
 
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { siteMetaFromDb } from './db-read.js'
+import { wrapCdata, joinCdataSegments, checkRssXml } from '../lib/cdata.ts'
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+// 项目根。默认 = 本脚本上级目录;W2RSS_ROOT 可覆盖(仅供测试把发布路径指到
+// 临时目录,真实运行不设此 env,行为与旧版完全一致)。
+const ROOT = process.env.W2RSS_ROOT
+  ? path.resolve(process.env.W2RSS_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 // 站点目录与 src/config.ts 的 SITES_DIR 同语义:W2RSS_SITES_DIR 可覆盖
 // (issue #2 测试隔离,refresh spawn 的子进程继承该 env,rss.xml 落隔离目录)。
-// 生产不设该变量,行为与旧版一致。
+// 生产不设该变量,行为与旧版一致。两个覆盖互不冲突:W2RSS_SITES_DIR 更精确,
+// 设了它就直接定站点目录;W2RSS_ROOT 只挪项目根(站点目录随之 = ROOT/sites)。
 const SITES_ROOT = process.env.W2RSS_SITES_DIR || path.join(ROOT, 'sites')
 const id = process.argv[2]
 if (!id) {
@@ -40,7 +55,9 @@ function toRfc822(s: unknown): string {
   return `${wk}, ${pad(+d)} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+mo - 1]} ${y} ${pad(+h)}:${pad(+mi)}:${pad(+se)} +0800`
 }
 
-/** 读旧 rss.xml,按 <link> 建立 url -> 旧 content:encoded 文本 的映射 */
+/** 读旧 rss.xml,按 <link> 建立 url -> 旧 content:encoded 完整文本 的映射。
+ *  (2026-12-18 issue #7:节点文本用 joinCdataSegments 拼接全部 CDATA 段——
+ *  旧版单段与新拆的多段都按完整文本读出,link 匹配规则不变。) */
 function loadPrevContent(rssPath: string): Map<string, string> {
   const map = new Map<string, string>()
   let xml: string
@@ -51,8 +68,11 @@ function loadPrevContent(rssPath: string): Map<string, string> {
   }
   for (const m of xml.matchAll(/<item>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?<\/item>/g)) {
     const url = m[1].trim()
-    const c = m[0].match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/)
-    if (url && c) map.set(url, c[1])
+    const c = m[0].match(/<content:encoded>([\s\S]*?)<\/content:encoded>/)
+    if (url && c) {
+      const text = joinCdataSegments(c[1])
+      if (text.trim()) map.set(url, text)
+    }
   }
   return map
 }
@@ -94,14 +114,10 @@ process.stdin.on('end', () => {
     const pub = toRfc822(e.pubDate) || new Date().toUTCString()
     const source = e.source ? `<source>${esc(e.source)}</source>` : ''
     // 全文(RSS content:encoded)。scraper 侧已清洗为纯文本,这里只做 CDATA 包装;
-    // 防御:CDATA 段内不允许出现 "]]>",截断到最后一个非法位置。
-    let full = String(e.content ?? '')
-    if (full) {
-      const cut = full.lastIndexOf(']]>')
-      if (cut >= 0) full = full.slice(0, cut)
-      full = full.trim()
-    }
-    const encoded = full ? `\n      <content:encoded><![CDATA[${full}]]></content:encoded>\n` : ''
+    // 正文里的 ]]> 由 wrapCdata 无损分段(旧版截断丢内容的 bug 2026-12-18 修复),
+    // 不再做 lastIndexOf 截断。
+    const full = String(e.content ?? '').trim()
+    const encoded = full ? `\n      <content:encoded>${wrapCdata(full)}</content:encoded>\n` : ''
     items.push(
       `    <item>\n` +
         `      <title>${esc(e.title)}</title>\n` +
@@ -136,8 +152,33 @@ process.stdin.on('end', () => {
     items.join('\n') +
     `\n  </channel>\n</rss>\n`
 
+  // ---- 发布(2026-12-18 issue #7):校验通过后原子替换 ----
+  // 校验先行:XML 良构 + RSS 2.0 根 + 有效条目,任一不过就拒绝发布——
+  // 不落盘、旧 rss.xml 原样保留、exit 1 让刷新侧如实记失败(写入方只在
+  // 发布成功后登记,refresh/runner 两侧本就以 exit code / mtime 判定)。
+  const xmlErr = checkRssXml(xml)
+  if (xmlErr) {
+    console.error(`gen-rss: 产出 XML 校验失败,拒绝发布(旧 rss.xml 未动): ${xmlErr}`)
+    process.exit(1)
+  }
+
   const dir = path.join(SITES_ROOT, id)
-  fs.mkdirSync(dir, { recursive: true })
-  fs.writeFileSync(path.join(dir, 'rss.xml'), xml)
+  let tmp = ''
+  try {
+    fs.mkdirSync(dir, { recursive: true })
+    // 同目录唯一临时文件(同目录 rename 才是原子操作;pid+随机后缀防撞,
+    // 并发/残留互不覆盖)。
+    tmp = path.join(dir, `.rss.xml.tmp-${process.pid}-${crypto.randomBytes(4).toString('hex')}`)
+    fs.writeFileSync(tmp, xml)
+    fs.renameSync(tmp, path.join(dir, 'rss.xml'))
+    tmp = '' // rename 已成功,临时文件不复存在
+  } catch (e) {
+    // 写/替换失败:清理残留临时文件,旧版 rss.xml 未动,如实报错退出。
+    if (tmp) {
+      try { fs.unlinkSync(tmp) } catch { /* 残留清理失败不掩盖主错误 */ }
+    }
+    console.error(`gen-rss: 发布失败(旧 rss.xml 保留): ${(e as Error).message}`)
+    process.exit(1)
+  }
   console.error(`gen-rss: wrote ${dir}/rss.xml (${items.length} items)`)
 })

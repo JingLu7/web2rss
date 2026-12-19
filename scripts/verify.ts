@@ -18,6 +18,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { listScriptSites } from './db-read.js'
+import { joinCdataSegments } from '../lib/cdata.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 // 站点/核验目录与 src/config.ts 的 SITES_DIR 同语义:env 可覆盖
@@ -164,13 +165,14 @@ function parseItems(rssPath: string): ParsedItem[] {
       const t = m[1].match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))
       return t ? unesc(t[1].trim()) : ''
     }
-    // content:encoded 是 CDATA,直接取内文
-    const cm = m[1].match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]>/)
+    // content:encoded 是 CDATA;正文含 ]]> 时 gen-rss 会无损分段(2026-12-18
+    // issue #7),这里拼接全部段取完整文本(旧版单段通吃)。
+    const cm = m[1].match(/<content:encoded>([\s\S]*?)<\/content:encoded>/)
     return {
       title: pick('title'),
       link: pick('link'),
       summary: pick('description'),
-      content: (cm ? cm[1] : '').slice(0, 1500),
+      content: (cm ? joinCdataSegments(cm[1]) : '').slice(0, 1500),
     }
   })
 }

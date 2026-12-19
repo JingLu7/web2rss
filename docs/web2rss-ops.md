@@ -25,7 +25,7 @@ pnpm start:all     # 一条命令拉起 api + worker 双进程
 ## 3. 安全重启
 
 1. **重启前查在跑任务**:`curl http://127.0.0.1:8188/api/health` 的 `worker.running` 为空(避开 agent 轨在跑任务;running 非空时重启会打断它)。
-2. **重跑 start:all 若报 8188 被占用,先停裸 api 再重跑**:watchdog 已拉起裸 api 时,人工重跑 start:all 会因 8188 被占而 api 启动失败、连带 start-both 退出(级联形态实录见 start-all.log 与 09-task 讨论书第三节)。12-task B2 落地后 start-both 会在 spawn 前探测 8188,被占即主动退出(退出码 2)并打印「8188 已被占用」,不再级联(部署重启后生效)。
+2. **重跑 start:all 若报 8188 被占用,先停裸 api 再重跑**:watchdog 已拉起裸 api 时,人工重跑 start:all 会因 8188 被占而 api 启动失败、连带 start-both 退出(级联形态实录见 start-all.log 与 09-task 讨论书第三节)。12-task B2 落地后 start-both 会在 spawn 前探测 API 实际监听端口,被占即主动退出(退出码 2)并打印「已被占用」,不再级联(部署重启后生效)。探测目标与 api 监听目标同源(config.ts 的 PORT/HOST,issue #6):改 W2RSS_PORT 时预检、日志、监听三者一致,不会再误报无关端口或漏报真实冲突。
 3. **停**:SIGTERM start-both(`kill <start-both pid>`)。worker 收到后停止领新任务、等在跑任务收尾,各任务截止按 mode 分计:refresh 20min / fulltext 55min / generate 130min(各含 10min 宽限);到点未收尾的交给 runner 总闸(generate 120min / fulltext 45min)收尾。start-both 语义是「任一子进程退出则杀另一个」,worker 停完 start-both 整体退出。
 4. **重跑** `pnpm start:all`。
 

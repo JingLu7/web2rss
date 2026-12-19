@@ -50,7 +50,7 @@ jobs:
       - name: Test
         run: |
           set -e
-          TESTS="test-05g3 test-07-lib test-07-m6 test-07-m7 test-11-reconcile test-11-worker test-12-b2 test-api test-backfill-fulltext test-config-notify test-feed-writes test-gate-03 test-proc-buf test-refresh test-requeue-03 test-requeue test-scheduler test-tasks test-worker test-write-meta-categories test-07-hang-server"
+          TESTS="test-05g3 test-07-lib test-07-m6 test-07-m7 test-11-reconcile test-11-worker test-12-b2 test-api test-backfill-fulltext test-config-notify test-feed-writes test-gate-03 test-gen-rss-cdata test-proc-buf test-refresh test-requeue-03 test-requeue test-scheduler test-tasks test-worker test-write-meta-categories test-07-hang-server"
           for t in $TESTS; do
             echo "::group::$t"
             npx tsx --test "scripts/$t.ts"
