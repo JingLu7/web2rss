@@ -23,7 +23,9 @@
  *       2026-12-12 实证;故读授权到 web2rss 目录,仍不含 ~ / reader / dsh-home);
  *     - --allow-fs-write=<站点目录>(chromium profile / basler mkdtemp 落点;scraper
  *       写不了项目其余任何文件——写边界才是 2.2 的实质);
- *     - --allow-net(fetch 抓站;未授权时 ERR_ACCESS_DENIED,实证);
+ *     - --allow-net(fetch 抓站;较新 node 的 permission 模型默认拦网,须显式授权,
+ *       未授权时 ERR_ACCESS_DENIED,实证。该 flag 是新版 node 才引入的,老版 node
+ *       不认会 bad option 退出,故按运行时探测条件添加,见 ALLOW_NET_SUPPORTED);
  *     - 5 个 chromium 站(basler-vision/daheng-imaging/gitee/demo-fake/semiinsights)
  *       加 --allow-child-process(spawn chromium / execSync pkill)。
  *     - xamv 虽不在 5 站之列,但 content.mjs 有 chromium 兜底分支,同给子进程授权
@@ -38,6 +40,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { spawnSync } from 'node:child_process'
 import { ROOT, SITES_DIR } from './config.js'
 
 /** bwrap 二进制(系统装,非特权可用;深度研究书实证 0.6.1)。 */
@@ -66,6 +69,30 @@ export function bwrapAvailable(): boolean {
     return false
   }
 }
+
+/**
+ * 当前 node 是否支持 --allow-net flag(运行时探测,模块加载期求值一次)。
+ *
+ * --allow-net 是较新 node 的 permission 模型 flag:新版(node ≥24 系)引入,
+ * permission 模型默认拦网,scraper 的 fetch 抓站必须显式授权,否则
+ * ERR_ACCESS_DENIED(实证)。老版 node(CI 用 node 22)不认这个 flag,传了
+ * 直接 `bad option: --allow-net` 退出码 9——test-refresh 在 CI 真实走过
+ * 沙箱路径,故必挂(2026-12-19 issue #2 的 CI 实录)。老版 node 的
+ * permission 模型默认放行网络(实证:node 22 下 --permission 不给任何
+ * net 授权,fetch 本地假服务照样通), scraper 抓站不受影响。
+ *
+ * 探测法:spawn 一个空命令带上该 flag,退出码 0=支持。不认 flag 的 node
+ * 在选项解析阶段就退出(早于脚本执行),不会真的跑起来。
+ */
+const ALLOW_NET_SUPPORTED: boolean = (() => {
+  try {
+    return spawnSync(process.execPath, ['--permission', '--allow-net', '-e', ''], {
+      stdio: 'ignore',
+    }).status === 0
+  } catch {
+    return false // 探测本身失败(极端环境)按不支持处理:宁可不加 flag,不可 bad option
+  }
+})()
 
 /**
  * 拼 bwrap 挂载清单(执行书 2.1 最小挂载 + 2026-12-12 实测补齐)。
@@ -142,8 +169,10 @@ export function scraperSandboxCmd(slug: string, relScraper: string): [string, st
     `--allow-fs-read=${ROOT}`,
     `--allow-fs-read=${path.dirname(siteDir)}`,
     `--allow-fs-write=${siteDir}`,
-    '--allow-net',
   ]
+  // --allow-net 按 node 版本条件加(见 ALLOW_NET_SUPPORTED 注释):新版 node
+  // permission 模型默认拦网必须授权;老版 node 不认此 flag、且默认放行网络。
+  if (ALLOW_NET_SUPPORTED) nodeArgs.push('--allow-net')
   if (SCRAPER_NEEDS_CHILD_PROCESS.has(slug)) {
     nodeArgs.push('--allow-child-process')
     // chromium 站的 resolveChromiumBin 要 existsSync('/opt/google/chrome/chrome')
