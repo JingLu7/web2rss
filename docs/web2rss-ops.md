@@ -15,6 +15,8 @@ pnpm bootstrap         # 首次:布置可写 DSH_HOME + 模型 patch 冒烟(幂�
 pnpm start:all         # 一条命令拉起 api + worker 双进程
 ```
 
+**`.env` 不会自动生效**:`start:all` 只读 shell 已注入的环境变量,代码不加载 `.env`。填好 `.env` 后必须二选一让它生效——① shell/systemd 注入环境后再 `pnpm start:all`(任何 Node 版本可用);② Node **>=22.7** 用 `node --env-file=.env` 方式启动(该 flag 在 22.5/22.6 不可用,高于本仓库 `engines` 下限 22.5)。都不做则服务按内置默认值跑,`.env` 里的配置是死配置。
+
 支持范围:Linux(Ubuntu/Debian 系已验证),Node >=22.5.0(`node:sqlite` 引入版本,见 `package.json` engines),pnpm 10。macOS 未验证(bwrap 沙箱是 Linux 特性,macOS 上 scraper 回退无沙箱直跑)。
 
 ## 2. 进程形态(当前终态)

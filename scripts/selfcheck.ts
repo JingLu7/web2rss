@@ -14,8 +14,10 @@
  * 外加两条环境行:Node/pnpm 版本对照 engines、shared-const.json 缺失时的降级状态。
  *
  * 安全边界(测试红线对齐):
- *  - 全部写操作落在 os.tmpdir() 的隔离副本根(复制 src/lib/scripts/public + 符号链接
- *    node_modules,与 scripts/test-12-b2.ts 同款 recipe),临时库经 W2RSS_DB_FILE 指入;
+ *  - 全部写操作落在用户缓存目录(~/.cache/w2rss-selfcheck,避开 /tmp)的隔离副本根
+ *    (复制 src/lib/scripts/public + 符号链接 node_modules,与 scripts/test-12-b2.ts
+ *    同款 recipe),临时库经 W2RSS_DB_FILE 指入;落点不能用 os.tmpdir()——bwrap
+ *    沙箱内 --tmpfs /tmp 会盖掉 /tmp 下的隔离根(见 isoBase() 注释);
  *  - 不访问任何外部站点、不碰真实 sites/、不碰真实库、不起常驻进程;
  *  - 共享配置缺失(shared-const.json / dsh / chromium / bwrap)只报「缺失 + 降级行为」,
  *    不算失败——服务照常起,这正是独立部署的预期形态。
@@ -293,7 +295,10 @@ async function checkRefresh(): Promise<void> {
       `import { runRefresh } from '../src/refresh.js'`,
       `import fs from 'node:fs'`,
       `import path from 'node:path'`,
-      `const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')`,
+      // fileURLToPath 而非 new URL().pathname:后者在含空格/特殊字符的路径下
+      // %20 不还原(config.ts 顶部已拍板弃用该写法,这里保持一致)。
+      `import { fileURLToPath } from 'node:url'`,
+      `const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')`,
       `const slug = 'selfcheck-demo'`,
       `createSite({ slug, url: 'https://example.invalid/', interest: '部署自检' })`,
       `const r = await runRefresh(slug, 'selfcheck', new Date().toISOString())`,
@@ -439,7 +444,20 @@ type CheckName = typeof ALL[number]
 
 const onlyArg = process.argv.slice(2).find((a) => a.startsWith('--only='))
 const ONLY: CheckName[] | null = onlyArg
-  ? (onlyArg.slice('--only='.length).split(',').map((s) => s.trim()).filter(Boolean) as CheckName[])
+  ? (() => {
+      // 校验检查名白名单:拼错/不存在的名字直接报错退出,不静默全过(防假绿灯)。
+      const names = onlyArg.slice('--only='.length).split(',').map((s) => s.trim()).filter(Boolean)
+      if (!names.length) {
+        console.error(`[selfcheck] --only= 为空,没有可跑的检查项。可用:${ALL.join(', ')}`)
+        process.exit(2)
+      }
+      const bad = names.filter((n) => !(ALL as readonly string[]).includes(n))
+      if (bad.length) {
+        console.error(`[selfcheck] --only= 含未知检查名:${bad.join(',')}。可用:${ALL.join(', ')}`)
+        process.exit(2)
+      }
+      return names as CheckName[]
+    })()
   : null
 
 function selected(name: CheckName): boolean {

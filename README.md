@@ -59,6 +59,8 @@ pnpm bootstrap         # 首次:布置可写 DSH_HOME + 模型 patch 冒烟(幂�
 pnpm start:all         # 拉起 api + worker 双进程,日志分流 logs/
 ```
 
+**`.env` 不会自动生效**:`start:all` 只读 shell 已注入的环境变量,代码不加载 `.env`。填好 `.env` 后必须二选一让它生效——① shell/systemd 注入环境后再 `pnpm start:all`(任何 Node 版本可用);② Node **>=22.7** 用 `node --env-file=.env` 方式启动(该 flag 在 22.5/22.6 不可用,高于本仓库 `engines` 下限 22.5)。都不做则服务按内置默认值跑,`.env` 里的配置是死配置。
+
 `pnpm selfcheck` 逐项回答「这台机器能跑到哪一档」,全用临时库 + 隔离副本,不碰真实数据、不访问外部站点:
 
 | 检查项 | 探测什么 | 缺失时的降级 |
@@ -126,7 +128,7 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 
 ## 环境变量
 
-全部常量集中在 `src/config.ts`,env 覆盖优先级高于代码默认值。可填的变量模板见 **`.env.example`**(复制为 `.env`,不含任何凭据;`.env` 已被 `.gitignore` 忽略)。代码不自动加载 `.env`——用 systemd/shell 注入环境,或 Node >=22.7 起 `node --env-file=.env` 启动。只列会真正常改的:
+全部常量集中在 `src/config.ts`,env 覆盖优先级高于代码默认值。可填的变量模板见 **`.env.example`**(复制为 `.env`,不含任何凭据;`.env` 已被 `.gitignore` 忽略)。代码不自动加载 `.env`——用 systemd/shell 注入环境,或 Node **>=22.7**(高于 `engines` 下限 22.5)起 `node --env-file=.env` 启动;`pnpm start:all` 本身不读 `.env`,详见「快速开始」。只列会真正常改的:
 
 | 变量 | 默认 | 说明 |
 |---|---|---|

@@ -18,6 +18,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import os from 'node:os'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
@@ -114,4 +115,62 @@ test('selfcheck 脚本存在、有 selfcheck 入口、可被解析', () => {
     cwd: ROOT, encoding: 'utf8', timeout: 30_000,
   })
   assert.equal(r.status, 0, `selfcheck.ts 应能通过语法解析(--check):${(r.stderr || r.stdout).slice(-300)}`)
+})
+
+// ---------- 5. 审查修复回归(PR #16 第 1 轮) ----------
+
+test('OLLAMA_URL 归一化:尾斜杠与 /v1 后缀被收敛(审查修复 1)', () => {
+  // verify.ts 模块级常量 OLLAMA 在 import 时读 env,必须在子进程里带 env 验证。
+  // 隔离副本(只复制 verify.ts 的 import 链)+ 临时库,不碰真实库/真实站点。
+  // 用 tsx 跑:裸 node 不解析 verify.ts 里 './db-read.js' → .ts 的映射。
+  const tsxBin = path.join(ROOT, 'node_modules', '.bin', 'tsx')
+  const iso = fs.mkdtempSync(path.join(os.tmpdir(), 'w2r-deploy-ollama-'))
+  const probe = path.join(iso, 'probe.ts')
+  fs.writeFileSync(probe, [
+    `const { OLLAMA } = await import('./scripts/verify.ts')`,
+    `console.log(JSON.stringify({ ollama: OLLAMA }))`,
+  ].join('\n'))
+  const run = (url: string | null) => {
+    const r = spawnSync(tsxBin, [probe], {
+      cwd: iso, encoding: 'utf8', timeout: 60_000,
+      env: { ...process.env, W2RSS_DB_FILE: path.join(iso, 'probe.db'), ...(url === null ? { OLLAMA_URL: '' } : { OLLAMA_URL: url }) },
+    })
+    assert.equal(r.status, 0, `probe 应跑通:url=${url},stderr=${(r.stderr || '').slice(-300)}`)
+    return JSON.parse(r.stdout).ollama
+  }
+  try {
+    fs.mkdirSync(path.join(iso, 'scripts'), { recursive: true })
+    fs.mkdirSync(path.join(iso, 'lib'), { recursive: true })
+    fs.copyFileSync(path.join(ROOT, 'scripts', 'verify.ts'), path.join(iso, 'scripts', 'verify.ts'))
+    fs.copyFileSync(path.join(ROOT, 'scripts', 'db-read.ts'), path.join(iso, 'scripts', 'db-read.ts'))
+    fs.copyFileSync(path.join(ROOT, 'lib', 'cdata.ts'), path.join(iso, 'lib', 'cdata.ts'))
+    fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(iso, 'node_modules'))
+    fs.copyFileSync(path.join(ROOT, 'package.json'), path.join(iso, 'package.json'))
+    // 模板注释承诺的行为:末尾斜杠、末尾 /v1 都被归一化,拼 /api/chat 不再出错 URL。
+    assert.equal(run('http://127.0.0.1:11434/'), 'http://127.0.0.1:11434')
+    assert.equal(run('http://127.0.0.1:11434///'), 'http://127.0.0.1:11434')
+    assert.equal(run('http://127.0.0.1:11434/v1'), 'http://127.0.0.1:11434')
+    assert.equal(run('http://127.0.0.1:11434/v1/'), 'http://127.0.0.1:11434')
+    assert.equal(run('http://host.internal:11434/v1 '), 'http://host.internal:11434')
+    // 无后缀原样保留;空值/未设置走默认。
+    assert.equal(run('http://127.0.0.1:11434'), 'http://127.0.0.1:11434')
+    assert.equal(run(null), 'http://127.0.0.1:11434')
+  } finally {
+    fs.rmSync(iso, { recursive: true, force: true })
+  }
+})
+
+test('部署文档写明 .env 不自动生效与 --env-file 的 Node 版本门槛(审查修复 2)', () => {
+  // 快速开始让人 cp .env,必须同时说明 start:all 不读它、注入或 --env-file 才生效,
+  // 且 --env-file 要求 Node>=22.7(高于 engines 下限 22.5),否则 .env 是死配置。
+  for (const doc of ['README.md', path.join('docs', 'web2rss-ops.md')]) {
+    const txt = readText(path.join(ROOT, doc))
+    assert.ok(txt.includes('不会自动生效'), `${doc} 快速开始应写明 .env 不会自动生效`)
+    assert.ok(/--env-file/.test(txt), `${doc} 应给出 --env-file 加载方式`)
+    assert.ok(txt.includes('22.7'), `${doc} 应写明 --env-file 要求 Node>=22.7(高于 engines 下限)`)
+    assert.ok(txt.includes('start:all'), `${doc} 应点名 start:all 不读 .env`)
+  }
+  const example = readText(path.join(ROOT, '.env.example'))
+  assert.ok(example.includes('22.7'), '.env.example 应写明 --env-file 的 Node 版本门槛')
+  assert.ok(/不会自动加载|不会生效/.test(example), '.env.example 应写明代码不自动加载本文件')
 })
