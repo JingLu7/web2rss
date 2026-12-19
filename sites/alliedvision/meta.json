@@ -1,0 +1,20 @@
+{
+  "id": "alliedvision",
+  "url": "https://www.alliedvision.com/",
+  "interest": "相机与成像:工业相机与成像传感器产品、视觉行业技术动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "failed",
+  "createdAt": "2026-12-05T16:10:41.068Z",
+  "updatedAt": "2026-12-08T12:18:01.056Z",
+  "title": "Allied Vision",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "相机与成像"
+  },
+  "sessionId": "session-894c38c2-dabb-4947-a799-f1adf296fcdc",
+  "lastRun": {
+    "ok": false,
+    "finishedAt": "2026-12-07T21:00:10.154Z",
+    "error": "timeout after 120min"
+  }
+}

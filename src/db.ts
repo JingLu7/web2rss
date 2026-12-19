@@ -925,6 +925,8 @@ export interface MigrationReport {
   orphanDirs: string[]
   /** 含真实产物(rss.xml/scraper.ts)的孤儿目录,2026-12-11 02-task #3c:可人工认领或清理。 */
   orphanArtifacts: string[]
+  /** 损坏或缺 id/url 的 meta.json(issue #1:原来静默计入 skipped,无法定位)。 */
+  invalid: string[]
 }
 
 /**
@@ -934,27 +936,45 @@ export interface MigrationReport {
  * 原注释「updatedAt 更新则覆盖基础字段」与代码不符,2026-12-11 02-task #7 修正)。
  * 孤儿目录(无 meta.json)只报告;含 rss.xml/scraper.ts 真实产物的另列
  * orphanArtifacts,提示可人工认领或清理(删数据不在自动范围,02-task #3c)。
+ *
+ * issue #1 字段保真修复(原实现三处丢数据):
+ *   ① title/notes 原来被 INSERT 写死空串 → 现按 meta.json 原值导入;
+ *   ② tags 原来完全没导 → 现导 tags/site_tags(与 setSiteTags 同语义);
+ *   ③ 分类原来只认旧 category.l1 单对象 → 现兼容 category 单对象与
+ *      categories 数组两种形态(与 API 创建/修改入口同语义)。
+ * 单站导入包事务:任一步失败整站回滚,不留半截行;坏 JSON/缺 id/url 进
+ * invalid 清单不再静默。sitesDir 参数供隔离副本测试(issue #1 测试方式 1),
+ * 缺省用生产 SITES_DIR,行为与旧版一致。
  */
-export function migrateFromMeta(): MigrationReport {
+export function migrateFromMeta(sitesDir?: string): MigrationReport {
   const d = getDb()
-  const report: MigrationReport = { imported: 0, skipped: 0, orphanDirs: [], orphanArtifacts: [] }
-  if (!fs.existsSync(SITES_DIR)) return report
-  for (const entry of fs.readdirSync(SITES_DIR, { withFileTypes: true })) {
+  const dir0 = sitesDir ?? SITES_DIR
+  const report: MigrationReport = { imported: 0, skipped: 0, orphanDirs: [], orphanArtifacts: [], invalid: [] }
+  if (!fs.existsSync(dir0)) return report
+  for (const entry of fs.readdirSync(dir0, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue
     const slug = entry.name
-    const metaPath = path.join(SITES_DIR, slug, 'meta.json')
+    const metaPath = path.join(dir0, slug, 'meta.json')
     if (!fs.existsSync(metaPath)) {
       report.orphanDirs.push(slug)
       // 02-task #3c:目录若含真实产物,说明曾有真站——单列出来供人工认领或清理
-      const dir = path.join(SITES_DIR, slug)
+      const dir = path.join(dir0, slug)
       if (fs.existsSync(path.join(dir, 'rss.xml')) || fs.existsSync(path.join(dir, 'scraper.ts'))) {
         report.orphanArtifacts.push(slug)
       }
       continue
     }
     let m: any
-    try { m = JSON.parse(fs.readFileSync(metaPath, 'utf8')) } catch { report.skipped++; continue }
-    if (!m?.id || !m?.url) { report.skipped++; continue }
+    try { m = JSON.parse(fs.readFileSync(metaPath, 'utf8')) } catch {
+      report.skipped++; report.invalid.push(slug)
+      recordDegraded('migrate', `meta.json 损坏无法解析,跳过: ${slug}`)
+      continue
+    }
+    if (!m?.id || !m?.url) {
+      report.skipped++; report.invalid.push(slug)
+      recordDegraded('migrate', `meta.json 缺 id/url,跳过: ${slug}`)
+      continue
+    }
 
     const existing = getSiteBySlug(slug)
     if (existing) {
@@ -965,34 +985,63 @@ export function migrateFromMeta(): MigrationReport {
     while (d.prepare('SELECT 1 FROM sites WHERE uid = ?').get(uid)) uid = newUid()
     let host = ''
     try { host = new URL(m.url).host } catch { /* keep empty */ }
-    d.prepare(`
-      INSERT INTO sites(uid, slug, url, title, host, interest, exclude, status, notes, session_id, created_at, updated_at, last_run_at, last_run_ok)
-      VALUES (?, ?, ?, '', ?, ?, ?, ?, '', ?, ?, ?, ?, ?)
-    `).run(
-      uid, slug, m.url, host, m.interest ?? '', m.exclude ?? '',
-      m.status ?? 'queued', m.sessionId ?? null,
-      m.createdAt ?? new Date().toISOString(), m.updatedAt ?? new Date().toISOString(),
-      m.lastRun?.finishedAt ?? null,
-      m.lastRun ? (m.lastRun.ok ? 1 : 0) : null,
-    )
-    // 旧两级分类 → categories 表
-    if (m.category?.l1) {
-      const cid = ensureCategory(m.category.l1, m.category.l2 ?? '')
-      d.prepare('INSERT OR IGNORE INTO site_categories(site_uid, category_id) VALUES (?, ?)').run(uid, cid)
-    }
-    // 旧 lastRun → runs 审计(补一条历史,便于统一查看)
-    if (m.lastRun?.finishedAt) {
-      const startedAt = m.lastRun.finishedAt // 旧数据无开始时间,以结束时间近似
+    // 单站事务:site 行 + 分类 + 标签 + runs 审计要么全成要么全无(issue #1)
+    d.exec('BEGIN')
+    try {
       d.prepare(`
-        INSERT INTO runs(site_uid, mode, status, exit_code, error, agent_result, session_id, started_at, finished_at, duration_ms)
-        VALUES (?, 'generate', ?, ?, ?, ?, ?, ?, ?, 0)
-      `).run(uid,
-        m.lastRun.ok ? 'ok' : 'failed',
-        m.lastRun.exitCode ?? null,
-        m.lastRun.error ?? null,
-        m.lastRun.agentResult ?? null,
-        m.sessionId ?? null,
-        startedAt, m.lastRun.finishedAt)
+        INSERT INTO sites(uid, slug, url, title, host, interest, exclude, status, notes, session_id, created_at, updated_at, last_run_at, last_run_ok, interval_minutes)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        uid, slug, m.url, String(m.title ?? ''), host, m.interest ?? '', m.exclude ?? '',
+        m.status ?? 'queued', String(m.notes ?? ''), m.sessionId ?? null,
+        m.createdAt ?? new Date().toISOString(), m.updatedAt ?? new Date().toISOString(),
+        m.lastRun?.finishedAt ?? null,
+        m.lastRun ? (m.lastRun.ok ? 1 : 0) : null,
+        Number.isInteger(m.intervalMinutes) && m.intervalMinutes > 0 ? m.intervalMinutes : 720,
+      )
+      // 分类:兼容旧 category 单对象({l1,l2})与新 categories 数组(issue #1)
+      const catList: { l1: string; l2?: string }[] = []
+      if (Array.isArray(m.categories)) {
+        for (const c of m.categories) {
+          if (c && typeof c.l1 === 'string' && c.l1.trim()) catList.push({ l1: c.l1.trim(), l2: typeof c.l2 === 'string' ? c.l2.trim() : '' })
+        }
+      } else if (m.category && typeof m.category.l1 === 'string' && m.category.l1.trim()) {
+        catList.push({ l1: m.category.l1.trim(), l2: typeof m.category.l2 === 'string' ? m.category.l2.trim() : '' })
+      }
+      for (const c of catList) {
+        const cid = ensureCategory(c.l1, c.l2 ?? '')
+        d.prepare('INSERT OR IGNORE INTO site_categories(site_uid, category_id) VALUES (?, ?)').run(uid, cid)
+      }
+      // 标签:与 setSiteTags 同语义(trim、去空、重名合并)(issue #1)
+      if (Array.isArray(m.tags)) {
+        for (const t of m.tags) {
+          const name = String(t ?? '').trim()
+          if (!name) continue
+          const tid = ensureTag(name)
+          d.prepare('INSERT OR IGNORE INTO site_tags(site_uid, tag_id) VALUES (?, ?)').run(uid, tid)
+        }
+      }
+      // 旧 lastRun → runs 审计(补一条历史,便于统一查看)
+      if (m.lastRun?.finishedAt) {
+        const startedAt = m.lastRun.finishedAt // 旧数据无开始时间,以结束时间近似
+        d.prepare(`
+          INSERT INTO runs(site_uid, mode, status, exit_code, error, agent_result, session_id, started_at, finished_at, duration_ms)
+          VALUES (?, 'generate', ?, ?, ?, ?, ?, ?, ?, 0)
+        `).run(uid,
+          m.lastRun.ok ? 'ok' : 'failed',
+          m.lastRun.exitCode ?? null,
+          m.lastRun.error ?? null,
+          m.lastRun.agentResult ?? null,
+          m.sessionId ?? null,
+          startedAt, m.lastRun.finishedAt)
+      }
+      d.exec('COMMIT')
+    } catch (e) {
+      try { d.exec('ROLLBACK') } catch { /* 无活动事务 */ }
+      recordDegraded('migrate', `meta.json 导入失败,整站回滚: ${slug}: ${String(e).slice(0, 200)}`)
+      report.skipped++
+      report.invalid.push(slug)
+      continue
     }
     report.imported++
   }

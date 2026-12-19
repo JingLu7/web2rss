@@ -3,6 +3,7 @@ import fastifyStatic from '@fastify/static'
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT, PUBLIC_DIR, SITES_DIR, PORT, HOST, ID_RE, LOGS_DIR, VERIFY_GATE_POLL_MS, VERIFY_GATE_MAX_MS } from './config.js'
+import { joinCdataSegments } from '../lib/cdata.ts'
 import {
   validateId, siteExists, getMeta, getSiteFull, writeMeta, patchMeta, listSites,
   deleteSite as deleteSiteRow, agentLogTail,
@@ -79,6 +80,11 @@ if (mig.orphanDirs.length) {
       recordDegraded('orphanDirs', `孤儿目录含真实产物,可人工认领或清理(删数据需本人确认): ${withArtifacts.join(', ')}`)
     }
   }
+}
+// issue #1 修复:坏 JSON/缺 id/url 的 meta.json 在迁移内已逐条 recordDegraded 留痕
+// (见 db.ts migrateFromMeta),启动路径不再静默;这里补一条汇总 warn,运维一眼可见。
+if (mig.invalid.length) {
+  app.log.warn(`invalid meta.json skipped (corrupt or missing id/url): ${mig.invalid.join(', ')}`)
 }
 
 // 启动清扫:上次进程死掉时处于 generating 的站标记为 failed(可手动重建),
@@ -382,10 +388,12 @@ app.get('/api/subscriptions/:id/items', async (req, reply) => {
 
   const xml = fs.readFileSync(p, 'utf8')
   const meta = getMeta(id)
-  const stripCdata = (s: string) => s.replace(/^<!\[CDATA\[|\]\]>$/g, '')
+  // CDATA 剥离(2026-12-18 issue #7):gen-rss 对含 ]]> 的正文做无损分段,一个
+  // 元素里可能有多段 CDATA——旧版只剥首尾包裹会把中间段标记当正文。改用
+  // joinCdataSegments 拼接全部段(单段/多段通吃),无 CDATA 时原样返回。
   const pick = (item: string, tag: string) => {
     const m = item.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`))
-    return m ? stripCdata(m[1]).trim() : ''
+    return m ? joinCdataSegments(m[1]).trim() : ''
   }
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => ({
     title: pick(m[1], 'title'),

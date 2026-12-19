@@ -114,6 +114,36 @@ export const BACKFILL_FULLTEXT_MAX_RETRY = Number(process.env.W2RSS_BACKFILL_FUL
  *  60min 余量宽裕(深度研究书发现三)。 */
 export const BACKFILL_FULLTEXT_COOLDOWN_MIN = Number(process.env.W2RSS_BACKFILL_FULLTEXT_COOLDOWN_MIN ?? 60)
 
+// ---------- feed 健康判据(2026-12-18 issue #8 信源质量) ----------
+// 骤减/无更新/栏目漂移的阈值集中在此、env 可覆盖(对齐本文件既有风格)。
+// 判据语义见 lib/feedcheck.ts 与 scheduler.sweepFeedHealth 注释。
+
+/**
+ * 条目骤减比例阈值:本次 < 基线 × 此比例 且 绝对减少 ≥ FEED_DROP_MIN_ITEMS
+ * 才记 feed_drop 告警(双条件防小站 3→1 这类正常波动误报)。
+ * 0.5 = 掉一半以上才算骤减;低频站条目本来就少,靠 minItems 兜底。
+ */
+export const FEED_DROP_RATIO = Number(process.env.W2RSS_FEED_DROP_RATIO ?? 0.5)
+/** 条目骤减的绝对减少下限(条):基线减本次 < 此值不告(小站波动容忍)。 */
+export const FEED_DROP_MIN_ITEMS = Number(process.env.W2RSS_FEED_DROP_MIN_ITEMS ?? 5)
+/**
+ * 栏目漂移的变化占比阈值:差异来源数(新增+消失)≥ 基线来源数 × 此比例 才记
+ * feed_drift 告警。真实站点大量是多来源/按文章波动的集合(csdn 40 条 36 个
+ * source、gitee 20、juejin 17),来源随抓取内容逐轮变化;若任意差异即判漂移,
+ * 这类站会常态误报、每轮巡检重发通知、且长期压着基线不重锚。占比阈值让判据
+ * 随站点来源规模缩放:小来源集(单一来源站)换 1 个来源即触发(1 ≥ 1×0.5),
+ * 大来源集(多来源波动站)需换掉一半以上才触发,防正常抓取波动误报。默认 0.5。
+ */
+export const FEED_DRIFT_RATIO = Number(process.env.W2RSS_FEED_DRIFT_RATIO ?? 0.5)
+/**
+ * 长期无更新阈值倍数:最近文章时间距今 > interval_minutes/60 × 此倍数(小时)
+ * 才记 feed_stale 告警。按站点自己的刷新间隔派生——低频站 interval 大、阈值
+ * 天然放宽,不被强制停用(issue #8「为低频站点保留可调阈值」);全局倍数 env 可覆盖。
+ */
+export const FEED_STALE_FACTOR = Number(process.env.W2RSS_FEED_STALE_FACTOR ?? 4)
+/** feed_stale 阈值下限(小时):interval 很小的站也不低于此值,防抖动误报。 */
+export const FEED_STALE_MIN_HOURS = Number(process.env.W2RSS_FEED_STALE_MIN_HOURS ?? 24)
+
 // ---------- 重试/超时/卡死判定常量集中(2026-12-09 01-task 执行书 #10) ----------
 // 「哪个数字判什么」集中在这一个区块,各模块引用同一来源,改一个值只动这里。
 // watchdog.mjs 是纯 JS 读不到 config.ts,用同名环境变量覆盖(W2RSS_* / WD_*)。

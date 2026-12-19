@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { siteMetaFromDb } from './db-read.js'
+import { joinCdataSegments } from '../lib/cdata.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SITES_DIR = path.join(ROOT, 'sites')
@@ -38,8 +39,9 @@ function extract(sitesCsv: string, limit: number) {
         const mm = b.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`))
         return mm ? unesc(mm[1].trim()) : ''
       }
-      const cm = b.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]>/)
-      return { title: pick('title'), link: pick('link'), summary: (pick('description') || (cm ? cm[1] : '')).slice(0, 160) }
+      // content:encoded 多段 CDATA 拼接(2026-12-18 issue #7:正文含 ]]> 会分段)
+      const cm = b.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/)
+      return { title: pick('title'), link: pick('link'), summary: (pick('description') || (cm ? joinCdataSegments(cm[1]) : '')).slice(0, 160) }
     }).filter((it) => it.title && it.link)
     if (limit > 0) items = items.slice(0, limit)
     out[id] = {

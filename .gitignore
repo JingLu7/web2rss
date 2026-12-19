@@ -18,10 +18,21 @@ sites/*/.chrome-profile/
 sites/*/.cache/
 sites/*/.config/
 sites/*/.local/
+# 沙箱内 chrome/xvfb-run 的 mkdtemp 残留:scraper 经 bwrap 沙箱跑时 HOME/TMPDIR
+# 指向站点可写区(见 src/scraper-sandbox.ts),非 headless chrome 会在 TMPDIR 下
+# 落 com.google.Chrome.XXXXXX/(含 SingletonCookie 会话文件),xvfb-run 落
+# xvfb-run.XXXXXX/(含 Xauthority);xvfb-run 的 EXIT-trap 清理被 SIGKILL 跳过,
+# 每次非正常结束都可能残留。不入库(与上面四类同属一次性运行时产物)。
+sites/*/com.google.Chrome.*/
+sites/*/xvfb-run.*/
 
 # ---- 站点运行时日志 ----
 sites/*/refresh.log
 sites/*/agent.log
+# feed 统计基线(2026-12-18 issue #8):运行时产物,由 feed 健康巡检写入
+sites/*/feed-stats.json
+# gen-rss 原子替换临时文件(审查要点 5:写临时再 rename)
+sites/*/.rss.xml.tmp-*
 
 # ---- 凭据与环境文件(防泄漏) ----
 .env

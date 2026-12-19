@@ -1,0 +1,20 @@
+{
+  "id": "yjvisual",
+  "url": "https://yjvisual-ai.com/",
+  "interest": "视觉大模型/缺陷检测:工业视觉AI检测设备与落地案例动态",
+  "exclude": "广告软文、商城、招聘、灌水",
+  "status": "failed",
+  "createdAt": "2026-12-05T16:27:10.185Z",
+  "updatedAt": "2026-12-08T12:18:01.067Z",
+  "title": "宇骏视觉",
+  "category": {
+    "l1": "工业视觉",
+    "l2": "缺陷检测"
+  },
+  "sessionId": "session-3e2e9347-ac26-48b7-b3e3-4607ead59d3d",
+  "lastRun": {
+    "ok": false,
+    "finishedAt": "2026-12-07T18:45:09.834Z",
+    "error": "timeout after 120min"
+  }
+}
