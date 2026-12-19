@@ -125,16 +125,8 @@ task.status:  pending -> running -> ok
 - `meta.json` 镜像:消费方已全部改读 DB(2026-12-09 review#1,helper `scripts/db-read.ts`);
   镜像写入受 `W2RSS_META_MIRROR` 开关控制(默认留一个版本周期),退役用
   `npx tsx scripts/retire-meta-mirror.ts --yes`
-- `migrateFromMeta()` 字段保真(2026-12-19,issue #1):原实现三处丢数据——title/notes
-  被 INSERT 写死空串、tags 完全没导、分类只认旧 `category` 单对象。现按 meta.json 原值
-  导入 title/notes/tags,分类兼容 `category` 单对象与 `categories` 数组两种形态,
-  intervalMinutes 有则导入;单站导入包事务(任一步失败整站回滚);坏 JSON/缺 id/url
-  进报告 `invalid` 清单不再静默。函数加可选 `sitesDir` 参数供隔离副本测试,缺省行为不变。
-- 站点配置快照(issue #1):`src/site-config.ts` 提供 DB ↔ `sites-config.json` 的双向
-  搬运(带版本号),CLI 在 `scripts/site-config.ts`(export/validate/import,支持
-  --dry-run 预演与 --force 覆盖)。数据库被 Git 忽略,退役镜像后全新部署用快照恢复;
-  运行历史(runs)与会话(session)不在快照范围,另做数据库备份。导入默认保护已有
-  记录(DB 是唯一事实源),输出缺失/冲突/无效清单。
+- `migrateFromMeta()` 字段保真(2026-12-19,issue #1):按 meta.json 原值导入 title/notes/tags,分类兼容 `category` 单对象与 `categories` 数组两种形态,intervalMinutes 有则导入;单站导入包事务(任一步失败整站回滚);坏 JSON/缺 id/url 进报告 `invalid` 清单并逐条留痕。函数可选 `sitesDir` 参数供隔离副本测试,缺省行为不变。
+- 站点配置快照(issue #1):`src/site-config.ts` 提供 DB ↔ `sites-config.json` 的双向搬运(带版本号),CLI 在 `scripts/site-config.ts`(export/validate/import,支持 --dry-run 预演与 --force 覆盖)。导入默认保护已有记录(DB 是唯一事实源),输出冲突/无效清单。
 
 ## 2026-12-09 review 落地(8 条)
 

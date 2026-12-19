@@ -9,7 +9,7 @@ import { getDb, getSiteBySlug, listCategoriesOf, getTagsOf, ensureCategory, ensu
  * 本模块提供带版本号的站点配置快照(sites-config.json),把 DB 里的站点
  * 配置(slug/url/关注与排除条件/标题/标签/备注/多分类/刷新间隔)导出为
  * 可入库、可校验、可导入的文件;导入按站点事务、默认保护已有记录、
- * 输出缺失/冲突/无效清单、支持预演(--dry-run)。
+ * 输出冲突/无效清单、支持预演(--dry-run)。
  *
  * 运行历史(runs)与会话(session)另做数据库备份,不在本快照范围。
  * 旧 meta.json 兼容:import 接受旧格式 category 单对象,也接受新格式
@@ -46,7 +46,7 @@ export interface SiteConfigFile {
   sites: SiteConfigEntry[]
 }
 
-export type ImportAction = 'imported' | 'skipped' | 'conflict' | 'invalid'
+export type ImportAction = 'imported' | 'conflict' | 'invalid'
 
 export interface ImportItemReport {
   slug: string
@@ -56,7 +56,6 @@ export interface ImportItemReport {
 
 export interface ImportReport {
   imported: number
-  skipped: number
   conflicts: number
   invalid: number
   items: ImportItemReport[]
@@ -195,7 +194,7 @@ function normalizeEntry(raw: any): { entry?: SiteConfigEntry; error?: string } {
 export function importSiteConfig(file: unknown, opts: { dryRun?: boolean; force?: boolean } = {}): ImportReport {
   const dryRun = !!opts.dryRun
   const force = !!opts.force
-  const report: ImportReport = { imported: 0, skipped: 0, conflicts: 0, invalid: 0, items: [] }
+  const report: ImportReport = { imported: 0, conflicts: 0, invalid: 0, items: [] }
   const f = file as any
   if (!f || !Array.isArray(f.sites)) {
     report.invalid++

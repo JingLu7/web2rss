@@ -81,6 +81,11 @@ if (mig.orphanDirs.length) {
     }
   }
 }
+// issue #1 修复:坏 JSON/缺 id/url 的 meta.json 在迁移内已逐条 recordDegraded 留痕
+// (见 db.ts migrateFromMeta),启动路径不再静默;这里补一条汇总 warn,运维一眼可见。
+if (mig.invalid.length) {
+  app.log.warn(`invalid meta.json skipped (corrupt or missing id/url): ${mig.invalid.join(', ')}`)
+}
 
 // 启动清扫:上次进程死掉时处于 generating 的站标记为 failed(可手动重建),
 // 避免列表永久卡在"生成中"。清扫后再恢复排队任务(它们会被 pump 重新标 generating)。

@@ -13,6 +13,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-data-recovery-test.db'
 for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
@@ -244,4 +246,67 @@ test('无效配置拒收:非法 slug/url/未来版本', () => {
   const r = importSiteConfig({ version: 1, sites: [{ slug: 'BAD SLUG', url: 'ftp://x' }] })
   assert.equal(r.invalid, 1)
   assert.equal(r.imported, 0)
+})
+
+// ---------- issue #1 审查修复回归(finding 1/2,2026-12-19) ----------
+
+test('审查修复1:CLI --out 参数解析——空格/等号/缺值/默认四种形态', () => {
+  // finding 1 原 bug:rest 按 startsWith('--') 拆 flags,--out 的值不以 -- 开头,
+  // 落进 positional 而非 flags,flags[outIdx+1] 恒 undefined → path.dirname 抛 TypeError。
+  // 回归:spawn CLI 子进程(独立临时库,由子进程自己的 env 生效),验证四种形态。
+  const cli = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'site-config.ts')
+  const dbFile = '/tmp/w2rss-iss1-cli-out.db'
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'w2r-iss1-cliout-'))
+  try {
+    for (const f of [dbFile, dbFile + '-wal', dbFile + '-shm']) { try { fs.unlinkSync(f) } catch { /* 首次 */ } }
+    const env = { ...process.env, W2RSS_DB_FILE: dbFile }
+    const run = (args: string[]) => execFileSync('npx', ['tsx', cli, ...args], { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+    // a) 默认路径(仓库根 sites-config.json):验证导出成功且文件存在,跑完删除。
+    const rootOut = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'sites-config.json')
+    try {
+      const o = run(['export'])
+      assert.match(o, /已导出/, '默认路径导出应成功')
+      assert.ok(fs.existsSync(rootOut), '默认应写仓库根 sites-config.json')
+    } finally {
+      try { fs.unlinkSync(rootOut) } catch { /* ignore */ }
+    }
+    // b) `--out 路径`(空格形式,原 bug 场景):必须真写到指定路径。
+    const p2 = path.join(tmp, 'custom-out.json')
+    const o2 = run(['export', '--out', p2])
+    assert.match(o2, /已导出/, '--out 空格形式应成功')
+    assert.ok(fs.existsSync(p2), '--out 空格形式应写文件(原 bug 在此崩溃)')
+    // c) `--out=路径`(等号形式)
+    const p3 = path.join(tmp, 'eq-out.json')
+    const o3 = run(['export', '--out=' + p3])
+    assert.match(o3, /已导出/, '--out= 形式应成功')
+    assert.ok(fs.existsSync(p3), '--out= 形式应写文件')
+    // d) `--out` 缺值:应报 usage 退 2,而不是 TypeError 崩溃
+    let exit = 0
+    try { run(['export', '--out']) } catch (e: any) { exit = e.status ?? 1 }
+    assert.equal(exit, 2, '--out 缺值应退 2(usage)')
+    // e) validate 的位置参数解析不被破坏
+    const v = run(['validate', p2])
+    assert.match(v, /校验通过/, 'validate 位置参数应正常')
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true })
+    for (const f of [dbFile, dbFile + '-wal', dbFile + '-shm']) { try { fs.unlinkSync(f) } catch { /* ignore */ } }
+  }
+})
+
+test('审查修复2:migrateFromMeta 坏 meta.json 留痕口径与事务失败分支一致(源码核对)', () => {
+  // finding 2 原 bug:mig.invalid 只进报告,server.ts 不消费,坏 JSON/缺 id/url
+  // 在启动路径上依旧静默。修复:db.ts 内两个产生点(坏 JSON、缺 id/url)都
+  // recordDegraded 留痕,与事务失败分支(db.ts 原 1033 行)口径一致;
+  // server.ts 启动处另加汇总 warn。运行时行为已由测试方式1/3 的 report.invalid
+  // 断言覆盖;本条核对留痕调用真实存在(源码级,不依赖 console 捕获)。
+  const src = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src/db.ts'), 'utf8')
+  const migFn = src.slice(src.indexOf('export function migrateFromMeta'))
+  // 两个产生点各有一条 recordDegraded
+  const corruptBranch = migFn.slice(migFn.indexOf('JSON.parse'), migFn.indexOf('if (!m?.id'))
+  assert.match(corruptBranch, /recordDegraded\('migrate'/, '坏 JSON 分支应 recordDegraded 留痕')
+  const noIdBranch = migFn.slice(migFn.indexOf('if (!m?.id'), migFn.indexOf('const existing = getSiteBySlug'))
+  assert.match(noIdBranch, /recordDegraded\('migrate'/, '缺 id/url 分支应 recordDegraded 留痕')
+  // server.ts 启动处消费 invalid
+  const serverSrc = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src/server.ts'), 'utf8')
+  assert.match(serverSrc, /mig\.invalid/, 'server.ts 应消费 mig.invalid(启动不再静默)')
 })

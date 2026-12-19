@@ -965,8 +965,16 @@ export function migrateFromMeta(sitesDir?: string): MigrationReport {
       continue
     }
     let m: any
-    try { m = JSON.parse(fs.readFileSync(metaPath, 'utf8')) } catch { report.skipped++; report.invalid.push(slug); continue }
-    if (!m?.id || !m?.url) { report.skipped++; report.invalid.push(slug); continue }
+    try { m = JSON.parse(fs.readFileSync(metaPath, 'utf8')) } catch {
+      report.skipped++; report.invalid.push(slug)
+      recordDegraded('migrate', `meta.json 损坏无法解析,跳过: ${slug}`)
+      continue
+    }
+    if (!m?.id || !m?.url) {
+      report.skipped++; report.invalid.push(slug)
+      recordDegraded('migrate', `meta.json 缺 id/url,跳过: ${slug}`)
+      continue
+    }
 
     const existing = getSiteBySlug(slug)
     if (existing) {

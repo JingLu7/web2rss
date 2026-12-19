@@ -14,7 +14,7 @@
  *       校验快照(默认 sites-config.json),输出问题清单;有问题退 1。
  *   npx tsx scripts/site-config.ts import [文件] [--dry-run] [--force]
  *       导入快照到 DB。默认保护已有记录(不覆盖),--force 才覆盖;
- *       --dry-run 只算报告不写库。输出缺失/冲突/无效清单。
+ *       --dry-run 只算报告不写库。输出冲突/无效清单。
  *
  * 旧 meta.json 兼容:import 接受旧 category 单对象,也接受新 categories 数组;
  * 导出统一写新格式。
@@ -37,12 +37,35 @@ function usage(): never {
 
 const [cmd, ...rest] = process.argv.slice(2)
 if (!cmd || cmd.startsWith('-')) usage()
-const flags = rest.filter((a) => a.startsWith('--'))
-const positional = rest.filter((a) => !a.startsWith('--'))
-const dryRun = flags.includes('--dry-run')
-const force = flags.includes('--force')
-const outIdx = flags.indexOf('--out')
-const outPath = outIdx >= 0 ? flags[outIdx + 1] : DEFAULT_OUT
+const dryRun = rest.includes('--dry-run')
+const force = rest.includes('--force')
+// --out 的值是「--out 后面那个实参」,不在 flags(不以 -- 开头)里,
+// 所以从完整 argv 定位:支持 `--out 路径` 与 `--out=路径` 两种写法。
+let outPath = DEFAULT_OUT
+const outEq = rest.find((a) => a.startsWith('--out='))
+if (outEq) {
+  outPath = outEq.slice('--out='.length)
+} else {
+  const outIdx = rest.indexOf('--out')
+  const val = outIdx >= 0 ? rest[outIdx + 1] : undefined
+  if (outIdx >= 0 && (!val || val.startsWith('--'))) usage()
+  if (val) outPath = val
+}
+// 位置参数:剥掉 flags(--x/--x=y),再按消费顺序剥掉已识别的 --out 与其值。
+// 用「消费顺序」而不是「值相等」,避免 import x --out x 时把文件名误剥掉。
+const positional = (() => {
+  const out: string[] = []
+  let i = 0
+  while (i < rest.length) {
+    const a = rest[i]
+    if (a === '--out') { i += 2; continue }
+    if (a.startsWith('--out=')) { i += 1; continue }
+    if (a.startsWith('--')) { i += 1; continue }
+    out.push(a)
+    i += 1
+  }
+  return out
+})()
 
 if (cmd === 'export') {
   const file = exportSiteConfig()
@@ -79,7 +102,7 @@ if (cmd === 'import') {
   }
   const report = importSiteConfig(file, { dryRun, force })
   const tag = dryRun ? '[dry-run 预演,未写库] ' : ''
-  console.log(`${tag}导入完成:新增/覆盖 ${report.imported},保护跳过 ${report.skipped},冲突 ${report.conflicts},无效 ${report.invalid}`)
+  console.log(`${tag}导入完成:新增/覆盖 ${report.imported},冲突 ${report.conflicts},无效 ${report.invalid}`)
   const notable = report.items.filter((i) => i.action !== 'imported' || dryRun)
   if (notable.length) {
     console.log('明细:')
