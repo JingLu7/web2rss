@@ -23,7 +23,9 @@
  *       2026-12-12 实证;故读授权到 web2rss 目录,仍不含 ~ / reader / dsh-home);
  *     - --allow-fs-write=<站点目录>(chromium profile / basler mkdtemp 落点;scraper
  *       写不了项目其余任何文件——写边界才是 2.2 的实质);
- *     - --allow-net(fetch 抓站;未授权时 ERR_ACCESS_DENIED,实证);
+ *     - --allow-net(fetch 抓站;较新 node 的 permission 模型默认拦网,须显式授权,
+ *       未授权时 ERR_ACCESS_DENIED,实证。该 flag 是新版 node 才引入的,老版 node
+ *       不认会 bad option 退出,故按运行时探测条件添加,见 ALLOW_NET_SUPPORTED);
  *     - 5 个 chromium 站(basler-vision/daheng-imaging/gitee/demo-fake/semiinsights)
  *       加 --allow-child-process(spawn chromium / execSync pkill)。
  *     - xamv 虽不在 5 站之列,但 content.mjs 有 chromium 兜底分支,同给子进程授权
@@ -38,7 +40,8 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT } from './config.js'
+import { spawnSync } from 'node:child_process'
+import { ROOT, SITES_DIR } from './config.js'
 
 /** bwrap 二进制(系统装,非特权可用;深度研究书实证 0.6.1)。 */
 export const BWRAP_BIN = '/usr/bin/bwrap'
@@ -68,6 +71,30 @@ export function bwrapAvailable(): boolean {
 }
 
 /**
+ * 当前 node 是否支持 --allow-net flag(运行时探测,模块加载期求值一次)。
+ *
+ * --allow-net 是较新 node 的 permission 模型 flag:新版(node ≥24 系)引入,
+ * permission 模型默认拦网,scraper 的 fetch 抓站必须显式授权,否则
+ * ERR_ACCESS_DENIED(实证)。老版 node(CI 用 node 22)不认这个 flag,传了
+ * 直接 `bad option: --allow-net` 退出码 9——test-refresh 在 CI 真实走过
+ * 沙箱路径,故必挂(2026-12-19 issue #2 的 CI 实录)。老版 node 的
+ * permission 模型默认放行网络(实证:node 22 下 --permission 不给任何
+ * net 授权,fetch 本地假服务照样通), scraper 抓站不受影响。
+ *
+ * 探测法:spawn 一个空命令带上该 flag,退出码 0=支持。不认 flag 的 node
+ * 在选项解析阶段就退出(早于脚本执行),不会真的跑起来。
+ */
+const ALLOW_NET_SUPPORTED: boolean = (() => {
+  try {
+    return spawnSync(process.execPath, ['--permission', '--allow-net', '-e', ''], {
+      stdio: 'ignore',
+    }).status === 0
+  } catch {
+    return false // 探测本身失败(极端环境)按不支持处理:宁可不加 flag,不可 bad option
+  }
+})()
+
+/**
  * 拼 bwrap 挂载清单(执行书 2.1 最小挂载 + 2026-12-12 实测补齐)。
  * 返回 bwrap 的 argv(不含末尾内层命令)。
  *
@@ -95,12 +122,16 @@ export function bwrapMountArgs(siteDir: string): string[] {
     '--ro-bind', '/etc/alternatives', '/etc/alternatives',
     // 项目只读:scraper 源码 + content.mjs + scripts/chromium-bin.ts + node_modules
     '--ro-bind', ROOT, ROOT,
-    // 站点目录可写:chromium profile / basler mkdtemp 落点
-    '--bind', siteDir, siteDir,
     // 运行时伪文件系统
     '--proc', '/proc',
     '--dev', '/dev',
     '--tmpfs', '/tmp',
+    // 站点目录可写:chromium profile / basler mkdtemp 落点。
+    // 放在 --tmpfs /tmp 之后(issue #2):站点目录可能被 W2RSS_SITES_DIR 重定向
+    // 进临时目录(测试隔离);若临时目录在 /tmp 下,先挂 tmpfs 再 bind 才能把
+    // 可写区带进沙箱(反过来 bind 会被 tmpfs 盖掉)。默认 SITES_DIR=ROOT/sites
+    // 在 --ro-bind ROOT ROOT 之后 bind,行为与旧版一致(覆盖为可写)。
+    '--bind', siteDir, siteDir,
   ]
 }
 
@@ -114,7 +145,7 @@ export function bwrapMountArgs(siteDir: string): string[] {
  */
 export function scraperSandboxCmd(slug: string, relScraper: string): [string, string[]] | null {
   if (!sandboxEnabled() || !bwrapAvailable()) return null
-  const siteDir = path.join(ROOT, 'sites', slug)
+  const siteDir = path.join(SITES_DIR, slug)
   const args = bwrapMountArgs(siteDir)
 
   // 第二道:node --permission。授权粒度(2026-12-12 实证修正,偏离执行书 2.2
@@ -128,13 +159,20 @@ export function scraperSandboxCmd(slug: string, relScraper: string): [string, st
   //   写边界仍在:只 --allow-fs-write 站点目录(chromium profile / basler mkdtemp
   //   落点),scraper 写不了项目其余任何文件——这才是 2.2 防「沙箱内手滑」的实质。
   //   读授权不含 ~ / reader / dsh-home,bwrap 也没挂它们,凭据双保险不可见。
+  //   2026-12-19 issue #2:站点目录可被 W2RSS_SITES_DIR 重定向到项目外(测试隔离),
+  //   此时补一条站点父目录读授权,否则 --permission 会拦死 scraper 对自身 import
+  //   (./content.mjs 等)的读取。默认 SITES_DIR=ROOT/sites 时该授权被 ROOT 覆盖,
+  //   无行为变化。
   const nodeArgs = [
     '--disable-warning=ExperimentalWarning',
     '--permission',
     `--allow-fs-read=${ROOT}`,
+    `--allow-fs-read=${path.dirname(siteDir)}`,
     `--allow-fs-write=${siteDir}`,
-    '--allow-net',
   ]
+  // --allow-net 按 node 版本条件加(见 ALLOW_NET_SUPPORTED 注释):新版 node
+  // permission 模型默认拦网必须授权;老版 node 不认此 flag、且默认放行网络。
+  if (ALLOW_NET_SUPPORTED) nodeArgs.push('--allow-net')
   if (SCRAPER_NEEDS_CHILD_PROCESS.has(slug)) {
     nodeArgs.push('--allow-child-process')
     // chromium 站的 resolveChromiumBin 要 existsSync('/opt/google/chrome/chrome')

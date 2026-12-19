@@ -3,15 +3,12 @@
  * 跑法:W2RSS_DB_FILE=/tmp/w2rss-worker-test.db npx tsx --test scripts/test-worker.ts
  * 不真跑 dsh:用 startupSweep + claimTask + finishTask 的纯数据层验证。
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-worker-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { createSite, getDb, patchSite } = await import('../src/db.js')
 const { enqueueTask, claimTask, finishTask, listTasks } = await import('../src/tasks.js')
@@ -22,11 +19,6 @@ before(() => {
   createSite({ slug: 'beta', url: 'https://beta.example.com/', interest: '测试' })
 })
 
-after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
 
 test('startupSweep:超龄 running 任务标 failed', () => {
   const d = getDb()

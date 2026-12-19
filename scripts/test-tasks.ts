@@ -1,18 +1,14 @@
 /**
  * tasks 表与 sites 刷新列的单元测试(node:test,零依赖)。
- * 跑法:W2RSS_DB_FILE=/tmp/w2rss-test.db npx tsx --test scripts/test-tasks.ts
+ * 跑法:npx tsx --test scripts/test-tasks.ts
+ * (test-harness 自动建随机临时目录,库/站点/日志/核验全部指进去,issue #2)
  */
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { isolateTest } from './test-harness.js'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-
-// 环境变量必须在 import db 之前生效
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { createSite, getDb } = await import('../src/db.js')
 const { enqueueTask, claimTask, finishTask, cancelTask, listTasks, taskCounts } = await import('../src/tasks.js')
@@ -25,9 +21,7 @@ before(() => {
 })
 
 after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
+  // 隔离目录由 test-harness 在进程退出时整体清理,这里不再手动删库文件
 })
 
 test('enqueueTask 入队后 listTasks 可见 pending', () => {

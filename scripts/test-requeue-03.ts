@@ -7,16 +7,13 @@
  *  - 步骤 1.5:autoRequeue 被 singleton 挡掉记 degraded 留痕
  * 跑法:cd web2rss && npx tsx --test scripts/test-requeue-03.ts
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-requeue-03-test.db' // 2026-12-11 06-task 问题五#4:统一 env 兜底风格
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 process.env.W2RSS_AUTO_RETRY_MAX = '2'
 // config.ts 在模块加载期读 env,必须在 import 前设置
 
@@ -24,7 +21,7 @@ const { createSite, getDb } = await import('../src/db.js')
 const { enqueueTask, claimTask, finishTask, listTasks } = await import('../src/tasks.js')
 const { sweepStaleTasks } = await import('../src/scheduler.js')
 const { startupSweep, autoRequeue } = await import('../src/worker.js')
-const { ROOT } = await import('../src/config.js')
+const { SITES_DIR } = await import('../src/config.js')
 
 const SWEEP_SITE = 'test-03-sweep'
 
@@ -34,11 +31,9 @@ before(() => {
 })
 
 after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-  // 清理 sweepStaleTasks 测试用的真实站点目录(sites/ 不在临时库范围)
-  try { fs.rmSync(path.join(ROOT, 'sites', SWEEP_SITE), { recursive: true, force: true }) } catch { /* ignore */ }
+  // issue #2:站点目录已在隔离 SITES_DIR 下,退出时随临时目录整体清理;
+  // 这里只删测试站目录本身(保持与原逻辑一致,幂等)。
+  try { fs.rmSync(path.join(SITES_DIR, SWEEP_SITE), { recursive: true, force: true }) } catch { /* ignore */ }
 })
 
 function setSiteStatus(slug: string, status: string) {
@@ -107,7 +102,7 @@ test('步骤1.3:sweepStaleTasks 标 failed 后接 autoRequeue(出现重排 pendi
   d.exec(`UPDATE tasks SET status = 'cancelled' WHERE status IN ('pending','running')`)
   setSiteStatus(SWEEP_SITE, 'generating')
   // 造一条 generate running 任务 + 30min 前的 agent.log(日志静默超 20min 阈值)
-  const siteDir = path.join(ROOT, 'sites', SWEEP_SITE)
+  const siteDir = path.join(SITES_DIR, SWEEP_SITE)
   fs.mkdirSync(siteDir, { recursive: true })
   const logPath = path.join(siteDir, 'agent.log')
   fs.writeFileSync(logPath, 'old log\n')

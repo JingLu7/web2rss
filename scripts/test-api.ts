@@ -3,15 +3,12 @@
  * 跑法:W2RSS_DB_FILE=/tmp/w2rss-api-test.db npx tsx --test scripts/test-api.ts
  * 注意:测试用临时库,不碰生产 web2rss.db。
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-api-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { createSite } = await import('../src/db.js')
 const { enqueueTask, listTasks } = await import('../src/tasks.js')
@@ -23,11 +20,6 @@ before(() => {
   createSite({ slug: 'alpha', url: 'https://alpha.example.com/', interest: '测试' })
 })
 
-after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
 
 test('enqueue 写 tasks 表且 singleton', () => {
   const r = enqueue('alpha', 'generate')
