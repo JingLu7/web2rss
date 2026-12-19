@@ -5,7 +5,7 @@ import { getDb, getSiteBySlug, patchSite, writeMetaMirror, resolveAlerts, finish
 import { claimTask, finishTask, listTasks, enqueueTask, QUEUES, type QueueName, type TaskRow } from './tasks.js'
 import { runAgent, type RunInput } from './runner.js'
 import { runRefresh } from './refresh.js'
-import { scheduleDueSites, sweepStaleTasks, sweepAlerts, reconcileRuns, backfillFulltext } from './scheduler.js'
+import { scheduleDueSites, sweepStaleTasks, sweepAlerts, reconcileRuns, backfillFulltext, sweepFeedHealth } from './scheduler.js'
 import { getMeta } from './store.js'
 import { GENERATE_TIMEOUT_MIN, FULLTEXT_TIMEOUT_MIN, REFRESH_TIMEOUT_MS, AUTO_RETRY_MAX, AUTO_RETRY_COOLDOWN_MIN, REFRESH_RETRY_COOLDOWN_MIN, HEARTBEAT_INTERVAL_MS, SWEEP_INTERVAL_MS, SCHEDULER_INTERVAL_MS, ALERT_INTERVAL_MS, RECONCILE_INTERVAL_MS, STALE_GRACE_MIN, VERIFY_GATE_POLL_MS, VERIFY_GATE_MAX_MS, LOGS_DIR, ROOT } from './config.js'
 import { notify } from './notify.js'
@@ -539,6 +539,14 @@ export async function startWorker(): Promise<void> {
     try { backfillFulltext() } catch (e) {
       logger.error({ err: e }, 'backfill sweep error')
       recordDegraded('backfill-fulltext', `欠全文重排清扫异常: ${String(e).slice(0, 200)}`)
+    }
+    // feed 健康巡检(2026-12-18 issue #8):与 backfill 并列调用、各自 try/catch。
+    // 扫 ready 站的 rss.xml 存在性/可读性 + 内容异常(骤减/无更新/栏目漂移),
+    // 告警自动闭环(恢复即熄)。与 sweepAlerts(30min)分开:feed 健康是 10min
+    // 级巡检,骤减/漂移要尽快暴露,不等告警扫描周期。
+    try { sweepFeedHealth() } catch (e) {
+      logger.error({ err: e }, 'feed health sweep error')
+      recordDegraded('feed-health', `feed 健康巡检异常: ${String(e).slice(0, 200)}`)
     }
   }, SWEEP_INTERVAL_MS)
   sweepTimer.unref()

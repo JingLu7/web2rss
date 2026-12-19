@@ -26,6 +26,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { listScriptSites } from './db-read.js'
+// 2026-12-18 issue #8:良构/RSS 2.0 检查与统计收进 lib/feedcheck(刷新发布
+// gen-rss 与批量校验共用同一份实现)。本脚本原来内联的 checkWellFormed/checkXml
+// 已删除,行为不变(同一份代码抽过去)。
+import { checkRssXml, unescapeXml } from '../lib/feedcheck.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SITES_DIR = path.join(ROOT, 'sites')
@@ -33,32 +37,6 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Geck
 const TIMEOUT_MS = 15000
 const CONCURRENCY = 6
 const CHECK_LINKS = process.argv.includes('--links')
-
-/** 轻量 XML 良构检查:标签配对(忽略自闭合与注释/CDATA),返回 null 或错误信息 */
-function checkWellFormed(xml: string): string | null {
-  const clean = xml.replace(/<!--[\s\S]*?-->/g, '').replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, 'CDATA')
-  const stack: string[] = []
-  const re = /<\/?([a-zA-Z][\w:.-]*)([^>]*?)(\/?)>/g
-  let m
-  while ((m = re.exec(clean))) {
-    const [whole, name, , selfClose] = m
-    if (selfClose) continue
-    if (whole.startsWith('</')) {
-      const top = stack.pop()
-      if (top !== name) return `标签不配对: 期望 </${top}> 实际 </${name}> @${m.index}`
-    } else {
-      stack.push(name)
-    }
-  }
-  if (stack.length) return `未闭合标签: ${stack.join(',')}`
-  return null
-}
-
-function checkXml(xml: string): string | null {
-  const decl = xml.slice(0, 200)
-  if (/<rss[^>]*version="2\.0"/.test(decl) || /<rss[^>]*version="2\.0"/.test(xml)) return null
-  return '不是 RSS 2.0(缺少 <rss version="2.0">)'
-}
 
 interface LinkCheck { url: string; ok: boolean; status?: number; waf?: boolean; error?: string }
 
@@ -110,16 +88,13 @@ async function validateSite(id: string): Promise<SiteValidate> {
   }
   const xml = fs.readFileSync(p, 'utf8')
 
-  const xmlErr = checkWellFormed(xml) ?? checkXml(xml)
+  const xmlErr = checkRssXml(xml)
   if (xmlErr) result.errors.push(xmlErr)
   else result.xmlOk = true
 
   // ⚠ 必须先做 XML 实体反转义再请求:&amp; 是 XML 转义,字面请求必 404(barcodewang 案例)
   const links = [...xml.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)]
-    .map((m) => m[1].trim()
-      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-      .replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))
-      .replace(/&amp;/g, '&'))
+    .map((m) => unescapeXml(m[1].trim()))
     .filter((u) => /^https?:\/\//.test(u))
   // 频道 link 不在 item 里,天然排除
   result.total = links.length
