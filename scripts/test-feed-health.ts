@@ -82,7 +82,13 @@ function openAlerts(uid: string, kind: string): number {
 }
 
 before(() => {
-  // 各测试站独立建(见各 test 块);before 只做清理保险
+  // 启动前兜底清扫:按 test-fh-* 前缀删本测试可能残留的目录(不依赖 created 列表——
+  // before 在 mkSite 之前跑,created 此时为空;若上次运行中途失败/进程被杀,after
+  // 没跑完,残留目录会进生产 sites/)。只删 test-fh-* 前缀,绝不碰真实站点。
+  for (const name of fs.readdirSync(SITES_TMP)) {
+    if (!name.startsWith('test-fh-')) continue
+    try { fs.rmSync(path.join(SITES_TMP, name), { recursive: true, force: true }) } catch { /* 已清 */ }
+  }
   for (const slug of created) {
     try { fs.rmSync(path.join(SITES_TMP, slug), { recursive: true, force: true }) } catch { /* 已清 */ }
   }
@@ -91,6 +97,11 @@ before(() => {
 after(() => {
   for (const slug of created) {
     try { fs.rmSync(path.join(SITES_TMP, slug), { recursive: true, force: true }) } catch { /* 已清 */ }
+  }
+  // 收尾兜底:同样按前缀清扫,双保险
+  for (const name of fs.readdirSync(SITES_TMP)) {
+    if (!name.startsWith('test-fh-')) continue
+    try { fs.rmSync(path.join(SITES_TMP, name), { recursive: true, force: true }) } catch { /* 已清 */ }
   }
   for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
     try { fs.unlinkSync(f) } catch { /* ignore */ }
@@ -154,12 +165,30 @@ test('isFeedDrop:比例+绝对量双条件,小站波动不误报', () => {
 
 test('isFeedDrift:双方都有来源才判;单边为空不判', () => {
   const mk = (sources: string[]) => ({ at: 'x', items: 1, validLinks: 1, links: [], latestPubDate: null, lastBuildDate: null, sources })
-  assert.equal(isFeedDrift(mk(['A']), mk(['A', 'B'])), true, '新增来源 = 漂移')
-  assert.equal(isFeedDrift(mk(['A', 'B']), mk(['A'])), true, '来源消失 = 漂移')
-  assert.equal(isFeedDrift(mk(['A']), mk(['A'])), false, '来源不变')
-  assert.equal(isFeedDrift(mk([]), mk(['A'])), false, '基线无来源不判(老格式 feed)')
-  assert.equal(isFeedDrift(mk(['A']), mk([])), false, '本次无来源不判')
-  assert.equal(isFeedDrift(null, mk(['A'])), false, '无基线不判')
+  // 阈值 ratio=0.5(与 config 默认一致);差异数 = 新增+消失,需 ≥ 基线来源数×0.5
+  const drift = (b: string[], n: string[]) => isFeedDrift(mk(b), mk(n), 0.5)
+  assert.equal(drift(['A'], ['A', 'B']), true, '新增来源 = 漂移(单一来源站换栏目,1 ≥ 1×0.5)')
+  assert.equal(drift(['A', 'B'], ['A']), true, '来源消失 = 漂移')
+  assert.equal(drift(['A'], ['A']), false, '来源不变')
+  assert.equal(drift([], ['A']), false, '基线无来源不判(老格式 feed)')
+  assert.equal(drift(['A'], []), false, '本次无来源不判')
+  assert.equal(isFeedDrift(null, mk(['A']), 0.5), false, '无基线不判')
+})
+
+test('isFeedDrift:多来源波动站不告(占比阈值防常态误报),整体换栏目才告', () => {
+  const mk = (sources: string[]) => ({ at: 'x', items: 1, validLinks: 1, links: [], latestPubDate: null, lastBuildDate: null, sources })
+  const drift = (b: string[], n: string[]) => isFeedDrift(mk(b), mk(n), 0.5)
+  // 多来源站(csdn 36 来源类)少量来源随抓取波动变化:不告
+  const big = Array.from({ length: 36 }, (_, i) => `源${i}`)
+  const bigFlux = [...big.slice(0, 33), '新A', '新B', '新C'] // 换 3 个(< 36×0.5=18)
+  assert.equal(drift(big, bigFlux), false, '多来源站波动换 3 个不告(防常态误报)')
+  // 大来源站换掉一半以上:告(真改版)
+  const bigRevamp = [...big.slice(0, 18), ...Array.from({ length: 18 }, (_, i) => `新${i}`)]
+  assert.equal(drift(big, bigRevamp), true, '多来源站换掉一半 = 栏目改版,告')
+  // 小来源站(3 个)换 1 个:告(changed=2 ≥ 3×0.5=1.5)
+  assert.equal(drift(['A', 'B', 'C'], ['A', 'B', 'D']), true, '小来源站换 1 个 = 漂移')
+  // 阈值可调:ratio 抬高后小变化不告
+  assert.equal(isFeedDrift(mk(['A', 'B', 'C']), mk(['A', 'B', 'D']), 0.9), false, 'ratio=0.9 时换 1 个不告')
 })
 
 test('staleHoursOf:无日期返 null(不武断),有日期算小时差', () => {
@@ -180,7 +209,7 @@ test('checkRssXml:良构 + RSS 2.0;unescapeXml 实体还原', () => {
   assert.match(checkRssXml('<rss version="1.0"><channel/></rss>') ?? '', /RSS 2\.0/)
   assert.match(checkRssXml('<rss version="2.0"><channel><item></rss>') ?? '', /未闭合|不配对/)
   assert.equal(unescapeXml('a &amp; b &lt;c&gt;'), 'a & b <c>')
-  assert.equal(checkWellFormed('<a><b></a>'), null === null ? checkWellFormed('<a><b></a>') : '', '标签不配对报错')
+  assert.match(checkWellFormed('<a><b></a>') ?? '', /标签不配对|未闭合/, '标签不配对应报错(原断言是同义反复,恒真)')
 })
 
 // ================= sweepFeedHealth 集成 =================
@@ -279,6 +308,33 @@ test('来源基线为空(老格式 feed)不判漂移', () => {
   writeRss('test-fh-nosrc', Array.from({ length: 10 }, (_, i) => ({ url: `https://test-fh-nosrc.example.com/${i}`, source: '新源' })))
   sweepFeedHealth()
   assert.equal(openAlerts(uid, 'feed_drift'), 0, '基线无来源不判漂移')
+})
+
+test('多来源波动站(真实形态)少量来源变化不告漂移,整体换栏目才告', () => {
+  // 复现 finding 指出的真实形态:csdn/gitee/juejin 类多来源站,来源是每篇文章的
+  // 作者/渠道名,逐轮抓取波动。旧判据「任意差异即漂移」会让这类站常态误报、
+  // 长期压着基线不重锚;双条件阈值下少量波动不告,整体换栏目才告。
+  const uid = mkSite('test-fh-volatile')
+  const base = Array.from({ length: 36 }, (_, i) => `作者${i}`)
+  const mkItems = (sources: string[]) =>
+    sources.map((source, i) => ({ url: `https://test-fh-volatile.example.com/${i}`, source }))
+  writeRss('test-fh-volatile', mkItems(base))
+  sweepFeedHealth()
+  assert.equal(openAlerts(uid, 'feed_drift'), 0, '首扫锚基线')
+  // 波动:36 个来源里换 3 个(< 36×0.5=18),真实抓取波动量级 → 不告
+  const flux = [...base.slice(0, 33), '新甲', '新乙', '新丙']
+  writeRss('test-fh-volatile', mkItems(flux))
+  sweepFeedHealth()
+  assert.equal(openAlerts(uid, 'feed_drift'), 0, '多来源站波动换 3 个不告(防常态误报)')
+  // 再波动一轮仍不告,且基线在波动期间持续重锚(不再被压住)
+  writeRss('test-fh-volatile', mkItems([...base.slice(2, 36), '新丁', '新戊', '新己']))
+  sweepFeedHealth()
+  assert.equal(openAlerts(uid, 'feed_drift'), 0, '持续波动仍不告')
+  // 真改版:换掉一半以上来源 → 告
+  const revamp = [...base.slice(0, 18), ...Array.from({ length: 18 }, (_, i) => `改版源${i}`)]
+  writeRss('test-fh-volatile', mkItems(revamp))
+  sweepFeedHealth()
+  assert.equal(openAlerts(uid, 'feed_drift'), 1, '换掉一半来源 = 栏目改版,告漂移')
 })
 
 test('合法低频站(24h 间隔)长期无更新不告;高频站超阈告 stale', () => {

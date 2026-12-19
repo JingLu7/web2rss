@@ -6,8 +6,9 @@
  * (mvision/semiinsights 类)也没有明确诊断。本模块把「XML 良构 + RSS 2.0」
  * 检查与「feed 统计」收进一个零依赖纯函数模块:
  *
- *  - 良构检查(checkWellFormed/checkXml):从 scripts/validate-feed.ts 抽取,
- *    刷新发布(gen-rss)与批量校验(validate-feed)共用同一份实现,不再各写各的;
+ *  - 良构检查:复用 lib/cdata.ts 的 checkWellFormed/checkXml/checkRssXml
+ *    (issue #7 已把同一份检查收进 cdata;本模块再抽一份就是重复实现,
+ *    这里 re-export 保持刷新链路单点 import,语义不变);
  *  - 统计(feedStats):条目数、有效链接清单、最近文章时间、频道时间、来源集合,
  *    供刷新落 sites/<id>/feed-stats.json 与告警判据(sweepFeedHealth)使用;
  *  - 比较(compareFeedStats):本次 vs 上次的链接新增/丢失、条目变化比、
@@ -21,40 +22,11 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+// 良构/RSS 2.0 检查复用 lib/cdata.ts(issue #7 已把同一份检查收进 cdata,
+// 本模块不再重复实现;re-export 让刷新链路仍从 feedcheck 单点 import)。
+import { checkWellFormed, checkXml, checkRssXml } from './cdata.ts'
 
-// ---------- XML 良构 + RSS 2.0 检查(抽取自 scripts/validate-feed.ts,语义不变) ----------
-
-/** 轻量 XML 良构检查:标签配对(忽略自闭合与注释/CDATA),返回 null 或错误信息 */
-export function checkWellFormed(xml: string): string | null {
-  const clean = xml.replace(/<!--[\s\S]*?-->/g, '').replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, 'CDATA')
-  const stack: string[] = []
-  const re = /<\/?([a-zA-Z][\w:.-]*)([^>]*?)(\/?)>/g
-  let m
-  while ((m = re.exec(clean))) {
-    const [whole, name, , selfClose] = m
-    if (selfClose) continue
-    if (whole.startsWith('</')) {
-      const top = stack.pop()
-      if (top !== name) return `标签不配对: 期望 </${top}> 实际 </${name}> @${m.index}`
-    } else {
-      stack.push(name)
-    }
-  }
-  if (stack.length) return `未闭合标签: ${stack.join(',')}`
-  return null
-}
-
-/** RSS 2.0 检查:声明区或全文含 <rss version="2.0"> 即通过 */
-export function checkXml(xml: string): string | null {
-  const decl = xml.slice(0, 200)
-  if (/<rss[^>]*version="2\.0"/.test(decl) || /<rss[^>]*version="2\.0"/.test(xml)) return null
-  return '不是 RSS 2.0(缺少 <rss version="2.0">)'
-}
-
-/** XML 良构 + RSS 2.0 一起检查;返回首个错误,全过返回 null */
-export function checkRssXml(xml: string): string | null {
-  return checkWellFormed(xml) ?? checkXml(xml)
-}
+export { checkWellFormed, checkXml, checkRssXml }
 
 // ---------- feed 统计 ----------
 
@@ -233,17 +205,24 @@ export function isFeedDrop(baseline: FeedStats | null, now: FeedStats, ratio: nu
 }
 
 /**
- * 栏目漂移判据:基线与本次的来源集合都非空且存在差异(有新增或消失的来源)。
- * 任一方来源集合为空不判——没有来源基线(老格式 feed / 站点本来就不发 source)
- * 就不判漂移,避免把「一直无 source」误判成「来源变化」。
+ * 栏目漂移判据(占比阈值防误报):
+ *  1. 基线与本次来源集合都非空(老格式 feed / 一直无 source 的站不判);
+ *  2. 差异来源数(新增+消失)≥ 基线来源数 × ratio。
+ * 真实站点大量是多来源/按文章波动的集合(csdn 40 条 36 个 source、gitee 20、
+ * juejin 17),来源随抓取内容逐轮变化;只要求「存在任意差异」即判漂移会让
+ * 这类站常态误报、每轮巡检重发通知、且长期压着基线不重锚。占比阈值让判据
+ * 随站点来源规模缩放:小来源集(单一来源站)换 1 个来源即触发(1 ≥ 1×0.5),
+ * 大来源集(多来源波动站)需换掉一半以上才触发,只放过「栏目整体换掉」这类
+ * 真改版。阈值由调用方传入(config.ts 的 FEED_DRIFT_RATIO,env 可覆盖)。
  */
-export function isFeedDrift(baseline: FeedStats | null, now: FeedStats): boolean {
+export function isFeedDrift(baseline: FeedStats | null, now: FeedStats, ratio: number): boolean {
   if (!baseline || baseline.sources.length === 0 || now.sources.length === 0) return false
   const prev = new Set(baseline.sources)
   const cur = new Set(now.sources)
-  for (const s of cur) if (!prev.has(s)) return true
-  for (const s of prev) if (!cur.has(s)) return true
-  return false
+  let changed = 0
+  for (const s of cur) if (!prev.has(s)) changed++
+  for (const s of prev) if (!cur.has(s)) changed++
+  return changed >= baseline.sources.length * ratio
 }
 
 /**

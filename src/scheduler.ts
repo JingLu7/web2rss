@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { getDb, countRssItems, countFulltextItems, latestFeedWrite, resolveAlerts } from './db.js'
 import { enqueueTask, listTasks, finishTask } from './tasks.js'
-import { ROOT, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN, FEED_DROP_RATIO, FEED_DROP_MIN_ITEMS, FEED_STALE_FACTOR, FEED_STALE_MIN_HOURS } from './config.js'
+import { ROOT, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN, FEED_DROP_RATIO, FEED_DROP_MIN_ITEMS, FEED_DRIFT_RATIO, FEED_STALE_FACTOR, FEED_STALE_MIN_HOURS } from './config.js'
 import { recordDegraded } from './diag.js'
 import { notify } from './notify.js'
 import { feedStats, compareFeedStats, readFeedStats, staleHoursOf, checkRssXml, isFeedDrop, isFeedDrift, feedStaleThresholdHours, FEED_STATS_FILE, type FeedStats } from '../lib/feedcheck.ts'
@@ -401,7 +401,7 @@ export function sweepFeedHealth(): { scanned: number; alerts: { kind: string; sl
     //    若还开着且新文件不再满足判据 → 下方 else 分支自动解除)。
     // 无基线/基线损坏:首抓站不判骤减/漂移(没有参照点),直接锚到当前。
     const dropHit = isFeedDrop(baseline, nowStats, FEED_DROP_RATIO, FEED_DROP_MIN_ITEMS)
-    const driftHit = isFeedDrift(baseline, nowStats)
+    const driftHit = isFeedDrift(baseline, nowStats, FEED_DRIFT_RATIO)
     const staleH = staleHoursOf(nowStats)
     const threshold = feedStaleThresholdHours(Number(s.interval_minutes ?? 720), FEED_STALE_FACTOR, FEED_STALE_MIN_HOURS)
     const staleHit = staleH !== null && staleH > threshold

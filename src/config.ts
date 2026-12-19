@@ -127,6 +127,15 @@ export const FEED_DROP_RATIO = Number(process.env.W2RSS_FEED_DROP_RATIO ?? 0.5)
 /** 条目骤减的绝对减少下限(条):基线减本次 < 此值不告(小站波动容忍)。 */
 export const FEED_DROP_MIN_ITEMS = Number(process.env.W2RSS_FEED_DROP_MIN_ITEMS ?? 5)
 /**
+ * 栏目漂移的变化占比阈值:差异来源数(新增+消失)≥ 基线来源数 × 此比例 才记
+ * feed_drift 告警。真实站点大量是多来源/按文章波动的集合(csdn 40 条 36 个
+ * source、gitee 20、juejin 17),来源随抓取内容逐轮变化;若任意差异即判漂移,
+ * 这类站会常态误报、每轮巡检重发通知、且长期压着基线不重锚。占比阈值让判据
+ * 随站点来源规模缩放:小来源集(单一来源站)换 1 个来源即触发(1 ≥ 1×0.5),
+ * 大来源集(多来源波动站)需换掉一半以上才触发,防正常抓取波动误报。默认 0.5。
+ */
+export const FEED_DRIFT_RATIO = Number(process.env.W2RSS_FEED_DRIFT_RATIO ?? 0.5)
+/**
  * 长期无更新阈值倍数:最近文章时间距今 > interval_minutes/60 × 此倍数(小时)
  * 才记 feed_stale 告警。按站点自己的刷新间隔派生——低频站 interval 大、阈值
  * 天然放宽,不被强制停用(issue #8「为低频站点保留可调阈值」);全局倍数 env 可覆盖。

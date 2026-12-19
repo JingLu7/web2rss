@@ -25,7 +25,7 @@ pnpm start:all     # 一条命令拉起 api + worker 双进程
 ## 3. 安全重启
 
 1. **重启前查在跑任务**:`curl http://127.0.0.1:8188/api/health` 的 `worker.running` 为空(避开 agent 轨在跑任务;running 非空时重启会打断它)。
-2. **重跑 start:all 若报 8188 被占用,先停裸 api 再重跑**:watchdog 已拉起裸 api 时,人工重跑 start:all 会因 8188 被占而 api 启动失败、连带 start-both 退出(级联形态实录见 start-all.log 与 09-task 讨论书第三节)。12-task B2 落地后 start-both 会在 spawn 前探测 8188,被占即主动退出(退出码 2)并打印「8188 已被占用」,不再级联(部署重启后生效)。
+2. **重跑 start:all 若报 8188 被占用,先停裸 api 再重跑**:watchdog 已拉起裸 api 时,人工重跑 start:all 会因 8188 被占而 api 启动失败、连带 start-both 退出(级联形态实录见 start-all.log 与 09-task 讨论书第三节)。12-task B2 落地后 start-both 会在 spawn 前探测 API 实际监听端口,被占即主动退出(退出码 2)并打印「已被占用」,不再级联(部署重启后生效)。探测目标与 api 监听目标同源(config.ts 的 PORT/HOST,issue #6):改 W2RSS_PORT 时预检、日志、监听三者一致,不会再误报无关端口或漏报真实冲突。
 3. **停**:SIGTERM start-both(`kill <start-both pid>`)。worker 收到后停止领新任务、等在跑任务收尾,各任务截止按 mode 分计:refresh 20min / fulltext 55min / generate 130min(各含 10min 宽限);到点未收尾的交给 runner 总闸(generate 120min / fulltext 45min)收尾。start-both 语义是「任一子进程退出则杀另一个」,worker 停完 start-both 整体退出。
 4. **重跑** `pnpm start:all`。
 
@@ -64,10 +64,10 @@ pnpm start:all     # 一条命令拉起 api + worker 双进程
 8. **feed 健康巡检已承接「刷新成功≠内容正常」缺口**(2026-12-18 issue #8 落地,`scheduler.sweepFeedHealth`):刷新末端此前只数 `<item>` 字符串,50→1 骤减、栏目漂移、长期重复都可能被当正常;ready 站缺 rss.xml(mvision/semiinsights 类)也没有明确诊断。口径与代码(`src/scheduler.ts` sweepFeedHealth、`lib/feedcheck.ts`、`src/config.ts` FEED_*)一致:
    - **三层区分**:脚本就绪(status)/ 最近执行结果(tasks 表)/ Feed 实际可读性(rss.xml 文件+内容)——sweepFeedHealth 判的是第三层;
    - **扫描**:worker 每 10min(sweepTimer 内与 backfill 并列,各自 try/catch)扫 `status=ready` 的站;排除 `demo*`/`test-cat-flow`/非 ready 站;
-   - **feed_missing**:rss.xml 不存在/读取失败/严重格式错误(XML 良构+RSS 2.0,`lib/feedcheck.checkRssXml`,与 validate-feed 同一份实现),告警 detail 带最近一次刷新结果(诊断「缺什么文件、为什么」);rss.xml 恢复可读即自动解除;
-   - **feed_drop/feed_drift/feed_stale**:对着 `sites/<id>/feed-stats.json` 基线判(基线=最近一次无告警状态,由本巡检独占写入;refresh 不写基线——每轮成功都重锚会让骤减永远检测不到)。骤减=本次 < 基线×比例(默认 0.5)且绝对减少 ≥5(双条件防小站波动误报);漂移=来源集合变化(双方都有来源才判,老格式 feed 不判);无更新=最近文章时间距今 > 阈值(按站点 interval_minutes 派生 ×4、下限 24h,**低频站天然放宽,不强制停用**;无 pubDate 不判);
+   - **feed_missing**:rss.xml 不存在/读取失败/严重格式错误(XML 良构+RSS 2.0,`lib/cdata.checkRssXml`,issue #7 收进 cdata、feedcheck 复用同一份),告警 detail 带最近一次刷新结果(诊断「缺什么文件、为什么」);rss.xml 恢复可读即自动解除;
+   - **feed_drop/feed_drift/feed_stale**:对着 `sites/<id>/feed-stats.json` 基线判(基线=最近一次无告警状态,由本巡检独占写入;refresh 不写基线——每轮成功都重锚会让骤减永远检测不到)。骤减=本次 < 基线×比例(默认 0.5)且绝对减少 ≥5(双条件防小站波动误报);漂移=来源集合变化达占比阈值(差异来源数 ≥ 基线来源数×0.5 才判;双方都有来源才判,老格式 feed 不判——**占比阈值随站点来源规模缩放:单一来源站换 1 个来源即告,csdn/gitee/juejin 类多来源波动站需换掉一半才告,防正常抓取波动常态误报**);无更新=最近文章时间距今 > 阈值(按站点 interval_minutes 派生 ×4、下限 24h,**低频站天然放宽,不强制停用**;无 pubDate 不判);
    - **告警闭环**:骤减/漂移/无更新只告警待核验,不自动停用站点;内容恢复(不再满足判据)后告警自动解除并重新锚定基线;同站同 kind 未解决不重复记;
-   - **阈值 env 可调**:`W2RSS_FEED_DROP_RATIO`(0.5)/`W2RSS_FEED_DROP_MIN_ITEMS`(5)/`W2RSS_FEED_STALE_FACTOR`(4)/`W2RSS_FEED_STALE_MIN_HOURS`(24);
+   - **阈值 env 可调**:`W2RSS_FEED_DROP_RATIO`(0.5)/`W2RSS_FEED_DROP_MIN_ITEMS`(5)/`W2RSS_FEED_DRIFT_RATIO`(0.5)/`W2RSS_FEED_STALE_FACTOR`(4)/`W2RSS_FEED_STALE_MIN_HOURS`(24);
    - **发布侧防线**:gen-rss 产出先过 checkRssXml,严重格式错误拒绝发布(旧 rss.xml 不动)+ 原子替换(写临时文件再 rename,审查要点 5);
    - **与既有告警关系**:feed_missing 与 refresh_fail/empty_feed 是不同 kind(不同层的问题),同站可能同时挂多条,属预期(诊断视角不同,处置出口也不同)。
 
