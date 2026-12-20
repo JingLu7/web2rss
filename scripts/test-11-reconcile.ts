@@ -6,24 +6,16 @@
  *  4. task_id 优先配:带 task_id 的 run 直接配,不看时间窗。
  * 跑法:W2RSS_DB_FILE=/tmp/w2rss-11-reconcile-test.db npx tsx --test scripts/test-11-reconcile.ts
  */
+import { isolateTest } from './test-harness.js'
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-11-reconcile-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { createSite, getDb, getSiteBySlug } = await import('../src/db.js')
 const { reconcileRuns } = await import('../src/scheduler.js')
 
-after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
 
 const NOW = Date.now()
 const iso = (msAgo: number) => new Date(NOW - msAgo).toISOString()

@@ -9,10 +9,11 @@
  *  3. 空列表 / 发布失败:旧文件哈希不变;发布期间循环读文件,只会看到
  *     完整旧版或完整新版(原子替换);失败路径不残留临时文件。
  *
- * 跑法: cd web2rss && W2RSS_DB_FILE=/tmp/w2rss-gen-rss-cdata.db npx tsx --test scripts/test-gen-rss-cdata.ts
- * (临时库 + W2RSS_ROOT 指向临时目录跑真实 gen-rss 子进程;不碰真实 sites/,
+ * 跑法: cd web2rss && npx tsx --test scripts/test-gen-rss-cdata.ts
+ * (isolateTest 临时库 + 临时目录跑真实 gen-rss 子进程;不碰真实 sites/,
  *  不访问外部站点,零网络)
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -20,19 +21,18 @@ import os from 'node:os'
 import path from 'node:path'
 import { spawn, spawnSync } from 'node:child_process'
 import crypto from 'node:crypto'
-import { fileURLToPath } from 'node:url'
+
+isolateTest() // 建隔离目录并设全部运行时 env(库走 db.ts 自读 env,本文件不用返回值)
 
 const ROOT = path.resolve(import.meta.dirname, '..')
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-gen-rss-cdata-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
 
-// 临时项目根:gen-rss 的 W2RSS_ROOT 覆盖把 sites/ 指到临时目录,
-// 真实 sites/ 与生产库完全不被触碰。
+// 临时项目根:gen-rss 的 W2RSS_ROOT 覆盖把站点目录指到临时目录,
+// 真实 sites/ 与生产库完全不被触碰。注意 isolateTest 已设 W2RSS_SITES_DIR,
+// 而 gen-rss 里它优先于 W2RSS_ROOT——子进程 env 必须显式带上 W2RSS_SITES_DIR,
+// 否则 gen-rss 会把 rss.xml 发布进隔离目录,本测试就读不到。
 const TMP_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'w2rss-gencdata-'))
 const SITES = path.join(TMP_ROOT, 'sites')
+const CHILD_ENV = { ...process.env, W2RSS_ROOT: TMP_ROOT, W2RSS_SITES_DIR: SITES }
 
 const { createSite } = await import('../src/db.js')
 const { DOMParser } = await import('linkedom')
@@ -43,9 +43,6 @@ before(() => {
 })
 after(() => {
   fs.rmSync(TMP_ROOT, { recursive: true, force: true })
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
 })
 
 function siteDir(): string {
@@ -60,7 +57,7 @@ function runGenRss(entries: unknown[]): { code: number; err: string } {
   const r = spawnSync('npx', ['tsx', path.join(ROOT, 'scripts', 'gen-rss.ts'), SLUG], {
     input: JSON.stringify(entries),
     encoding: 'utf8',
-    env: { ...process.env, W2RSS_ROOT: TMP_ROOT },
+    env: CHILD_ENV,
     timeout: 60_000,
   })
   if (r.error) throw r.error
@@ -172,7 +169,7 @@ test('空列表 / 非法 JSON / 无有效条目:拒绝发布,旧文件哈希不�
     const r = spawnSync('npx', ['tsx', path.join(ROOT, 'scripts', 'gen-rss.ts'), SLUG], {
       input: stdin,
       encoding: 'utf8',
-      env: { ...process.env, W2RSS_ROOT: TMP_ROOT },
+      env: CHILD_ENV,
       timeout: 60_000,
     })
     assert.equal(r.status, 1, `${name} 应 exit 1`)
@@ -191,7 +188,7 @@ test('发布失败路径:不残留临时文件(失败清理)', () => {
     const r = spawnSync('npx', ['tsx', path.join(ROOT, 'scripts', 'gen-rss.ts'), SLUG], {
       input: JSON.stringify([{ title: 't', url: URL_A, content: '新全文' }]),
       encoding: 'utf8',
-      env: { ...process.env, W2RSS_ROOT: TMP_ROOT },
+      env: CHILD_ENV,
       timeout: 60_000,
     })
     assert.equal(r.status, 1, '发布失败应 exit 1')
@@ -214,7 +211,7 @@ test('发布期间并发读取:只看到完整旧版或完整新版(原子替换
   const runGenRssAsync = (entries: unknown[]): Promise<number> =>
     new Promise((resolve, reject) => {
       const child = spawn('npx', ['tsx', path.join(ROOT, 'scripts', 'gen-rss.ts'), SLUG], {
-        env: { ...process.env, W2RSS_ROOT: TMP_ROOT },
+        env: CHILD_ENV,
         stdio: ['pipe', 'ignore', 'pipe'],
       })
       let err = ''

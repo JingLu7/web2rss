@@ -20,11 +20,17 @@ function sharedConst(): Record<string, unknown> {
   }
 }
 const SHARED = sharedConst()
-export const SITES_DIR = path.join(ROOT, 'sites')
+/**
+ * 站点目录。默认 ROOT/sites;W2RSS_SITES_DIR 可覆盖(issue #2 测试隔离:
+ * 测试入口把站点/日志/核验/库全部指进随机临时目录,不写真实 sites/)。
+ * 生产不设该变量,行为与旧版完全一致。
+ */
+export const SITES_DIR = process.env.W2RSS_SITES_DIR || path.join(ROOT, 'sites')
 export const TEMPLATES_DIR = path.join(ROOT, 'templates')
 export const PUBLIC_DIR = path.join(ROOT, 'public')
-/** 日志目录(2026-12-09 意见书#3:pino-roll transport 轮转的目标目录)。 */
-export const LOGS_DIR = path.join(ROOT, 'logs')
+/** 日志目录(2026-12-09 意见书#3:pino-roll transport 轮转的目标目录)。
+ * W2RSS_LOGS_DIR 可覆盖(issue #2 测试隔离,同 SITES_DIR 语义)。 */
+export const LOGS_DIR = process.env.W2RSS_LOGS_DIR || path.join(ROOT, 'logs')
 
 /**
  * dsh 的 home。会话默认的 DSH_HOME(/data/taoming/.dsh)在挂载上是只读的,

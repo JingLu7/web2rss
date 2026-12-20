@@ -10,18 +10,14 @@
  * 跑法:W2RSS_DB_FILE=/tmp/w2rss-11-worker-test.db npx tsx --test scripts/test-11-worker.ts
  * 不烧 LLM:DSH_BIN 指向假脚本。各用例独立 slug,互不干扰。
  */
+import { isolateTest } from './test-harness.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-11-worker-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 // 假 dsh:从 stdin 读到内容后输出成功结果行并 exit 0。
 const FAKE_DIR = '/tmp/w2rss-11-fake'
 fs.rmSync(FAKE_DIR, { recursive: true, force: true })
@@ -37,6 +33,10 @@ process.stdin.on('end', () => {
 `)
 process.env.W2RSS_DSH_BIN = fakeBin
 
+// config 必须在 W2RSS_DSH_BIN 设好之后 import:DSH_BIN 是模块加载期常量,
+// 先 import 会把真实 dsh 路径固化,假 dsh 不生效(本测试曾因此真跑 agent 超时)。
+const { SITES_DIR } = await import('../src/config.js')
+
 const { createSite, getDb, getSiteBySlug, startRun, finishRun, latestRunOf } = await import('../src/db.js')
 const { runAgent } = await import('../src/runner.js')
 const { enqueueTask, claimTask, finishTask } = await import('../src/tasks.js')
@@ -46,7 +46,7 @@ const { recordDegraded } = await import('../src/diag.js')
 const RSS = '<?xml version="1.0"?><rss><channel><item><title>t</title></item></channel></rss>'
 
 function freshSite(slug: string): string {
-  const dir = path.join(ROOT, 'sites', slug)
+  const dir = path.join(SITES_DIR, slug)
   fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(path.join(dir, 'rss.xml'), RSS) // 新鲜 rss,判定走通 rssExists+rssFresh
@@ -97,7 +97,7 @@ test('①b 抢先场景:同站异 mode 更高 id run 抢先,worker 仍取本次�
 
 test('② runAgent 真抛异常(startRun 之后):run 行留孤儿,worker catch 契约 degraded 有痕不新开 run', async () => {
   const SLUG = 'test-11c'
-  const dir = path.join(ROOT, 'sites', SLUG)
+  const dir = path.join(SITES_DIR, SLUG)
   fs.rmSync(dir, { recursive: true, force: true })
   // 把 agent.log 造成目录 → runAgent 内 appendFileSync(logPath) 抛 EISDIR。
   // 抛出点在 startRun 之后(runner.ts:runId 已开)→ run 行留 running 孤儿,
@@ -162,7 +162,7 @@ test('④ startupSweep 僵尸 run 清扫:超龄 running run 被标 failed', () =
 test('清理:删测试站点与目录', () => {
   const d = getDb()
   for (const slug of ['test-11a', 'test-11b', 'test-11c', 'test-11d', 'test-11e']) {
-    fs.rmSync(path.join(ROOT, 'sites', slug), { recursive: true, force: true })
+    fs.rmSync(path.join(SITES_DIR, slug), { recursive: true, force: true })
     d.prepare('DELETE FROM sites WHERE slug = ?').run(slug)
   }
   d.prepare('DELETE FROM runs WHERE site_uid NOT IN (SELECT uid FROM sites)').run()

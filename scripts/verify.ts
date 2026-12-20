@@ -22,11 +22,15 @@ import { resolveModelConfig } from '../src/model-config.js'
 import { joinCdataSegments } from '../lib/cdata.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SITES_DIR = path.join(ROOT, 'sites')
-const VERIFY_DIR = path.join(ROOT, 'verify')
+// 站点/核验目录与 src/config.ts 的 SITES_DIR 同语义:env 可覆盖
+// (issue #2 测试隔离;server.ts / worker.ts import 本模块,生产进程也受同一
+// 覆盖控制)。生产不设变量,行为与旧版一致。
+const SITES_DIR = process.env.W2RSS_SITES_DIR || path.join(ROOT, 'sites')
+const VERIFY_DIR = process.env.W2RSS_VERIFY_DIR || path.join(ROOT, 'verify')
 // 2026-12-18 issue #5 收口:ollama 地址与核验模型改从 src/model-config.ts 解析
-// (OLLAMA_URL/W2RSS_MODEL/W2RSS_VERIFY_MODEL;pipeline/.env 的加载也收口到
-// model-config 模块顶层,此处不再各读各的)。核验模型 = W2RSS_VERIFY_MODEL ||
+// (OLLAMA_URL/W2RSS_MODEL/W2RSS_VERIFY_MODEL;pipeline/.env 的加载与 OLLAMA_URL
+// 归一化也收口到 model-config 模块,此处不再各读各的;PR #16 的归一化行为由
+// model-config.normalizeOllamaUrl 承接)。核验模型 = W2RSS_VERIFY_MODEL ||
 // W2RSS_MODEL || 默认(qwen4-35b-a3b:latest,2026-12-08 用户指令)。
 
 /** 当前生效的核验模型(W2RSS_VERIFY_MODEL 覆盖,未设回落 W2RSS_MODEL/默认)。 */

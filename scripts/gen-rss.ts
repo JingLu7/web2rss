@@ -26,6 +26,11 @@ import { wrapCdata, joinCdataSegments, checkRssXml } from '../lib/cdata.ts'
 const ROOT = process.env.W2RSS_ROOT
   ? path.resolve(process.env.W2RSS_ROOT)
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+// 站点目录与 src/config.ts 的 SITES_DIR 同语义:W2RSS_SITES_DIR 可覆盖
+// (issue #2 测试隔离,refresh spawn 的子进程继承该 env,rss.xml 落隔离目录)。
+// 生产不设该变量,行为与旧版一致。两个覆盖互不冲突:W2RSS_SITES_DIR 更精确,
+// 设了它就直接定站点目录;W2RSS_ROOT 只挪项目根(站点目录随之 = ROOT/sites)。
+const SITES_ROOT = process.env.W2RSS_SITES_DIR || path.join(ROOT, 'sites')
 const id = process.argv[2]
 if (!id) {
   console.error('usage: npx tsx scripts/gen-rss.ts <id>  (stdin: entries JSON array)')
@@ -89,7 +94,7 @@ process.stdin.on('end', () => {
   // 全文保留:重新生成(维持/重跑)时,把旧 rss.xml 里按 link 已存在的
   // content:encoded 合并回新条目,防止任何再生成抹掉已补的全文。
   let kept = 0
-  const prev = loadPrevContent(path.join(ROOT, 'sites', id, 'rss.xml'))
+  const prev = loadPrevContent(path.join(SITES_ROOT, id, 'rss.xml'))
   for (const e of entries) {
     if (!e?.url) continue
     if (!String(e.content ?? '').trim() && prev.get(String(e.url))) {
@@ -157,7 +162,7 @@ process.stdin.on('end', () => {
     process.exit(1)
   }
 
-  const dir = path.join(ROOT, 'sites', id)
+  const dir = path.join(SITES_ROOT, id)
   let tmp = ''
   try {
     fs.mkdirSync(dir, { recursive: true })

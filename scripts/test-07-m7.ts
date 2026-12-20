@@ -13,25 +13,22 @@
  * 跑法: cd web2rss && npx tsx --test scripts/test-07-m7.ts
  * (临时库 + 临时 sites 目录,不碰生产 sites/ 与 web2rss.db)
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const ROOT = path.resolve(import.meta.dirname, '..')
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-m7-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { createSite, getDb } = await import('../src/db.js')
 const { sweepAlerts, listOpenAlerts, classifyRefreshFailure } = await import('../src/scheduler.js')
+const { SITES_DIR } = await import('../src/config.js')
 
-// 临时 sites 目录:classifyRefreshFailure 读 ROOT/sites/<slug>/refresh.log,
-// ROOT 在 config.ts 是硬编码项目根,不能换;测试用生产 sites/ 下不存在的 slug
-// 前缀 test-m7-* 造临时目录,after 清理,不碰真实站。
-const SITES_TMP = path.join(ROOT, 'sites')
+// 站点目录:classifyRefreshFailure 读 SITES_DIR/<slug>/refresh.log。
+// issue #2:SITES_DIR 可被 W2RSS_SITES_DIR 重定向(test-harness 指进随机临时
+// 目录),测试站目录落隔离目录,不碰真实 sites/。
+const SITES_TMP = SITES_DIR
 const created: string[] = []
 
 function writeRefreshLog(slug: string, segment: string): void {
@@ -52,10 +49,7 @@ after(() => {
   for (const slug of created) {
     try { fs.rmSync(path.join(SITES_TMP, slug), { recursive: true, force: true }) } catch { /* 已清 */ }
   }
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
+  })
 
 function setFail(slug: string, n: number) {
   const d = getDb()

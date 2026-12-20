@@ -1,6 +1,7 @@
 /**
  * issue #5 验收:模型/端点配置统一收口(src/model-config.ts)。
- * 跑法:W2RSS_DB_FILE=/tmp/w2rss-model-config-test.db npx tsx --test scripts/test-model-config.ts
+ * 跑法:npx tsx --test scripts/test-model-config.ts
+ * (隔离由 isolateTest() 统一入口处理:DB/站点/日志/核验全进随机临时目录。)
  * 验证点(issue #5 测试方式):
  *  1. 默认配置:无 env 时端点=127.0.0.1:11434、模型=qwen4-35b-a3b:latest;
  *     生成补丁渲染出该端点(/v1)与模型。
@@ -24,16 +25,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import http from 'node:http'
 import os from 'node:os'
-import { fileURLToPath } from 'node:url'
+import { isolateTest, isolatedRoot } from './test-harness.js'
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-
-// 临时库(与其它测试同模式:import 前设好 W2RSS_DB_FILE)
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-model-config-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+// 统一隔离入口(issue #2):import 任何 src/ 模块前建随机临时目录,
+// DB/站点/日志/核验四类目录全部指进去,退出只删自建目录;不 unlink
+// 外部传入的路径(外部显式传入的库一律不碰)。
+isolateTest()
+const SITES_DIR = path.join(isolatedRoot()!, 'sites')
+const VERIFY_DIR = path.join(isolatedRoot()!, 'verify')
 
 // 隔离补丁目录:runAgent/writeModelPatch 默认写 runtime/model-patches/(gitignore),
 // 测试改指临时目录,不碰仓库内运行时产物。
@@ -93,7 +92,7 @@ function cleanEnv() {
 /** 造一个测试站点目录(带新鲜 rss.xml,让 runAgent 成功判定走通)。 */
 const RSS = '<?xml version="1.0"?><rss><channel><item><title>t</title></item></channel></rss>'
 function freshSite(slug: string): string {
-  const dir = path.join(ROOT, 'sites', slug)
+  const dir = path.join(SITES_DIR, slug)
   fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(path.join(dir, 'rss.xml'), RSS)
@@ -164,7 +163,7 @@ test('端点切换:生成补丁 baseURL 与核验请求都走新端点', async (
   // 核验链路:judge 请求发到新端点(本地假 ollama 收到 /api/chat)
   const slug = 'test-model-cfg-ep'
   freshSite(slug)
-  const verifyDir = path.join(ROOT, 'verify')
+  const verifyDir = path.join(VERIFY_DIR)
   fs.mkdirSync(verifyDir, { recursive: true })
   try {
     fakeHits.length = 0
@@ -172,10 +171,10 @@ test('端点切换:生成补丁 baseURL 与核验请求都走新端点', async (
     assert.ok(fakeHits.length > 0, '核验应请求本地假 ollama')
     assert.equal(fakeHits[0].url, '/api/chat', '核验应打到 /api/chat')
     assert.equal(fakeHits[0].model, 'qwen4-35b-a3b:latest')
-    assert.ok(fs.readFileSync(path.join(ROOT, 'sites', slug, 'rss.xml'), 'utf8').includes('<rss>'))
+    assert.ok(fs.readFileSync(path.join(SITES_DIR, slug, 'rss.xml'), 'utf8').includes('<rss>'))
   } finally {
     cleanEnv()
-    fs.rmSync(path.join(ROOT, 'sites', slug), { recursive: true, force: true })
+    fs.rmSync(path.join(SITES_DIR, slug), { recursive: true, force: true })
     fs.rmSync(path.join(verifyDir, 'model-cfg-ep.json'), { force: true })
     getDb().prepare('DELETE FROM sites WHERE slug = ?').run(slug)
     getDb().prepare('DELETE FROM runs WHERE site_uid NOT IN (SELECT uid FROM sites)').run()
@@ -191,7 +190,7 @@ test('非法 OLLAMA_URL:runAgent 抛错且 DB/agent.log 未动;judge 抛错且 0
   process.env.OLLAMA_URL = 'not a url'
   const slug = 'test-model-cfg-bad'
   freshSite(slug)
-  const logPath = path.join(ROOT, 'sites', slug, 'agent.log')
+  const logPath = path.join(SITES_DIR, slug, 'agent.log')
   try {
     // runAgent:spawn 前解析配置即抛错——DB 无 run 记录、agent.log 未写
     await assert.rejects(() => runAgent({ mode: 'generate', id: slug, url: 'https://fake.example.com/', interest: '测试', exclude: '' }))
@@ -204,7 +203,7 @@ test('非法 OLLAMA_URL:runAgent 抛错且 DB/agent.log 未动;judge 抛错且 0
     assert.equal(fakeHits.length, 0, '非法端点不应发出任何核验请求')
   } finally {
     cleanEnv()
-    fs.rmSync(path.join(ROOT, 'sites', slug), { recursive: true, force: true })
+    fs.rmSync(path.join(SITES_DIR, slug), { recursive: true, force: true })
     getDb().prepare('DELETE FROM sites WHERE slug = ?').run(slug)
     getDb().prepare('DELETE FROM runs WHERE site_uid NOT IN (SELECT uid FROM sites)').run()
   }

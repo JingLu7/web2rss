@@ -2,15 +2,12 @@
  * 定时模块测试(node:test,临时库)。
  * 跑法:W2RSS_DB_FILE=/tmp/w2rss-sched-test.db npx tsx --test scripts/test-scheduler.ts
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-sched-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 
 const { createSite, getDb, patchSite } = await import('../src/db.js')
 const { listTasks, claimTask, finishTask } = await import('../src/tasks.js')
@@ -21,11 +18,6 @@ before(() => {
   createSite({ slug: 'notdue', url: 'https://notdue.example.com/', interest: 'x' })
 })
 
-after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
 
 function setSite(slug: string, patch: Record<string, any>) {
   const d = getDb()

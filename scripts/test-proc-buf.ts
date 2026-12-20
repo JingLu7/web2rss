@@ -9,17 +9,14 @@
  *  6. 正常回归:WEB2RSS_RESULT 行判定不受缓冲改造影响。
  * 跑法: cd web2rss && npx tsx --test scripts/test-proc-buf.ts
  */
+import { isolateTest } from './test-harness.js'
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-procbuftest.db' // 2026-12-11 06-task 问题五#4:统一 env 兜底风格
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+const DB_FILE = isolateTest()
 // 保险丝测试用 1MB 上限(生产 50MB 太大不真跑);config 常量在 import 时读 env。
 process.env.W2RSS_REFRESH_STDOUT_MAX_BYTES = '1'
 
@@ -28,11 +25,6 @@ const { getDb, createSite, getSiteBySlug } = await import('../src/db.js')
 const { STDERR_TAIL_BYTES, NDJSON_LINE_MAX_BYTES, REFRESH_STDOUT_MAX_BYTES } = await import('../src/config.js')
 const { run } = await import('../src/refresh.js')
 
-after(() => {
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
 
 /** 把一段文本按给定大小序列切成 chunk(模拟 pipe 到达的任意分割)。 */
 function chunkAt(text: string, sizes: number[]): Buffer[] {

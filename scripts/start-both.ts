@@ -25,7 +25,8 @@ import { fileURLToPath } from 'node:url'
 import { PORT, HOST } from '../src/config.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const LOGS = path.join(ROOT, 'logs')
+// 日志目录与 src/config.ts 的 LOGS_DIR 同语义:env 可覆盖(issue #2 测试隔离)
+const LOGS = process.env.W2RSS_LOGS_DIR || path.join(ROOT, 'logs')
 fs.mkdirSync(LOGS, { recursive: true })
 
 // tsx 路径缓存(2026-12-11 09-task 执行书批一 2.1,与 src/refresh.ts:31-33 同语义):

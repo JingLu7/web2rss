@@ -14,21 +14,18 @@
  *  - ③ 部署机核对(两站文件/数据库/日志)属运行环境操作,不在单测内做(红线:
  *    不访问外部站点/不碰真实库;生产 DB 只读调研已另行完成)。
  *
- * 跑法: cd web2rss && W2RSS_DB_FILE=/tmp/w2rss-feed-health.db npx tsx --test scripts/test-feed-health.ts
- * (临时库 + 生产 sites/ 下 test-* 前缀临时目录,after 清理,不碰真实站点)
+ * 跑法: cd web2rss && npx tsx --test scripts/test-feed-health.ts
+ * (isolateTest 临时库 + 隔离站点目录,退出时只删自建目录,不碰真实站点)
  */
-import { test, before, after } from 'node:test'
+import { isolateTest } from './test-harness.js'
+import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const ROOT = path.resolve(import.meta.dirname, '..')
-const DB_FILE = process.env.W2RSS_DB_FILE || '/tmp/w2rss-feed-health-test.db'
-for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-  try { fs.unlinkSync(f) } catch { /* 首次 */ }
-}
-process.env.W2RSS_DB_FILE = DB_FILE
+isolateTest() // 建隔离目录并设全部运行时 env(返回值本文件不用,库走 db.ts 自读 env)
 
+const { SITES_DIR } = await import('../src/config.js')
 const { createSite, getDb } = await import('../src/db.js')
 const { sweepFeedHealth, listOpenAlerts } = await import('../src/scheduler.js')
 const {
@@ -36,11 +33,10 @@ const {
   staleHoursOf, isFeedDrop, isFeedDrift, feedStaleThresholdHours, readFeedStats, FEED_STATS_FILE,
 } = await import('../lib/feedcheck.ts')
 
-// 临时 sites 目录:sweepFeedHealth 读 ROOT/sites/<slug>/(ROOT 是 config.ts 硬编码
-// 项目根,不能换)。测试站用 test-fh-* 前缀造临时目录,after 清理,不碰真实站。
-// sweepFeedHealth 排除 demo*/test-cat-flow,test-fh-* 不在排除名单内,会被扫到。
-const SITES_TMP = path.join(ROOT, 'sites')
-const created: string[] = []
+// 站点目录走 isolateTest 的 W2RSS_SITES_DIR(随机临时目录,退出整体删除);
+// sweepFeedHealth 读 config.SITES_DIR,与本目录同源(不拼 ROOT/sites)。
+// 测试站用 test-fh-* 前缀,隔离目录内不会撞真实站点。
+const SITES_TMP = SITES_DIR
 
 function mkSite(slug: string, opts: { intervalMinutes?: number } = {}): string {
   const s = createSite({ slug, url: `https://${slug}.example.com/`, interest: 'x' })
@@ -50,7 +46,6 @@ function mkSite(slug: string, opts: { intervalMinutes?: number } = {}): string {
     .run(opts.intervalMinutes ?? 720, slug)
   const dir = path.join(SITES_TMP, slug)
   fs.mkdirSync(dir, { recursive: true })
-  created.push(slug)
   return s.uid
 }
 
@@ -80,33 +75,6 @@ function openAlerts(uid: string, kind: string): number {
   const r = d.prepare(`SELECT COUNT(*) AS n FROM alerts WHERE site_uid = ? AND kind = ? AND resolved = 0`).get(uid, kind) as { n: number }
   return Number(r.n)
 }
-
-before(() => {
-  // 启动前兜底清扫:按 test-fh-* 前缀删本测试可能残留的目录(不依赖 created 列表——
-  // before 在 mkSite 之前跑,created 此时为空;若上次运行中途失败/进程被杀,after
-  // 没跑完,残留目录会进生产 sites/)。只删 test-fh-* 前缀,绝不碰真实站点。
-  for (const name of fs.readdirSync(SITES_TMP)) {
-    if (!name.startsWith('test-fh-')) continue
-    try { fs.rmSync(path.join(SITES_TMP, name), { recursive: true, force: true }) } catch { /* 已清 */ }
-  }
-  for (const slug of created) {
-    try { fs.rmSync(path.join(SITES_TMP, slug), { recursive: true, force: true }) } catch { /* 已清 */ }
-  }
-})
-
-after(() => {
-  for (const slug of created) {
-    try { fs.rmSync(path.join(SITES_TMP, slug), { recursive: true, force: true }) } catch { /* 已清 */ }
-  }
-  // 收尾兜底:同样按前缀清扫,双保险
-  for (const name of fs.readdirSync(SITES_TMP)) {
-    if (!name.startsWith('test-fh-')) continue
-    try { fs.rmSync(path.join(SITES_TMP, name), { recursive: true, force: true }) } catch { /* 已清 */ }
-  }
-  for (const f of [DB_FILE, DB_FILE + '-wal', DB_FILE + '-shm']) {
-    try { fs.unlinkSync(f) } catch { /* ignore */ }
-  }
-})
 
 // ================= lib/feedcheck 纯函数 =================
 
