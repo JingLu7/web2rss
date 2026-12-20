@@ -12,18 +12,27 @@
  *   - rollback:文件与 git 追踪精确还原(哈希一致、追踪集合复原);备份损坏时中止。
  *
  * 跑法:npx tsx --test scripts/test-artifact-migration.ts(无需临时库,不联网)。
+ * 已挂入默认测试集(check.yml TESTS 与 scripts/run-tests.sh,issue #9 收尾轮)。
+ * 隔离约定(issue #2):临时目录一律走 test-harness 的 isolateTest() 隔离根,
+ * 外部显式传入的路径(W2RSS_TMP_KEEP=1 或隔离根之外)一律不碰;本测试自建
+ * 的临时 git 仓库放隔离根之下,退出时随隔离目录整体删除。
  */
-import { test, after } from 'node:test'
-import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import path from 'node:path'
 import os from 'node:os'
+import path from 'node:path'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { isolateTest, isolatedRoot } from './test-harness.js'
 
-const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'w2r-iss9-'))
-after(() => { fs.rmSync(TMP, { recursive: true, force: true }) })
+isolateTest()
+// 隔离约定(issue #2 统一入口):本测试不 import src/ 模块,但临时 git 仓库
+// 一律建在 harness 隔离根之下(自建,退出随隔离目录整体删除);隔离根取不到
+// 时退回系统 tmpdir。真实 sites/、真实库、真实仓库一律不碰。
+const TMP = path.join(isolatedRoot() ?? os.tmpdir(), 'iss9-repos')
+fs.mkdirSync(TMP, { recursive: true })
 
 const { buildManifest } = await import('../scripts/artifact-migration.js')
 
