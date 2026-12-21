@@ -111,11 +111,11 @@ WHERE id = (SELECT id FROM tasks WHERE status='pending' ORDER BY id LIMIT 1)
 - 含义:worker 是"最后停的那个"。SIGTERM 后停止领新任务、等在跑任务收尾;start-both 的语义是任一子进程退出则杀另一个
 - 心跳写 6 个 key:`last_tick_at`/`running_task_ids`/`running_count`/`pid`/`rss_mb`/`heap_used_mb`。watchdog 判死 = `last_tick_at` 超 2min(30s × 4 容错)
 
-### runner(src/runner.ts, 407 行)
+### runner(src/runner.ts, 419 行)
 
 - 位置:`src/runner.ts` 的 `runAgent()`
 - 功能:spawn 一次 dsh headless,stdin 注入渲染后的任务模板,NDJSON 事件流逐行落 `sites/<id>/agent.log`
-- 流程:`渲染 templates/<mode>-task.md` -> `spawn dsh bin(headless + ollama-model.patch)` -> agent 用 bsk 观察站点 -> 写 `sites/<id>/scraper.ts` -> 自跑 -> 管道给 `scripts/gen-rss.ts` -> `rss.xml`
+- 流程:`渲染 templates/<mode>-task.md` -> `src/model-config.ts` 按 env 渲染模型补丁到 `runtime/model-patches/`(2026-12-18 issue #5 收口) -> `spawn dsh bin(headless + 运行时补丁)` -> agent 用 bsk 观察站点 -> 写 `sites/<id>/scraper.ts` -> 自跑 -> 管道给 `scripts/gen-rss.ts` -> `rss.xml`
 - 判定链(六条件**合取**,任一不满足即 failed):退出码 0、未超时、agent 未自报 fail(`WEB2RSS_RESULT` 行以 `fail` 开头)、`rss.xml` 存在、rss 新鲜(mtime >= 任务开始 - 1s 容差)、有 `WEB2RSS_RESULT` 结果行。失败时 `failReason` 按固定优先级取第一个命中分支:timeout -> 退出码非 0 -> agent 自报 fail -> rss 不存在 -> rss 是旧文件 -> 缺结果行。旧版只查 rssExists 不查新鲜度,曾让"上一轮的旧 rss.xml 把本轮失败判成成功",现以 mtime 对任务 started_at 比较堵死
 - 返回 `AgentRunResult` 对象(ok/error/runId/failReason/...)而不是 Promise<void>——worker 直接用返回值落 tasks 表,判定者与落库者同源,"事后重读库导致两表记反"在类型上不可能再发生(这是修过真实 bug 的设计:12-09 曾出现 8 对 tasks=ok 而 runs=failed)
 - 加固:子进程 60s 一次 `kill -0` 存活探测(防外部杀死子进程后 close 不触发、promise 永挂堵死 agent 轨);超时先 SIGTERM、10s 后 SIGKILL
@@ -187,11 +187,11 @@ feed 空与抓取失败是两回事。空条目连续 2 次会触发 alert(sweep
 
 **Q4:改了代码/配置怎么生效**
 
-api 改动:重启 api 即可(pnpm start:api 或重跑 start:all)。worker 改动:重启 worker,**会打断在跑任务**——先 `curl :8188/api/health` 确认 `worker.running` 为空。配置常量改动:env 覆盖立即生效(重启进程);`shared-const.json` 改动要同时影响 watchdog,两端都读它。模型改动:改 `dsh/ollama-model.patch` + 重启 worker。
+api 改动:重启 api 即可(pnpm start:api 或重跑 start:all)。worker 改动:重启 worker,**会打断在跑任务**——先 `curl :8188/api/health` 确认 `worker.running` 为空。配置常量改动:env 覆盖立即生效(重启进程);`shared-const.json` 改动要同时影响 watchdog,两端都读它。模型改动:改 env(`W2RSS_MODEL` 等)+ 重启 worker(运行时补丁按 env 渲染,不改仓库文件,2026-12-18 issue #5 收口)。
 
 **Q5:ollama 模型想换**
 
-改 `dsh/ollama-model.patch`(候选集见该文件注释),重启 worker。核验模型独立,默认跟随 `W2RSS_MODEL`,显式设置 `W2RSS_VERIFY_MODEL` 时优先。换模型后建议跑一次 `npx tsx scripts/healthcheck-all.ts` 验证存量 scraper 不受影响(刷新轨不依赖模型,但生成/维护轨依赖)。
+改 env:`W2RSS_MODEL`(生成模型,默认 qwen4-35b-a3b),候选集见 `dsh/ollama-model.patch.tmpl` 的模型列表;ollama 地址走 `OLLAMA_URL`(默认 127.0.0.1:11434,生成与核验同源)。重启 worker 生效。核验模型独立,默认跟随 `W2RSS_MODEL`,显式设置 `W2RSS_VERIFY_MODEL` 时优先(2026-12-18 issue #5 收口:运行时补丁由 `src/model-config.ts` 按 env 渲染,不再改仓库文件)。换模型后建议跑一次 `npx tsx scripts/healthcheck-all.ts` 验证存量 scraper 不受影响(刷新轨不依赖模型,但生成/维护轨依赖)。
 
 **Q6:怎么确认两个进程都活着**
 
@@ -227,7 +227,7 @@ refresh 每天约 200 条,写进"永不删除"的 runs 表是把无界增长引�
 
 **坑 6:两个"2 小时超时"不是一回事**
 
-`W2RSS_GENERATE_TIMEOUT_MIN`(默认 120)是**整任务总闸**——杀跑飞的整个 generate 任务;`dsh/ollama-model.patch` 里的 2h 是**单 LLM 流空闲超时**——防慢模型单次请求断流。后者正常不应先于前者触发。排障时看触发的是哪层:总闸触发 = 任务级 failed;流超时触发 = agent 内部重试后可能仍成功。
+`W2RSS_GENERATE_TIMEOUT_MIN`(默认 120)是**整任务总闸**——杀跑飞的整个 generate 任务;`dsh/ollama-model.patch.tmpl`(运行时渲染)里的 2h 是**单 LLM 流空闲超时**——防慢模型单次请求断流。后者正常不应先于前者触发。排障时看触发的是哪层:总闸触发 = 任务级 failed;流超时触发 = agent 内部重试后可能仍成功。
 
 **坑 7:改 W2RSS_HOST=127.0.0.1 会断掉容器抓取**
 

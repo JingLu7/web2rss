@@ -36,7 +36,7 @@ web2rss 是源工厂:丢一个网址 + 一句"关注什么",产出一条稳定�
 | `scripts/` | 运维与测试脚本(check-queue、healthcheck-all、gen-rss、test-*) |
 | `public/` | 静态前端(add/index/preview/verify 四页),只调 HTTP |
 | `docs/` | 设计书、规格书、功能书、运维手册、本文档姊妹篇 |
-| `dsh/ollama-model.patch` | agent 用的模型补丁,换模型改这里 |
+| `dsh/ollama-model.patch.tmpl` | 模型补丁模板(带占位符,不含主机地址)。运行时由 `src/model-config.ts` 按 env 渲染成 `runtime/model-patches/` 下的隔离补丁;换模型/换主机只改 env,不改模板 |
 
 `sites/<id>/` 里固定四件套:
 
@@ -55,7 +55,7 @@ meta.json   DB 的兼容镜像,退役中(见下方"已知边界")
 pnpm install           # 运行必需包都在 dependencies,装完即可起服务(无需 devDependencies)
 cp .env.example .env   # 可选:按注释填值;.env 已被忽略,不入库
 pnpm selfcheck         # 自检:五项能力逐项探测(见下),新机器先跑这个
-pnpm bootstrap         # 首次:布置可写 DSH_HOME + 模型 patch 冒烟(幂等,可重跑)
+pnpm bootstrap         # 首次:布置可写 DSH_HOME + 按实际模型配置生成补丁并冒烟(幂等,可重跑)
 pnpm start:all         # 拉起 api + worker 双进程,日志分流 logs/
 ```
 
@@ -80,7 +80,7 @@ curl http://127.0.0.1:8188/api/health   # 期望 api up、worker 心跳在跳
 curl http://127.0.0.1:8188/rss/gongkong # 期望返回 RSS 2.0 XML
 ```
 
-前置依赖两个,缺一个 worker 的 agent 轨(生成/维护/欠全文补全)就跑不起来:ollama 服务(默认 `127.0.0.1:11434`,可用 `OLLAMA_URL` 覆盖,但生成链路的模型补丁里写死了内网地址,换机要一并改,见 issue #5),dsh checkout 在 `/data/taoming/project/dsh`(agent 运行时,可用 `W2RSS_DSH_BIN` 覆盖)。刷新轨不依赖这两个,但也不只依赖 node:部分站点的 scraper 要 Chromium(缺失时这些站刷新失败),bwrap 不可用时 scraper 回退为无沙箱直跑(隔离降级,见 `src/scraper-sandbox.ts`)。
+前置依赖两个,缺一个 worker 的 agent 轨(生成/维护/欠全文补全)就跑不起来:ollama 服务(默认 `127.0.0.1:11434`,生成与核验两条链路都走 `OLLAMA_URL`,见下方"模型与端点"),dsh checkout 在 `/data/taoming/project/dsh`(agent 运行时,可用 `W2RSS_DSH_BIN` 覆盖)。刷新轨不依赖这两个,但也不只依赖 node:部分站点的 scraper 要 Chromium(缺失时这些站刷新失败),bwrap 不可用时 scraper 回退为无沙箱直跑(隔离降级,见 `src/scraper-sandbox.ts`)。
 
 外部组件(不在本仓库,独立部署时读不到属预期):`../pipeline/shared-const.json`(双端常量,缺失退回 `src/config.ts` 内置默认)、`pipeline/watchdog.mjs`(外层存活守护)、`reader/import-feeds.mjs`(Miniflux 导入)。边界与降级行为详见 `docs/web2rss-ops.md`「外部组件边界」一节;`pnpm selfcheck` 的 `shared-const` 行会报出当前是否读到。
 
@@ -134,7 +134,9 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 |---|---|---|
 | `W2RSS_PORT` | 8188 | 服务端口 |
 | `W2RSS_HOST` | 0.0.0.0 | 监听地址。**改 127.0.0.1 前必看下方"断流检查"** |
-| `W2RSS_MODEL` | qwen4-35b-a3b:latest | 默认模型。**只管生成链路**(补丁模板里按此变量求值)与核验兜底;核验另有 `W2RSS_VERIFY_MODEL` 优先覆盖。ollama 地址生成链路写死在 `dsh/ollama-model.patch`(内网 IP),核验走 `OLLAMA_URL`(默认 127.0.0.1:11434),两者未收口统一,换机迁移前先看 issue #5 |
+| `W2RSS_MODEL` | qwen4-35b-a3b:latest | 生成链路模型(2026-12-08 用户指令)。核验未显式指定时回落跟随本变量;运行时渲染进模型补丁,改 env 重启 worker 即生效 |
+| `OLLAMA_URL` | http://127.0.0.1:11434 | ollama 基础地址,生成(补丁 baseURL)与核验(`/api/chat`)两条链路同源。末尾 `/v1` 与斜杠会被归一化,非法 URL 在发请求前抛错 |
+| `W2RSS_VERIFY_MODEL` | 空(回落 `W2RSS_MODEL`) | 核验链路模型覆盖,显式设置时优先于 `W2RSS_MODEL` |
 | `W2RSS_GENERATE_TIMEOUT_MIN` | 120 | 单站生成整任务总闸(分钟) |
 | `W2RSS_FULLTEXT_TIMEOUT_MIN` | 45 | 全文优化总闸(分钟) |
 | `W2RSS_QC_AGENT` / `W2RSS_QC_REFRESH` / `W2RSS_QC_VERIFY` | 1 / 16 / 1 | 各轨并发上限。默认值来自主机压测,改前重测 |
@@ -152,7 +154,7 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 
 超时/心跳/WAL/日志上限这类双端常量读 `../pipeline/shared-const.json`(watchdog 与 config.ts 同源),改一处两端同变。**该文件与外部 watchdog 都不在本仓库内**:独立部署时读不到就退回 config.ts 内置默认值(服务照常起,只是与 watchdog 失去同源);完整清单见 `config.ts` 的常量区块注释。
 
-模型与端点的现状(#5 未修前):生成链路读 `dsh/ollama-model.patch`,模型 id 按 `W2RSS_MODEL` 求值但 baseURL 写死内网 IP `192.168.10.239:11434`;核验链路(`scripts/verify.ts`)读 `OLLAMA_URL`(默认 127.0.0.1:11434)与 `W2RSS_VERIFY_MODEL || W2RSS_MODEL`。两条链路配置来源不同,换机时两处都要改。
+模型与端点(2026-12-18 issue #5 收口):两条链路同源,全部经 `src/model-config.ts` 解析。生成链路每次 spawn 前按 env 把 `dsh/ollama-model.patch.tmpl` 渲染成 `runtime/model-patches/` 下的隔离补丁(内容哈希命名、原子写;并发任务配置不同互不覆盖),模型 id 取 `W2RSS_MODEL`、baseURL 取 `OLLAMA_URL` 补 `/v1`;核验链路(`scripts/verify.ts`)同一解析器,模型取 `W2RSS_VERIFY_MODEL || W2RSS_MODEL`。换主机/换模型只改 env,不改任何受 Git 管理的文件;agent.log 段头第二行带脱敏后的实际配置,排障不用翻 env。
 
 ## 安全边界
 
@@ -181,7 +183,7 @@ npx tsx --test scripts/test-worker.ts  # 清扫/FIFO
 
 每个测试文件头部 `isolateTest()`(`scripts/test-harness.ts`)在加载任何 src/ 模块**前**建一个随机临时目录,把 DB / 站点 / 日志 / 核验四类运行时目录全部指进去(`W2RSS_DB_FILE` / `W2RSS_SITES_DIR` / `W2RSS_LOGS_DIR` / `W2RSS_VERIFY_DIR`),进程退出时只删本次自建的目录;外部显式传入的路径一律不碰。生产进程不设这些变量,行为不变。`W2RSS_TMP_KEEP=1` 可保留隔离目录供排障。
 
-CI(`.github/workflows/check.yml`)跑的 24 个测试即默认集全集(与 `scripts/run-tests.sh` 同源)。
+CI(`.github/workflows/check.yml`)跑的 25 个测试即默认集全集(与 `scripts/run-tests.sh` 同源)。
 
 显式选择的集成测试(不属于默认集,不要顺手跑):
 
