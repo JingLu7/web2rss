@@ -927,6 +927,12 @@ export interface MigrationReport {
   orphanArtifacts: string[]
   /** 损坏或缺 id/url 的 meta.json(issue #1:原来静默计入 skipped,无法定位)。 */
   invalid: string[]
+  /**
+   * DELETE 接口改名留痕的目录(`.deleted-<ts>` 后缀,含 meta.json),
+   * 只报告不导入、不计 skipped——它们是待人工清理的删除产物,不是孤儿
+   * (issue #24:原实现把这类目录当孤儿导入,以目录名为 slug 建回僵尸行)。
+   */
+  deletedDirs: string[]
 }
 
 /**
@@ -936,6 +942,16 @@ export interface MigrationReport {
  * 原注释「updatedAt 更新则覆盖基础字段」与代码不符,2026-12-11 02-task #7 修正)。
  * 孤儿目录(无 meta.json)只报告;含 rss.xml/scraper.ts 真实产物的另列
  * orphanArtifacts,提示可人工认领或清理(删数据不在自动范围,02-task #3c)。
+ *
+ * issue #24 修复(已删站点不再被启动迁移复活):
+ *   DELETE 接口把目录 rename 成 `<id>.deleted-<ts>`(meta.json 随目录走)再删
+ *   DB 行;原实现下次启动 migrateFromMeta 扫 sites/ 时把这类目录当孤儿导入,
+ *   以目录名为 slug 建回僵尸行(status=ready、next_fetch_at 空,被 scheduler
+ *   入队白跑抓取;slug 含 '.' 过不了 validateId,API 全 400,只能手工删库)。
+ *   修法:名字含 '.deleted-' 的目录是删除留痕,跳过导入并单列 deletedDirs
+ *   报告(不计 skipped,不是"无效 meta.json"语义;不进 orphanDirs,避免
+ *   server.ts 的孤儿汇总把它当待认领孤儿告警)。真实站点 ID 匹配
+ *   ID_RE /^[a-z0-9_-]{2,64}$/,不含 '.deleted-' 子串,不会误伤正常目录。
  *
  * issue #1 字段保真修复(原实现三处丢数据):
  *   ① title/notes 原来被 INSERT 写死空串 → 现按 meta.json 原值导入;
@@ -949,11 +965,18 @@ export interface MigrationReport {
 export function migrateFromMeta(sitesDir?: string): MigrationReport {
   const d = getDb()
   const dir0 = sitesDir ?? SITES_DIR
-  const report: MigrationReport = { imported: 0, skipped: 0, orphanDirs: [], orphanArtifacts: [], invalid: [] }
+  const report: MigrationReport = { imported: 0, skipped: 0, orphanDirs: [], orphanArtifacts: [], invalid: [], deletedDirs: [] }
   if (!fs.existsSync(dir0)) return report
   for (const entry of fs.readdirSync(dir0, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue
     const slug = entry.name
+    // issue #24:DELETE 接口改名留痕的目录(`.deleted-<ts>`),不导入、不计 skipped,
+    // 单列 deletedDirs 报告。判据是名字含 '.deleted-'(DELETE 的固定后缀形态),
+    // 与 server.ts 的 rename 目标 `${dir}.deleted-${ts}` 同口径。
+    if (slug.includes('.deleted-')) {
+      report.deletedDirs.push(slug)
+      continue
+    }
     const metaPath = path.join(dir0, slug, 'meta.json')
     if (!fs.existsSync(metaPath)) {
       report.orphanDirs.push(slug)
