@@ -86,6 +86,11 @@ if (mig.orphanDirs.length) {
 if (mig.invalid.length) {
   app.log.warn(`invalid meta.json skipped (corrupt or missing id/url): ${mig.invalid.join(', ')}`)
 }
+// issue #24 修复:DELETE 留痕目录(`<id>.deleted-<ts>`)迁移时跳过不导入(不再复活成
+// 僵尸行),这里只 info 报数供运维感知——它们是待人工清理的删除产物,不是孤儿。
+if (mig.deletedDirs.length) {
+  app.log.info(`deleted-site dirs skipped by migration (待人工清理): ${mig.deletedDirs.join(', ')}`)
+}
 
 // 启动清扫:上次进程死掉时处于 generating 的站标记为 failed(可手动重建),
 // 避免列表永久卡在"生成中"。清扫后再恢复排队任务(它们会被 pump 重新标 generating)。
@@ -240,6 +245,8 @@ app.delete('/api/subscriptions/:id', async (req, reply) => {
     return { deleted: id, ...(dirNote ? { warning: dirNote } : {}) }
   }
   // 5.2 顺序:先 rename 目录(留痕),成功才删 DB 行 + meta.json
+  // 注意:rename 目标是 `<id>.deleted-<ts>`,migrateFromMeta 对这类目录跳过导入
+  // (db.ts issue #24 修复),已删站点不再被启动迁移复活成僵尸行。
   const dir = path.join(SITES_DIR, id)
   const ts = new Date().toISOString().replace(/[:.]/g, '-')
   try {
