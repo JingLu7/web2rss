@@ -4,7 +4,8 @@
 //
 // stdin 约定: 数组,每个元素 {title, url, pubDate?, summary?, source?, content?}
 //   content: 原文全文(纯文本,建议 ≤6KB);存在时写入 <content:encoded>(CDATA)
-//   pubDate: "YYYY/MM/D HH:mm:ss" 或 RFC822 均可;缺省用当前时间
+//   pubDate: "YYYY/M/D H:mm:ss"(北京时间)或 RFC822 均可(issue #30:两种都真解析,
+//     数值合法性经 Date 往返校验);无效/缺省回落当前时间并 stderr 告警
 //
 // 发布语义(2026-12-18 issue #7):
 //   1. 正文含 ]]> 不再截断——按无损分段写成多段 CDATA(lib/cdata.wrapCdata),
@@ -45,14 +46,69 @@ function esc(s: unknown): string {
     .replaceAll('"', '&quot;')
 }
 
-function toRfc822(s: unknown): string {
-  if (!s) return ''
-  const m = String(s).match(/^(\d{4})[/\-](\d{1,2})[/\-](\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/)
+const RFC822_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const RFC822_WK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+/** 严格解析 "YYYY/M/D[ H:mm[:ss]]" 并转 RFC822 串(北京时间 +0800,与历史行为一致)。
+ *  2026-12-25 issue #30:解析后做 Date 往返校验——用 Date.UTC 构造后回读分量,
+ *  与输入一致才采用(2 月 30 日被 Date 滚动进位/回绕 → 分量不一致 → 判无效;
+ *  月 13/日 45 等越界数值同样被拒)。无效返回 ''。 */
+function toRfc822Local(s: unknown): string {
+  const m = String(s ?? '').trim().match(
+    /^(\d{4})[/\-](\d{1,2})[/\-](\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/,
+  )
   if (!m) return ''
   const [, y, mo, d, h = '0', mi = '0', se = '0'] = m
-  const wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(Date.UTC(+y, +mo - 1, +d)).getUTCDay()]
+  const Y = +y, M = +mo, D = +d, H = +h, MI = +mi, S = +se
+  if (H > 23 || MI > 59 || S > 59) return ''
+  const t = new Date(Date.UTC(Y, M - 1, D, H, MI, S))
+  if (!Number.isFinite(t.getTime())) return ''
+  // Date 往返校验:构造出的日期分量必须与输入逐位一致
+  if (
+    t.getUTCFullYear() !== Y || t.getUTCMonth() + 1 !== M || t.getUTCDate() !== D ||
+    t.getUTCHours() !== H || t.getUTCMinutes() !== MI || t.getUTCSeconds() !== S
+  ) return ''
   const pad = (x: number) => String(x).padStart(2, '0')
-  return `${wk}, ${pad(+d)} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+mo - 1]} ${y} ${pad(+h)}:${pad(+mi)}:${pad(+se)} +0800`
+  return `${RFC822_WK[t.getUTCDay()]}, ${pad(D)} ${RFC822_MONTHS[M - 1]} ${y} ${pad(H)}:${pad(MI)}:${pad(S)} +0800`
+}
+
+/** RFC822 严格解析:接受 "Thu, 25 Dec 2025 12:00:00 +0800"(星期前缀可缺省)、
+ *  GMT/UTC/Z 时区,转成北京时间(+0800)墙钟串,与本地分支同一输出形态。
+ *  数值合法性经 Date 往返校验(同 toRfc822Local);时区偏移按字面值换算。
+ *  解析失败返回 ''。 */
+function toRfc822Any(s: unknown): string {
+  const m = String(s ?? '').trim().match(
+    /^(?:[A-Za-z]{3,9},\s*)?(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(GMT|UTC|Z|[+-]\d{4})\s*$/,
+  )
+  if (!m) return ''
+  const [, d, mon, y, h, mi, se = '0', zone] = m
+  const moIdx = RFC822_MONTHS.indexOf(mon.slice(0, 3)[0].toUpperCase() + mon.slice(0, 3).slice(1).toLowerCase())
+  if (moIdx < 0) return ''
+  const D = +d, Y = +y, H = +h, MI = +mi, S = +se
+  if (H > 23 || MI > 59 || S > 59) return ''
+  // 日历日期往返校验:Date.UTC 构造的分量必须与输入一致(2026-02-30 进位 → 拒绝)
+  const day = new Date(Date.UTC(Y, moIdx, D))
+  if (
+    day.getUTCFullYear() !== Y || day.getUTCMonth() !== moIdx || day.getUTCDate() !== D
+  ) return ''
+  // 时区偏移:GMT/UTC/Z = 0;+0800/-0500 = 字面数值。UTC 时刻 = 输入墙钟 - 偏移。
+  let offMin = 0
+  if (/^[+-]\d{4}$/.test(zone)) {
+    offMin = (zone[0] === '-' ? -1 : 1) * (+zone.slice(1, 3) * 60 + +zone.slice(3, 5))
+  }
+  // 北京墙钟 = UTC 时刻 + 8h
+  const wall = new Date(Date.UTC(Y, moIdx, D, H, MI, S) - offMin * 60_000 + 8 * 3600_000)
+  if (!Number.isFinite(wall.getTime())) return ''
+  const pad = (x: number) => String(x).padStart(2, '0')
+  return `${RFC822_WK[wall.getUTCDay()]}, ${pad(wall.getUTCDate())} ${RFC822_MONTHS[wall.getUTCMonth()]} ${wall.getUTCFullYear()} ${pad(wall.getUTCHours())}:${pad(wall.getUTCMinutes())}:${pad(wall.getUTCSeconds())} +0800`
+}
+
+/** pubDate 统一入口:本地 "YYYY/M/D H:mm:ss"(北京时间)或 RFC822 均可(issue #30)。
+ *  返回 RFC822 串;无法识别/数值非法返回 ''(调用方回落当前时间并告警)。 */
+function toRfc822(s: unknown): string {
+  const str = String(s ?? '').trim()
+  if (!str) return ''
+  return toRfc822Local(str) || toRfc822Any(str)
 }
 
 /** 读旧 rss.xml,按 <link> 建立 url -> 旧 content:encoded 完整文本 的映射。
@@ -106,12 +162,18 @@ process.stdin.on('end', () => {
   // 去重(按 url)
   const seen = new Set()
   const items = []
+  let badPub = 0
   for (const e of entries) {
     if (!e?.title || !e?.url) continue
     if (seen.has(e.url)) continue
     seen.add(e.url)
     const summary = String(e.summary ?? '').slice(0, 800)
-    const pub = toRfc822(e.pubDate) || new Date().toUTCString()
+    // issue #30:无效/无法识别的 pubDate 回落当前时间,并在 stderr 告警——
+    // 不再静默刷成"现在"(feed_stale 巡检靠 latestPubDate 判停更,静默回落会
+    // 让它永远测不出);告警让上游 scraper 能发现自己产出坏日期。
+    const parsed = toRfc822(e.pubDate)
+    const pub = parsed || new Date().toUTCString()
+    if (!parsed && String(e.pubDate ?? '').trim()) badPub++
     const source = e.source ? `<source>${esc(e.source)}</source>` : ''
     // 全文(RSS content:encoded)。scraper 侧已清洗为纯文本,这里只做 CDATA 包装;
     // 正文里的 ]]> 由 wrapCdata 无损分段(旧版截断丢内容的 bug 2026-12-18 修复),
@@ -129,6 +191,7 @@ process.stdin.on('end', () => {
         `    </item>`,
     )
   }
+  if (badPub) console.error(`gen-rss: ${badPub} 条条目的 pubDate 无法解析或数值非法,已回落当前时间(检查上游 scraper 日期格式)`)
   if (items.length === 0) {
     console.error('gen-rss: 过滤后无有效条目(需 title+url)')
     process.exit(1)
