@@ -43,6 +43,13 @@ export interface SiteRow {
   lastRunOk: number | null
   rssItems: number
   rssPath: string | null
+  // issue #22(只读诊断 CLI):刷新/失败信号只读字段(2026-12-25 起有值;
+  // 迁移前老库为默认值/NULL——lastRefreshAt null = 从未刷新过)。
+  nextFetchAt: string | null
+  intervalMinutes: number
+  failCount: number
+  lastRefreshAt: string | null
+  lastRefreshOk: number | null
 }
 
 export interface SiteView extends SiteRow {
@@ -377,6 +384,12 @@ function rowToSite(r: any): SiteRow {
     lastRunOk: r.last_run_ok === null || r.last_run_ok === undefined ? null : r.last_run_ok,
     rssItems: 0,
     rssPath: null,
+    // issue #22:刷新/失败信号(只读;老库默认值 720/0/NULL 见接口注释)。
+    nextFetchAt: r.next_fetch_at ?? null,
+    intervalMinutes: r.interval_minutes ?? 720,
+    failCount: r.fail_count ?? 0,
+    lastRefreshAt: r.last_refresh_at ?? null,
+    lastRefreshOk: r.last_refresh_ok === null || r.last_refresh_ok === undefined ? null : r.last_refresh_ok,
   }
 }
 
