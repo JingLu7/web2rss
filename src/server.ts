@@ -2,7 +2,7 @@ import Fastify from 'fastify'
 import fastifyStatic from '@fastify/static'
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, PUBLIC_DIR, SITES_DIR, PORT, HOST, ID_RE, LOGS_DIR, VERIFY_GATE_POLL_MS, VERIFY_GATE_MAX_MS } from './config.js'
+import { ROOT, PUBLIC_DIR, SITES_DIR, PORT, HOST, ID_RE, LOGS_DIR, VERIFY_GATE_POLL_MS, VERIFY_GATE_MAX_MS, WORKER_DEAD_MS } from './config.js'
 import { joinCdataSegments } from '../lib/cdata.ts'
 import {
   validateId, siteExists, getMeta, getSiteFull, writeMeta, patchMeta, listSites,
@@ -27,22 +27,36 @@ import { listTasks as listVerifyTasks, loadTask, rejudgeItem, verifyModel, TASK_
 // 轮转策略:单文件 20MB 或按天,保留 3 份历史。
 // 注意:transport 形态下 fastify 的日志经 worker 线程写文件,
 // start-both 的重定向文件(logs/api.log)不再承载 api 日志。
+// 测试形态(W2RSS_TEST_NO_LOG=1,issue #22 的 CLI 测试用):pino-roll 的
+// transport worker 会写隔离 logs/ 目录,但测试进程退出时 harness 会整体
+// 删除该目录,transport 残留 fd 会刷 ENOENT 噪音;且测试不需要日志断言。
+// 关闭 transport 改走 stdout(测试环境 stdio 已被接管,无副作用)。
+const TEST_NO_LOG = process.env.W2RSS_TEST_NO_LOG === '1'
 const app = Fastify({
-  logger: {
-    level: 'info',
-    transport: {
-      target: 'pino-roll',
-      options: {
-        file: path.join(LOGS_DIR, 'api.log'),
-        size: '20m',
-        frequency: 'daily',
-        limit: { count: 3 },
-        mkdir: true,
-        symlink: true,
+  logger: TEST_NO_LOG
+    ? { level: 'warn' }
+    : {
+        level: 'info',
+        transport: {
+          target: 'pino-roll',
+          options: {
+            file: path.join(LOGS_DIR, 'api.log'),
+            size: '20m',
+            frequency: 'daily',
+            limit: { count: 3 },
+            mkdir: true,
+            symlink: true,
+          },
+        },
       },
-    },
-  },
 })
+
+// issue #22(只读诊断 CLI):/api/version 的两个字段。
+// version = 代码版本,与 package.json 同步人工维护(发布约定,无独立 build 产物)。
+// API_VERSION = 本服务实现的只读诊断 API 契约版本;契约变化时递增,
+// CLI capabilities 与它协商(见 docs/agent-ops.md)。
+const VERSION = '0.1.0'
+const API_VERSION = '1'
 
 await app.register(fastifyStatic, { root: PUBLIC_DIR, prefix: '/' })
 await app.register(fastifyStatic, {
@@ -354,7 +368,10 @@ app.post('/api/subscriptions/:id/refresh', async (req, reply) => {
   return reply.code(202).send({ id, status: 'queued', mode: 'refresh', queuePosition: r.position })
 })
 
-/** v2:健康检查。worker 心跳读 worker_heartbeat 表(api 与 worker 分进程后唯一通道)。 */
+/** v2:健康检查。worker 心跳读 worker_heartbeat 表(api 与 worker 分进程后唯一通道)。
+ *  2026-12-25 issue #22(只读诊断 CLI):补只读字段 workerHeartbeatAgeSec / workerAlive
+ *  ——worker 心跳年龄与「是否失联」判定,让远端 CLI 不必自己推算(判据 = 心跳间隔 × 4,
+ *  与 watchdog 同口径)。纯增量字段,老客户端忽略即可,兼容性不变。 */
 app.get('/api/health', async () => {
   const d = getDb()
   const hb = d.prepare(`SELECT key, value, updated_at FROM worker_heartbeat`).all() as { key: string; value: string | null; updated_at: string }[]
@@ -362,13 +379,31 @@ app.get('/api/health', async () => {
   for (const h of hb) map[h.key] = h.value ?? ''
   const counts = taskCounts()
   const running = listTasks({ status: 'running', limit: 1 })
+  const lastTickAt = map.last_tick_at ?? null
+  const ageSec = lastTickAt ? Math.max(0, Math.round((Date.now() - Date.parse(lastTickAt)) / 1000)) : null
+  const alive = lastTickAt != null && ageSec != null && ageSec * 1000 < WORKER_DEAD_MS
   return {
     api: 'up',
     worker: {
-      lastTickAt: map.last_tick_at ?? null,
+      lastTickAt,
       running: running.length ? { id: running[0].id, slug: running[0].slug, mode: running[0].mode } : null,
+      // issue #22:只读增量字段(老客户端忽略)。
+      heartbeatAgeSec: ageSec,
+      alive,
     },
     queue: { pending: counts.pending, running: counts.running },
+  }
+})
+
+/** issue #22(只读诊断 CLI):最小版本/部署信息只读端点。
+ *  返回 api 进程代码版本(package.json version)与部署 commit(环境变量
+ *  W2RSS_DEPLOY_COMMIT,由部署方注入;未注入显式 null,不猜测)。
+ *  部署 commit 无法确认时保持 null,远端不得用客户端 checkout 冒充。 */
+app.get('/api/version', async () => {
+  return {
+    version: VERSION,
+    apiVersion: API_VERSION,
+    deployCommit: process.env.W2RSS_DEPLOY_COMMIT ?? null,
   }
 })
 
