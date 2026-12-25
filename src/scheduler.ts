@@ -2,9 +2,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { getDb, countRssItems, countFulltextItems, latestFeedWrite, resolveAlerts } from './db.js'
 import { enqueueTask, listTasks, finishTask } from './tasks.js'
-import { SITES_DIR, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN, FEED_DROP_RATIO, FEED_DROP_MIN_ITEMS, FEED_DRIFT_RATIO, FEED_STALE_FACTOR, FEED_STALE_MIN_HOURS } from './config.js'
+import { SITES_DIR, LOG_IDLE_MS, AUTO_RETRY_MAX, BACKFILL_FULLTEXT_THRESHOLD, BACKFILL_FULLTEXT_MAX_RETRY, BACKFILL_FULLTEXT_COOLDOWN_MIN, FEED_DROP_RATIO, FEED_DROP_MIN_ITEMS, FEED_DRIFT_RATIO, FEED_STALE_FACTOR, FEED_STALE_MIN_HOURS, GENERATE_TIMEOUT_MIN, FULLTEXT_TIMEOUT_MIN, STALE_GRACE_MIN } from './config.js'
 import { recordDegraded } from './diag.js'
 import { notify } from './notify.js'
+import { readAgentProc, isPidAlive, clearAgentProc } from './agent-proc.js'
 import { feedStats, compareFeedStats, readFeedStats, staleHoursOf, checkRssXml, isFeedDrop, isFeedDrift, feedStaleThresholdHours, FEED_STATS_FILE, type FeedStats } from '../lib/feedcheck.ts'
 // autoRequeue 接入(2026-12-11 03-task 步骤 1.3):清扫标 failed 后接自动重排,
 // 补「失败自动重排」设计意图(01-task #3)的重试真空。worker.ts 已 import 本
@@ -51,9 +52,25 @@ export function scheduleDueSites(): { enqueued: number } {
 // LOG_IDLE_MS 已集中到 config.ts(2026-12-09 01-task #10):判"日志静默"。
 
 /**
- * 对账 running 任务:agent.log 超过 20min 无写入 = LLM 卡死或进程已死。
+ * 对账 running 任务:agent.log 超过 20min 无写入 = 疑似半截任务。
  * 标 failed 并记 alert(kind=stale_task),日志提示"待续会话"。
  * 注意:不自动续会话(那是人工/告警决策),只把状态收敛。
+ *
+ * 存活确认(2026-12-25 issue #25):日志静默只是疑似信号,标 failed 前必须确认
+ * 子进程已死,否则三重伤害——① autoRequeue 吃掉一次重试预算,30min 后同一份
+ * 工作再烧一遍 token;② 误标后真 agent 收尾写不回(finishTask 有 running 保护)
+ * 但 runner 仍 writeMeta 标 ready → sites=ready/tasks=failed 矛盾;③ 同站互斥
+ * (claimTask NOT EXISTS)被解除,只剩进程内 inFlight 兜底,重启/多 worker 下
+ * 同站并发写。
+ *
+ * 判据:runner spawn 后把子进程 pid 登记到 sites/<slug>/agent-run.json,退出后
+ * 清掉(见 agent-proc.ts)。清扫时对疑似任务先探测 pid:
+ *  - 登记在且 pid 活着(可能是等 LLM 响应的合法空闲)→ 跳过,等下一轮;
+ *  - 已死 / 登记缺失(子进程随旧 worker 死,重启残留)→ 标 failed;
+ *  - 登记缺失且任务超龄(startupSweep 语义:mode 超时 + STALE_GRACE_MIN)→
+ *    也标 failed(兜底:worker 重启后孤儿登记已清、无登记可依,超龄即死)。
+ * 不杀子进程(活着就跳过,不存在"标 failed 时同步 SIGTERM"——活进程不标
+ * failed,无需杀;真卡死由 runner 自身 mode 超时总闸 SIGTERM 收尾)。
  */
 export function sweepStaleTasks(): { swept: number } {
   const d = getDb()
@@ -70,24 +87,41 @@ export function sweepStaleTasks(): { swept: number } {
     let idleMs = Infinity
     try {
       idleMs = Date.now() - fs.statSync(logPath).mtimeMs
-    } catch { /* 日志不存在:按卡死处理 */ }
-    if (idleMs >= LOG_IDLE_MS) {
-      finishTask(t.id, { status: 'failed', error: `stale: agent.log 静默 ${Math.round(idleMs / 60000)}min,待续会话或重新生成` })
-      recordAlert(t.siteUid, 'stale_task', `task ${t.id} (${t.mode}) agent.log 静默 ${Math.round(idleMs / 60000)}min`)
-      swept++
-      console.error(`[scheduler] sweep: task ${t.id} (${t.slug}/${t.mode}) 日志静默 ${Math.round(idleMs / 60000)}min,标 failed`)
-      // 失败路径接 autoRequeue(2026-12-11 03-task 步骤 1.3):清扫只 finishTask
-      // + recordAlert + notify,不调 autoRequeue——半截任务被清扫标 failed 后
-      // 无自动补救,站点等下一轮 next_fetch_at(默认 12h)或人工,与「失败自动
-      // 重排」设计意图(01-task #3)不一致。预算载体在 autoRequeue 内(步骤 1.2
-      // 的 max(payload.retry, attempts)),同一站不会因预算重置无限重排。
-      autoRequeue(t, `stale: agent.log 静默 ${Math.round(idleMs / 60000)}min`)
-      void notify({
-        title: `[web2rss] ${t.slug}/${t.mode} 半截任务`,
-        detail: `agent.log 静默 ${Math.round(idleMs / 60000)}min,已标 failed;worker 会自动重排(限流),或人工续会话`,
-        extra: { slug: t.slug, mode: t.mode, taskId: t.id, kind: 'stale_task' },
-      })
-    }
+    } catch { /* 日志不存在:按疑似卡死处理,由存活确认决定 */ }
+    if (idleMs < LOG_IDLE_MS) continue
+    // ---- 存活确认(issue #25):日志静默只是疑似信号 ----
+    const reg = readAgentProc(SITES_DIR, t.slug)
+    const alive = reg != null && isPidAlive(reg.pid)
+    const startedMs = t.startedAt ? Date.parse(t.startedAt) : NaN
+    const timeoutMin = t.mode === 'fulltext' ? FULLTEXT_TIMEOUT_MIN : GENERATE_TIMEOUT_MIN
+    const agedOut = Number.isFinite(startedMs) && Date.now() - startedMs > (timeoutMin + STALE_GRACE_MIN) * 60_000
+    if (alive) continue // 子进程活着(可能等 LLM 响应),不是半截,跳过
+    // 死/无登记:无登记且未超龄时保守跳过(可能是刚 claim 还没登记完的窗口,
+    // 或登记被外部删除),等下一轮;超龄则兜底标 failed(startupSweep 同语义)。
+    if (reg == null && !agedOut) continue
+    const why = reg != null
+      ? `pid ${reg.pid} 已退出`
+      : agedOut
+        ? `agent-run 登记缺失且任务超龄(mode 超时 + ${STALE_GRACE_MIN}min 宽限)`
+        : `agent-run 登记缺失`
+    finishTask(t.id, { status: 'failed', error: `stale: agent.log 静默 ${Math.round(idleMs / 60000)}min(${why}),待续会话或重新生成` })
+    // 清掉可能残留的 agent-run 登记(issue #25):进程已死,登记无主;
+    // 清失败(权限等)无碍——残留登记下轮探测 pid 已死仍会走到这里。
+    clearAgentProc(SITES_DIR, t.slug)
+    recordAlert(t.siteUid, 'stale_task', `task ${t.id} (${t.mode}) agent.log 静默 ${Math.round(idleMs / 60000)}min(${why})`)
+    swept++
+    console.error(`[scheduler] sweep: task ${t.id} (${t.slug}/${t.mode}) 日志静默 ${Math.round(idleMs / 60000)}min(${why}),标 failed`)
+    // 失败路径接 autoRequeue(2026-12-11 03-task 步骤 1.3):清扫只 finishTask
+    // + recordAlert + notify,不调 autoRequeue——半截任务被清扫标 failed 后
+    // 无自动补救,站点等下一轮 next_fetch_at(默认 12h)或人工,与「失败自动
+    // 重排」设计意图(01-task #3)不一致。预算载体在 autoRequeue 内(步骤 1.2
+    // 的 max(payload.retry, attempts)),同一站不会因预算重置无限重排。
+    autoRequeue(t, `stale: agent.log 静默 ${Math.round(idleMs / 60000)}min(${why})`)
+    void notify({
+      title: `[web2rss] ${t.slug}/${t.mode} 半截任务`,
+      detail: `agent.log 静默 ${Math.round(idleMs / 60000)}min(${why}),已标 failed;worker 会自动重排(限流),或人工续会话`,
+      extra: { slug: t.slug, mode: t.mode, taskId: t.id, kind: 'stale_task' },
+    })
   }
   return { swept }
 }

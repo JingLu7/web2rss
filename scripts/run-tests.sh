@@ -14,7 +14,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
-TESTS="test-05g3 test-07-lib test-07-m6 test-07-m7 test-11-reconcile test-11-worker test-12-b2 test-api test-artifact-migration test-backfill-fulltext test-config-notify test-deploy-readiness test-feed-health test-feed-writes test-gate-03 test-gen-rss-cdata test-model-config test-proc-buf test-refresh test-requeue-03 test-requeue test-scheduler test-tasks test-worker test-write-meta-categories test-07-hang-server"
+TESTS="test-05g3 test-07-lib test-07-m6 test-07-m7 test-11-reconcile test-11-worker test-12-b2 test-api test-artifact-migration test-backfill-fulltext test-config-notify test-deploy-readiness test-feed-health test-feed-writes test-gate-03 test-gen-rss-cdata test-model-config test-proc-buf test-refresh test-requeue-03 test-requeue test-scheduler test-sweep-stale test-tasks test-worker test-write-meta-categories test-07-hang-server"
 
 FAIL=0
 for t in $TESTS; do
