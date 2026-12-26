@@ -166,6 +166,11 @@ describe('assertPublicUrl', () => {
 describe('fetchGuarded', () => {
   let server: http.Server
   let port = 0
+  // 第二个本地假服务:不同端口即不同 host,用于「跨主机重定向」与「放行后真到达」
+  // 两个用例。两个用例都只打 127.0.0.1 本地端口,零外部依赖(审查修复:原用例
+  // 真打 example.com 外网且断言恒真,违反默认测试集零外部依赖红线)。
+  let secondServer: http.Server
+  let secondPort = 0
 
   test.before(async () => {
     // 不设 W2RSS_ALLOW_PRIVATE,让 SSRF 防护生效
@@ -175,8 +180,13 @@ describe('fetchGuarded', () => {
       if (url === '/redirect-to-private') {
         res.writeHead(302, { Location: 'http://127.0.0.1:9999/steal' })
         res.end()
+      } else if (url === '/redirect-to-private-live') {
+        // 目标是第二个本地假服务(私网但真实可达):放行开关打开后应真跟随到 200
+        res.writeHead(302, { Location: `http://127.0.0.1:${secondPort}/private-final` })
+        res.end()
       } else if (url === '/redirect-cross-host') {
-        res.writeHead(302, { Location: 'http://example.com/final' })
+        // 跨主机目标是第二个本地假服务(不同端口=不同 host),零外部依赖
+        res.writeHead(302, { Location: `http://127.0.0.1:${secondPort}/final` })
         res.end()
       } else if (url === '/ok') {
         res.writeHead(200, { 'Content-Type': 'text/plain' })
@@ -188,10 +198,24 @@ describe('fetchGuarded', () => {
     })
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()))
     port = (server.address() as AddressInfo).port
+
+    secondServer = http.createServer((req, res) => {
+      const url = req.url ?? '/'
+      if (url === '/final' || url === '/private-final') {
+        res.writeHead(200, { 'Content-Type': 'text/plain' })
+        res.end(url === '/final' ? 'final' : 'private-final')
+      } else {
+        res.writeHead(404)
+        res.end('not found')
+      }
+    })
+    await new Promise<void>((resolve) => secondServer.listen(0, '127.0.0.1', () => resolve()))
+    secondPort = (secondServer.address() as AddressInfo).port
   })
 
   test.after(() => {
     server.close()
+    secondServer.close()
   })
 
   test('正常请求放行(checkUrl 注入全放行,测基本流程)', async () => {
@@ -220,17 +244,21 @@ describe('fetchGuarded', () => {
   })
 
   test('跨主机重定向记录目标(但不拦截,只要目标非私网)', async () => {
-    // 用 checkUrl 注入:放行 127.0.0.1 但记录跨主机跳转,验证 log 回调被调用
+    // 跨主机目标 = 第二个本地假服务(不同端口即不同 host),零外部依赖。
+    // checkUrl 注入全放行,验证跨主机跳转被 log 记录且最终真到达目标。
     const logs: string[] = []
     const res = await fetchGuarded(`http://127.0.0.1:${port}/redirect-cross-host`, {}, {
       checkUrl: async () => { /* 全部放行 */ },
       log: (m) => logs.push(m),
       maxRedirects: 1,
     })
-    // example.com 可能不可达(网络限制),但重定向跟踪与 log 应已发生
-    assert.ok(logs.length >= 0, 'log 回调不应报错')
-    // 若 example.com 可达,res.status 为 200;不可达则抛错——两者都算通过(已跟踪)
-    assert.ok(res.status >= 200 || true)
+    assert.equal(res.status, 200, '应真跟随到跨主机目标并拿到 200')
+    assert.equal(await res.text(), 'final')
+    assert.equal(logs.length, 1, '跨主机跳转应恰好记录一次')
+    assert.ok(
+      logs[0].includes(`127.0.0.1:${secondPort}/final`),
+      `记录应含跨主机目标,实际: ${logs[0]}`,
+    )
   })
 
   test('重定向到私网被拦(checkUrl 注入,不真连端口)', async () => {
@@ -278,12 +306,11 @@ describe('fetchGuarded', () => {
     const old = process.env.W2RSS_ALLOW_PRIVATE
     process.env.W2RSS_ALLOW_PRIVATE = '1'
     try {
-      const res = await fetchGuarded(`http://127.0.0.1:${port}/redirect-to-private`)
-      // 放行后会尝试访问 127.0.0.1:9999,该端口无服务,应抛连接错误,但至少验证了私网目标被放行
-      assert.ok(res.status >= 300 || res.status < 300)
-    } catch (e: any) {
-      // 连接失败也算通过(私网目标已放行,只是服务不存在)
-      assert.ok(/ECONNREFUSED|fetch failed/.test(e.message))
+      // 目标 = 第二个本地假服务(私网回环地址但真实可达):放行后应真跟随到 200,
+      // 不再用「连接失败也算过」的恒真断言。
+      const res = await fetchGuarded(`http://127.0.0.1:${port}/redirect-to-private-live`)
+      assert.equal(res.status, 200, '放行后应真跟随私网重定向并拿到 200')
+      assert.equal(await res.text(), 'private-final')
     } finally {
       if (old === undefined) delete process.env.W2RSS_ALLOW_PRIVATE
       else process.env.W2RSS_ALLOW_PRIVATE = old
