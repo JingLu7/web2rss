@@ -55,6 +55,8 @@ function startServer(): Promise<void> {
       W2RSS_HOST: '127.0.0.1',
       // 测试静默形态:不启 pino-roll transport(见 server.ts 注释)。
       W2RSS_TEST_NO_LOG: '1',
+      // SSRF 防护放行本地假服务(issue #29):测试建站点用 127.0.0.1,需显式放行。
+      W2RSS_ALLOW_PRIVATE: '1',
     }
     const proc = spawn(process.execPath, [TSX_BIN, 'src/server.ts'], {
       cwd: REPO,
