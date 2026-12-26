@@ -67,6 +67,9 @@ export const PORT = Number(process.env.W2RSS_PORT || 8188)
 /** 默认 0.0.0.0:内网可见(个人自用,无鉴权,只暴露在本机所在内网)。 */
 export const HOST = process.env.W2RSS_HOST || '0.0.0.0'
 
+// SSRF 防护(issue #29)的判定与放行逻辑在 lib/ssrf.ts(调用期读
+// W2RSS_ALLOW_PRIVATE,不在 config.ts 定格)。
+
 export const ID_RE = /^[a-z0-9_-]{2,64}$/
 
 // ---------- 队列并发(2026-12-09 review#2:配置化,默认值来自压测) ----------

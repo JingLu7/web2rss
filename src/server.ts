@@ -14,6 +14,7 @@ import {
   listRuns, migrateFromMeta, writeMetaMirror, deleteSite as dbDeleteSite, getDb,
   listSitesEx, latestFeedWrite,
 } from './db.js'
+import { assertPublicUrl, SsrfBlockedError } from '../lib/ssrf.ts'
 import { enqueue, queueSnapshot } from './queue.js'
 import { listTasks, taskCounts, cancelTask, enqueueTask } from './tasks.js'
 import { recordDegraded } from './diag.js'
@@ -144,6 +145,18 @@ app.post('/api/subscriptions', async (req, reply) => {
   } catch {
     return reply.code(400).send({ error: 'url 必须是合法的 http(s) 地址' })
   }
+
+  // SSRF 防护(issue #29):解析 URL 的 IP,命中私网/回环/链路本地段拒绝。
+  // W2RSS_ALLOW_PRIVATE=1 显式放行(本地开发/测试用)。
+  try {
+    await assertPublicUrl(url.toString())
+  } catch (e) {
+    if (e instanceof SsrfBlockedError) {
+      return reply.code(400).send({ error: `url 指向私网/回环/链路本地地址,已拒绝: ${e.message}` })
+    }
+    throw e
+  }
+
   const interest = String(body.interest ?? '').trim()
   if (!interest) return reply.code(400).send({ error: '必须填写"关注的信息"' })
 
@@ -220,6 +233,18 @@ app.patch('/api/subscriptions/:id', async (req, reply) => {
   const patch: Parameters<typeof patchSite>[1] = {}
   for (const k of ['url', 'title', 'interest', 'exclude', 'notes'] as const) {
     if (body[k] !== undefined) (patch as any)[k] = String(body[k])
+  }
+  // SSRF 防护(issue #29):PATCH 改 url 同样要过私网拦截,与 POST 同口径。
+  // 只校验 url 这一个字段,其它字段不动。
+  if (patch.url !== undefined) {
+    try {
+      await assertPublicUrl(patch.url)
+    } catch (e) {
+      if (e instanceof SsrfBlockedError) {
+        return reply.code(400).send({ error: `url 指向私网/回环/链路本地地址,已拒绝: ${e.message}` })
+      }
+      throw e
+    }
   }
   // 02-task #8b:status 只允许 queued/ready/failed/archived——generating 是
   // worker 的领地(pump 运行前标、收尾清),人工 PATCH 改 generating 会留下
