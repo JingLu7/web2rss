@@ -38,7 +38,7 @@ function regPath(slug: string, sitesDir: string): string {
 
 /**
  * 登记 agent 子进程(worker 在 runAgent 前调用)。
- * 写失败不抛异常(登记只是加速收敛,登记丢了还有超龄兜底),记 degraded 留痕。
+ * 写失败不抛异常(登记只是加速收敛,登记丢了还有超龄兜底),失败只 console.error 记日志,不记 degraded。
  */
 export function registerAgentProc(
   sitesDir: string,
@@ -64,7 +64,7 @@ export function clearAgentProc(sitesDir: string, slug: string): void {
   }
 }
 
-/** 读登记(文件不存在/损坏返回 null,损坏记 degraded 留痕)。 */
+/** 读登记(文件不存在/损坏返回 null,损坏只按「无登记」处理,不记 degraded)。 */
 export function readAgentProc(sitesDir: string, slug: string): AgentRunReg | null {
   try {
     const raw = fs.readFileSync(regPath(slug, sitesDir), 'utf8')

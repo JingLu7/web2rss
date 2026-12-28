@@ -97,7 +97,8 @@ export function sweepStaleTasks(): { swept: number } {
     const agedOut = Number.isFinite(startedMs) && Date.now() - startedMs > (timeoutMin + STALE_GRACE_MIN) * 60_000
     if (alive) continue // 子进程活着(可能等 LLM 响应),不是半截,跳过
     // 死/无登记:无登记且未超龄时保守跳过(可能是刚 claim 还没登记完的窗口,
-    // 或登记被外部删除),等下一轮;超龄则兜底标 failed(startupSweep 同语义)。
+    // 或登记被外部删除),等下一轮;超龄则兜底标 failed(与 startupSweep 同判据,
+    // 覆盖其漏网场景——startupSweep 循环异常被吞时由这里收敛)。
     if (reg == null && !agedOut) continue
     const why = reg != null
       ? `pid ${reg.pid} 已退出`
