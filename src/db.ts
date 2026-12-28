@@ -43,6 +43,13 @@ export interface SiteRow {
   lastRunOk: number | null
   rssItems: number
   rssPath: string | null
+  // issue #22(只读诊断 CLI):刷新/失败信号只读字段(2026-12-25 起有值;
+  // 迁移前老库为默认值/NULL——lastRefreshAt null = 从未刷新过)。
+  nextFetchAt: string | null
+  intervalMinutes: number
+  failCount: number
+  lastRefreshAt: string | null
+  lastRefreshOk: number | null
 }
 
 export interface SiteView extends SiteRow {
@@ -377,6 +384,12 @@ function rowToSite(r: any): SiteRow {
     lastRunOk: r.last_run_ok === null || r.last_run_ok === undefined ? null : r.last_run_ok,
     rssItems: 0,
     rssPath: null,
+    // issue #22:刷新/失败信号(只读;老库默认值 720/0/NULL 见接口注释)。
+    nextFetchAt: r.next_fetch_at ?? null,
+    intervalMinutes: r.interval_minutes ?? 720,
+    failCount: r.fail_count ?? 0,
+    lastRefreshAt: r.last_refresh_at ?? null,
+    lastRefreshOk: r.last_refresh_ok === null || r.last_refresh_ok === undefined ? null : r.last_refresh_ok,
   }
 }
 
@@ -711,7 +724,8 @@ export function latestFeedWrite(siteUid: string): FeedWriteRow | null {
 // ---------- 检索 ----------
 
 /** 子串检索(与 147 行建表注释同口径):query 为空返回空;
- *  每个词做 LIKE 子串匹配(转义 % _ 防止 LIKE 注入)。
+ *  每个词做 LIKE 子串匹配(转义 \ % _ 并带 ESCAPE 子句,防 LIKE 注入,
+ *  issue #31:无 ESCAPE 时反斜杠只是字面量,含 %/_ 的查询会静默查空)。
  *  2026-12-09 01-task 执行书 #7:不再 catch 吞错,SQL 故障抛给调用方,
  *  由路由层决定降级文案(/api/search 503、listSites 降级不过滤)。 */
 export function searchSites(query: string): SiteRow[] {
@@ -724,9 +738,12 @@ export function searchSites(query: string): SiteRow[] {
   const conds: string[] = []
   const vals: any[] = []
   for (const w of words) {
-    conds.push(`(s.slug LIKE ? OR s.url LIKE ? OR s.title LIKE ? OR s.interest LIKE ? OR s.exclude LIKE ? OR s.notes LIKE ?
-      OR EXISTS (SELECT 1 FROM site_tags st JOIN tags t ON t.id = st.tag_id WHERE st.site_uid = s.uid AND t.name LIKE ?))`)
-    const like = '%' + w.replace(/[%_]/g, (c) => '\\' + c) + '%'
+    // issue #31:SQLite LIKE 默认无转义符(反斜杠是字面量),转义必须配
+    // ESCAPE 子句才生效;转义符本身(\)也要先转义,否则查询里的 \ 会
+    // 被当成转义前缀吃掉后面的字符。
+    conds.push(`(s.slug LIKE ? ESCAPE '\\' OR s.url LIKE ? ESCAPE '\\' OR s.title LIKE ? ESCAPE '\\' OR s.interest LIKE ? ESCAPE '\\' OR s.exclude LIKE ? ESCAPE '\\' OR s.notes LIKE ? ESCAPE '\\'
+      OR EXISTS (SELECT 1 FROM site_tags st JOIN tags t ON t.id = st.tag_id WHERE st.site_uid = s.uid AND t.name LIKE ? ESCAPE '\\'))`)
+    const like = '%' + w.replace(/[\\%_]/g, (c) => '\\' + c) + '%'
     vals.push(like, like, like, like, like, like, like)
   }
   return d.prepare(`

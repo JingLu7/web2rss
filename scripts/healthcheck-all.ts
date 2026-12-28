@@ -4,7 +4,8 @@
  *
  * 对每个站点:
  *   1. npx tsx sites/<id>/scraper.ts          → stdout 条目 JSON(超时 5min)
- *   2. npx tsx scripts/gen-rss.ts <id>          → 写 rss.xml(保留既有全文,按 link 合并)
+ *   2. npx tsx scripts/gen-rss.ts <id>          → 条目 JSON 从 stdin 喂入,
+ *      写 rss.xml(保留既有全文,按 link 合并;超时 60s)
  *   3. npx tsx scripts/validate-feed.ts <id>    → XML 良构检查(确定性)
  *
  * 判定:
@@ -59,7 +60,7 @@ interface RunResult { code: number; out: string; err: string; outTruncated?: boo
  * 截断标记行;stderr:TailBuffer 尾窗(错误信息在末尾,排障取最后几行,
  * 与 refresh/runner 同口径)。导出供 scripts/test-07-m6.ts 验证截断语义。
  */
-export function run(cmd: string, cmdArgs: string[], opts: { timeoutMs?: number } = {}): Promise<RunResult> {
+export function run(cmd: string, cmdArgs: string[], opts: { timeoutMs?: number; stdinData?: string } = {}): Promise<RunResult> {
   return new Promise((resolve) => {
     const child = spawn(cmd, cmdArgs, { cwd: ROOT, ...opts })
     const outChunks: Buffer[] = []
@@ -69,6 +70,16 @@ export function run(cmd: string, cmdArgs: string[], opts: { timeoutMs?: number }
     const timer = opts.timeoutMs
       ? setTimeout(() => { try { child.kill('SIGKILL') } catch { /* gone */ } }, opts.timeoutMs)
       : null
+    // stdin 通道(issue #26):gen-rss.ts 等 stdin 'end' 才开始干活,旧版 run()
+    // 既不写 stdin 也不 end,子进程必挂到超时被 SIGKILL。传入 stdinData 时
+    // 先挂 error 监听(EPIPE 守卫,与 runner.ts:239 / refresh.ts 同款:子进程
+    // 提前死掉时 write 触发的 EPIPE 不再以 uncaughtException 崩掉本进程),
+    // 再写入并 end;未传时保持旧行为——不碰 stdin,子进程自行管理。
+    child.stdin.on('error', () => { /* EPIPE:子进程提前退出 */ })
+    if (opts.stdinData !== undefined) {
+      child.stdin.write(opts.stdinData)
+      child.stdin.end()
+    }
     child.stdout.on('data', (d: Buffer) => {
       if (outTruncated) return // 超限:丢弃后续输出(执行书:截断+上限,不杀进程)
       outChunks.push(d)
@@ -138,11 +149,15 @@ async function checkOne(id: string): Promise<CheckResult> {
     if (entries.length === 0) return result
   }
 
-  // 2) gen-rss(stdin = 条目 JSON)
-  const s2 = await run('npx', ['tsx', 'scripts/gen-rss.ts', id], { timeoutMs: 60_000 })
-  if (!s2.out.includes('') && s2.code !== 0) {
+  // 2) gen-rss(stdin = 条目 JSON;issue #26 修复:旧版不写 stdin,gen-rss 等
+  //    'end' 永不触发 → 每站必挂 60s 超时。失败判定旧版是
+  //    `!s2.out.includes('') && s2.code !== 0`,includes('') 恒真 → 条件恒假,
+  //    gen-rss 失败被静默吞掉,随后校验的是未重新生成的旧 rss.xml(假阳性)。
+  //    现 stdinData 传入条目、失败判定只看退出码。
+  const s2 = await run('npx', ['tsx', 'scripts/gen-rss.ts', id], { timeoutMs: 60_000, stdinData: JSON.stringify(entries) })
+  if (s2.code !== 0) {
     result.status = 'failed'
-    result.error = `gen-rss exit ${s2.code}: ${s2.err.slice(0, 200)}`
+    result.error = `gen-rss exit ${s2.code}: ${(s2.err || s2.out).split('\n').slice(-3).join(' | ').slice(0, 300)}`
     result.durationMs = Date.now() - t0
     return result
   }

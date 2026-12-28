@@ -131,6 +131,10 @@ export function run(cmd: string, args: string[], stdinData?: string): Promise<Ru
       }
     })
     child.stderr.on('data', (d: Buffer) => errBuf.push(d))
+    // EPIPE 守卫(issue #27):gen-rss 子进程若在消费完 stdin 前死掉,父进程对
+    // stdin.write(可达数 MB)触发 EPIPE;无监听器 → uncaughtException → 常驻
+    // worker 崩溃、三队列全部停摆。与 runner.ts:239 同款守卫对齐。
+    child.stdin.on('error', () => { /* EPIPE:进程提前退出 */ })
     if (stdinData !== undefined) {
       child.stdin.write(stdinData)
     }

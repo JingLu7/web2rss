@@ -126,6 +126,19 @@ npx tsx scripts/healthcheck-all.ts   # 串行重跑全部 scraper,结果落 repo
 npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 ```
 
+远程只读诊断(给独立 Agent 会话/远程排障用,零依赖单文件 CLI,只发 GET):
+
+```sh
+node scripts/web2rss-cli.ts status --json                 # api/worker/队列健康 + 版本 + 观测时间
+node scripts/web2rss-cli.ts sites list --json             # 站点状态/RSS/刷新信号
+node scripts/web2rss-cli.ts tasks list --status failed --json
+node scripts/web2rss-cli.ts alerts list --json            # 未解决告警(已脱敏)
+node scripts/web2rss-cli.ts capabilities --json           # 命令/参数/限制清单
+```
+
+跨机访问走已授权隧道(`--base-url`/`--profile`),不新开公网监听;能力索引、
+字段单位、诊断路径与写 Issue 示例见 **`docs/agent-ops.md`**。
+
 ## 环境变量
 
 全部常量集中在 `src/config.ts`,env 覆盖优先级高于代码默认值。可填的变量模板见 **`.env.example`**(复制为 `.env`,不含任何凭据;`.env` 已被 `.gitignore` 忽略)。代码不自动加载 `.env`——用 systemd/shell 注入环境,或 Node **>=22.7**(高于 `engines` 下限 22.5)起 `node --env-file=.env` 启动;`pnpm start:all` 本身不读 `.env`,详见「快速开始」。只列会真正常改的:
@@ -134,6 +147,7 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 |---|---|---|
 | `W2RSS_PORT` | 8188 | 服务端口 |
 | `W2RSS_HOST` | 0.0.0.0 | 监听地址。**改 127.0.0.1 前必看下方"断流检查"** |
+| `W2RSS_ALLOW_PRIVATE` | 空 | SSRF 防护显式放行开关。设 `1` 时允许订阅私网/回环/链路本地地址(本地开发/测试用);生产不应设置 |
 | `W2RSS_MODEL` | qwen4-35b-a3b:latest | 生成链路模型(2026-12-08 用户指令)。核验未显式指定时回落跟随本变量;运行时渲染进模型补丁,改 env 重启 worker 即生效 |
 | `OLLAMA_URL` | http://127.0.0.1:11434 | ollama 基础地址,生成(补丁 baseURL)与核验(`/api/chat`)两条链路同源。末尾 `/v1` 与斜杠会被归一化,非法 URL 在发请求前抛错 |
 | `W2RSS_VERIFY_MODEL` | 空(回落 `W2RSS_MODEL`) | 核验链路模型覆盖,显式设置时优先于 `W2RSS_MODEL` |
@@ -160,6 +174,8 @@ npx tsx scripts/validate-feed.ts <id> # 校验单站 rss.xml 合法性
 
 服务无鉴权。默认监听 0.0.0.0 意味着**内网任意机器可访问,且能触发 agent 任务**——会烧 token、会访问外网。仅限可信内网使用;内网不受信时先设 `W2RSS_HOST=127.0.0.1` + 反代/隧道。
 
+**SSRF 防护(issue #29)**:提交订阅 URL 时(`POST /api/subscriptions` 与 `PATCH /api/subscriptions/:id`)会解析目标 IP,命中**私网/回环/链路本地**段(如 `127.0.0.1`、`10.x`、`192.168.x`、`169.254.169.254` 等)直接拒绝(400),防止攻击者借服务抓取内网资源并经 feed 外带。`lib/extract.ts` 的正文抓取也走同样的防护,逐跳检查重定向目标。若确需访问内网(如本地开发、测试假服务),设 `W2RSS_ALLOW_PRIVATE=1` 显式放行;生产环境不应设置。
+
 **断流检查(改 127.0.0.1 前必看)**:先确认没有容器或局域网设备在抓 8188。本机部署里 Miniflux 容器经网桥访问宿主机(仓库外的 `reader/import-feeds.mjs` 导入脚本默认 `http://172.17.0.1:8188`)。服务一旦绑 127.0.0.1,容器立刻抓不到,表现为抓取静默断流。确认无此依赖再改,改后用 `ss -ltn | grep 8188` 核实只剩 127.0.0.1。独立部署没有这个消费方时不受影响。
 
 agent 的写入边界是模板约束:只允许写 `sites/<id>/`。越界写其它路径属 bug,不是能力。
@@ -183,7 +199,7 @@ npx tsx --test scripts/test-worker.ts  # 清扫/FIFO
 
 每个测试文件头部 `isolateTest()`(`scripts/test-harness.ts`)在加载任何 src/ 模块**前**建一个随机临时目录,把 DB / 站点 / 日志 / 核验四类运行时目录全部指进去(`W2RSS_DB_FILE` / `W2RSS_SITES_DIR` / `W2RSS_LOGS_DIR` / `W2RSS_VERIFY_DIR`),进程退出时只删本次自建的目录;外部显式传入的路径一律不碰。生产进程不设这些变量,行为不变。`W2RSS_TMP_KEEP=1` 可保留隔离目录供排障。
 
-CI(`.github/workflows/check.yml`)跑的 25 个测试即默认集全集(与 `scripts/run-tests.sh` 同源)。
+CI(`.github/workflows/check.yml`)跑的 27 个测试即默认集全集(与 `scripts/run-tests.sh` 同源,含 `test-cli`)。
 
 显式选择的集成测试(不属于默认集,不要顺手跑):
 
@@ -205,6 +221,7 @@ CI(`.github/workflows/check.yml`)跑的 25 个测试即默认集全集(与 `scri
 | `docs/web2rss-spec.md` | 数据模型、任务契约、API 与运行规格(权威规则:spec 跟代码走) |
 | `docs/web2rss-features.md` | 功能清单与三种视角的使用方式 |
 | `docs/web2rss-ops.md` | 怎么拉起来、怎么安全重启、重启后看什么、站点故障的安全恢复 |
+| `docs/agent-ops.md` | 只读诊断 CLI(Agent 远程观测):能力索引、字段单位、诊断路径、写 Issue 示例 |
 | `docs/web2rss-test-plan.md` | 验收口径 |
 | `docs/反爬应对手册.md` | 站点反爬升级时的应对手段 |
 | `docs/archive/` | 历史快照(实施计划、外部调研、固定日期的信源清单),只作留档,不代表当前行为 |

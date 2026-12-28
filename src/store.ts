@@ -56,6 +56,12 @@ export interface SiteView extends SiteMeta {
   notes?: string
   tags?: string[]
   rssItems?: number
+  /** issue #22(只读诊断 CLI):刷新/失败信号(增量只读字段,旧调用方可忽略)。 */
+  nextFetchAt?: string | null
+  intervalMinutes?: number
+  failCount?: number
+  lastRefreshAt?: string | null
+  lastRefreshOk?: number | null
 }
 
 function siteDir(id: string): string {
@@ -126,6 +132,13 @@ export function getSiteFull(id: string): SiteView | undefined {
     rssItems,
     rssUrl: `/rss/${r.slug}`,
     hasRss,
+    // issue #22(只读诊断 CLI):站点详情的刷新/失败信号(增量只读字段,
+    // 老客户端忽略即可;字段语义见 db.ts SiteRow 注释)。
+    nextFetchAt: r.nextFetchAt,
+    intervalMinutes: r.intervalMinutes,
+    failCount: r.failCount,
+    lastRefreshAt: r.lastRefreshAt,
+    lastRefreshOk: r.lastRefreshOk,
   }
 }
 

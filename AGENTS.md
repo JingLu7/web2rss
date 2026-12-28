@@ -15,15 +15,16 @@
 - `lib/`：抓取与解析公共库（backoff、decode、extract）
 - `templates/`：agent 任务模板（generate/maintain/fulltext），`{{var}}` 渲染
 - `sites/<id>/`：每站一个目录（scraper.ts / rss.xml / agent.log / meta.json），**agent 的写入边界只有这里**
-- `scripts/`：运维与测试脚本（check-queue、healthcheck-all、gen-rss、test-*）
+- `scripts/`：运维与测试脚本（check-queue、healthcheck-all、gen-rss、web2rss-cli、test-*）
 - `public/`：静态前端（add/index/preview/verify 四页），只调 HTTP
-- `docs/`：设计书、规格书、功能书、运维手册、测试书
+- `docs/`：设计书、规格书、功能书、运维手册、测试书；`docs/agent-ops.md` 是只读诊断 CLI 的运维手册
 
 ## 命令
 
 - `pnpm run typecheck`：tsc 类型检查（tsconfig noEmit + strict）
 - `pnpm test`：node:test 全量测试（零依赖，`npx tsx --test scripts/test-*.ts`，默认用临时库）
 - `pnpm start:all`：拉起 api + worker 双进程（本地运行用，CI 不跑）
+- `node scripts/web2rss-cli.ts <命令>`：只读诊断 CLI（issue #22，零依赖单文件、只发 GET；能力索引与字段语义见 `docs/agent-ops.md`）
 
 ## 测试原则（来自 docs/web2rss-test-plan.md）
 

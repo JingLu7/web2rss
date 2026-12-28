@@ -17,6 +17,7 @@
  */
 
 import { decodeResponse, decodeBytes } from './decode.ts'
+import { fetchGuarded } from './ssrf.ts'
 
 export const CONTENT_TRUNCATE_LIMIT = 6000
 export const CONTENT_MIN_LENGTH = 200
@@ -60,6 +61,9 @@ export function isNonTextContentType(contentType: string | null | undefined): bo
  * 二进制拒绝:Content-Type 非 text/* 或魔数命中 -> 空串(不进 content)。
  * 解码:分层(声明 charset -> UTF-8 fatal -> GBK 回退)。
  * 单条失败不抛错(克制协议:绝不让整站失败)。
+ * SSRF 防护(issue #29):改走 fetchGuarded——初始目标与每一跳重定向目标都过
+ * 私网拦截(命中私网/回环/链路本地即拒,单条失败跳过语义不变),跨主机重定向
+ * 记录目标;W2RSS_ALLOW_PRIVATE=1 显式放行(本地假服务测试)。
  */
 export async function fetchArticleText(
   url: string,
@@ -67,14 +71,13 @@ export async function fetchArticleText(
 ): Promise<string> {
   const timeoutMs = opts.timeoutMs ?? FETCH_TIMEOUT_MS
   try {
-    const res = await fetch(url, {
+    const res = await fetchGuarded(url, {
       headers: {
         'User-Agent': UA,
         Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
         ...(opts.referer ? { Referer: opts.referer } : {}),
       },
-      redirect: 'follow',
       signal: AbortSignal.timeout(timeoutMs),
     })
     if (!res.ok) return ''

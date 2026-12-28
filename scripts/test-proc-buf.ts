@@ -104,6 +104,35 @@ test('refresh 保险丝:正常小输出不受影响', async () => {
   assert.equal(r.out, 'hello')
 })
 
+// ---------- issue #27:stdin EPIPE 守卫(真子进程回归) ----------
+
+test('issue #27:子进程不消费 stdin 就死,父进程写大数据不崩', async () => {
+  // 形态:gen-rss 子进程在消费完 stdin 前退出(被外部杀/模块加载错同形态),
+  // 父进程 child.stdin.write(4MB) 触发 EPIPE。无守卫 → uncaughtException
+  // 崩掉常驻 worker(issue #27);有守卫 → run() 正常 resolve、进程无恙。
+  // 对照:去掉 run() 里的 stdin error 监听后本用例必炸(已实测)。
+  const caught: string[] = []
+  const onUncaught = (e: Error) => { caught.push((e as NodeJS.ErrnoException).code || e.message) }
+  process.on('uncaughtException', onUncaught)
+  try {
+    // 子进程 200ms 后退出,全程不读 stdin;父进程立即写 4MB(pipe 缓冲装不下,
+    // write 阻塞期间子进程退出 → EPIPE)。
+    const r = await run('node', ['-e', 'setTimeout(() => process.exit(0), 200)'], 'x'.repeat(4 * 1024 * 1024))
+    assert.equal(r.code, 0, '子进程自然退出,run() 应正常 resolve 其退出码')
+    await new Promise((res) => setTimeout(res, 400))
+    assert.deepEqual(caught, [], `不应有 uncaughtException,实际捕获: ${JSON.stringify(caught)}`)
+  } finally {
+    process.removeListener('uncaughtException', onUncaught)
+  }
+  // 静态断言防回归:refresh.ts 的 run() 必须在 stdin 写入前挂 error 监听
+  const src = fs.readFileSync(path.join(ROOT, 'src', 'refresh.ts'), 'utf8')
+  const guardIdx = src.indexOf("child.stdin.on('error'")
+  const writeIdx = src.indexOf('child.stdin.write(stdinData)')
+  assert.ok(guardIdx >= 0, 'refresh.ts run() 应有 child.stdin error 守卫(issue #27)')
+  assert.ok(writeIdx >= 0, 'refresh.ts run() 应有 stdin.write 调用')
+  assert.ok(guardIdx < writeIdx, 'stdin error 监听必须先于 write 挂上')
+})
+
 // ---------- 验收 5:NDJSON 10MB+ 单行:行完整 + 告警去重 + degraded 留痕 ----------
 
 test('LineAccumulator:12MB 单行分 chunk 喂入,行完整、未换行部分累计', () => {
