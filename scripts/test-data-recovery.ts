@@ -6,6 +6,8 @@
  *   2. 配置快照往返一致(双分类/中文标题/标签/备注/刷新间隔),
  *      导入空库两次不新增重复关联,人工修改不被默认导入覆盖。
  *   3. 缺配置/损坏 JSON 的报告;补齐后 scheduleDueSites() 入队到期 refresh。
+ *   4. issue #24 回归:DELETE 留痕目录(`<id>.deleted-<ts>`)迁移跳过不导入,
+ *      已删站点不再被启动迁移复活成僵尸行。
  * 跑法:W2RSS_DB_FILE=/tmp/w2rss-iss1.db npx tsx --test scripts/test-data-recovery.ts
  */
 import { test, after } from 'node:test'
@@ -246,6 +248,35 @@ test('无效配置拒收:非法 slug/url/未来版本', () => {
   const r = importSiteConfig({ version: 1, sites: [{ slug: 'BAD SLUG', url: 'ftp://x' }] })
   assert.equal(r.invalid, 1)
   assert.equal(r.imported, 0)
+})
+
+// ---------- issue #24 回归:DELETE 留痕目录不被启动迁移复活 ----------
+
+test('issue #24:含 .deleted- 的留痕目录迁移时跳过不导入,不建僵尸行', () => {
+  // 复现路径:DELETE 接口把目录 rename 成 `<id>.deleted-<ts>`(meta.json 随目录走)
+  // 再删 DB 行;修复前下次启动 migrateFromMeta 把这类目录当孤儿导入,以目录名为
+  // slug 建回僵尸行(status=ready、next_fetch_at 空,scheduler 立即入队白跑抓取;
+  // slug 含 '.' 过不了 validateId,API 全 400)。修复后:跳过导入,单列 deletedDirs。
+  const delDir = path.join(TMP_SITES, 'gone-site.deleted-2026-12-25T12-00-00-000Z')
+  fs.mkdirSync(delDir, { recursive: true })
+  fs.writeFileSync(path.join(delDir, 'meta.json'), JSON.stringify({
+    id: 'gone-site', url: 'https://gone.example.com/', status: 'ready',
+  }))
+  const report = migrateFromMeta(TMP_SITES)
+  // 留痕目录进 deletedDirs 报告,不进 orphanDirs(不是待认领孤儿),不计 skipped
+  assert.ok(report.deletedDirs.includes('gone-site.deleted-2026-12-25T12-00-00-000Z'), '留痕目录应进 deletedDirs')
+  assert.ok(!report.orphanDirs.includes('gone-site.deleted-2026-12-25T12-00-00-000Z'), '留痕目录不应进 orphanDirs')
+  assert.ok(!report.invalid.includes('gone-site.deleted-2026-12-25T12-00-00-000Z'), '留痕目录不应进 invalid')
+  // 核心断言:DB 无僵尸行——既没有以目录名为 slug 的行,也没有导入原 id
+  assert.equal(getSiteBySlug('gone-site.deleted-2026-12-25T12-00-00-000Z'), undefined, '不应以目录名建僵尸行')
+  assert.equal(getSiteBySlug('gone-site'), undefined, '不应复活原 id')
+  // 幂等:再跑一次仍跳过,deletedDirs 稳定报告
+  const report2 = migrateFromMeta(TMP_SITES)
+  assert.ok(report2.deletedDirs.includes('gone-site.deleted-2026-12-25T12-00-00-000Z'), '重跑仍报告留痕目录')
+  assert.equal(getSiteBySlug('gone-site'), undefined, '重跑也不复活')
+  // 反向对照:正常目录(名字不含 .deleted-)不受影响——bad-json 的 meta.json
+  // 虽损坏仍进 invalid(留痕目录即使 meta.json 完好也不导入,两者口径不同)
+  assert.ok(report.invalid.includes('bad-json'), '正常目录的坏 meta.json 仍进 invalid')
 })
 
 // ---------- issue #1 审查修复回归(finding 1/2,2026-12-19) ----------
