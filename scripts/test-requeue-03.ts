@@ -12,6 +12,7 @@ import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { spawn } from 'node:child_process'
 
 const DB_FILE = isolateTest()
 process.env.W2RSS_AUTO_RETRY_MAX = '2'
@@ -22,6 +23,7 @@ const { enqueueTask, claimTask, finishTask, listTasks } = await import('../src/t
 const { sweepStaleTasks } = await import('../src/scheduler.js')
 const { startupSweep, autoRequeue } = await import('../src/worker.js')
 const { SITES_DIR } = await import('../src/config.js')
+const { registerAgentProc } = await import('../src/agent-proc.js')
 
 const SWEEP_SITE = 'test-03-sweep'
 
@@ -97,11 +99,12 @@ test('步骤1.2:任务被认领两次(模拟重排链路)attempts 递增,预算�
 
 // ---------- 步骤 1.3:sweepStaleTasks 失败路径接 autoRequeue ----------
 
-test('步骤1.3:sweepStaleTasks 标 failed 后接 autoRequeue(出现重排 pending)', () => {
+test('步骤1.3:sweepStaleTasks 标 failed 后接 autoRequeue(出现重排 pending)', async () => {
   const d = getDb()
   d.exec(`UPDATE tasks SET status = 'cancelled' WHERE status IN ('pending','running')`)
   setSiteStatus(SWEEP_SITE, 'generating')
-  // 造一条 generate running 任务 + 30min 前的 agent.log(日志静默超 20min 阈值)
+  // 造一条 generate running 任务 + 30min 前的 agent.log(日志静默超 20min 阈值)。
+  // issue #25 后静默只是疑似信号:登记一个已死 pid(真半截)才会标 failed。
   const siteDir = path.join(SITES_DIR, SWEEP_SITE)
   fs.mkdirSync(siteDir, { recursive: true })
   const logPath = path.join(siteDir, 'agent.log')
@@ -110,8 +113,15 @@ test('步骤1.3:sweepStaleTasks 标 failed 后接 autoRequeue(出现重排 pendi
   fs.utimesSync(logPath, old, old)
   enqueueTask(SWEEP_SITE, 'generate', {})
   const t = claimTask('agent')!
+  // 构造已死 pid:起一个立即退出的子进程,等它退出
+  const dead = await new Promise<number>((resolve) => {
+    const child = spawn('node', ['-e', 'process.exit(0)'])
+    const pid = child.pid!
+    child.on('close', () => resolve(pid))
+  })
+  registerAgentProc(SITES_DIR, SWEEP_SITE, dead, 'generate')
   const res = sweepStaleTasks()
-  assert.ok(res.swept >= 1, '静默 agent.log 的 running 应被 sweep')
+  assert.ok(res.swept >= 1, '静默 agent.log 且子进程已死的 running 应被 sweep')
   const swept = listTasks().find((x) => x.id === t.id)!
   assert.equal(swept.status, 'failed')
   // autoRequeue 被接上:出现一条重排 pending(notBefore 冷却后)
