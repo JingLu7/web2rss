@@ -11,6 +11,7 @@ import { recordDegraded } from './diag.js'
 import { resolveModelConfig, writeModelPatch, describeModelConfig } from './model-config.js'
 import { getMeta, writeMeta, type SiteMeta } from './store.js'
 import { getSiteBySlug, startRun, finishRun, recordFeedWrite } from './db.js'
+import { registerAgentProc, clearAgentProc } from './agent-proc.js'
 
 export interface RunInput {
   mode: 'generate' | 'maintain' | 'fulltext'
@@ -160,6 +161,10 @@ export async function runAgent(input: RunInput, hooks: RunHooks = {}): Promise<A
     stdio: ['pipe', 'pipe', 'pipe'],
   })
 
+  // 登记子进程 pid(issue #25):sweepStaleTasks 清扫半截任务前用它确认存活,
+  // 不再只看 agent.log 静默。spawn 失败时 pid 为 undefined,不登记。
+  if (child.pid) registerAgentProc(SITES_DIR, input.id, child.pid, input.mode)
+
   // spawn 失败等异常路径也要关审计记录(2026-12-14 11-task 二节:finishRun 加
   // AND status='running' 状态保护后真幂等,closeRun 与正常路径的双写中第二次
   // 变 no-op,第一次写入的终态不被静默覆盖)。
@@ -172,6 +177,9 @@ export async function runAgent(input: RunInput, hooks: RunHooks = {}): Promise<A
   }
   child.on('error', () => {
     spawnErrorMessage = 'spawn error'
+    // spawn error 路径:子进程不存在,pid 未登记过(见上方 if (child.pid)),
+    // 无需清理;若极端时序下已登记(理论上不会),清掉防残留。
+    clearAgentProc(SITES_DIR, input.id)
     closeRun({ status: 'failed', error: `spawn error;${errorPtr}` })
   })
 
@@ -267,6 +275,8 @@ export async function runAgent(input: RunInput, hooks: RunHooks = {}): Promise<A
 
   clearTimeout(timer)
   out.end()
+  // 清掉子进程登记(issue #25):子进程已退出,清扫器不必再探活。
+  clearAgentProc(SITES_DIR, input.id)
 
   // 找 WEB2RSS_RESULT 行(在 final 文本或日志全文里兜底)
   let agentResult: string | undefined
