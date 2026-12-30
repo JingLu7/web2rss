@@ -16,6 +16,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { listScriptSites } from './db-read.js'
 import { resolveModelConfig } from '../src/model-config.js'
@@ -149,6 +150,75 @@ export function taskPathSafe(taskId: string): string {
   return taskPath(taskId)
 }
 
+/**
+ * 任务文件原子写:临时文件 + rename(同目录 rename 原子,与 gen-rss.ts 的
+ * rss.xml 写入、site-config.ts 的 writeSiteConfigFile 同款)。读方永远不会
+ * 读到半份文件;写失败时清理临时文件、原文件保持原样。
+ * (2026-12-25 issue #28:verify/*.json 的所有落盘统一走这里。)
+ */
+export function writeTaskFile(taskId: string, state: VerifyState): void {
+  const p = taskPath(taskId)
+  const content = JSON.stringify(state, null, 2) + '\n'
+  const tmp = `${p}.tmp-${process.pid}-${crypto.randomBytes(4).toString('hex')}`
+  try {
+    fs.writeFileSync(tmp, content)
+    fs.renameSync(tmp, p)
+  } catch (e) {
+    try { fs.unlinkSync(tmp) } catch { /* 清理失败不盖原错 */ }
+    throw e
+  }
+}
+
+/**
+ * 写前重读 + 只合并自己那一份记录(issue #28 修法一,主修)。
+ *
+ * 背景:rejudgeItem 是 loadTask → await judge(最长 120s)→ 整文件写回;同期
+ * worker 的 runVerify 对同 taskId 逐站整文件写。rejudge 的 await 窗口内
+ * runVerify 落盘的新进度(done 标志/新增站点)会被旧 state 覆盖:done 丢失
+ * → 整站重判(重烧 token)。
+ *
+ * 修法:await 结束后**重新读盘**,在最新 state 上只更新自己动过的部分
+ * (merge 回调),然后原子写回。重读→合并→写回之间没有 await,窗口压到
+ * 毫秒级;期间若有别的写入落在磁盘上,只要不碰 merge 的同一批 key 就保留。
+ * 重读失败(文件被外部删掉/损坏)时返回 null,调用方决定回退行为。
+ */
+export function mergeTaskWrite(
+  taskId: string,
+  merge: (fresh: VerifyState) => void,
+): VerifyState | null {
+  const fresh = loadTask(taskId)
+  if (!fresh) return null
+  merge(fresh)
+  writeTaskFile(taskId, fresh)
+  return fresh
+}
+
+/**
+ * runVerify 侧的合并写(issue #28 修法二,与 rejudgeItem 的重读合并互补)。
+ *
+ * 语义:runVerify 只「拥有」自己 siteIds 清单里的站点——落盘时重读盘,把
+ * 本地 state 里这些站点的最新结果覆盖到磁盘最新 state 上(并更新 done),
+ * 磁盘上多出来的站点(窗口内其它写入方加的)原样保留;本地 state 与磁盘
+ * 写回结果保持一致(返回的对象即落盘内容)。重读失败(文件被删/损坏)时
+ * 返回 null,调用方退回整文件写(旧行为,至少不丢本次进度)。
+ */
+function mergeWriteRunVerify(
+  taskId: string,
+  state: VerifyState,
+  owned: Set<string>,
+  done: boolean | null,
+): VerifyState | null {
+  const fresh = loadTask(taskId)
+  if (!fresh) return null
+  fresh.sites = fresh.sites ?? {}
+  for (const sid of owned) fresh.sites[sid] = state.sites[sid]
+  // done=null(逐站落盘):任务级 done 以磁盘现值为准,本次运行还没跑完不能
+  // 提前置 true;done=true(收尾):本次运行完整跑完,置 true。
+  if (done !== null) fresh.done = done
+  writeTaskFile(taskId, fresh)
+  return fresh
+}
+
 /** 任务文件里的 model 可能是历史占位值(如 "subagent"),不是合法 ollama 模型名 */
 function validModel(m: unknown): string {
   const s = String(m ?? '').trim()
@@ -233,7 +303,9 @@ async function judge(model: string, interest: string, exclude: string, item: Par
 }
 
 /** 单条重新判定(人工核验时改判用),结果实时写回任务文件。
- *  state 里找不到该 link 时追加到对应站点末尾。返回更新后的记录。 */
+ *  state 里找不到该 link 时追加到对应站点末尾。返回更新后的记录。
+ *  issue #28:写回走「重读盘 + 只合并本条记录」(见 mergeTaskWrite),
+ *  await judge 窗口内 runVerify 落盘的新进度不被旧快照覆盖。 */
 export async function rejudgeItem(
   taskId: string,
   siteId: string,
@@ -262,9 +334,24 @@ export async function rejudgeItem(
   // 常量在 import 时定格,env 后设不生效,现改调用时解析)。
   const label = await judge(validModel(model) || validModel(state.model) || verifyModel(),
     interest || state.interest, exclude ?? state.exclude ?? '', item as ParsedItem)
+  // issue #28(2026-12-25):await judge 期间(最长 120s)runVerify 可能对同一
+  // taskId 逐站落盘新进度。旧版拿 await 前的旧 state 整文件写回,会把这些新
+  // 进度(done 标志/新站条目)覆盖掉——done 丢失即整站重判重烧 token。
+  // 修法:写回前重读盘,在最新 state 上只替换自己这一条记录(同 link 同站),
+  // 重读→合并→原子写回之间无 await,窗口压到毫秒级。重读失败(文件被删/损坏)
+  // 时退回旧 state 整文件写(至少保住本次改判,与旧行为一致)。
   const updated: VerifyItem = { ...rec, ...label, judgedAt: new Date().toISOString() }
-  st.items[st.items.indexOf(rec)] = updated
-  fs.writeFileSync(taskPath(taskId), JSON.stringify(state, null, 2) + '\n')
+  const fresh = mergeTaskWrite(taskId, (s) => {
+    const stFresh = s.sites?.[siteId]
+    if (!stFresh?.items) return // 站点在窗口内被删:不复活旧站点数据
+    const idx = stFresh.items.findIndex((x) => x.link === link)
+    if (idx >= 0) stFresh.items[idx] = updated
+    else stFresh.items.push(updated) // 条目在窗口内被移除:按旧语义追加到站尾
+  })
+  if (!fresh) {
+    st.items[st.items.indexOf(rec)] = updated
+    writeTaskFile(taskId, state)
+  }
   return updated
 }
 
@@ -319,8 +406,13 @@ export async function runVerify(
   // 断点续跑:同名任务已有结果则保留已完成站点的判定
   const prev = loadTask(taskId)
   for (const sid of siteIds) state.sites[sid] = prev?.sites?.[sid] ?? { items: [], done: false }
+  // issue #28(2026-12-25):本函数「拥有」的站点 = 本次 siteIds 清单。落盘时
+  // 只覆盖自己拥有的站点,窗口内 rejudge 对其它站点的改判原样保留;拥有而
+  // 磁盘上已被删的站点不复活(与 rejudgeItem 的站点删除语义一致)。
+  const owned = new Set(siteIds)
   fs.mkdirSync(VERIFY_DIR, { recursive: true })
-  fs.writeFileSync(taskPath(taskId), JSON.stringify(state, null, 2) + '\n')
+  // 初始落盘:重读盘合并(保留窗口内其它写入方的站点)后原子写,读方不读半份。
+  mergeWriteRunVerify(taskId, state, owned, false) ?? writeTaskFile(taskId, state)
 
   for (const sid of siteIds) {
     const rssPath = path.join(SITES_DIR, sid, 'rss.xml')
@@ -338,10 +430,16 @@ export async function runVerify(
     }
     state.sites[sid].done = true
     onSiteDone(taskId, sid, state.sites[sid].items)
-    fs.writeFileSync(taskPath(taskId), JSON.stringify(state, null, 2) + '\n')
+    // issue #28 修法二(与 rejudgeItem 的重读合并互补):每站落盘前重读盘,
+    // 只覆盖本站,窗口内 rejudge 对其它站点的改判不被旧快照冲掉;任务级
+    // done 以磁盘现值为准(本次运行还没跑完,不能提前置 true)。
+    // 重读→合并→原子写回之间无 await,窗口毫秒级;重读失败退回整文件写。
+    mergeWriteRunVerify(taskId, state, owned, null) ?? writeTaskFile(taskId, state)
   }
   state.done = true
-  fs.writeFileSync(taskPath(taskId), JSON.stringify(state, null, 2) + '\n')
+  // 收尾:重读盘后只补自己拥有的站点与 done 标志,磁盘上多出来的站点(窗口内
+  // 由其它路径写入)保留;重读失败退回整文件写(旧行为)。
+  mergeWriteRunVerify(taskId, state, owned, true) ?? writeTaskFile(taskId, state)
   return state
 }
 
